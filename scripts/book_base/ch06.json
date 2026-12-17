@@ -1,0 +1,193 @@
+{
+  "id": 6,
+  "code": "AEiE06",
+  "title": "Electromagnetic and Communication System",
+  "shortTitle": "EM, Comm. & DSP",
+  "subtopics": [
+    {
+      "id": "6.1",
+      "code": "AEiE0601",
+      "title": "Electric field and Magnetic field",
+      "summary": "Covers electrostatic and magnetostatic field vectors ($\\mathbf{E}$, $\\mathbf{D}$, $\\mathbf{H}$, $\\mathbf{B}$), Gauss's law, electric potential, energy density, boundary conditions, and Lorentz force.",
+      "concept": [
+        "Stationary electric charges create an electrostatic field around them, described by two linked vectors: electric field intensity $\\mathbf{E}$ (in $\\text{V/m}$), which tells you the force per unit charge, and electric flux density $\\mathbf{D} = \\varepsilon\\mathbf{E}$ (in $\\text{C/m}^2$), which depends on the medium's permittivity $\\varepsilon = \\varepsilon_0\\varepsilon_r$. Gauss's Law ($\\nabla \\cdot \\mathbf{D} = \\rho_v$) says that electric flux lines start on positive charges and end on negative charges, so the net flux leaving any closed surface equals the enclosed charge. Because static electric fields are conservative ($\\nabla \\times \\mathbf{E} = 0$), we can define a scalar electric potential $V$ such that $\\mathbf{E} = -\\nabla V$—meaning field lines always point downhill from high voltage to low voltage.",
+        "Moving charges (electric currents) create a magnetic field, described by magnetic field intensity $\\mathbf{H}$ (in $\\text{A/m}$) and magnetic flux density $\\mathbf{B} = \\mu\\mathbf{H}$ (in Tesla). Unlike electric charges, isolated magnetic north or south poles do not exist, so magnetic field lines always form closed loops—expressed mathematically by Gauss's law for magnetism, $\\nabla \\cdot \\mathbf{B} = 0$. When a charge $q$ moves with velocity $\\mathbf{v}$ through both fields, it feels the Lorentz force $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$. Notice that the magnetic part $q(\\mathbf{v} \\times \\mathbf{B})$ is always perpendicular to $\\mathbf{v}$, so a magnetic field can bend a particle's path into a circle, but it can never speed it up or do mechanical work on it.",
+        "Both electric and magnetic fields store physical energy in the space they occupy, with volume energy densities $w_e = \\frac{1}{2}\\varepsilon E^2$ and $w_m = \\frac{1}{2}\\mu H^2$ (in $\\text{J/m}^3$). Whenever a field crosses the boundary between two different materials (such as air into glass or air into iron), Maxwell's integral laws force strict continuity rules on the components parallel (tangential) and perpendicular (normal) to the interface. Specifically, tangential $\\mathbf{E}$ and normal $\\mathbf{B}$ are always continuous across any boundary, while normal $\\mathbf{D}$ jumps only if there is a free surface charge $\\rho_s$ and tangential $\\mathbf{H}$ jumps only if there is a surface current $\\mathbf{K}$."
+      ],
+      "workedExample": "A dielectric slab with relative permittivity $\\varepsilon_r = 4$ is placed in a uniform electric field of magnitude $E = 200\\text{ V/m}$. Using $\\varepsilon = \\varepsilon_r\\varepsilon_0 = 4 \\times 8.854 \\times 10^{-12} \\approx 3.54 \\times 10^{-11}\\text{ F/m}$, the electric flux density is $D = \\varepsilon E \\approx 7.08 \\times 10^{-9}\\text{ C/m}^2$ and the stored electrostatic energy density is $w_e = \\frac{1}{2}\\varepsilon E^2 = 0.5 \\times 3.54 \\times 10^{-11} \\times 200^2 \\approx 7.08 \\times 10^{-7}\\text{ J/m}^3$.",
+      "keyPoints": [
+        "Electric field intensity $\\mathbf{E}$ ($\\text{V/m}$) and electric flux density $\\mathbf{D} = \\varepsilon\\mathbf{E}$ ($\\text{C/m}^2$); relative permittivity $\\varepsilon_r = \\varepsilon / \\varepsilon_0$ is dimensionless (unitless).",
+        "Gauss's Law states total electric flux leaving a closed surface equals enclosed charge ($\\nabla \\cdot \\mathbf{D} = \\rho_v$); static $\\mathbf{E}$ is conservative ($\\mathbf{E} = -\\nabla V$ and $\\nabla \\times \\mathbf{E} = 0$).",
+        "Energy density stored in fields: electrostatic $w_e = \\frac{1}{2}\\varepsilon E^2$ ($\\text{J/m}^3$); magnetostatic $w_m = \\frac{1}{2}\\mu H^2$ ($\\text{J/m}^3$).",
+        "Dielectric boundary conditions (charge-free): tangential $\\mathbf{E}$ is continuous ($E_{t1} = E_{t2}$) and normal $\\mathbf{D}$ is continuous ($D_{n1} = D_{n2}$); with surface charge $\\rho_s$, $D_{n1} - D_{n2} = \\rho_s$.",
+        "Magnetic boundary conditions: normal $\\mathbf{B}$ is always continuous ($B_{n1} = B_{n2}$) and tangential $\\mathbf{H}$ is continuous if no surface current ($H_{t1} - H_{t2} = K$).",
+        "Magnetic field intensity $\\mathbf{H}$ ($\\text{A/m}$) and flux density $\\mathbf{B} = \\mu\\mathbf{H}$ ($\\text{Tesla} = \\text{Wb/m}^2$); Gauss's law for magnetism ($\\nabla \\cdot \\mathbf{B} = 0$) proves isolated magnetic monopoles do not exist.",
+        "Lorentz Force on a charge $q$ moving with velocity $\\mathbf{v}$ is $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$; the magnetic force $q(\\mathbf{v} \\times \\mathbf{B})$ is perpendicular to $\\mathbf{v}$ and does zero work."
+      ],
+      "formulas": [
+        "Maxwell / Constitutive: $\\mathbf{D} = \\varepsilon\\mathbf{E}, \\quad \\mathbf{E} = -\\nabla V, \\quad \\nabla\\cdot\\mathbf{D} = \\rho_v, \\quad \\nabla\\cdot\\mathbf{B} = 0$",
+        "Energy Densities: $w_e = \\frac{1}{2}\\varepsilon E^2, \\quad w_m = \\frac{1}{2}\\mu H^2$",
+        "Lorentz Force: $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$",
+        "Free-Space Constants: $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}, \\quad \\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$"
+      ],
+      "examTips": [
+        "Relative permittivity ($\\varepsilon_r$) and relative permeability ($\\mu_r$) are pure ratios and have NO units—a favorite NEC MCQ.",
+        "Remember 'Tangential $\\mathbf{E}$ and Normal $\\mathbf{B}$ are ALWAYS continuous' across any boundary (even with surface charges or currents)."
+      ]
+    },
+    {
+      "id": "6.2",
+      "code": "AEiE0602",
+      "title": "Wave propagation and antenna",
+      "summary": "Covers Maxwell's equations, displacement current, free-space EM wave parameters, skin depth, reflection/SWR, Brewster angle, rectangular waveguides, and antennas.",
+      "concept": [
+        "Faraday's law showed that a changing magnetic field generates an electric field ($\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$). Maxwell completed the symmetry by adding displacement current density $\\mathbf{J}_d = \\frac{\\partial \\mathbf{D}}{\\partial t}$ to Ampère's law ($\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$), proving that a changing electric field also generates a magnetic field. Together, the two fields continuously regenerate each other and leap through empty space as a Transverse Electromagnetic (TEM) wave—where $\\mathbf{E}$, $\\mathbf{H}$, and the direction of travel are all mutually perpendicular—moving at the speed of light $c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3 \\times 10^8\\text{ m/s}$ with an intrinsic impedance $\\eta_0 = 120\\pi \\approx 377\\;\\Omega$.",
+        "When an EM wave hits a good conductor, it cannot penetrate deeply; its amplitude decays exponentially to $1/e$ ($36.8\\%$) within a thin layer called the skin depth $\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}}$, which shrinks at higher frequencies so RF currents crowd onto the outer surface of wires. When a wave hits a boundary or mismatched load impedance $Z_L \\ne Z_0$, part of the wave reflects back with reflection coefficient $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$, interfering with the forward wave to create standing waves measured by $\\text{SWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$ (where $\\text{SWR} = 1$ means a perfect match and zero reflection). At a special incidence angle called the Brewster angle $\\theta_B$, a parallel-polarized (TM) wave passes from one dielectric into another with zero reflection.",
+        "At microwave frequencies, ordinary two-wire cables suffer heavy losses, so engineers guide waves inside hollow metal pipes called rectangular waveguides (width $a >$ height $b$). Because a single hollow conductor cannot support a static voltage difference across its cross-section, it can NEVER carry a TEM wave; instead it propagates TE and TM modes above a cutoff frequency, with $\\text{TE}_{10}$ as the dominant mode having the lowest cutoff $f_c = \\frac{c}{2a}$. To launch or capture waves in free space, we use antennas: an ideal isotropic radiator ($0\\text{ dBi}$) serves as the reference, a practical half-wave dipole ($L = \\lambda/2$) has radiation resistance $R_{\\text{rad}} = 73\\;\\Omega$ and gain $2.15\\text{ dBi}$, while Yagi-Uda arrays and parabolic dishes focus energy into narrow, high-gain directional beams."
+      ],
+      "workedExample": "Consider an air-filled rectangular waveguide with broad wall width $a = 2.5\\text{ cm} = 0.025\\text{ m}$ and height $b = 1.0\\text{ cm}$. The cutoff frequency of its dominant $\\text{TE}_{10}$ mode is $f_c = \\frac{c}{2a} = \\frac{3 \\times 10^8}{2 \\times 0.025} = 6 \\times 10^9\\text{ Hz} = 6\\text{ GHz}$ (and cutoff wavelength $\\lambda_c = 2a = 5\\text{ cm}$). Therefore, an $8\\text{ GHz}$ signal ($f > f_c$) will propagate cleanly, whereas a $4\\text{ GHz}$ signal ($f < f_c$) will be attenuated.",
+      "keyPoints": [
+        "Maxwell added displacement current density $\\mathbf{J}_d = \\frac{\\partial \\mathbf{D}}{\\partial t}$ to Ampère's law ($\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$), proving time-varying electric fields create magnetic fields and enabling EM wave radiation.",
+        "Maxwell's $4$ equations: $\\nabla \\cdot \\mathbf{D} = \\rho_v$, $\\nabla \\cdot \\mathbf{B} = 0$, $\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$ (Faraday), and $\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$ (Ampère-Maxwell).",
+        "In free space, EM waves are TEM ($\\mathbf{E}$, $\\mathbf{H}$, and propagation vector $\\mathbf{k}$ mutually perpendicular) with velocity $c = 3 \\times 10^8\\text{ m/s}$ and intrinsic impedance $\\eta_0 = 120\\pi \\approx 377\\;\\Omega$.",
+        "Skin depth $\\delta$ is the depth where field amplitude decays to $1/e$ ($36.8\\%$) in a conductor; higher frequency $f$ or conductivity $\\sigma$ gives smaller skin depth (current crowds near surface).",
+        "Reflection coefficient $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$ determines $\\text{SWR}$ ($1 \\le \\text{SWR} \\le \\infty$; $\\text{SWR} = 1$ means perfect match). Brewster angle gives zero reflection for parallel (TM) polarization.",
+        "Rectangular waveguide ($a > b$) supports TE and TM modes but CANNOT propagate TEM waves (needs $\\ge 2$ conductors); dominant mode is $\\text{TE}_{10}$ with lowest cutoff frequency $f_c = \\frac{c}{2a}$.",
+        "Antennas: Isotropic (ideal $0\\text{ dBi}$ point source), Half-wave dipole ($L = \\lambda/2$, $R_{\\text{rad}} = 73\\;\\Omega$, gain $2.15\\text{ dBi}$), Yagi-Uda (directional with reflector $+$ directors), Parabolic dish (very high gain, narrow beam)."
+      ],
+      "formulas": [
+        "Wave Speed & Impedance: $c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}} = 3\\times 10^8\\text{ m/s}, \\quad \\eta_0 = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} = 120\\pi \\approx 377\\;\\Omega$",
+        "Skin Depth: $\\delta = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}$",
+        "VSWR & Brewster Angle: $\\text{SWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}, \\quad \\tan\\theta_B = \\sqrt{\\frac{\\varepsilon_2}{\\varepsilon_1}}$",
+        "Rectangular Waveguide $\\text{TE}_{10}$ Cutoff: $f_c = \\frac{c}{2a}, \\quad \\lambda_c = 2a$"
+      ],
+      "examTips": [
+        "A hollow single-conductor rectangular waveguide NEVER supports TEM mode; its dominant mode is always $\\text{TE}_{10}$ (for $a > b$).",
+        "Memorize free-space intrinsic impedance $\\eta_0 = 377\\;\\Omega$ ($120\\pi$) and half-wave dipole radiation resistance $R_{\\text{rad}} = 73\\;\\Omega$."
+      ]
+    },
+    {
+      "id": "6.3",
+      "code": "AEiE0603",
+      "title": "Communication System",
+      "summary": "Covers analog/digital communication blocks, SNR and noise figure, distortionless transmission, Hilbert transform, AM variants (DSB-FC/SC/SSB/VSB), and FM/PM with Carson's rule.",
+      "concept": [
+        "A communication system moves information from a source to a destination over a noisy channel. To pass through a channel without changing shape (distortionless transmission), every frequency component in the signal must be amplified by the same constant gain $|H(f)| = K$ and delayed by the same time $t_d$, which requires a linear phase response $\\theta(f) = -2\\pi f t_d$. Signal quality is measured by the Signal-to-Noise Ratio ($\\text{SNR} = S/N$), and how much extra noise a receiver adds is captured by its Noise Figure $F = \\text{SNR}_{\\text{in}} / \\text{SNR}_{\\text{out}} \\ge 1$ (an ideal noiseless block has $F = 1$ or $0\\text{ dB}$).",
+        "Baseband signals like voice cannot be radiated directly with practical antennas, so we shift them to a high-frequency carrier via modulation. In Amplitude Modulation (AM), the message varies the carrier's amplitude: standard DSB-FC keeps the full carrier so a cheap diode envelope detector works at the receiver (as long as modulation index $m \\le 1$), but it wastes at least two-thirds of its power in the carrier (max efficiency $\\eta = 33.3\\%$ at $m = 1$) and occupies bandwidth $\\text{BW} = 2f_m$. Removing the carrier gives DSB-SC (better power efficiency, requires coherent detection), while removing one redundant sideband using a filter or Hilbert transform ($-90^\\circ$ phase shift) yields SSB, cutting bandwidth in half to just $f_m$.",
+        "Frequency Modulation (FM) and Phase Modulation (PM) keep the carrier amplitude completely constant and instead encode the message in the carrier's instantaneous frequency or phase. Because amplitude noise can be clipped off by a limiter at the receiver, FM achieves much better noise immunity than AM—and adding pre-emphasis at the transmitter with matching de-emphasis at the receiver suppresses high-frequency noise even further. The trade-off is bandwidth: while Narrowband FM ($\\beta < 1$) takes about $2f_m$, Wideband FM ($\\beta > 1$) spreads energy into many sidebands whose practical bandwidth is estimated by Carson's rule, $\\text{BW} = 2(\\Delta f + f_m) = 2f_m(\\beta + 1)$."
+      ],
+      "workedExample": "A commercial FM broadcast station uses a peak frequency deviation of $\\Delta f = 75\\text{ kHz}$ for an audio signal with maximum frequency $f_m = 15\\text{ kHz}$. The modulation index is $\\beta = \\frac{\\Delta f}{f_m} = \\frac{75}{15} = 5$ (Wideband FM). By Carson's rule, the required transmission bandwidth is $\\text{BW} = 2(\\Delta f + f_m) = 2(75 + 15) = 180\\text{ kHz}$.",
+      "keyPoints": [
+        "Communication chain: $\\text{Source} \\rightarrow (\\text{Source/Channel Encoder in digital}) \\rightarrow \\text{Modulator} \\rightarrow \\text{Noisy Channel} \\rightarrow \\text{Demodulator} \\rightarrow (\\text{Decoder}) \\rightarrow \\text{Destination}$; digital systems allow regeneration and higher noise immunity.",
+        "$\\text{SNR} = S/N$ (in $\\text{dB}$: $10\\log_{10}(S/N)$). Noise Figure $F = \\text{SNR}_{\\text{in}} / \\text{SNR}_{\\text{out}} \\ge 1$ (ideal noiseless device has $F = 1$ or $0\\text{ dB}$).",
+        "Distortionless transmission requires constant amplitude response $|H(f)| = K$ and linear phase response $\\theta(f) = -2\\pi f t_d$ (constant group delay) across the signal bandwidth.",
+        "Hilbert transform shifts positive frequencies by $-90^\\circ$ and negative frequencies by $+90^\\circ$ ($H(f) = -j\\,\\text{sgn}(f)$); used to generate SSB signals via the phase-shift method.",
+        "AM variants: DSB-FC ($\\text{BW} = 2f_m$, max efficiency $33.3\\%$ at $m = 1$, simple envelope detector), DSB-SC (no carrier, needs coherent detection), SSB ($\\text{BW} = f_m$, best power and bandwidth efficiency), VSB (analog TV).",
+        "FM/PM are constant-envelope nonlinear angle modulations; Narrowband FM ($\\beta < 1$) has $\\text{BW} \\approx 2f_m$, while Wideband FM ($\\beta > 1$) follows Carson's rule.",
+        "FM offers superior noise immunity over AM by trading extra bandwidth for higher output SNR; pre-emphasis (TX) and de-emphasis (RX) further suppress high-frequency noise."
+      ],
+      "formulas": [
+        "AM (DSB-FC) Power & Efficiency: $P_t = P_c\\!\\left(1 + \\frac{m^2}{2}\\right), \\quad \\eta = \\frac{m^2}{2 + m^2}$",
+        "FM Carson's Rule: $\\text{BW} = 2(\\Delta f + f_m) = 2 f_m(\\beta + 1), \\quad \\beta = \\frac{\\Delta f}{f_m}$",
+        "Noise Figure: $F = \\frac{\\text{SNR}_{\\text{in}}}{\\text{SNR}_{\\text{out}}}, \\quad \\text{NF}_{\\text{dB}} = 10\\log_{10}(F) \\ge 0\\text{ dB}$"
+      ],
+      "examTips": [
+        "In standard AM (DSB-FC) at $100\\%$ modulation ($m = 1$), $P_t = 1.5\\,P_c$ and two-thirds of the power is still wasted in the carrier (max efficiency $= 33.3\\%$).",
+        "Overmodulation ($m > 1$) in AM causes envelope distortion and prevents recovery using a simple diode envelope detector."
+      ]
+    },
+    {
+      "id": "6.4",
+      "code": "AEiE0604",
+      "title": "Data communication and information theory",
+      "summary": "Covers Nyquist sampling and aliasing, quantization and companding, PCM/DPCM/DM, Shannon-Hartley capacity, FDM/TDM, thermal noise, entropy/Huffman coding, line codes, and ISI.",
+      "concept": [
+        "To transmit an analog waveform digitally (as in Pulse Code Modulation, PCM), we pass it through three steps: sampling, quantization, and binary encoding. The Nyquist Sampling Theorem guarantees that a bandlimited signal can be reconstructed perfectly without aliasing (overlapping spectra) as long as we sample at least twice its highest frequency ($f_s \\ge 2f_{\\max}$), preceded by an anti-aliasing low-pass filter. Next, quantization rounds each sample to the nearest discrete level, introducing small rounding noise ($\\Delta^2/12$); every extra bit per sample doubles the number of levels and boosts $\\text{SQNR}$ by about $6.02\\text{ dB}$. Because human speech spends most of its time at low volumes, telephone systems use non-uniform companding ($\\mu$-law or A-law) to pack finer quantization steps around weak signals, while DPCM and 1-bit Delta Modulation (DM) save bits by encoding only the change from sample to sample.",
+        "Information theory asks two fundamental questions: how compactly can we compress data, and how fast can we push it through a noisy channel? Source entropy $H(X) = -\\sum_i p_i \\log_2(p_i)$ gives the minimum average bits per symbol needed to represent a source without loss (highest when all symbols are equally likely), and Huffman coding approaches this limit by assigning short codes to frequent symbols and longer codes to rare ones. For the channel itself, the Shannon-Hartley Theorem sets the absolute speed limit for error-free communication: $C = B\\log_2(1 + S/N)$ bits per second, where thermal noise power is $N = kTB$.",
+        "To share a physical link among many users, we multiplex signals in frequency (FDM, separated by guard bands) or in time (TDM, interleaved in synchronized frames). When turning binary bits into baseband electrical pulses, line codes shape the signal's spectrum—Bipolar AMI eliminates DC wander, and Manchester encoding transitions in the middle of every bit so the receiver can recover the clock automatically (at the cost of double bandwidth). Finally, when bandlimited channels smear pulses into neighboring bit slots—causing Inter-Symbol Interference (ISI)—engineers shape pulses with Nyquist or Raised Cosine filters so each pulse crosses zero at every other sampling instant."
+      ],
+      "workedExample": "Find the theoretical Shannon capacity of a standard telephone channel with bandwidth $B = 3\\text{ kHz}$ and $\\text{SNR} = 30\\text{ dB}$. First convert decibels to a linear ratio: $S/N = 10^{30/10} = 1000$. Substituting into the Shannon-Hartley formula gives $C = B\\log_2(1 + S/N) = 3000 \\times \\log_2(1001) \\approx 3000 \\times 9.967 \\approx 29.9\\text{ kbps}$.",
+      "keyPoints": [
+        "Nyquist Sampling Theorem: sampling rate must satisfy $f_s \\ge 2f_{\\max}$ to reconstruct a bandlimited signal without aliasing (spectral overlap); an anti-aliasing LPF precedes the sampler.",
+        "Uniform quantization has max error $\\pm \\Delta/2$ and noise power $\\Delta^2 / 12$; non-uniform companding ($\\mu$-law in US/Japan, A-law in Europe/ITU) boosts SNR for weak signals.",
+        "Waveform coding: PCM samples, quantizes, and encodes ($R_b = n f_s$); DPCM encodes sample differences; DM is $1$-bit DPCM suffering from slope overload (step too small) and granular noise (step too big).",
+        "Shannon-Hartley Theorem sets the theoretical maximum error-free channel capacity $C = B\\log_2(1 + S/N)\\text{ bps}$; thermal noise power is $N = kTB$.",
+        "Multiplexing: FDM separates users in frequency using guard bands; TDM separates users in time and requires frame synchronization bits.",
+        "Information entropy $H(X)$ measures average information in bits/symbol (maximized when all symbols are equally likely); Huffman coding gives optimal variable-length prefix-free codes.",
+        "Line codes: Polar NRZ, Bipolar AMI (zero DC), Manchester (self-clocking, zero DC, double bandwidth). ISI (Inter-Symbol Interference) is eliminated using Nyquist / Raised Cosine pulse shaping."
+      ],
+      "formulas": [
+        "Nyquist & PCM SQNR: $f_s \\ge 2 f_{\\max}, \\quad \\text{SQNR}_{\\text{dB}} \\approx 6.02\\,n + 1.76\\text{ dB}$",
+        "Shannon-Hartley & Thermal Noise: $C = B\\log_2\\!\\left(1 + \\frac{S}{N}\\right)\\text{ bps}, \\quad N = kTB\\;(k = 1.38\\times 10^{-23}\\text{ J/K})$",
+        "Source Entropy: $H(X) = -\\sum_i p_i \\log_2(p_i)\\;\\text{ bits/symbol}$",
+        "Raised Cosine Bandwidth: $\\text{BW} = \\frac{R_b}{2}(1 + \\alpha), \\quad 0 \\le \\alpha \\le 1$"
+      ],
+      "examTips": [
+        "Each extra bit in PCM quantization improves $\\text{SQNR}$ by approximately $6\\text{ dB}$ (specifically $6.02\\text{ dB}$).",
+        "Shannon capacity $C$ cannot be made infinite by increasing bandwidth $B$ alone because thermal noise $N = kTB$ also grows with $B$ (limit is $1.44\\,S / (kT)$)."
+      ]
+    },
+    {
+      "id": "6.5",
+      "code": "AEiE0605",
+      "title": "Signal and system",
+      "summary": "Covers energy vs power signals, even/odd decomposition, LTI causality and BIBO stability, impulse response and convolution, standard signals, Fourier transforms, PSD, and DTFT.",
+      "concept": [
+        "Signals are functions that carry information over time, and classifying them helps us pick the right mathematical tools. An energy signal dies out quickly enough that its total energy is finite ($0 < E < \\infty$) and its average power over all time is $P = 0$ (such as a single pulse or $e^{-at}u(t)$ for $a > 0$). A power signal goes on forever with finite non-zero average power ($0 < P < \\infty$) and infinite total energy (such as a sine wave or unit step $u(t)$). Any signal can also be split neatly into a symmetric even part $x_e(t) = \\frac{x(t) + x(-t)}{2}$ and an antisymmetric odd part $x_o(t) = \\frac{x(t) - x(-t)}{2}$.",
+        "Linear Time-Invariant (LTI) systems are the backbone of signal processing because one single function—the impulse response $h(t)$, which is the system's output when hit with a unit impulse $\\delta(t)$—completely describes how the system responds to ANY input. Specifically, the output is the convolution $y(t) = x(t) * h(t)$. From $h(t)$ alone we can immediately check two vital physical properties: the system is causal (never reacts before an input arrives) if and only if $h(t) = 0$ for all $t < 0$, and it is BIBO stable (bounded input always produces bounded output) if and only if $h(t)$ is absolutely integrable, $\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$.",
+        "Often it is much easier to analyze signals and filters by looking at their frequency content instead of time. The Fourier Series breaks periodic signals into discrete harmonics, the Fourier Transform maps aperiodic continuous-time signals into continuous spectra, and the DTFT maps discrete-time sequences $x[n]$ into continuous spectra that repeat every $2\\pi$ radians. The biggest payoff is the Convolution Theorem: messy convolution in the time domain becomes simple multiplication in the frequency domain, $Y(f) = X(f) \\cdot H(f)$. For random or power signals, the Wiener-Khinchin theorem links time and frequency by showing that the Power Spectral Density $S_x(f)$ (in $\\text{W/Hz}$) is simply the Fourier Transform of the autocorrelation function $R_x(\\tau)$."
+      ],
+      "workedExample": "Check whether an LTI system with impulse response $h(t) = e^{-2t}u(t)$ is causal and BIBO stable. Because the unit step $u(t) = 0$ for $t < 0$, we have $h(t) = 0$ for $t < 0$, so the system is causal. Checking absolute integrability gives $\\int_{-\\infty}^{\\infty} |h(t)|\\,dt = \\int_0^{\\infty} e^{-2t}\\,dt = \\left[-\\frac{1}{2}e^{-2t}\\right]_0^{\\infty} = \\frac{1}{2} < \\infty$, so the system is also BIBO stable.",
+      "keyPoints": [
+        "Energy signal has finite energy ($0 < E < \\infty$) and zero average power ($P = 0$, e.g., finite pulses, $e^{-at}u(t)$); Power signal has finite non-zero power ($0 < P < \\infty$) and infinite energy (e.g., periodic waves, $u(t)$).",
+        "Any signal splits into even and odd parts: $x_e(t) = \\frac{x(t) + x(-t)}{2}$ (symmetric) and $x_o(t) = \\frac{x(t) - x(-t)}{2}$ (antisymmetric).",
+        "LTI system causality requires $h(t) = 0$ for $t < 0$ (depends only on present/past inputs); BIBO stability requires impulse response to be absolutely integrable ($\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$) or summable.",
+        "LTI output is the convolution $y(t) = x(t) * h(t)$; convolution in the time domain corresponds to multiplication in the frequency domain: $Y(f) = X(f) \\cdot H(f)$.",
+        "Standard signals: unit step $u(t)$, unit impulse $\\delta(t) = \\frac{du(t)}{dt}$ (sifting property extracts $x(t_0)$), $\\text{sinc}(t) = \\frac{\\sin(\\pi t)}{\\pi t}$ (FT of rectangular pulse), signum $\\text{sgn}(t)$ ($+1$ for $t > 0$, $-1$ for $t < 0$).",
+        "Fourier Series represents periodic signals as discrete harmonics; Fourier Transform represents aperiodic signals as continuous spectra; DTFT maps discrete-time aperiodic $x[n]$ to a continuous, $2\\pi$-periodic spectrum $X(e^{j\\omega})$.",
+        "Power Spectral Density (PSD) $S_x(f)$ has units of $\\text{W/Hz}$ (or $\\text{V}^2/\\text{Hz}$) and equals the Fourier Transform of the autocorrelation function $R_x(\\tau)$ (Wiener-Khinchin theorem)."
+      ],
+      "formulas": [
+        "Causality & BIBO Stability: $h(t) = 0\\text{ for }t < 0, \\quad \\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$",
+        "Convolution Theorem: $x(t) * h(t) \\longleftrightarrow X(f)\\cdot H(f)$",
+        "Impulse Sifting Property: $\\int_{-\\infty}^{\\infty} x(t)\\,\\delta(t - t_0)\\,dt = x(t_0)$",
+        "Wiener-Khinchin Theorem: $S_x(f) = \\mathcal{F}\\{R_x(\\tau)\\}\\;\\;[\\text{W/Hz}]$"
+      ],
+      "examTips": [
+        "A signal CANNOT be both an energy signal and a power signal, though some unbounded signals (like ramp $t\\,u(t)$) are neither.",
+        "Remember duality: a discrete time-domain signal (DTFT) always has a periodic frequency spectrum (period $2\\pi$), and a periodic time-domain signal (Fourier Series) has a discrete spectrum."
+      ]
+    },
+    {
+      "id": "6.6",
+      "code": "AEiE0606",
+      "title": "Digital Signal Processing",
+      "summary": "Covers Z-transform and ROC causality/stability, pole-zero analysis, DFT/FFT/circular convolution, IIR design (impulse invariance vs bilinear), and FIR linear-phase window design.",
+      "concept": [
+        "Just as the Laplace transform analyzes continuous-time systems in the $s$-plane, the Z-transform maps a discrete-time sequence $x[n]$ into the complex $z$-plane via $X(z) = \\sum x[n]z^{-n}$. The Region of Convergence (ROC)—the ring of $z$ values where the sum converges—never contains any poles and tells us everything about system behavior: a causal LTI system has an ROC outside its outermost pole ($|z| > r_{\\max}$), while a BIBO stable system must include the unit circle ($|z| = 1$) inside its ROC. Putting both together gives the golden rule of DSP: a causal discrete-time system is stable if and only if ALL of its poles lie strictly inside the unit circle ($|p_k| < 1$).",
+        "Computers cannot evaluate continuous frequencies, so they compute the $N$-point Discrete Fourier Transform (DFT), which samples the DTFT at $N$ evenly spaced bins. Direct DFT evaluation takes $O(N^2)$ operations, which becomes slow for large $N$, so real systems use the Radix-2 Fast Fourier Transform (FFT)—a divide-and-conquer algorithm that exploits complex-exponential symmetry to slash complexity to $O(N\\log_2 N)$. Multiplying two $N$-point DFTs performs circular convolution in time; to get ordinary linear convolution of sequences of lengths $L$ and $M$ without wrap-around aliasing, we simply zero-pad both sequences to at least $N \\ge L + M - 1$.",
+        "Digital filters come in two main families. IIR (Infinite Impulse Response) filters use feedback (poles), letting them achieve sharp frequency cutoffs with very low filter order, but they risk instability and have nonlinear phase. They are usually designed from analog prototypes via Impulse Invariance (which suffers from aliasing) or the Bilinear Transformation (which avoids aliasing completely by mapping the entire $j\\Omega$ axis onto the unit circle, introducing nonlinear frequency warping that is easily corrected by pre-warping). FIR (Finite Impulse Response) filters have no feedback (all-zero, poles only at $z = 0$), so they are ALWAYS BIBO stable and easily achieve exact linear phase when $h[n]$ is symmetric; truncating an ideal impulse response with a window introduces Gibbs ripple (about $9\\%$ for a rectangular window), which smoother windows like Hamming, Hanning, or Blackman reduce in exchange for a slightly wider transition band."
+      ],
+      "workedExample": "Determine whether a causal discrete-time LTI system with transfer function $H(z) = \\frac{1}{(1 - 0.5z^{-1})(1 + 0.8z^{-1})}$ is BIBO stable. Setting the denominator to zero gives poles at $p_1 = 0.5$ and $p_2 = -0.8$. Since the system is causal, its ROC is outside the outermost pole, $|z| > 0.8$. Because both poles satisfy $|p_k| < 1$ (and the ROC includes the unit circle $|z| = 1$), the system is BIBO stable.",
+      "keyPoints": [
+        "Z-transform maps discrete $x[n]$ to $X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}$; its Region of Convergence (ROC) never contains any poles.",
+        "Causal LTI system has ROC outside the outermost pole ($|z| > r_{\\max}$); BIBO stable system has ROC containing the unit circle ($|z| = 1$). Thus, a causal $+$ stable system has ALL poles strictly inside the unit circle ($|p_k| < 1$).",
+        "$N$-point DFT computes $N$ discrete frequency bins in $O(N^2)$ operations; Radix-2 FFT (Cooley-Tukey) exploits symmetry/periodicity to cut complexity to $O(N\\log_2 N)$.",
+        "Zero-padding in time interpolates more points on the DTFT curve (smoother plot) without improving true frequency resolution; linear convolution of lengths $L$ and $M$ needs circular convolution with $N \\ge L + M - 1$.",
+        "IIR filters are recursive (have poles/feedback), achieve sharp cutoffs with low order, but have nonlinear phase and risk instability.",
+        "IIR design: Impulse Invariance preserves impulse shape but suffers from aliasing (poor for highpass/bandstop); Bilinear Transformation avoids aliasing but causes nonlinear frequency warping (compensated by pre-warping).",
+        "FIR filters are non-recursive (all-zero, poles only at $z = 0$), ALWAYS BIBO stable, and provide exact linear phase (symmetric/antisymmetric $h[n]$); windowing causes Gibbs phenomenon ($\\approx 9\\%$ ripple for rectangular window, reduced by Hamming/Hanning/Blackman at the cost of a wider transition band)."
+      ],
+      "formulas": [
+        "Causal + Stable Discrete LTI: all poles satisfy $|p_k| < 1$ (inside unit circle)",
+        "Transform Complexity: DFT $= O(N^2)$  |  Radix-2 FFT $= O(N\\log_2 N)$",
+        "Linear Convolution Length: $L + M - 1$ (zero-pad to $N \\ge L + M - 1$)",
+        "Bilinear Transform: $s = \\frac{2}{T}\\frac{1 - z^{-1}}{1 + z^{-1}}, \\quad \\Omega = \\frac{2}{T}\\tan\\!\\left(\\frac{\\omega}{2}\\right)$"
+      ],
+      "examTips": [
+        "Impulse Invariance $=$ Aliasing (bad for HPF/BSF); Bilinear Transform $=$ Frequency Warping (no aliasing, good for all filter types).",
+        "FIR filters are ALWAYS stable and can have exact linear phase, whereas causal IIR filters cannot have exact linear phase."
+      ]
+    }
+  ]
+}

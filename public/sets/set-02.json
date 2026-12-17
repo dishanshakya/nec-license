@@ -1,0 +1,1307 @@
+{
+  "id": "set-02",
+  "title": "Practice Set 2",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "Which processor is customized for a specific application domain like DSP?",
+      "options": [
+        "GPP",
+        "RISC desktop CPU",
+        "Mainframe CPU",
+        "ASIP"
+      ],
+      "answer": 3,
+      "explanation": "An Application-Specific Instruction-set Processor (ASIP) balances efficiency and programmability for a target domain.",
+      "chapter": 4
+    },
+    {
+      "id": 2,
+      "q": "Which line code removes DC by alternating mark pulse polarities?",
+      "options": [
+        "Polar NRZ",
+        "AMI",
+        "Unipolar NRZ",
+        "Unipolar RZ"
+      ],
+      "answer": 1,
+      "explanation": "Alternate Mark Inversion (AMI) alternates +V and -V for 1s, eliminating DC bias.",
+      "chapter": 6
+    },
+    {
+      "id": 3,
+      "q": "The peak factor of a pure sinusoidal waveform is:",
+      "options": [
+        "1.414",
+        "1.11",
+        "0.707",
+        "2.0"
+      ],
+      "answer": 0,
+      "explanation": "For a sine wave, peak factor = Vm / (Vm / √2) = √2 ≈ 1.414.",
+      "chapter": 1
+    },
+    {
+      "id": 4,
+      "q": "Which CPU scheduling algorithm minimizes average waiting time?",
+      "options": [
+        "FCFS",
+        "Round Robin",
+        "Shortest Job First",
+        "Priority"
+      ],
+      "answer": 2,
+      "explanation": "Shortest Job First (SJF) is provably optimal for minimizing average waiting time.",
+      "chapter": 7
+    },
+    {
+      "id": 5,
+      "q": "Which scanf format specifier reads a double value in C?",
+      "options": [
+        "%f",
+        "%lf",
+        "%d",
+        "%ld"
+      ],
+      "answer": 1,
+      "explanation": "scanf() requires %lf to read a double-precision floating-point value.",
+      "chapter": 3
+    },
+    {
+      "id": 6,
+      "q": "In Boolean algebra, a maxterm is a:",
+      "options": [
+        "Product of all variables",
+        "Single literal",
+        "Sum of all variables",
+        "Constant logic 1"
+      ],
+      "answer": 2,
+      "explanation": "A maxterm is a sum (OR) term containing every variable in either complemented or uncomplemented form.",
+      "chapter": 2
+    },
+    {
+      "id": 7,
+      "q": "Which OOP feature is most emphasized in multilevel inheritance?",
+      "options": [
+        "Data hiding",
+        "Operator overloading",
+        "Exception handling",
+        "Code reusability"
+      ],
+      "answer": 3,
+      "explanation": "Multilevel inheritance allows derived classes to reuse code from multiple levels of base classes.",
+      "chapter": 3
+    },
+    {
+      "id": 8,
+      "q": "A non-zero periodic signal is generally classified as a:",
+      "options": [
+        "Finite-energy signal",
+        "Causal signal",
+        "Power signal",
+        "Energy signal"
+      ],
+      "answer": 2,
+      "explanation": "Periodic signals persist forever with infinite energy but finite non-zero average power.",
+      "chapter": 6
+    },
+    {
+      "id": 9,
+      "q": "The Q-point of a transistor is also called the:",
+      "options": [
+        "Breakover point",
+        "Pinch-off point",
+        "Quiescent point",
+        "Saturation point"
+      ],
+      "answer": 2,
+      "explanation": "Q-point stands for quiescent point, which is the DC operating point with no input signal.",
+      "chapter": 1
+    },
+    {
+      "id": 10,
+      "q": "What is the price agreed upon by a willing buyer and seller called?",
+      "options": [
+        "Book value",
+        "Market value",
+        "Salvage value",
+        "Scrap value"
+      ],
+      "answer": 1,
+      "explanation": "Market value is the actual price an asset fetches between a willing buyer and seller.",
+      "chapter": 10
+    },
+    {
+      "id": 11,
+      "q": "Which function is called if a thrown exception is never caught in C++?",
+      "options": [
+        "exit()",
+        "abort()",
+        "main()",
+        "terminate()"
+      ],
+      "answer": 3,
+      "explanation": "When no matching catch handler is found, C++ calls std::terminate().",
+      "chapter": 3
+    },
+    {
+      "id": 12,
+      "q": "To find Norton resistance, independent current sources are replaced by:",
+      "options": [
+        "Short circuits",
+        "Voltage sources",
+        "Inductors",
+        "Open circuits"
+      ],
+      "answer": 3,
+      "explanation": "Setting an independent current source to zero means replacing it with an open circuit.",
+      "chapter": 1
+    },
+    {
+      "id": 13,
+      "q": "What is the time complexity of accessing an array element by index?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Arrays store elements in contiguous memory, allowing direct O(1) index calculation.",
+      "chapter": 7
+    },
+    {
+      "id": 14,
+      "q": "Class C power amplifiers are mainly used in:",
+      "options": [
+        "Audio speakers",
+        "DC power supplies",
+        "RF tuned circuits",
+        "Headphone drivers"
+      ],
+      "answer": 2,
+      "explanation": "Class C conducts for less than half a cycle and uses a tuned tank circuit, making it ideal for RF applications.",
+      "chapter": 1
+    },
+    {
+      "id": 15,
+      "q": "The average value of a half-wave rectified sine wave is:",
+      "options": [
+        "2 Vm / π",
+        "Vm / √2",
+        "Vm / π",
+        "Vm / 2"
+      ],
+      "answer": 2,
+      "explanation": "Integrating a sine wave over one half-cycle and dividing by 2π gives Vm / π.",
+      "chapter": 1
+    },
+    {
+      "id": 16,
+      "q": "Which C function saves the execution point for a non-local jump?",
+      "options": [
+        "longjmp()",
+        "setjmp()",
+        "goto()",
+        "exit()"
+      ],
+      "answer": 1,
+      "explanation": "setjmp() saves the current execution context so longjmp() can later jump back to it.",
+      "chapter": 3
+    },
+    {
+      "id": 17,
+      "q": "Which control system uses feedback to adjust its output?",
+      "options": [
+        "Open-loop control system",
+        "Manual switch system",
+        "Feed-only system",
+        "Closed-loop control system"
+      ],
+      "answer": 3,
+      "explanation": "A closed-loop control system continuously compares feedback with the setpoint to minimize error.",
+      "chapter": 4
+    },
+    {
+      "id": 18,
+      "q": "Which adaptive equalizer algorithm has lower computational complexity?",
+      "options": [
+        "RLS",
+        "Viterbi",
+        "LMS",
+        "Kalman"
+      ],
+      "answer": 2,
+      "explanation": "The Least Mean Squares (LMS) algorithm is simple and requires fewer computations than RLS.",
+      "chapter": 9
+    },
+    {
+      "id": 19,
+      "q": "Maximum theoretical efficiency of a transformer-coupled Class A amplifier is:",
+      "options": [
+        "25%",
+        "78.5%",
+        "50%",
+        "90%"
+      ],
+      "answer": 2,
+      "explanation": "Using a transformer load removes DC power loss in the load resistor, raising Class A max efficiency to 50%.",
+      "chapter": 1
+    },
+    {
+      "id": 20,
+      "q": "A half adder adds two bits and produces:",
+      "options": [
+        "Sum only",
+        "Sum and Carry",
+        "Difference and Borrow",
+        "Carry only"
+      ],
+      "answer": 1,
+      "explanation": "A half adder takes two single-bit inputs and generates a Sum (XOR) and a Carry (AND).",
+      "chapter": 2
+    },
+    {
+      "id": 21,
+      "q": "Which protocol in Ipsilon IP Switching controls the ATM switch hardware?",
+      "options": [
+        "IFMP",
+        "OSPF",
+        "GSMP",
+        "MGCP"
+      ],
+      "answer": 2,
+      "explanation": "General Switch Management Protocol (GSMP) lets the controller manage the ATM switch.",
+      "chapter": 9
+    },
+    {
+      "id": 22,
+      "q": "What is whistleblowing in engineering ethics?",
+      "options": [
+        "Sounding site safety alarms",
+        "Marketing new inventions",
+        "Reporting unsafe or illegal acts",
+        "Reviewing peer drawings"
+      ],
+      "answer": 2,
+      "explanation": "Whistleblowing is reporting unethical, unsafe, or unlawful practices to protect the public.",
+      "chapter": 10
+    },
+    {
+      "id": 23,
+      "q": "Which IC integration level contains 10 to 100 gates per chip?",
+      "options": [
+        "MSI",
+        "SSI",
+        "LSI",
+        "VLSI"
+      ],
+      "answer": 0,
+      "explanation": "Medium-Scale Integration (MSI) chips contain roughly 10 to 100 logic gates, such as multiplexers and counters.",
+      "chapter": 4
+    },
+    {
+      "id": 24,
+      "q": "Which problem was first proved NP-complete by Cook's theorem?",
+      "options": [
+        "Boolean Satisfiability (SAT)",
+        "Traveling Salesman Problem",
+        "Halting Problem",
+        "Graph Coloring"
+      ],
+      "answer": 0,
+      "explanation": "The Cook-Levin theorem proved that the Boolean Satisfiability (SAT) problem is NP-complete.",
+      "chapter": 8
+    },
+    {
+      "id": 25,
+      "q": "Accessing the same memory location repeatedly demonstrates:",
+      "options": [
+        "Spatial locality",
+        "Sequential access",
+        "Memory interleaving",
+        "Temporal locality"
+      ],
+      "answer": 3,
+      "explanation": "Temporal locality means recently accessed data is likely to be accessed again soon.",
+      "chapter": 4
+    },
+    {
+      "id": 26,
+      "q": "Which statement is true about a weak entity?",
+      "options": [
+        "Has its own primary key",
+        "Depends on a strong entity with partial key",
+        "Cannot participate in relationships",
+        "Has no attributes"
+      ],
+      "answer": 1,
+      "explanation": "A weak entity depends on a strong entity and uses a partial key (discriminator).",
+      "chapter": 7
+    },
+    {
+      "id": 27,
+      "q": "Which algorithm is specifically designed for polygon clipping?",
+      "options": [
+        "Cohen-Sutherland",
+        "Liang-Barsky",
+        "Sutherland-Hodgman",
+        "DDA"
+      ],
+      "answer": 2,
+      "explanation": "The Sutherland-Hodgman algorithm clips a polygon sequentially against each edge of the clipping window.",
+      "chapter": 8
+    },
+    {
+      "id": 28,
+      "q": "Saving one process's CPU state and loading another's is called a:",
+      "options": [
+        "Mode switch",
+        "System call",
+        "Trap",
+        "Context switch"
+      ],
+      "answer": 3,
+      "explanation": "A context switch saves the current PCB state and restores the next process's PCB.",
+      "chapter": 7
+    },
+    {
+      "id": 29,
+      "q": "What is the formula for Representative Fraction (RF) in engineering drawing?",
+      "options": [
+        "Actual / Drawing",
+        "Drawing × Actual",
+        "Actual - Drawing",
+        "Drawing / Actual"
+      ],
+      "answer": 3,
+      "explanation": "Representative Fraction equals the length on the drawing divided by the actual length in the same units.",
+      "chapter": 10
+    },
+    {
+      "id": 30,
+      "q": "An inductor in series with resistor R on DC supply V has steady-state current:",
+      "options": [
+        "Zero",
+        "Infinite",
+        "V × R",
+        "V / R"
+      ],
+      "answer": 3,
+      "explanation": "In DC steady state, an ideal inductor acts as a short circuit, so current is simply V / R.",
+      "chapter": 1
+    },
+    {
+      "id": 31,
+      "q": "Which symbol prefixes a destructor name in C++?",
+      "options": [
+        "!",
+        "#",
+        "&",
+        "~"
+      ],
+      "answer": 3,
+      "explanation": "A destructor has the same name as its class prefixed with a tilde (~).",
+      "chapter": 3
+    },
+    {
+      "id": 32,
+      "q": "Across a charge-free dielectric boundary, which component of D is continuous?",
+      "options": [
+        "Tangential component",
+        "Parallel component",
+        "Zero component",
+        "Normal component"
+      ],
+      "answer": 3,
+      "explanation": "With no free surface charge (ρs = 0), the normal component of D is continuous.",
+      "chapter": 6
+    },
+    {
+      "id": 33,
+      "q": "What is arbitration in engineering contract dispute resolution?",
+      "options": [
+        "Criminal court trial",
+        "Informal site chat",
+        "Out-of-court binding resolution",
+        "Cancellation of contract"
+      ],
+      "answer": 2,
+      "explanation": "Arbitration resolves disputes outside court through a neutral arbitrator whose decision is legally binding.",
+      "chapter": 10
+    },
+    {
+      "id": 34,
+      "q": "What do the letters CIA stand for in network security?",
+      "options": [
+        "Control, Identity, Access",
+        "Cipher, Internet, Audit",
+        "Confidentiality, Integrity, Availability",
+        "Certificate, IP, Authentication"
+      ],
+      "answer": 2,
+      "explanation": "The CIA triad stands for Confidentiality, Integrity, and Availability.",
+      "chapter": 5
+    },
+    {
+      "id": 35,
+      "q": "Which type of line represents hidden edges in an engineering drawing?",
+      "options": [
+        "Continuous thick line",
+        "Short dashed line",
+        "Continuous thin line",
+        "Chain thin line"
+      ],
+      "answer": 1,
+      "explanation": "Short, evenly spaced dashed lines are used to show edges hidden from view.",
+      "chapter": 10
+    },
+    {
+      "id": 36,
+      "q": "What is the worst-case time complexity of quicksort?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Quicksort degrades to O(n^2) when pivot choices produce highly unbalanced partitions.",
+      "chapter": 7
+    },
+    {
+      "id": 37,
+      "q": "Total phase shift provided by the RC network in an RC phase-shift oscillator is:",
+      "options": [
+        "90°",
+        "180°",
+        "270°",
+        "360°"
+      ],
+      "answer": 1,
+      "explanation": "The inverting amplifier gives 180° and the RC feedback network adds another 180° for 360° total.",
+      "chapter": 1
+    },
+    {
+      "id": 38,
+      "q": "The loss tangent of a dielectric medium is defined as:",
+      "options": [
+        "ωε / σ",
+        "σ / (ωε)",
+        "σ / (ωμ)",
+        "ωμ / σ"
+      ],
+      "answer": 1,
+      "explanation": "Loss tangent tan(δ) = σ / (ωε) is the ratio of conduction to displacement current density.",
+      "chapter": 6
+    },
+    {
+      "id": 39,
+      "q": "What is the penalty for practicing engineering without NEC registration?",
+      "options": [
+        "Rs. 5,000 fine only",
+        "Rs. 25,000 fine only",
+        "1 year jail only",
+        "Up to Rs. 10,000 or 3 months jail"
+      ],
+      "answer": 3,
+      "explanation": "Practicing without registration is punishable by up to Rs. 10,000 fine, 3 months jail, or both.",
+      "chapter": 10
+    },
+    {
+      "id": 40,
+      "q": "In the 8255 PPI, Mode 0 is used for:",
+      "options": [
+        "Bidirectional bus transfer",
+        "Simple input/output",
+        "Strobed I/O with handshaking",
+        "Bit set/reset only"
+      ],
+      "answer": 1,
+      "explanation": "Mode 0 provides basic unstrobed input and output operations for all three ports.",
+      "chapter": 2
+    },
+    {
+      "id": 41,
+      "q": "What is the characteristic equation of a D flip-flop?",
+      "options": [
+        "Q(n+1) = Q'",
+        "Q(n+1) = D",
+        "Q(n+1) = D'",
+        "Q(n+1) = D + Q"
+      ],
+      "answer": 1,
+      "explanation": "A D (delay/data) flip-flop simply transfers its input D to the output Q on the clock edge.",
+      "chapter": 2
+    },
+    {
+      "id": 42,
+      "q": "What is the primary purpose of namespace in C++?",
+      "options": [
+        "Enable inheritance",
+        "Avoid naming conflicts",
+        "Allocate heap memory",
+        "Speed up loops"
+      ],
+      "answer": 1,
+      "explanation": "Namespaces group identifiers under a scope name to prevent naming collisions across code.",
+      "chapter": 3
+    },
+    {
+      "id": 43,
+      "q": "Which effect makes distant objects appear smaller than nearby objects?",
+      "options": [
+        "Aliasing",
+        "Perspective foreshortening",
+        "Shearing",
+        "Orthographic scaling"
+      ],
+      "answer": 1,
+      "explanation": "Perspective foreshortening reduces an object's projected size inversely with its distance from the viewer.",
+      "chapter": 8
+    },
+    {
+      "id": 44,
+      "q": "Which depreciation method writes off the largest amount in the early years?",
+      "options": [
+        "Straight-line method",
+        "Sinking fund method",
+        "Service hour method",
+        "Declining balance method"
+      ],
+      "answer": 3,
+      "explanation": "Declining balance is an accelerated method that charges higher depreciation in initial years.",
+      "chapter": 10
+    },
+    {
+      "id": 45,
+      "q": "What is the default port number of DNS?",
+      "options": [
+        "25",
+        "67",
+        "110",
+        "53"
+      ],
+      "answer": 3,
+      "explanation": "Domain Name System (DNS) uses port 53 over UDP and TCP.",
+      "chapter": 5
+    },
+    {
+      "id": 46,
+      "q": "How many edges does a Minimum Spanning Tree of V vertices have?",
+      "options": [
+        "V",
+        "V + 1",
+        "V(V - 1)/2",
+        "V - 1"
+      ],
+      "answer": 3,
+      "explanation": "Any spanning tree of a connected graph with V vertices has exactly V - 1 edges.",
+      "chapter": 7
+    },
+    {
+      "id": 47,
+      "q": "Which feature is characteristic of RISC architecture?",
+      "options": [
+        "Fixed-length instructions and pipelining",
+        "Variable-length instructions",
+        "Complex addressing modes",
+        "Microprogrammed control unit"
+      ],
+      "answer": 0,
+      "explanation": "RISC processors use fixed-length instructions, many registers, and efficient instruction pipelining.",
+      "chapter": 4
+    },
+    {
+      "id": 48,
+      "q": "In database ACID properties, what does 'A' stand for?",
+      "options": [
+        "Atomicity",
+        "Availability",
+        "Accuracy",
+        "Authentication"
+      ],
+      "answer": 0,
+      "explanation": "Atomicity guarantees that a transaction executes completely or not at all.",
+      "chapter": 7
+    },
+    {
+      "id": 49,
+      "q": "What is the characteristic equation of a T flip-flop?",
+      "options": [
+        "Q(n+1) = T · Q",
+        "Q(n+1) = T + Q",
+        "Q(n+1) = T XOR Q",
+        "Q(n+1) = T'"
+      ],
+      "answer": 2,
+      "explanation": "A T flip-flop holds Q when T=0 and toggles to Q' when T=1, which is T XOR Q.",
+      "chapter": 2
+    },
+    {
+      "id": 50,
+      "q": "Which of the following is an example of a guided transmission medium?",
+      "options": [
+        "Optical fiber",
+        "Radio wave",
+        "Microwave link",
+        "Infrared beam"
+      ],
+      "answer": 0,
+      "explanation": "Optical fiber guides light signals along a physical glass or plastic path.",
+      "chapter": 9
+    },
+    {
+      "id": 51,
+      "q": "What is the smallest addressable element of a raster image?",
+      "options": [
+        "Voxel",
+        "Vector",
+        "Polygon",
+        "Pixel"
+      ],
+      "answer": 3,
+      "explanation": "A pixel (picture element) is the smallest controllable dot in a raster display.",
+      "chapter": 8
+    },
+    {
+      "id": 52,
+      "q": "How many stable states does a monostable multivibrator have?",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "A monostable (one-shot) multivibrator has one stable state and one quasi-stable state.",
+      "chapter": 1
+    },
+    {
+      "id": 53,
+      "q": "Under the Net Present Value (NPV) criterion, a single project is accepted if:",
+      "options": [
+        "NPV < 0",
+        "NPV = -1",
+        "NPV < MARR",
+        "NPV > 0"
+      ],
+      "answer": 3,
+      "explanation": "A positive NPV means the project earns more than the minimum attractive rate of return.",
+      "chapter": 10
+    },
+    {
+      "id": 54,
+      "q": "Booth's algorithm is used for multiplying:",
+      "options": [
+        "Unsigned integers only",
+        "Floating-point exponents",
+        "Signed binary numbers",
+        "BCD digits"
+      ],
+      "answer": 2,
+      "explanation": "Booth's algorithm efficiently multiplies signed binary integers in two's complement representation.",
+      "chapter": 4
+    },
+    {
+      "id": 55,
+      "q": "Which depreciation method has an annual charge that increases with asset age?",
+      "options": [
+        "Straight-line method",
+        "Declining balance method",
+        "Sinking fund method",
+        "Sum-of-years-digits method"
+      ],
+      "answer": 2,
+      "explanation": "In the sinking fund method, annual depreciation grows each year as interest accumulates on the fund.",
+      "chapter": 10
+    },
+    {
+      "id": 56,
+      "q": "According to the Church-Turing Thesis, a Turing machine can:",
+      "options": [
+        "Solve all mathematical problems",
+        "Compute any algorithmically computable function",
+        "Run faster than all computers",
+        "Decide the halting problem"
+      ],
+      "answer": 1,
+      "explanation": "The Church-Turing Thesis states that any intuitively computable algorithm can be computed by a Turing machine.",
+      "chapter": 8
+    },
+    {
+      "id": 57,
+      "q": "What is the time complexity of binary search on a sorted array?",
+      "options": [
+        "O(log n)",
+        "O(1)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Binary search halves the search space in each step, giving O(log n) time.",
+      "chapter": 7
+    },
+    {
+      "id": 58,
+      "q": "The standard AC mains frequency in Nepal is:",
+      "options": [
+        "50 Hz",
+        "60 Hz",
+        "40 Hz",
+        "100 Hz"
+      ],
+      "answer": 0,
+      "explanation": "Nepal's electrical power grid operates at a standard frequency of 50 Hz.",
+      "chapter": 1
+    },
+    {
+      "id": 59,
+      "q": "Which 8085 instruction compares a register with the accumulator?",
+      "options": [
+        "SUB",
+        "CMP",
+        "ANA",
+        "XRA"
+      ],
+      "answer": 1,
+      "explanation": "CMP subtracts the operand from the accumulator to update flags without altering the accumulator value.",
+      "chapter": 2
+    },
+    {
+      "id": 60,
+      "q": "Which two gates are known as universal gates?",
+      "options": [
+        "AND and OR",
+        "XOR and XNOR",
+        "NAND and NOR",
+        "NOT and AND"
+      ],
+      "answer": 2,
+      "explanation": "Any Boolean function or logic gate can be built using only NAND gates or only NOR gates.",
+      "chapter": 2
+    },
+    {
+      "id": 61,
+      "q": "The form factor of a pure sinusoidal waveform is:",
+      "options": [
+        "1.414",
+        "0.707",
+        "0.637",
+        "1.11"
+      ],
+      "answer": 3,
+      "explanation": "For a sine wave, form factor = (0.707 Vm) / (0.637 Vm) = 1.11.",
+      "chapter": 1
+    },
+    {
+      "id": 62,
+      "q": "A signal satisfying x(-t) = -x(t) is called an:",
+      "options": [
+        "Even signal",
+        "Causal signal",
+        "Periodic signal",
+        "Odd signal"
+      ],
+      "answer": 3,
+      "explanation": "An odd signal is antisymmetric about the vertical axis: x(-t) = -x(t).",
+      "chapter": 6
+    },
+    {
+      "id": 63,
+      "q": "In a synchronous counter, all flip-flops are clocked:",
+      "options": [
+        "Simultaneously by one clock",
+        "In ripple sequence",
+        "By previous Q output",
+        "Only on reset"
+      ],
+      "answer": 0,
+      "explanation": "All flip-flops in a synchronous counter share a common clock signal and change state together.",
+      "chapter": 2
+    },
+    {
+      "id": 64,
+      "q": "Which directional antenna uses driven, reflector, and director elements?",
+      "options": [
+        "Yagi-Uda antenna",
+        "Isotropic antenna",
+        "Helical antenna",
+        "Patch antenna"
+      ],
+      "answer": 0,
+      "explanation": "A Yagi-Uda array uses a reflector behind and directors ahead of a driven dipole.",
+      "chapter": 6
+    },
+    {
+      "id": 65,
+      "q": "In which attack does an attacker secretly intercept and relay messages between two parties?",
+      "options": [
+        "Man-in-the-Middle",
+        "Smurf attack",
+        "Phishing",
+        "Brute force"
+      ],
+      "answer": 0,
+      "explanation": "A Man-in-the-Middle (MITM) attacker sits between two communicating parties to eavesdrop or alter messages.",
+      "chapter": 5
+    },
+    {
+      "id": 66,
+      "q": "What is the relation between electric field E and electric potential V?",
+      "options": [
+        "E = ∇ × V",
+        "E = -∇V",
+        "E = ∇ · V",
+        "E = ∇V"
+      ],
+      "answer": 1,
+      "explanation": "The electric field is the negative gradient of the electric scalar potential.",
+      "chapter": 6
+    },
+    {
+      "id": 67,
+      "q": "What is the first octet range of a Class C IPv4 address?",
+      "options": [
+        "1 to 126",
+        "128 to 191",
+        "192 to 223",
+        "224 to 239"
+      ],
+      "answer": 2,
+      "explanation": "Class C IPv4 addresses begin with a first octet between 192 and 223.",
+      "chapter": 5
+    },
+    {
+      "id": 68,
+      "q": "Phase shift between input and output in a Common Emitter amplifier is:",
+      "options": [
+        "0°",
+        "90°",
+        "180°",
+        "270°"
+      ],
+      "answer": 2,
+      "explanation": "A Common Emitter amplifier inverts the input signal, producing a 180° phase shift.",
+      "chapter": 1
+    },
+    {
+      "id": 69,
+      "q": "How is the diamond problem resolved in C++?",
+      "options": [
+        "Friend class",
+        "Virtual base class",
+        "Static class",
+        "Inline class"
+      ],
+      "answer": 1,
+      "explanation": "Declaring the common base class as virtual ensures only a single shared copy is inherited.",
+      "chapter": 3
+    },
+    {
+      "id": 70,
+      "q": "What is the intrinsic impedance of free space for a plane wave?",
+      "options": [
+        "75 ohms",
+        "50 ohms",
+        "377 ohms",
+        "120 ohms"
+      ],
+      "answer": 2,
+      "explanation": "Free-space intrinsic impedance is √(μ0/ε0) = 120π ≈ 377 ohms.",
+      "chapter": 6
+    },
+    {
+      "id": 71,
+      "q": "For a rectangular waveguide of width a, the TE10 cutoff wavelength is:",
+      "options": [
+        "a",
+        "a / 2",
+        "4a",
+        "2a"
+      ],
+      "answer": 3,
+      "explanation": "The cutoff wavelength of the dominant TE10 mode is λc = 2a.",
+      "chapter": 6
+    },
+    {
+      "id": 72,
+      "q": "Which 8085 interrupt has the highest priority?",
+      "options": [
+        "RST 7.5",
+        "INTR",
+        "TRAP",
+        "RST 5.5"
+      ],
+      "answer": 2,
+      "explanation": "TRAP has the highest priority among all 8085 interrupts and cannot be masked.",
+      "chapter": 2
+    },
+    {
+      "id": 73,
+      "q": "The primary use of a flip-flop is to:",
+      "options": [
+        "Add two numbers",
+        "Amplify signals",
+        "Decode addresses",
+        "Store 1 bit of data"
+      ],
+      "answer": 3,
+      "explanation": "A flip-flop is a basic sequential memory element capable of storing 1 binary bit.",
+      "chapter": 2
+    },
+    {
+      "id": 74,
+      "q": "Which sort repeatedly finds the minimum element and swaps it with index i?",
+      "options": [
+        "Bubble sort",
+        "Insertion sort",
+        "Merge sort",
+        "Selection sort"
+      ],
+      "answer": 3,
+      "explanation": "Selection sort selects the smallest remaining element and places it at position i.",
+      "chapter": 7
+    },
+    {
+      "id": 75,
+      "q": "What is a major advantage of SS7 over in-channel signaling?",
+      "options": [
+        "Faster call setup",
+        "Lower voice bandwidth",
+        "Simpler analog handsets",
+        "No switching needed"
+      ],
+      "answer": 0,
+      "explanation": "SS7 separates signaling from voice trunks, allowing faster call setup and better security.",
+      "chapter": 9
+    },
+    {
+      "id": 76,
+      "q": "If optimistic=2, most likely=5, and pessimistic=14 days, what is the PERT expected time?",
+      "options": [
+        "5 days",
+        "7 days",
+        "6 days",
+        "8 days"
+      ],
+      "answer": 2,
+      "explanation": "Using te = (2 + 4×5 + 14) / 6 = 36 / 6 = 6 days.",
+      "chapter": 10
+    },
+    {
+      "id": 77,
+      "q": "Wien bridge oscillator is mainly used to generate:",
+      "options": [
+        "Audio frequency sine waves",
+        "RF carrier waves",
+        "Square waves",
+        "Triangular waves"
+      ],
+      "answer": 0,
+      "explanation": "Wien bridge oscillators produce low-distortion sine waves across the audio frequency range.",
+      "chapter": 1
+    },
+    {
+      "id": 78,
+      "q": "Which mobile generation first introduced digital GSM and SMS?",
+      "options": [
+        "2G",
+        "1G",
+        "3G",
+        "4G"
+      ],
+      "answer": 0,
+      "explanation": "2G introduced digital voice via GSM along with Short Message Service (SMS).",
+      "chapter": 9
+    },
+    {
+      "id": 79,
+      "q": "Which BJT configuration has the highest input impedance?",
+      "options": [
+        "Common Base",
+        "Common Emitter",
+        "Common Gate",
+        "Common Collector"
+      ],
+      "answer": 3,
+      "explanation": "The Common Collector (emitter follower) configuration has high input impedance and low output impedance.",
+      "chapter": 1
+    },
+    {
+      "id": 80,
+      "q": "In the 2D viewing pipeline, a world-coordinate area selected for display is a:",
+      "options": [
+        "Window",
+        "Viewport",
+        "Frame buffer",
+        "Scan line"
+      ],
+      "answer": 0,
+      "explanation": "A window defines what is to be viewed in world coordinates, while a viewport defines where it appears.",
+      "chapter": 8
+    },
+    {
+      "id": 81,
+      "q": "An SPI clock is 5 MHz. Time to transfer 1 bit is:",
+      "options": [
+        "0.5 µs",
+        "2.0 µs",
+        "0.2 µs",
+        "5.0 µs"
+      ],
+      "answer": 2,
+      "explanation": "Bit time T = 1 / f = 1 / (5 × 10^6 Hz) = 0.2 µs.",
+      "chapter": 2
+    },
+    {
+      "id": 82,
+      "q": "Why is ADSL called asymmetric?",
+      "options": [
+        "It uses two phone lines",
+        "It supports data only",
+        "Upstream speed exceeds downstream",
+        "Downstream speed exceeds upstream"
+      ],
+      "answer": 3,
+      "explanation": "ADSL allocates more bandwidth to downstream traffic than to upstream traffic.",
+      "chapter": 9
+    },
+    {
+      "id": 83,
+      "q": "Which is NOT a valid seek direction flag in C++ ios?",
+      "options": [
+        "ios::set",
+        "ios::beg",
+        "ios::cur",
+        "ios::end"
+      ],
+      "answer": 0,
+      "explanation": "The valid C++ ios seek directions are ios::beg, ios::cur, and ios::end.",
+      "chapter": 3
+    },
+    {
+      "id": 84,
+      "q": "Which register holds the instruction currently being decoded?",
+      "options": [
+        "Program Counter",
+        "Accumulator",
+        "Memory Address Register",
+        "Instruction Register"
+      ],
+      "answer": 3,
+      "explanation": "Once fetched from memory, an instruction is loaded into the Instruction Register (IR) for decoding.",
+      "chapter": 2
+    },
+    {
+      "id": 85,
+      "q": "Which intellectual property right protects original engineering manuals and software code?",
+      "options": [
+        "Trademark",
+        "Trade secret",
+        "Industrial design",
+        "Copyright"
+      ],
+      "answer": 3,
+      "explanation": "Copyright legally protects original written works, technical manuals, and software source code.",
+      "chapter": 10
+    },
+    {
+      "id": 86,
+      "q": "In FM, the modulation index β is defined as:",
+      "options": [
+        "2Δf / fm",
+        "Δf × fm",
+        "fm / Δf",
+        "Δf / fm"
+      ],
+      "answer": 3,
+      "explanation": "FM modulation index is the ratio of peak frequency deviation to message frequency.",
+      "chapter": 6
+    },
+    {
+      "id": 87,
+      "q": "What is the computational complexity of an N-point radix-2 FFT?",
+      "options": [
+        "O(N)",
+        "O(log2 N)",
+        "O(N²)",
+        "O(N log2 N)"
+      ],
+      "answer": 3,
+      "explanation": "FFT reduces direct DFT complexity from O(N²) down to O(N log2 N).",
+      "chapter": 6
+    },
+    {
+      "id": 88,
+      "q": "Three equal resistors in series dissipate 10 W; in parallel on same source they dissipate:",
+      "options": [
+        "90 W",
+        "30 W",
+        "10 W",
+        "3.33 W"
+      ],
+      "answer": 0,
+      "explanation": "Series resistance is 3R and parallel is R/3 (9 times smaller), so power increases 9 times to 90 W.",
+      "chapter": 1
+    },
+    {
+      "id": 89,
+      "q": "In North America (T1), PRI ISDN consists of:",
+      "options": [
+        "30B + D",
+        "23B + D",
+        "2B + D",
+        "24B + D"
+      ],
+      "answer": 1,
+      "explanation": "North American T1-based PRI ISDN provides 23 B-channels and one 64 kbps D-channel.",
+      "chapter": 9
+    },
+    {
+      "id": 90,
+      "q": "What is the maximum power efficiency of standard AM at m = 1?",
+      "options": [
+        "100%",
+        "50%",
+        "33.3%",
+        "66.7%"
+      ],
+      "answer": 2,
+      "explanation": "At m = 1, sideband power is one-third of total power, giving 33.3% efficiency.",
+      "chapter": 6
+    },
+    {
+      "id": 91,
+      "q": "Which STL container stores sorted key-value pairs?",
+      "options": [
+        "vector",
+        "set",
+        "map",
+        "deque"
+      ],
+      "answer": 2,
+      "explanation": "std::map is an associative container that maps unique sorted keys to values.",
+      "chapter": 3
+    },
+    {
+      "id": 92,
+      "q": "Which 2D transformation preserves both shape and size?",
+      "options": [
+        "Shearing",
+        "Non-uniform scaling",
+        "Projection",
+        "Translation"
+      ],
+      "answer": 3,
+      "explanation": "Translation is a rigid-body transformation that moves an object without altering its shape or size.",
+      "chapter": 8
+    },
+    {
+      "id": 93,
+      "q": "Which C++ file open mode appends output to the end of a file?",
+      "options": [
+        "ios::app",
+        "ios::in",
+        "ios::trunc",
+        "ios::binary"
+      ],
+      "answer": 0,
+      "explanation": "ios::app ensures all output operations write at the end of the file.",
+      "chapter": 3
+    },
+    {
+      "id": 94,
+      "q": "Which property guarantees predictable response time in an RTOS?",
+      "options": [
+        "High throughput",
+        "Virtual memory",
+        "Large disk cache",
+        "Determinism"
+      ],
+      "answer": 3,
+      "explanation": "Determinism ensures an RTOS completes operations within bounded, predictable time limits.",
+      "chapter": 4
+    },
+    {
+      "id": 95,
+      "q": "Which ITU-T standard suite is used for multimedia communication over IP?",
+      "options": [
+        "G.711",
+        "V.90",
+        "H.323",
+        "X.25"
+      ],
+      "answer": 2,
+      "explanation": "H.323 is an ITU-T umbrella standard for audio and video calls over packet networks.",
+      "chapter": 9
+    },
+    {
+      "id": 96,
+      "q": "Which memory management scheme eliminates external fragmentation?",
+      "options": [
+        "Segmentation",
+        "Paging",
+        "Dynamic partitioning",
+        "Fixed swapping"
+      ],
+      "answer": 1,
+      "explanation": "Paging allocates fixed-size frames anywhere in RAM, eliminating external fragmentation.",
+      "chapter": 7
+    },
+    {
+      "id": 97,
+      "q": "In an AVL tree, the balance factor of every node must be:",
+      "options": [
+        "-1, 0, or 1",
+        "0 or 1",
+        "-2, 0, or 2",
+        "0 only"
+      ],
+      "answer": 0,
+      "explanation": "AVL trees maintain height balance by keeping each node's balance factor in {-1, 0, 1}.",
+      "chapter": 7
+    },
+    {
+      "id": 98,
+      "q": "Which statement skips the rest of the current loop iteration?",
+      "options": [
+        "continue",
+        "break",
+        "return",
+        "goto"
+      ],
+      "answer": 0,
+      "explanation": "The continue statement jumps immediately to the next iteration of the enclosing loop.",
+      "chapter": 3
+    },
+    {
+      "id": 99,
+      "q": "Third Normal Form (3NF) eliminates which type of dependency?",
+      "options": [
+        "Partial dependency",
+        "Functional dependency",
+        "Transitive dependency",
+        "Trivial dependency"
+      ],
+      "answer": 2,
+      "explanation": "3NF removes transitive dependencies of non-prime attributes on candidate keys.",
+      "chapter": 7
+    },
+    {
+      "id": 100,
+      "q": "Which digital switch reorders time slots within a TDM frame?",
+      "options": [
+        "Space switch",
+        "Time Slot Interchange",
+        "Crossbar switch",
+        "Packet router"
+      ],
+      "answer": 1,
+      "explanation": "A Time Slot Interchange (TSI) stores and outputs TDM slots in a new order.",
+      "chapter": 9
+    }
+  ]
+}

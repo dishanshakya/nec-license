@@ -1,0 +1,1307 @@
+{
+  "id": "set-06",
+  "title": "Practice Set 6",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "Which component is essential to recover signals in TDM?",
+      "options": [
+        "Envelope detector",
+        "Band-pass filter",
+        "Frequency mixer",
+        "Frame synchronization"
+      ],
+      "answer": 3,
+      "explanation": "Frame synchronization ensures each time slot is demultiplexed to the correct receiver channel.",
+      "chapter": 6
+    },
+    {
+      "id": 2,
+      "q": "In 3D rotation about the Z-axis, which coordinate remains unchanged?",
+      "options": [
+        "X-coordinate",
+        "Y-coordinate",
+        "All coordinates change",
+        "Z-coordinate"
+      ],
+      "answer": 3,
+      "explanation": "Rotating around the Z-axis moves points in the XY plane while keeping their Z-coordinate constant.",
+      "chapter": 8
+    },
+    {
+      "id": 3,
+      "q": "For an ideal op-amp, Common Mode Rejection Ratio (CMRR) is:",
+      "options": [
+        "Infinite",
+        "Zero",
+        "Unity",
+        "100 dB"
+      ],
+      "answer": 0,
+      "explanation": "An ideal op-amp completely rejects common-mode signals, giving an infinite CMRR.",
+      "chapter": 1
+    },
+    {
+      "id": 4,
+      "q": "Which C++ keyword is used to signal an exception?",
+      "options": [
+        "try",
+        "catch",
+        "raise",
+        "throw"
+      ],
+      "answer": 3,
+      "explanation": "The throw keyword raises an exception that can be handled by a matching catch block.",
+      "chapter": 3
+    },
+    {
+      "id": 5,
+      "q": "Which technique prevents starvation in priority scheduling?",
+      "options": [
+        "Swapping",
+        "Aging",
+        "Spooling",
+        "Paging"
+      ],
+      "answer": 1,
+      "explanation": "Aging gradually increases the priority of waiting processes so they eventually run.",
+      "chapter": 7
+    },
+    {
+      "id": 6,
+      "q": "Adaptive equalization is mainly used to:",
+      "options": [
+        "Compensate for inter-symbol interference",
+        "Increase carrier frequency",
+        "Encrypt user data",
+        "Reduce antenna size"
+      ],
+      "answer": 0,
+      "explanation": "Adaptive equalizers track time-varying channels to cancel inter-symbol interference (ISI).",
+      "chapter": 9
+    },
+    {
+      "id": 7,
+      "q": "Returning the CRT beam from bottom-right to top-left is called:",
+      "options": [
+        "Vertical retrace",
+        "Horizontal retrace",
+        "Interlacing",
+        "Refreshing"
+      ],
+      "answer": 0,
+      "explanation": "Vertical retrace moves the electron beam back from the bottom-right corner to the top-left.",
+      "chapter": 8
+    },
+    {
+      "id": 8,
+      "q": "Which of the following is an example of an Abstract Data Type (ADT)?",
+      "options": [
+        "Stack and Queue",
+        "Integer",
+        "Character",
+        "Pointer"
+      ],
+      "answer": 0,
+      "explanation": "Stack and Queue are ADTs defined by their operations rather than internal implementation.",
+      "chapter": 7
+    },
+    {
+      "id": 9,
+      "q": "Aspect ratio of a display is the ratio of:",
+      "options": [
+        "Height to width",
+        "Width to height",
+        "Pixels to inches",
+        "Refresh rate to resolution"
+      ],
+      "answer": 1,
+      "explanation": "Aspect ratio is defined as the ratio of a screen's width to its height, such as 16:9.",
+      "chapter": 8
+    },
+    {
+      "id": 10,
+      "q": "An n-state Moore machine converted to a Mealy machine has at most:",
+      "options": [
+        "2n states",
+        "n^2 states",
+        "n states",
+        "2^n states"
+      ],
+      "answer": 2,
+      "explanation": "Converting a Moore machine to an equivalent Mealy machine requires at most n states.",
+      "chapter": 8
+    },
+    {
+      "id": 11,
+      "q": "What is the aspect ratio of standard ISO A-series drawing paper?",
+      "options": [
+        "1 : 2",
+        "1 : √2",
+        "3 : 4",
+        "1 : 1.5"
+      ],
+      "answer": 1,
+      "explanation": "ISO A-series sheets have a width-to-length ratio of 1 : √2 so halving keeps the same ratio.",
+      "chapter": 10
+    },
+    {
+      "id": 12,
+      "q": "What is the default port number of POP3?",
+      "options": [
+        "25",
+        "110",
+        "143",
+        "161"
+      ],
+      "answer": 1,
+      "explanation": "Post Office Protocol version 3 (POP3) uses TCP port 110 to retrieve emails.",
+      "chapter": 5
+    },
+    {
+      "id": 13,
+      "q": "Multicore CPUs executing independent threads belong to which Flynn category?",
+      "options": [
+        "MIMD",
+        "SISD",
+        "SIMD",
+        "MISD"
+      ],
+      "answer": 0,
+      "explanation": "MIMD (Multiple Instruction, Multiple Data) systems execute different instructions on different data concurrently.",
+      "chapter": 4
+    },
+    {
+      "id": 14,
+      "q": "Crystal oscillators operate based on the:",
+      "options": [
+        "Photoelectric effect",
+        "Piezoelectric effect",
+        "Hall effect",
+        "Seebeck effect"
+      ],
+      "answer": 1,
+      "explanation": "Quartz crystals vibrate mechanically when an AC voltage is applied due to the piezoelectric effect.",
+      "chapter": 1
+    },
+    {
+      "id": 15,
+      "q": "What is the length of a standard Ethernet MAC address?",
+      "options": [
+        "32 bits",
+        "64 bits",
+        "128 bits",
+        "48 bits"
+      ],
+      "answer": 3,
+      "explanation": "An Ethernet MAC address is 48 bits (6 bytes), commonly written as six hexadecimal pairs.",
+      "chapter": 5
+    },
+    {
+      "id": 16,
+      "q": "Which protocol monitors and manages network devices on port 161?",
+      "options": [
+        "SMTP",
+        "ICMP",
+        "FTP",
+        "SNMP"
+      ],
+      "answer": 3,
+      "explanation": "Simple Network Management Protocol (SNMP) uses UDP port 161 to manage network devices.",
+      "chapter": 5
+    },
+    {
+      "id": 17,
+      "q": "Which IP QoS model classifies traffic into priority classes using DSCP?",
+      "options": [
+        "IntServ",
+        "DiffServ",
+        "Best-Effort",
+        "IFMP"
+      ],
+      "answer": 1,
+      "explanation": "Differentiated Services (DiffServ) marks packets with DSCP values for class-based QoS.",
+      "chapter": 9
+    },
+    {
+      "id": 18,
+      "q": "Which of the following is NOT a valid C keyword?",
+      "options": [
+        "auto",
+        "do-while",
+        "register",
+        "volatile"
+      ],
+      "answer": 1,
+      "explanation": "C has separate keywords 'do' and 'while', not a single hyphenated 'do-while' keyword.",
+      "chapter": 3
+    },
+    {
+      "id": 19,
+      "q": "Traffic intensity in telecommunication is measured in:",
+      "options": [
+        "Hertz",
+        "Decibels",
+        "Bits per second",
+        "Erlangs"
+      ],
+      "answer": 3,
+      "explanation": "Traffic intensity is measured in Erlangs, representing average concurrent circuit usage.",
+      "chapter": 9
+    },
+    {
+      "id": 20,
+      "q": "Which searching technique avoids unnecessary key comparisons?",
+      "options": [
+        "Linear search",
+        "Binary search",
+        "Jump search",
+        "Hashing"
+      ],
+      "answer": 3,
+      "explanation": "Hashing computes the storage address directly from the key using a hash function.",
+      "chapter": 7
+    },
+    {
+      "id": 21,
+      "q": "What is the range of 8-bit signed 2's complement numbers?",
+      "options": [
+        "-128 to +127",
+        "-127 to +127",
+        "-128 to +128",
+        "0 to 255"
+      ],
+      "answer": 0,
+      "explanation": "An n-bit 2's complement number spans from -2^(n-1) to +(2^(n-1) - 1), which is -128 to +127 for 8 bits.",
+      "chapter": 2
+    },
+    {
+      "id": 22,
+      "q": "How many unique states does a 4-bit Johnson counter have?",
+      "options": [
+        "4",
+        "16",
+        "6",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "An n-bit Johnson (twisted ring) counter has 2n unique states, so 4 bits give 8 states.",
+      "chapter": 2
+    },
+    {
+      "id": 23,
+      "q": "What is a key feature of Link State routing over Distance Vector?",
+      "options": [
+        "Builds full map using Dijkstra",
+        "Uses hop count only",
+        "Shares full tables periodically",
+        "Uses Bellman-Ford algorithm"
+      ],
+      "answer": 0,
+      "explanation": "Link State routers build a complete network topology map and compute shortest paths with Dijkstra.",
+      "chapter": 5
+    },
+    {
+      "id": 24,
+      "q": "What is the primary purpose of a Management Information System (MIS)?",
+      "options": [
+        "Design structural drawings",
+        "Perform site surveys",
+        "Draft legal tenders",
+        "Support management decision-making"
+      ],
+      "answer": 3,
+      "explanation": "MIS collects, processes, and delivers timely information to help managers make informed decisions.",
+      "chapter": 10
+    },
+    {
+      "id": 25,
+      "q": "Kirchhoff's Current Law (KCL) is based on conservation of:",
+      "options": [
+        "Energy",
+        "Power",
+        "Momentum",
+        "Charge"
+      ],
+      "answer": 3,
+      "explanation": "KCL states that total current entering a node equals total current leaving, conserving electric charge.",
+      "chapter": 1
+    },
+    {
+      "id": 26,
+      "q": "Which CPU circuit performs arithmetic and logical operations?",
+      "options": [
+        "ALU",
+        "Control Unit",
+        "Program Counter",
+        "MAR"
+      ],
+      "answer": 0,
+      "explanation": "The Arithmetic Logic Unit (ALU) executes arithmetic calculations and bitwise logical operations.",
+      "chapter": 4
+    },
+    {
+      "id": 27,
+      "q": "Which data structure follows the FIFO principle?",
+      "options": [
+        "Stack",
+        "Heap",
+        "Binary tree",
+        "Queue"
+      ],
+      "answer": 3,
+      "explanation": "A queue removes elements in the same order they were inserted (First In, First Out).",
+      "chapter": 7
+    },
+    {
+      "id": 28,
+      "q": "Which C++ stream class supports both reading and writing files?",
+      "options": [
+        "ifstream",
+        "ofstream",
+        "istream",
+        "fstream"
+      ],
+      "answer": 3,
+      "explanation": "fstream combines both input and output file stream operations.",
+      "chapter": 3
+    },
+    {
+      "id": 29,
+      "q": "Which gate is used for parity checking and overflow detection?",
+      "options": [
+        "NAND",
+        "XOR",
+        "NOR",
+        "AND"
+      ],
+      "answer": 1,
+      "explanation": "The XOR gate outputs 1 when an odd number of inputs are 1, making it ideal for parity and overflow checks.",
+      "chapter": 2
+    },
+    {
+      "id": 30,
+      "q": "In Round Robin with quantum 4 ms, how many turns does a 10 ms process need?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "A 10 ms process runs in 4 ms + 4 ms + 2 ms, requiring 3 turns.",
+      "chapter": 7
+    },
+    {
+      "id": 31,
+      "q": "What is a key characteristic of an embedded system?",
+      "options": [
+        "Dedicated function with real-time constraints",
+        "General-purpose computing",
+        "Unlimited power budget",
+        "Large magnetic storage"
+      ],
+      "answer": 0,
+      "explanation": "Embedded systems are designed for a dedicated function and often operate under strict real-time constraints.",
+      "chapter": 4
+    },
+    {
+      "id": 32,
+      "q": "Which class of languages is also called decidable languages?",
+      "options": [
+        "Regular languages only",
+        "Context-free languages only",
+        "Recursive languages",
+        "Recursively enumerable languages"
+      ],
+      "answer": 2,
+      "explanation": "Recursive languages are those for which a Turing machine halts on every input with accept or reject.",
+      "chapter": 8
+    },
+    {
+      "id": 33,
+      "q": "Which 8085 instruction masks RST7.5, RST6.5, and RST5.5?",
+      "options": [
+        "RIM",
+        "EI",
+        "SIM",
+        "NOP"
+      ],
+      "answer": 2,
+      "explanation": "SIM (Set Interrupt Mask) writes accumulator bits to mask or unmask RST7.5, RST6.5, and RST5.5.",
+      "chapter": 2
+    },
+    {
+      "id": 34,
+      "q": "Deciding which system functions run in hardware vs software is called:",
+      "options": [
+        "Floorplanning",
+        "Hardware-software partitioning",
+        "Instruction scheduling",
+        "Logic minimization"
+      ],
+      "answer": 1,
+      "explanation": "Hardware-software partitioning assigns tasks to hardware or software based on speed, cost, and power.",
+      "chapter": 4
+    },
+    {
+      "id": 35,
+      "q": "The Z-transform is used for analyzing:",
+      "options": [
+        "Analog modulation indices",
+        "Static electric fields",
+        "Discrete-time signals and systems",
+        "Continuous-time signals only"
+      ],
+      "answer": 2,
+      "explanation": "The Z-transform is the discrete-time counterpart of the Laplace transform.",
+      "chapter": 6
+    },
+    {
+      "id": 36,
+      "q": "In which packet switching approach does each packet travel independently?",
+      "options": [
+        "Virtual circuit",
+        "Circuit switching",
+        "Time switching",
+        "Datagram switching"
+      ],
+      "answer": 3,
+      "explanation": "In datagram switching, each packet is routed independently without a prior path setup.",
+      "chapter": 9
+    },
+    {
+      "id": 37,
+      "q": "How is cost overrun calculated in project management?",
+      "options": [
+        "Planned Cost - Actual Cost",
+        "Actual Cost - Planned Cost",
+        "Earned Value - Planned Value",
+        "Actual Cost / Planned Cost"
+      ],
+      "answer": 1,
+      "explanation": "Cost overrun is the excess expenditure found by subtracting Planned Cost from Actual Cost.",
+      "chapter": 10
+    },
+    {
+      "id": 38,
+      "q": "In a CPM network, the critical path represents the:",
+      "options": [
+        "Shortest path",
+        "Cheapest path",
+        "Longest path",
+        "Path with maximum float"
+      ],
+      "answer": 2,
+      "explanation": "The critical path is the longest path through the network and determines minimum project duration.",
+      "chapter": 10
+    },
+    {
+      "id": 39,
+      "q": "Which C function returns the current file pointer position?",
+      "options": [
+        "fseek()",
+        "rewind()",
+        "ftell()",
+        "feof()"
+      ],
+      "answer": 2,
+      "explanation": "ftell() returns the current offset of the file position indicator in bytes.",
+      "chapter": 3
+    },
+    {
+      "id": 40,
+      "q": "Parseval's theorem relates time-domain signal energy to energy in:",
+      "options": [
+        "Frequency domain",
+        "Spatial domain",
+        "Code domain",
+        "Phase domain"
+      ],
+      "answer": 0,
+      "explanation": "Parseval's theorem states that total signal energy is conserved between time and frequency domains.",
+      "chapter": 6
+    },
+    {
+      "id": 41,
+      "q": "Which protocol is used by an MGC to control Media Gateways?",
+      "options": [
+        "RTP",
+        "ENUM",
+        "BGP",
+        "MEGACO (H.248)"
+      ],
+      "answer": 3,
+      "explanation": "MEGACO (H.248) and MGCP allow a Media Gateway Controller to control Media Gateways.",
+      "chapter": 9
+    },
+    {
+      "id": 42,
+      "q": "Which IPv4 header field identifies the upper-layer protocol like TCP or UDP?",
+      "options": [
+        "Protocol",
+        "TTL",
+        "IHL",
+        "Checksum"
+      ],
+      "answer": 0,
+      "explanation": "The Protocol field indicates which transport protocol (e.g., TCP=6, UDP=17) is encapsulated.",
+      "chapter": 9
+    },
+    {
+      "id": 43,
+      "q": "Which storage types support direct access?",
+      "options": [
+        "Magnetic tape only",
+        "Tape and RAM",
+        "Tape and optical disc",
+        "Disk and RAM"
+      ],
+      "answer": 3,
+      "explanation": "Both magnetic disks and RAM allow direct access to data without reading sequentially from the start.",
+      "chapter": 4
+    },
+    {
+      "id": 44,
+      "q": "Which diversity combining technique achieves the highest output SNR?",
+      "options": [
+        "Selection Combining",
+        "Maximal Ratio Combining",
+        "Equal Gain Combining",
+        "Switched Combining"
+      ],
+      "answer": 1,
+      "explanation": "Maximal Ratio Combining (MRC) weights each branch by its SNR to maximize output SNR.",
+      "chapter": 9
+    },
+    {
+      "id": 45,
+      "q": "What is the main purpose of a Work Breakdown Structure (WBS)?",
+      "options": [
+        "Calculate interest rates",
+        "Hire project staff",
+        "Approve legal contracts",
+        "Divide project into manageable tasks"
+      ],
+      "answer": 3,
+      "explanation": "WBS hierarchically breaks total project scope into smaller, manageable work packages.",
+      "chapter": 10
+    },
+    {
+      "id": 46,
+      "q": "Which of the following is an asymmetric encryption algorithm?",
+      "options": [
+        "AES",
+        "DES",
+        "3DES",
+        "RSA"
+      ],
+      "answer": 3,
+      "explanation": "RSA is an asymmetric algorithm that uses a public key and a private key pair.",
+      "chapter": 5
+    },
+    {
+      "id": 47,
+      "q": "How many bits represent the exponent in IEEE 754 single precision?",
+      "options": [
+        "11 bits",
+        "23 bits",
+        "1 bit",
+        "8 bits"
+      ],
+      "answer": 3,
+      "explanation": "IEEE 754 single precision (32-bit) uses 1 sign bit, 8 exponent bits, and 23 mantissa bits.",
+      "chapter": 4
+    },
+    {
+      "id": 48,
+      "q": "A signal with finite total energy and zero average power is:",
+      "options": [
+        "Power signal",
+        "Periodic signal",
+        "Energy signal",
+        "Random signal"
+      ],
+      "answer": 2,
+      "explanation": "An energy signal has 0 < E < ∞ and average power P = 0.",
+      "chapter": 6
+    },
+    {
+      "id": 49,
+      "q": "The derivative of a unit step function u(t) is:",
+      "options": [
+        "Unit ramp r(t)",
+        "Unit impulse δ(t)",
+        "Signum function",
+        "Constant 1"
+      ],
+      "answer": 1,
+      "explanation": "The instantaneous jump in u(t) at t = 0 differentiates to the Dirac delta δ(t).",
+      "chapter": 6
+    },
+    {
+      "id": 50,
+      "q": "What is the default access specifier for members of a C++ class?",
+      "options": [
+        "private",
+        "public",
+        "protected",
+        "friend"
+      ],
+      "answer": 0,
+      "explanation": "Members of a C++ class are private by default unless specified otherwise.",
+      "chapter": 3
+    },
+    {
+      "id": 51,
+      "q": "Which of the following is the most delay-sensitive application?",
+      "options": [
+        "VoIP",
+        "Email",
+        "File transfer (FTP)",
+        "Web browsing"
+      ],
+      "answer": 0,
+      "explanation": "Real-time VoIP requires very low latency and jitter for natural conversation.",
+      "chapter": 9
+    },
+    {
+      "id": 52,
+      "q": "For a causal LTI system to be stable, all poles of H(z) must lie:",
+      "options": [
+        "Outside the unit circle",
+        "On the unit circle",
+        "On the real axis",
+        "Inside the unit circle"
+      ],
+      "answer": 3,
+      "explanation": "A causal discrete-time LTI system is BIBO stable if all poles have |z| < 1.",
+      "chapter": 6
+    },
+    {
+      "id": 53,
+      "q": "For distortionless transmission, a system needs constant gain and:",
+      "options": [
+        "Linear phase",
+        "Random phase",
+        "Quadratic phase",
+        "Zero phase"
+      ],
+      "answer": 0,
+      "explanation": "Linear phase ensures all frequency components experience the same constant time delay.",
+      "chapter": 6
+    },
+    {
+      "id": 54,
+      "q": "For a 32-bit logical address with 4 KB pages, how many bits are the page offset?",
+      "options": [
+        "10 bits",
+        "20 bits",
+        "12 bits",
+        "16 bits"
+      ],
+      "answer": 2,
+      "explanation": "Since 4 KB = 2^12 bytes, 12 bits are needed to address bytes within a page.",
+      "chapter": 7
+    },
+    {
+      "id": 55,
+      "q": "A relation in First Normal Form (1NF) must contain only:",
+      "options": [
+        "Atomic values",
+        "Composite values",
+        "Multivalued attributes",
+        "Foreign keys"
+      ],
+      "answer": 0,
+      "explanation": "1NF requires every column to hold single, indivisible (atomic) values.",
+      "chapter": 7
+    },
+    {
+      "id": 56,
+      "q": "Which inheritance issue creates duplicate copies of a grandparent base class?",
+      "options": [
+        "Diamond problem",
+        "Dangling reference",
+        "Stack overflow",
+        "Memory leak"
+      ],
+      "answer": 0,
+      "explanation": "The diamond problem occurs when a class inherits from two classes that share a common base class.",
+      "chapter": 3
+    },
+    {
+      "id": 57,
+      "q": "2's complement subtraction is performed using an:",
+      "options": [
+        "Encoder circuit",
+        "Comparator circuit",
+        "Adder circuit",
+        "Decoder circuit"
+      ],
+      "answer": 2,
+      "explanation": "Subtracting B from A is done by adding the 2's complement of B to A using a standard adder.",
+      "chapter": 2
+    },
+    {
+      "id": 58,
+      "q": "In 8085, the PUSH instruction decrements the Stack Pointer by:",
+      "options": [
+        "1",
+        "4",
+        "8",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "PUSH stores a 16-bit register pair (2 bytes) on the stack, decrementing the Stack Pointer by 2.",
+      "chapter": 2
+    },
+    {
+      "id": 59,
+      "q": "What is the data rate of a single B-channel in BRI ISDN?",
+      "options": [
+        "64 kbps",
+        "16 kbps",
+        "128 kbps",
+        "144 kbps"
+      ],
+      "answer": 0,
+      "explanation": "Each Bearer (B) channel in ISDN carries voice or data at 64 kbps.",
+      "chapter": 9
+    },
+    {
+      "id": 60,
+      "q": "Which traffic model assumes blocked calls wait in a queue?",
+      "options": [
+        "Erlang-B",
+        "Erlang-C",
+        "Engset",
+        "Shannon"
+      ],
+      "answer": 1,
+      "explanation": "The Erlang-C model applies to delay systems where blocked calls wait until a server frees.",
+      "chapter": 9
+    },
+    {
+      "id": 61,
+      "q": "Kirchhoff's Current Law (KCL) is used in:",
+      "options": [
+        "Mesh analysis",
+        "Loop analysis",
+        "Nodal analysis",
+        "Thevenin's theorem"
+      ],
+      "answer": 2,
+      "explanation": "KCL sums currents entering and leaving a node, forming the basis of nodal analysis.",
+      "chapter": 1
+    },
+    {
+      "id": 62,
+      "q": "What is the default port number of Telnet?",
+      "options": [
+        "21",
+        "22",
+        "23",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Telnet uses TCP port 23 for unencrypted remote terminal sessions.",
+      "chapter": 5
+    },
+    {
+      "id": 63,
+      "q": "How many bits per pixel are needed to display 256 colors?",
+      "options": [
+        "4 bits",
+        "8 bits",
+        "16 bits",
+        "24 bits"
+      ],
+      "answer": 1,
+      "explanation": "Since 2^8 = 256, 8 bits per pixel can represent 256 distinct colors.",
+      "chapter": 8
+    },
+    {
+      "id": 64,
+      "q": "What is the paramount duty of an engineer under the Code of Ethics?",
+      "options": [
+        "Maximize employer profit",
+        "Protect public safety and welfare",
+        "Minimize project time",
+        "Promote personal reputation"
+      ],
+      "answer": 1,
+      "explanation": "Engineers must hold paramount the safety, health, and welfare of the public in all work.",
+      "chapter": 10
+    },
+    {
+      "id": 65,
+      "q": "When was the Nepal Engineering Council (NEC) established?",
+      "options": [
+        "1968 A.D. (2024 B.S.)",
+        "2005 A.D. (2062 B.S.)",
+        "1990 A.D. (2047 B.S.)",
+        "1999 A.D. (2055 B.S.)"
+      ],
+      "answer": 3,
+      "explanation": "The Nepal Engineering Council was established under the NEC Act in 2055 B.S. (1999 A.D.).",
+      "chapter": 10
+    },
+    {
+      "id": 66,
+      "q": "The output impedance of an ideal operational amplifier is:",
+      "options": [
+        "Zero",
+        "Infinite",
+        "50 Ω",
+        "1 kΩ"
+      ],
+      "answer": 0,
+      "explanation": "An ideal op-amp has zero output impedance so its output voltage does not drop under load.",
+      "chapter": 1
+    },
+    {
+      "id": 67,
+      "q": "What is the combination of an IP address and a port number called?",
+      "options": [
+        "Frame",
+        "Packet",
+        "Socket",
+        "Subnet"
+      ],
+      "answer": 2,
+      "explanation": "A socket uniquely identifies a communication endpoint using an IP address and port number.",
+      "chapter": 5
+    },
+    {
+      "id": 68,
+      "q": "Across a current-free magnetic boundary, which component of H is continuous?",
+      "options": [
+        "Normal component",
+        "Tangential component",
+        "Radial component",
+        "Vertical component"
+      ],
+      "answer": 1,
+      "explanation": "When surface current Js = 0, the tangential component of H is continuous.",
+      "chapter": 6
+    },
+    {
+      "id": 69,
+      "q": "Power factor in an AC circuit is the ratio of:",
+      "options": [
+        "Reactive to apparent power",
+        "Active to apparent power",
+        "Apparent to active power",
+        "Reactive to active power"
+      ],
+      "answer": 1,
+      "explanation": "Power factor (cos φ) equals true (active) power divided by apparent power.",
+      "chapter": 1
+    },
+    {
+      "id": 70,
+      "q": "In C, call by reference is simulated using:",
+      "options": [
+        "Macros",
+        "Pointers",
+        "Static variables",
+        "Constants"
+      ],
+      "answer": 1,
+      "explanation": "Passing addresses via pointers allows a C function to modify the caller's variables.",
+      "chapter": 3
+    },
+    {
+      "id": 71,
+      "q": "In a pure inductive AC circuit, the current:",
+      "options": [
+        "Leads voltage by 90°",
+        "Lags voltage by 90°",
+        "Is in phase with voltage",
+        "Lags voltage by 45°"
+      ],
+      "answer": 1,
+      "explanation": "An inductor opposes sudden current changes, causing AC current to lag the voltage by 90°.",
+      "chapter": 1
+    },
+    {
+      "id": 72,
+      "q": "A language is decidable if both it and its complement are:",
+      "options": [
+        "Finite",
+        "Undecidable",
+        "Context-sensitive",
+        "Turing-recognizable"
+      ],
+      "answer": 3,
+      "explanation": "Running recognizers for both L and its complement in parallel always halts and decides L.",
+      "chapter": 8
+    },
+    {
+      "id": 73,
+      "q": "In orthographic projection, projectors meet the projection plane at:",
+      "options": [
+        "45 degrees",
+        "90 degrees",
+        "63.4 degrees",
+        "30 degrees"
+      ],
+      "answer": 1,
+      "explanation": "Orthographic projection uses projectors perpendicular (90°) to the view plane.",
+      "chapter": 8
+    },
+    {
+      "id": 74,
+      "q": "In cabinet projection, lines perpendicular to the view plane are scaled by:",
+      "options": [
+        "0.5 (half)",
+        "1.0 (full)",
+        "0.25 (quarter)",
+        "2.0 (double)"
+      ],
+      "answer": 0,
+      "explanation": "Cabinet projection foreshortens receding edges by half for a more realistic visual appearance.",
+      "chapter": 8
+    },
+    {
+      "id": 75,
+      "q": "Which transmission medium is most immune to electromagnetic interference?",
+      "options": [
+        "Twisted pair",
+        "Coaxial cable",
+        "Radio wave",
+        "Optical fiber"
+      ],
+      "answer": 3,
+      "explanation": "Optical fiber transmits light pulses instead of electrical signals, so it is immune to EMI.",
+      "chapter": 5
+    },
+    {
+      "id": 76,
+      "q": "What are the common strings in (a + b*)* and (a + b)*?",
+      "options": [
+        "Only strings starting with a",
+        "Only the empty string",
+        "All strings of a and b",
+        "Only strings of equal length"
+      ],
+      "answer": 2,
+      "explanation": "Both regular expressions generate all strings over {a, b}, including the empty string.",
+      "chapter": 8
+    },
+    {
+      "id": 77,
+      "q": "In isometric projection, the projection plane intersects all three axes at:",
+      "options": [
+        "Different angles",
+        "90 degrees only",
+        "Zero angle",
+        "Equal angles"
+      ],
+      "answer": 3,
+      "explanation": "Isometric projection makes equal angles with the X, Y, and Z axes so all three axes scale equally.",
+      "chapter": 8
+    },
+    {
+      "id": 78,
+      "q": "Which instruction format uses a stack for implicit operands?",
+      "options": [
+        "Three-address format",
+        "Two-address format",
+        "One-address format",
+        "Zero-address format"
+      ],
+      "answer": 3,
+      "explanation": "Zero-address instructions operate on the top elements of a stack without specifying operand addresses.",
+      "chapter": 4
+    },
+    {
+      "id": 79,
+      "q": "What does TLB stand for in computer architecture?",
+      "options": [
+        "Transfer Logic Buffer",
+        "Temporary Line Buffer",
+        "Translation Lookaside Buffer",
+        "Tag Lookup Block"
+      ],
+      "answer": 2,
+      "explanation": "The Translation Lookaside Buffer is a fast cache that stores recent virtual-to-physical address translations.",
+      "chapter": 4
+    },
+    {
+      "id": 80,
+      "q": "Which of the following CANNOT be used as an identifier in C?",
+      "options": [
+        "_count",
+        "value1",
+        "sum_total",
+        "while"
+      ],
+      "answer": 3,
+      "explanation": "'while' is a reserved keyword in C and cannot be used as an identifier.",
+      "chapter": 3
+    },
+    {
+      "id": 81,
+      "q": "How many layers are in the standard TCP/IP model?",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "The standard TCP/IP model has 4 layers: Network Access, Internet, Transport, and Application.",
+      "chapter": 5
+    },
+    {
+      "id": 82,
+      "q": "Which key does the sender use to create a digital signature?",
+      "options": [
+        "Sender's private key",
+        "Sender's public key",
+        "Receiver's public key",
+        "Receiver's private key"
+      ],
+      "answer": 0,
+      "explanation": "The sender signs a message hash with their private key, which anyone can verify with their public key.",
+      "chapter": 5
+    },
+    {
+      "id": 83,
+      "q": "What is the default port number of HTTP?",
+      "options": [
+        "21",
+        "80",
+        "443",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "HTTP uses TCP port 80 by default for unencrypted web traffic.",
+      "chapter": 5
+    },
+    {
+      "id": 84,
+      "q": "Which Unix data structure stores file metadata and disk block pointers?",
+      "options": [
+        "Inode",
+        "FAT entry",
+        "Page table",
+        "PCB"
+      ],
+      "answer": 0,
+      "explanation": "An inode holds file attributes, permissions, and pointers to its data blocks.",
+      "chapter": 7
+    },
+    {
+      "id": 85,
+      "q": "Optimizing limited resources without extending the project duration is called:",
+      "options": [
+        "Resource levelling",
+        "Project crashing",
+        "Fast tracking",
+        "Resource smoothing"
+      ],
+      "answer": 3,
+      "explanation": "Resource smoothing adjusts non-critical activities within their float without delaying the project deadline.",
+      "chapter": 10
+    },
+    {
+      "id": 86,
+      "q": "What does DDA stand for in computer graphics?",
+      "options": [
+        "Direct Display Adapter",
+        "Digital Differential Analyzer",
+        "Dynamic Drawing Algorithm",
+        "Data Display Architecture"
+      ],
+      "answer": 1,
+      "explanation": "DDA stands for Digital Differential Analyzer, a scan-conversion line drawing algorithm.",
+      "chapter": 8
+    },
+    {
+      "id": 87,
+      "q": "A schedule equivalent to a serial schedule via non-conflicting swaps is:",
+      "options": [
+        "Recoverable",
+        "Conflict serializable",
+        "Cascadeless",
+        "Strict"
+      ],
+      "answer": 1,
+      "explanation": "Conflict serializability is achieved by swapping adjacent non-conflicting operations.",
+      "chapter": 7
+    },
+    {
+      "id": 88,
+      "q": "Which GSM entity manages radio resources for multiple base stations?",
+      "options": [
+        "HLR",
+        "BSC",
+        "VLR",
+        "EIR"
+      ],
+      "answer": 1,
+      "explanation": "The Base Station Controller (BSC) controls radio channels and handovers for multiple BTSs.",
+      "chapter": 9
+    },
+    {
+      "id": 89,
+      "q": "In which I/O method does the CPU continuously check device status?",
+      "options": [
+        "DMA",
+        "Interrupt-driven I/O",
+        "Memory-mapped I/O",
+        "Programmed I/O"
+      ],
+      "answer": 3,
+      "explanation": "Programmed I/O uses busy-waiting (polling) where the CPU repeatedly checks the device status flag.",
+      "chapter": 4
+    },
+    {
+      "id": 90,
+      "q": "Which cache replacement policy evicts the least recently used block?",
+      "options": [
+        "FIFO",
+        "Random",
+        "LFU",
+        "LRU"
+      ],
+      "answer": 3,
+      "explanation": "LRU (Least Recently Used) replaces the cache block that has gone unused for the longest time.",
+      "chapter": 4
+    },
+    {
+      "id": 91,
+      "q": "The Midpoint Circle Algorithm exploits what symmetry of a circle?",
+      "options": [
+        "8-way symmetry",
+        "2-way symmetry",
+        "4-way symmetry",
+        "16-way symmetry"
+      ],
+      "answer": 0,
+      "explanation": "A circle has 8-way octant symmetry, so computing one octant determines all eight symmetric points.",
+      "chapter": 8
+    },
+    {
+      "id": 92,
+      "q": "Ipsilon IP Switching forwards long-lived IP flows by:",
+      "options": [
+        "Broadcasting to all ports",
+        "Re-routing every packet at L3",
+        "Fragmenting all packets",
+        "Switching packets without per-hop IP lookup"
+      ],
+      "answer": 3,
+      "explanation": "Ipsilon maps long IP flows to ATM VCs to switch packets directly at Layer 2.",
+      "chapter": 9
+    },
+    {
+      "id": 93,
+      "q": "Voltage gain of a non-inverting op-amp with Rf and R1 is:",
+      "options": [
+        "-Rf / R1",
+        "Rf / R1",
+        "1 + (Rf / R1)",
+        "1 - (Rf / R1)"
+      ],
+      "answer": 2,
+      "explanation": "A non-inverting op-amp has closed-loop voltage gain Av = 1 + (Rf / R1).",
+      "chapter": 1
+    },
+    {
+      "id": 94,
+      "q": "Which STL container stores elements in contiguous memory like a dynamic array?",
+      "options": [
+        "vector",
+        "list",
+        "set",
+        "map"
+      ],
+      "answer": 0,
+      "explanation": "std::vector stores elements contiguously and resizes dynamically as needed.",
+      "chapter": 3
+    },
+    {
+      "id": 95,
+      "q": "A group of 8 adjacent 1s in a K-map eliminates:",
+      "options": [
+        "3 variables",
+        "2 variables",
+        "4 variables",
+        "1 variable"
+      ],
+      "answer": 0,
+      "explanation": "A K-map group of 2^k cells eliminates k variables, so 8 cells (2^3) eliminate 3 variables.",
+      "chapter": 2
+    },
+    {
+      "id": 96,
+      "q": "A Zener diode is primarily used as a:",
+      "options": [
+        "Rectifier",
+        "Amplifier",
+        "Oscillator",
+        "Voltage regulator"
+      ],
+      "answer": 3,
+      "explanation": "A Zener diode maintains a nearly constant voltage across its terminals in breakdown, ideal for voltage regulation.",
+      "chapter": 1
+    },
+    {
+      "id": 97,
+      "q": "Dividing a single frequency channel into distinct time slots for users is:",
+      "options": [
+        "TDMA",
+        "FDMA",
+        "CDMA",
+        "SDMA"
+      ],
+      "answer": 0,
+      "explanation": "Time Division Multiple Access (TDMA) assigns each user a dedicated time slot.",
+      "chapter": 9
+    },
+    {
+      "id": 98,
+      "q": "Which modulation scheme is used for analog television video signals?",
+      "options": [
+        "VSB",
+        "FM",
+        "PM",
+        "SSB"
+      ],
+      "answer": 0,
+      "explanation": "Vestigial Sideband (VSB) saves bandwidth while preserving low-frequency video components.",
+      "chapter": 6
+    },
+    {
+      "id": 99,
+      "q": "Which operator MUST be overloaded as a class member function?",
+      "options": [
+        "+",
+        "=",
+        "-",
+        "<<"
+      ],
+      "answer": 1,
+      "explanation": "The assignment operator (=) must be overloaded as a non-static member function.",
+      "chapter": 3
+    },
+    {
+      "id": 100,
+      "q": "Which protocol in Ipsilon IP Switching binds IP flows to ATM VCs?",
+      "options": [
+        "GSMP",
+        "IFMP",
+        "RSVP",
+        "SIP"
+      ],
+      "answer": 1,
+      "explanation": "Ipsilon Flow Management Protocol (IFMP) associates IP flows with ATM virtual channels.",
+      "chapter": 9
+    }
+  ]
+}

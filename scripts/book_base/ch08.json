@@ -1,0 +1,191 @@
+{
+  "id": 8,
+  "code": "AEiE08",
+  "title": "Theory of Computation and Computer Graphics",
+  "shortTitle": "TOC & Computer Graphics",
+  "subtopics": [
+    {
+      "id": "8.1",
+      "code": "AEiE0801",
+      "title": "Finite automata",
+      "summary": "Covers formal languages, Kleene star, DFA/NFA equivalence, Moore and Mealy machines, DFA minimization, regular expressions, Pumping Lemma, and closure properties of regular languages.",
+      "concept": [
+        "Theory of Computation begins with formal languages built from a finite alphabet $\\Sigma$. The Kleene Star $\\Sigma^*$ represents the set of all possible strings over $\\Sigma$ including the empty string $\\epsilon$, while the Positive Closure $\\Sigma^+$ excludes $\\epsilon$. A Finite Automaton is the simplest abstract machine: it has a finite set of states and reads one input symbol at a time with no external memory. In a Deterministic Finite Automaton (DFA), every `(state, symbol)` pair has exactly one next state, whereas a Non-deterministic Finite Automaton (NFA) may branch to zero, one, or multiple states and can jump without reading input via $\\epsilon$-moves.",
+        "Surprisingly, non-determinism adds no extra recognition power here: by the Subset Construction algorithm, any $n$-state NFA can be converted into an equivalent DFA with at most $2^n$ states, and every DFA can be reduced to a unique minimal DFA by removing unreachable states and merging equivalent ones. When a finite automaton also produces output symbols, it is a transducer: a Moore machine produces output based solely on its current state (giving $n + 1$ outputs for an $n$-symbol input), while a Mealy machine produces output based on both current state and input symbol (giving $n$ outputs and usually needing fewer states).",
+        "By Kleene's Theorem, the class of Regular Languages recognized by DFAs and NFAs is identical to the languages described by Regular Expressions using union, concatenation, and Kleene star. Regular languages are remarkably well-behaved—closed under union, intersection, complement, concatenation, star, and reversal. However, because finite automata have only a fixed number of states, they cannot count arbitrarily high; the Pumping Lemma formalizes this limitation by showing that long strings in any regular language must contain a repeatable loop, letting us prove languages like $\\{a^n b^n \\mid n \\ge 0\\}$ are not regular."
+      ],
+      "workedExample": "Let us design a minimal DFA over $\\Sigma = \\{0, 1\\}$ that accepts all strings ending with `01`. We need $3$ states tracking how much of `01` we have just matched: $q_0$ (start, nothing matched), $q_1$ (last symbol was `0`), and $q_2$ (accepting, last two symbols were `01`). From $q_0$, `0` goes to $q_1$ and `1` stays at $q_0$; from $q_1$, `0` stays at $q_1$ and `1` goes to $q_2$; from $q_2$, `0` goes to $q_1$ and `1` returns to $q_0$. Tracing input `1001` gives $q_0 \\xrightarrow{1} q_0 \\xrightarrow{0} q_1 \\xrightarrow{0} q_1 \\xrightarrow{1} q_2$, which is accepted.",
+      "keyPoints": [
+        "Alphabet ($\\Sigma$) is a finite non-empty symbol set; Kleene Star ($\\Sigma^*$) includes all strings over $\\Sigma$ plus the empty string $\\epsilon$, while Positive Closure ($\\Sigma^+$) excludes $\\epsilon$.",
+        "DFA has exactly one transition per `(state, symbol)` and no $\\epsilon$-moves; NFA allows zero, one, or multiple transitions and $\\epsilon$-moves.",
+        "DFA and NFA have equal computational power (both recognize Regular Languages); subset construction converts an $n$-state NFA into a DFA with at most $2^n$ states.",
+        "Moore machine output depends ONLY on the current state (output length $n + 1$ for input length $n$); Mealy machine output depends on BOTH current state and current input (output length $n$, typically fewer states).",
+        "DFA minimization removes unreachable states and merges equivalent states to yield a unique minimal DFA for a given regular language.",
+        "Regular Expressions (union, concatenation, Kleene star) define the exact same class of Regular Languages as DFA/NFA (Kleene's Theorem).",
+        "Pumping Lemma proves a language is NOT regular (e.g., $a^n b^n$). Regular languages are closed under union, intersection, complement, concatenation, Kleene star, and reversal."
+      ],
+      "formulas": [
+        "DFA 5-Tuple: $M = (Q, \\Sigma, \\delta, q_0, F)$ with $\\delta: Q \\times \\Sigma \\to Q$",
+        "NFA $\\to$ DFA State Bound: $|Q_{\\text{DFA}}| \\le 2^{|Q_{\\text{NFA}}|}$",
+        "Pumping Lemma: $w = xyz$ with $|xy| \\le p,\\; |y| \\ge 1,\\; xy^i z \\in L\\;\\; \\forall\\, i \\ge 0$"
+      ],
+      "examTips": [
+        "Memory hook: Moore has MORE outputs ($n + 1$) because it outputs on the start state alone; Mealy outputs $n$ symbols depending on state $+$ input.",
+        "Trap: The Pumping Lemma can ONLY prove a language is NOT regular; passing the lemma never proves a language IS regular."
+      ]
+    },
+    {
+      "id": "8.2",
+      "code": "AEiE0802",
+      "title": "Context free language",
+      "summary": "Covers Context-Free Grammars (CFG), derivations and parse trees, ambiguity, Chomsky Normal Form (CNF), Pushdown Automata (DPDA vs NPDA), Chomsky Hierarchy, and CFL closure properties.",
+      "concept": [
+        "Programming languages need nested structures like balanced parentheses and `if-else` blocks that finite automata cannot recognize. Context-Free Grammars (CFGs), written as $G = (V, T, P, S)$, generate these Context-Free Languages (CFLs) using recursive production rules of the form $A \\to \\alpha$. Starting from $S$, expanding the leftmost non-terminal first gives a Leftmost Derivation (used by top-down LL parsers), while expanding the rightmost first gives a Rightmost Derivation (used in reverse by bottom-up LR parsers). If a single string has two distinct parse trees, the grammar is Ambiguous, which is dangerous in compilers because an expression like $2 + 3 \\times 4$ could evaluate to two different values.",
+        "To standardize parsing algorithms like CYK, any CFG can be converted into Chomsky Normal Form (CNF), where every rule has the strict shape $A \\to BC$ or $A \\to a$ (plus $S \\to \\epsilon$ if $\\epsilon \\in L$). The machine equivalent of a CFG is the Pushdown Automaton (PDA)—a finite automaton equipped with an unbounded LIFO stack that lets it remember arbitrary nesting depths (such as pushing every $a$ and popping on every $b$ for $a^n b^n$). Unlike finite automata, non-determinism strictly increases power for PDAs: a Non-deterministic PDA (NPDA) recognizes all CFLs, whereas a Deterministic PDA (DPDA) cannot recognize languages like even-length palindromes $ww^R$ where the midpoint is unknown.",
+        "In the Chomsky Hierarchy, formal languages nest cleanly by machine power: Regular Languages (Type 3, FA) $\\subset$ Context-Free (Type 2, PDA) $\\subset$ Context-Sensitive (Type 1, LBA) $\\subset$ Recursively Enumerable (Type 0, Turing Machine). CFLs are closed under union, concatenation, Kleene star, and reversal, but they are NOT closed under intersection or complementation—for example, $L_1 = \\{a^n b^n c^m\\}$ and $L_2 = \\{a^m b^n c^n\\}$ are both context-free, yet their intersection $\\{a^n b^n c^n\\}$ requires two counters and is not context-free."
+      ],
+      "workedExample": "Test whether the grammar $E \\to E + E \\mid E \\times E \\mid \\text{id}$ is ambiguous on the string $\\text{id} + \\text{id} \\times \\text{id}$. Leftmost derivation $1$ expands $E \\Rightarrow E + E \\Rightarrow \\text{id} + E \\Rightarrow \\text{id} + E \\times E \\Rightarrow \\text{id} + \\text{id} \\times \\text{id}$, grouping it as $\\text{id} + (\\text{id} \\times \\text{id})$. Leftmost derivation $2$ expands $E \\Rightarrow E \\times E \\Rightarrow E + E \\times E \\Rightarrow \\text{id} + \\text{id} \\times \\text{id}$, grouping it as $(\\text{id} + \\text{id}) \\times \\text{id}$. Because one string has two distinct leftmost derivations (and two parse trees), the grammar is ambiguous.",
+      "keyPoints": [
+        "Context-Free Grammar (CFG) is a $4$-tuple $G = (V, T, P, S)$: Variables (non-terminals), Terminals, Productions ($A \\to \\alpha$), and Start symbol.",
+        "Leftmost derivation expands the leftmost variable first (used in top-down LL parsing); Rightmost derivation expands the rightmost variable first (reversed in bottom-up LR parsing).",
+        "A grammar is ambiguous if at least one string has two or more distinct parse trees (or leftmost derivations); some CFLs are inherently ambiguous.",
+        "Chomsky Normal Form (CNF) restricts every production to $A \\to BC$ (two variables) or $A \\to a$ (one terminal), plus $S \\to \\epsilon$ if $\\epsilon \\in L$.",
+        "Pushdown Automaton (PDA) is a finite automaton with an unbounded LIFO stack that recognizes CFLs; NPDA is strictly MORE powerful than DPDA (e.g., even palindromes $ww^R$ require NPDA).",
+        "Chomsky Hierarchy: $\\text{Type 3 (Regular, FA)} \\subset \\text{Type 2 (Context-Free, PDA)} \\subset \\text{Type 1 (Context-Sensitive, LBA)} \\subset \\text{Type 0 (Recursively Enumerable, TM)}$.",
+        "CFLs are closed under union, concatenation, Kleene star, and reversal, but NOT closed under intersection or complementation (though $\\text{CFL} \\cap \\text{Regular}$ is always a CFL)."
+      ],
+      "formulas": [
+        "CFG & PDA: $G = (V, T, P, S)$  |  $\\text{PDA} = (Q, \\Sigma, \\Gamma, \\delta, q_0, Z_0, F)$",
+        "Chomsky Normal Form (CNF): $A \\to BC \\;\\text{ or }\\; A \\to a \\quad (B, C \\in V,\\; a \\in T)$",
+        "Chomsky Hierarchy: $\\text{Type 3 (Regular)} \\subset \\text{Type 2 (CFL)} \\subset \\text{Type 1 (CSL)} \\subset \\text{Type 0 (RE)}$"
+      ],
+      "examTips": [
+        "Frequent NEC question: CFLs are NOT closed under intersection and complement, unlike Regular languages which are closed under both.",
+        "$\\text{DFA} = \\text{NFA}$ in power, but $\\text{DPDA} < \\text{NPDA}$ in power (only NPDA recognizes all CFLs)."
+      ]
+    },
+    {
+      "id": "8.3",
+      "code": "AEiE0803",
+      "title": "Turing machine",
+      "summary": "Covers the Turing Machine model, decidability vs recognizability, TM variants and Church-Turing Thesis, Universal TM, the Halting Problem, and P vs NP complexity classes.",
+      "concept": [
+        "A Turing Machine (TM) removes the LIFO restriction of a PDA by replacing the stack with an infinite read/write tape and a head that can move freely both left ($L$) and right ($R$). Defined by the $7$-tuple $M = (Q, \\Sigma, \\Gamma, \\delta, q_0, q_{\\text{acc}}, q_{\\text{rej}})$, it can mark symbols, jump back and forth, and perform any computation. Adding multiple tapes, non-determinism, or two-way infinite tapes can speed up execution, but never expands the set of solvable problems. The Church-Turing Thesis captures this universality: any algorithm that is intuitively computable can be executed by a standard Turing Machine, and a Universal Turing Machine (UTM) can simulate any encoded machine $\\langle M, w \\rangle$—the theoretical blueprint of modern stored-program computers.",
+        "Turing Machines reveal a fundamental boundary between what computers can and cannot solve. A language $L$ is Decidable (Recursive) if a TM halts on every input—accepting strings in $L$ and rejecting strings not in $L$. It is Recognizable (Recursively Enumerable, RE) if a TM halts and accepts strings in $L$, but may loop forever on strings outside $L$. Alan Turing proved that the Halting Problem—deciding whether an arbitrary program $M$ halts on input $w$—is Undecidable: a UTM can simulate $M$ and accept if it halts (making it RE), yet no algorithm can always detect infinite loops.",
+        "Even among decidable problems, efficiency matters. Complexity theory groups problems by resource cost: class $\\text{P}$ contains problems solvable in deterministic polynomial time, while $\\text{NP}$ contains problems whose candidate solutions can be verified in polynomial time (equivalently, solved in polynomial time by a non-deterministic TM). Problems at least as hard as every problem in $\\text{NP}$ are $\\text{NP-Hard}$, and those inside both $\\text{NP}$ and $\\text{NP-Hard}$ are $\\text{NP-Complete}$ (such as SAT and 3-SAT)—meaning a polynomial-time algorithm for any single $\\text{NP-Complete}$ problem would prove $\\text{P} = \\text{NP}$."
+      ],
+      "workedExample": "Suppose a language $L$ is Recursively Enumerable (RE) and its complement $\\bar{L}$ is also RE, recognized by Turing Machines $M_1$ and $M_2$ respectively. To decide any input $w$, we run $M_1(w)$ and $M_2(w)$ in parallel (alternating one step of each): since every string $w$ belongs to either $L$ or $\\bar{L}$, one of the two machines is guaranteed to halt and accept in finite steps. If $M_1$ accepts, we accept; if $M_2$ accepts, we reject—proving $L$ is Decidable. Conversely, since the Halting Problem $H$ is RE but undecidable, its complement $\\bar{H}$ cannot be RE.",
+      "keyPoints": [
+        "Turing Machine (TM) is a $7$-tuple $M = (Q, \\Sigma, \\Gamma, \\delta, q_0, q_{\\text{acc}}, q_{\\text{rej}})$ with an infinite read/write tape and bidirectional head.",
+        "Decidable (Recursive) languages have a TM that halts on every input; Recognizable (Recursively Enumerable, RE) languages have a TM that halts and accepts strings in $L$ but may loop forever on strings not in $L$.",
+        "Multi-tape TMs, Non-deterministic TMs (NDTM), and Enumerators are all equivalent in computational power to a standard single-tape deterministic TM.",
+        "Church-Turing Thesis asserts that any intuitively computable algorithm can be executed by a Turing Machine.",
+        "Universal Turing Machine (UTM) takes an encoded machine and input $\\langle M, w \\rangle$ and simulates $M$ on $w$ (theoretical basis of stored-program computers).",
+        "Halting Problem (determining if an arbitrary TM halts on an input) is Undecidable (it is RE/recognizable, but not recursive/decidable).",
+        "Complexity classes: $\\text{P}$ (deterministic polynomial time), $\\text{NP}$ (verifiable in poly-time / NDTM poly-time), $\\text{NP-Hard}$ (at least as hard as all $\\text{NP}$ problems), $\\text{NP-Complete}$ (in both $\\text{NP}$ and $\\text{NP-Hard}$, e.g., SAT, 3-SAT)."
+      ],
+      "formulas": [
+        "Turing Machine 7-Tuple: $M = (Q, \\Sigma, \\Gamma, \\delta, q_0, q_{\\text{acc}}, q_{\\text{rej}}),\\; \\delta: Q \\times \\Gamma \\to Q \\times \\Gamma \\times \\{L, R\\}$",
+        "Complexity Classes: $\\text{P} \\subseteq \\text{NP}, \\quad \\text{NP-Complete} = \\text{NP} \\cap \\text{NP-Hard}$",
+        "Decidability Theorem: $L$ is Decidable $\\iff$ both $L$ and $\\bar{L}$ are Recursively Enumerable (RE)"
+      ],
+      "examTips": [
+        "Multi-tape and Non-deterministic TMs do NOT expand the set of solvable languages; they only improve time efficiency.",
+        "Halting Problem is Recursively Enumerable (semi-decidable) but NOT Decidable; its complement is not even RE."
+      ]
+    },
+    {
+      "id": "8.4",
+      "code": "AEiE0804",
+      "title": "Computer graphics",
+      "summary": "Covers raster vs vector displays, frame buffers, CRT/LCD/OLED display technologies, scan-conversion algorithms (DDA, Bresenham line, midpoint circle), and graphics standards.",
+      "concept": [
+        "Computer graphics turns mathematical shapes into visible light on a screen. Raster Scan displays divide the screen into a pixel grid and refresh it row by row from a Frame Buffer, making them ideal for rich photographs and shaded 3D scenes—though diagonal lines can show staircase jaggedness (aliasing). Vector (Random Scan) displays instead steer an electron beam directly along geometric paths, producing razor-sharp lines for CAD and oscilloscopes without shaded fills. In color CRTs, Shadow Mask tubes use $3$ RGB electron guns for millions of colors on raster displays, while Beam Penetration tubes use $1$ gun and $2$ phosphor layers for just $4$ colors on vector displays; modern flat panels use non-emissive LCDs (modulating a backlight) or self-emissive OLEDs (per-pixel light with true blacks).",
+        "Because a raster display can only illuminate discrete integer pixels, scan-conversion algorithms decide which pixels best approximate a continuous line or circle. The Digital Differential Analyzer (DDA) steps along the longer axis and adds floating-point increments $x_{\\text{inc}}$ or $y_{\\text{inc}}$, rounding at every step—simple to understand, but slow and prone to cumulative floating-point drift. Bresenham's Line Algorithm eliminates floating-point arithmetic completely by maintaining an integer decision parameter $p_k$ that tracks whether the true line passes closer to the upper or lower candidate pixel, using only fast integer addition, subtraction, and bit shifts.",
+        "The Midpoint Circle Algorithm applies the same integer-only midpoint test to circles centered at the origin. Starting at $(0, r)$ with initial decision parameter $p_0 = 1 - r$, it computes pixels only across a single $45^\\circ$ octant until $x = y$, and then plots all $8$ symmetric points $(\\pm x, \\pm y)$ and $(\\pm y, \\pm x)$ simultaneously—cutting computation by $87.5\\%$. To keep graphics software portable across hardware, standards like GKS (the first ISO 2D standard) and OpenGL (a cross-platform hardware-accelerated 2D/3D API) provide uniform drawing interfaces."
+      ],
+      "workedExample": "Let us trace Bresenham's line algorithm from $(2, 3)$ to $(7, 6)$. Here $\\Delta x = 7 - 2 = 5$ and $\\Delta y = 6 - 3 = 3$, so slope $m = 3/5$ satisfies $0 < m < 1$. The initial decision parameter is $p_0 = 2\\Delta y - \\Delta x = 2(3) - 5 = 1$. Since $p_0 = 1 \\ge 0$, we increment both $x$ and $y$ to plot $(3, 4)$ and update $p_1 = p_0 + 2\\Delta y - 2\\Delta x = 1 + 6 - 10 = -3$. Next, since $p_1 = -3 < 0$, we increment only $x$ to plot $(4, 4)$ and update $p_2 = -3 + 6 = 3$.",
+      "keyPoints": [
+        "Raster Scan displays draw row-by-row from a Frame Buffer (pixel grid), ideal for shaded images but prone to aliasing (jaggies); Vector (Random Scan) displays draw crisp lines directly between endpoints.",
+        "Frame Buffer stores pixel color data; its memory depends on resolution and color depth (bits per pixel), and a refresh rate $\\ge 60\\text{ Hz}$ prevents flicker.",
+        "Color CRT: Shadow Mask uses $3$ electron guns (RGB) and a perforated mask for full-color raster displays; Beam Penetration uses $2$ phosphor layers (red/green) and $1$ gun for $4$-color random-scan displays.",
+        "Flat panels: LCD is non-emissive (liquid crystals modulate a backlight); OLED is emissive (each organic pixel emits light, giving true blacks, high contrast, and fast response).",
+        "DDA line algorithm uses floating-point increments and rounding (slower, cumulative drift); Bresenham's line algorithm uses only fast integer addition/subtraction and bit shifts.",
+        "Midpoint Circle Algorithm computes pixels for only $1$ octant from $(0, r)$ to $x = y$ using integer decision parameter $p_0 = 1 - r$, then mirrors across $8$-way symmetry.",
+        "Graphics standards: GKS (Graphical Kernel System) was the first ISO 2D graphics standard; OpenGL is a cross-platform API for hardware-accelerated 2D/3D rendering."
+      ],
+      "formulas": [
+        "Frame Buffer Size: $\\text{Bytes} = \\frac{\\text{Width} \\times \\text{Height} \\times \\text{Color Depth (bits)}}{8}$",
+        "DDA Line: $\\text{steps} = \\max(|\\Delta x|, |\\Delta y|), \\quad x_{\\text{inc}} = \\frac{\\Delta x}{\\text{steps}},\\; y_{\\text{inc}} = \\frac{\\Delta y}{\\text{steps}}$",
+        "Bresenham ($0 < m < 1$): $p_0 = 2\\Delta y - \\Delta x$; if $p_k < 0$, $p_{k+1} = p_k + 2\\Delta y$, else $p_{k+1} = p_k + 2\\Delta y - 2\\Delta x$",
+        "Midpoint Circle: $p_0 = 1 - r$ (integer)  |  8-way symmetry: $(\\pm x, \\pm y),\\; (\\pm y, \\pm x)$"
+      ],
+      "examTips": [
+        "Bresenham's algorithm beats DDA in speed and accuracy because it uses pure integer math with zero floating-point rounding.",
+        "CRT comparison: Shadow Mask $= 3$ RGB guns, millions of colors (raster); Beam Penetration $= 1$ gun, $2$ layers, only $4$ colors (vector)."
+      ]
+    },
+    {
+      "id": "8.5",
+      "code": "AEiE0805",
+      "title": "Two-dimensional transformation",
+      "summary": "Covers $3 \\times 3$ homogeneous transformation matrices, composite transformations about arbitrary points, the 2D viewing pipeline, and Cohen-Sutherland vs Liang-Barsky line clipping.",
+      "concept": [
+        "Moving, rotating, or resizing 2D objects becomes messy if translation uses vector addition while rotation and scaling use matrix multiplication. Homogeneous coordinates solve this cleanly by adding a third component, representing point $(x, y)$ as $[x, y, 1]^T$. Now every 2D transformation—Translation, Rotation, Scaling, Reflection, and Shear—is a single $3 \\times 3$ matrix multiplication. Even better, multiple transformations can be pre-multiplied into one composite $3 \\times 3$ matrix before transforming thousands of vertices; for example, rotating about an arbitrary pivot $(x_p, y_p)$ simply translates the pivot to the origin, rotates by $\\theta$, and translates back: $T(x_p, y_p)\\,R(\\theta)\\,T(-x_p, -y_p)$.",
+        "Once objects are positioned in the scene, the 2D Viewing Pipeline maps them onto the display screen: World Coordinates $\\to$ Viewing Coordinates $\\to$ Normalized Coordinates $\\to$ Device Coordinates. A rectangular Window selects *what* region of the world we want to inspect, and a Viewport specifies *where* on the screen that region will be drawn. Any geometry lying outside the window must be removed so we do not waste time rasterizing invisible pixels.",
+        "Line Clipping algorithms trim lines against the window boundaries. Cohen-Sutherland assigns each endpoint a $4$-bit region outcode (`TBRL`: Top, Bottom, Right, Left): if both endpoints are `0000` so $(C_1 \\lor C_2) = 0$, the line is trivially accepted; if they share an outside region so $(C_1 \\land C_2) \\ne 0$, it is trivially rejected; otherwise it clips at a boundary and repeats. Liang-Barsky avoids repeated loops by expressing the line parametrically for $0 \\le u \\le 1$ and directly solving four boundary inequalities for the entering and leaving parameter values, making it faster in practice."
+      ],
+      "workedExample": "Rotate the point $P(4, 2)$ counterclockwise by $\\theta = 90^\\circ$ about the origin. Using the 2D rotation formulas with $\\cos 90^\\circ = 0$ and $\\sin 90^\\circ = 1$, we get $x' = x\\cos\\theta - y\\sin\\theta = 4(0) - 2(1) = -2$ and $y' = x\\sin\\theta + y\\cos\\theta = 4(1) + 2(0) = 4$. Thus, the rotated point is $P'(-2, 4)$, which preserves the original distance $\\sqrt{4^2 + 2^2} = \\sqrt{20}$ from the origin.",
+      "keyPoints": [
+        "2D Homogeneous coordinates represent point $(x, y)$ as $(x, y, 1)$, unifying Translation, Rotation, Scaling, Reflection, and Shear into $3 \\times 3$ matrix multiplications.",
+        "Translation, Rotation, and Reflection are rigid-body transformations preserving lengths and angles; Scaling resizes objects; Shear slants shapes along $X$ or $Y$ axes.",
+        "Rotation or scaling about an arbitrary pivot point $(x_p, y_p)$ uses a $3$-step composite sequence: translate pivot to origin $T(-x_p, -y_p)$, apply $R(\\theta)$ or $S$, then translate back $T(x_p, y_p)$.",
+        "2D Reflections: about $X$-axis negates $y$; about $Y$-axis negates $x$; about origin negates both to $(-x, -y)$; about line $y = x$ swaps $(x, y)$ to $(y, x)$.",
+        "2D Viewing Pipeline maps $\\text{World Coordinates} \\to \\text{Viewing Coordinates} \\to \\text{Normalized Coordinates} \\to \\text{Device Coordinates}$ (Window-to-Viewport transformation).",
+        "Cohen-Sutherland Line Clipping assigns $4$-bit outcodes (`TBRL`: Top, Bottom, Right, Left): trivially accept if $(C_1 \\lor C_2) = 0000$, trivially reject if $(C_1 \\land C_2) \\ne 0000$, else clip at boundary.",
+        "Liang-Barsky Line Clipping uses parametric equations ($0 \\le u \\le 1$) to solve boundary inequalities directly, making it faster than Cohen-Sutherland by avoiding repeated intersection loops."
+      ],
+      "formulas": [
+        "2D CCW Rotation: $x' = x\\cos\\theta - y\\sin\\theta, \\quad y' = x\\sin\\theta + y\\cos\\theta$",
+        "Pivot Rotation: $P' = T(x_p, y_p)\\,R(\\theta)\\,T(-x_p, -y_p)\\,P$",
+        "2D Shear: X-shear $x' = x + sh_x y,\\; y' = y$  |  Y-shear $x' = x,\\; y' = y + sh_y x$",
+        "Cohen-Sutherland (TBRL): Accept if $(C_1 \\lor C_2) = 0$; Reject if $(C_1 \\land C_2) \\ne 0$"
+      ],
+      "examTips": [
+        "Matrix multiplication is non-commutative: for column vectors, the rightmost matrix in the product is applied first.",
+        "Window defines WHAT part of the world to view; Viewport defines WHERE on the display screen to draw it."
+      ]
+    },
+    {
+      "id": "8.6",
+      "code": "AEiE0806",
+      "title": "Three-dimensional transformation",
+      "summary": "Covers $4 \\times 4$ homogeneous 3D transformations, parallel vs perspective projections with vanishing points, and Z-buffer hidden-surface removal.",
+      "concept": [
+        "Three-dimensional graphics extends homogeneous coordinates to $[x, y, z, 1]^T$ acted on by $4 \\times 4$ matrices, combining 3D translation, scaling, reflection, shear, and rotation into one matrix pipeline. Rotations follow the right-hand rule around the $X$, $Y$, or $Z$ axis—rotating around the $Z$-axis leaves $z$ unchanged and behaves identically to 2D rotation in the $XY$-plane. Reflections flip a point across a coordinate plane by negating the perpendicular coordinate (for example, $z \\to -z$ across the $XY$-plane), while 3D shear shifts two coordinates proportionally to the third.",
+        "Because a monitor is flat (2D), every 3D scene must be projected onto a 2D view plane. Parallel Projection uses parallel projection lines (Center of Projection at infinity), preserving relative proportions and parallel edges—ideal for engineering CAD drawings. It splits into Orthographic projection (projectors perpendicular to the view plane, such as Isometric views) and Oblique projection (angled projectors, like Cavalier with full $1:1$ depth or Cabinet with halved $1:2$ depth). Perspective Projection converges projectors to a finite Center of Projection (COP), making distant objects shrink realistically ($x_p = x\\frac{d}{z}$, $y_p = y\\frac{d}{z}$) and causing parallel lines to meet at $1$, $2$, or $3$ Vanishing Points.",
+        "When multiple 3D objects overlap along the viewer's line of sight, the renderer must hide occluded surfaces. Object-space methods like Back-Face Culling discard polygons facing away from the camera early, while image-space methods decide visibility pixel by pixel. The Z-Buffer (Depth-Buffer) algorithm is the industry standard: alongside the color frame buffer, it keeps a depth value $z_{\\text{buf}}[x][y]$ for every pixel. As each polygon is rasterized in any order, a pixel is overwritten only if the new surface's depth $z_{\\text{new}}$ is closer than the stored value—handling intersecting surfaces effortlessly in $O(n)$ polygon time."
+      ],
+      "workedExample": "A 3D point $P(6, 4, 10)$ is projected onto a view plane at $z = d = 5$ with the Center of Projection at the origin $(0, 0, 0)$. Using perspective projection, $x_p = x \\frac{d}{z} = 6 \\times \\frac{5}{10} = 3$ and $y_p = y \\frac{d}{z} = 4 \\times \\frac{5}{10} = 2$, so $P$ maps to $(3, 2)$. If another surface also projects to pixel $(3, 2)$ with depth $z_{\\text{new}} = 8$, the Z-buffer test sees $8 < 10$ (closer to the viewer) and replaces the pixel's color and stored depth with $8$.",
+      "keyPoints": [
+        "3D Homogeneous coordinates represent $(x, y, z)$ as $(x, y, z, 1)$ using $4 \\times 4$ matrices to combine translation, rotation, scaling, reflection, and shear.",
+        "3D Rotations follow the right-hand rule around $X$, $Y$, or $Z$ axes; $Z$-axis rotation keeps $z$ fixed and reduces to 2D rotation in the $XY$-plane.",
+        "3D Reflections negate one axis across a coordinate plane: $XY$-plane ($z \\to -z$), $YZ$-plane ($x \\to -x$), $ZX$-plane ($y \\to -y$). 3D Shear shifts two coordinates proportionally to the third axis.",
+        "Parallel Projection uses parallel projectors (COP at infinity) and preserves relative sizes: Orthographic (perpendicular projectors; Isometric foreshortens all $3$ axes equally) vs Oblique (angled projectors: Cavalier full depth, Cabinet half depth).",
+        "Perspective Projection converges projectors to a finite Center of Projection (COP), causing realistic foreshortening and creating $1$, $2$, or $3$ Vanishing Points depending on principal axis intersections.",
+        "Hidden-surface removal splits into Object-space methods (e.g., Back-Face Culling) and Image-space methods (e.g., Z-Buffer / Depth-Buffer).",
+        "Z-Buffer stores depth ($z$) and color per pixel; it needs no polygon sorting and handles intersecting surfaces in $O(n)$ polygon time, at the cost of extra depth-buffer memory."
+      ],
+      "formulas": [
+        "3D Homogeneous Matrix: $4 \\times 4$ acting on $[x,\\; y,\\; z,\\; 1]^T$",
+        "Perspective Projection ($z = d$): $x_p = x\\frac{d}{z}, \\quad y_p = y\\frac{d}{z}$",
+        "3D Reflection Diagonals: $XY:(1,1,-1,1),\\; YZ:(-1,1,1,1),\\; ZX:(1,-1,1,1)$",
+        "Z-Buffer Test: Update pixel if $z_{\\text{new}} < z_{\\text{buf}}[x][y]$ (closer to viewer)"
+      ],
+      "examTips": [
+        "Perspective projection breaks parallelism (parallel lines converge at vanishing points) and shrinks distant objects; Parallel projection preserves parallel lines.",
+        "Oblique trap: Cavalier projection preserves full depth ($1:1$, $45^\\circ$) while Cabinet halves depth ($1:2$) for a more natural appearance."
+      ]
+    }
+  ]
+}

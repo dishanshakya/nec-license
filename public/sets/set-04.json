@@ -1,0 +1,1307 @@
+{
+  "id": "set-04",
+  "title": "Practice Set 4",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "An LTI system is BIBO stable if its impulse response h(t) is:",
+      "options": [
+        "Periodic",
+        "Absolutely integrable",
+        "Even symmetric",
+        "Zero for t < 0"
+      ],
+      "answer": 1,
+      "explanation": "BIBO stability requires the integral of |h(t)| over all time to be finite.",
+      "chapter": 6
+    },
+    {
+      "id": 2,
+      "q": "Which processor architecture commonly supports memory-to-memory operations?",
+      "options": [
+        "CISC",
+        "RISC",
+        "Load-store architecture",
+        "Harvard-only CPU"
+      ],
+      "answer": 0,
+      "explanation": "CISC architectures allow instructions to operate directly on memory operands, unlike load-store RISC designs.",
+      "chapter": 4
+    },
+    {
+      "id": 3,
+      "q": "An ideal voltage source has internal resistance equal to:",
+      "options": [
+        "Infinite",
+        "100 Ω",
+        "1 Ω",
+        "Zero"
+      ],
+      "answer": 3,
+      "explanation": "An ideal voltage source has zero internal resistance so its terminal voltage stays constant at any load.",
+      "chapter": 1
+    },
+    {
+      "id": 4,
+      "q": "Accessing memory locations near a recently accessed address shows:",
+      "options": [
+        "Spatial locality",
+        "Temporal locality",
+        "Direct mapping",
+        "Write-through"
+      ],
+      "answer": 0,
+      "explanation": "Spatial locality means addresses close to a recently accessed address are likely to be used soon.",
+      "chapter": 4
+    },
+    {
+      "id": 5,
+      "q": "When is a user-defined destructor mandatory in a C++ class?",
+      "options": [
+        "In every class",
+        "When using inheritance",
+        "When class allocates dynamic memory",
+        "When using static members"
+      ],
+      "answer": 2,
+      "explanation": "A user-defined destructor is needed to release dynamically allocated memory and prevent leaks.",
+      "chapter": 3
+    },
+    {
+      "id": 6,
+      "q": "The ROC of a two-sided discrete-time signal is:",
+      "options": [
+        "Outside a circle",
+        "A straight line",
+        "An annular ring",
+        "Inside a circle"
+      ],
+      "answer": 2,
+      "explanation": "A two-sided sequence converges in the ring r1 < |z| < r2 between two circles.",
+      "chapter": 6
+    },
+    {
+      "id": 7,
+      "q": "In a control system, a device measuring physical quantities is a:",
+      "options": [
+        "Sensor",
+        "Actuator",
+        "Comparator",
+        "Amplifier"
+      ],
+      "answer": 0,
+      "explanation": "Sensors detect physical quantities like temperature or pressure and convert them into electrical signals.",
+      "chapter": 4
+    },
+    {
+      "id": 8,
+      "q": "Which protocol is used by ping and traceroute for diagnostics?",
+      "options": [
+        "ICMP",
+        "ARP",
+        "TCP",
+        "SMTP"
+      ],
+      "answer": 0,
+      "explanation": "Internet Control Message Protocol (ICMP) sends echo requests and error messages for diagnostics.",
+      "chapter": 5
+    },
+    {
+      "id": 9,
+      "q": "In the RS-232 standard, logic HIGH (mark) is represented by:",
+      "options": [
+        "+3 V to +15 V",
+        "-3 V to -15 V",
+        "0 V to +5 V",
+        "0 V to -1 V"
+      ],
+      "answer": 1,
+      "explanation": "RS-232 uses negative logic where a binary 1 (mark) is represented by -3 V to -15 V.",
+      "chapter": 2
+    },
+    {
+      "id": 10,
+      "q": "Which sorting algorithm performs best on nearly sorted arrays?",
+      "options": [
+        "Selection sort",
+        "Insertion sort",
+        "Heap sort",
+        "Merge sort"
+      ],
+      "answer": 1,
+      "explanation": "Insertion sort runs in nearly O(n) time when the input is already almost sorted.",
+      "chapter": 7
+    },
+    {
+      "id": 11,
+      "q": "Which factor directly affects the skin depth in a conductor?",
+      "options": [
+        "Length of conductor",
+        "Ambient air pressure",
+        "Applied DC voltage",
+        "Frequency of EM wave"
+      ],
+      "answer": 3,
+      "explanation": "Skin depth decreases as the frequency of the electromagnetic wave increases.",
+      "chapter": 6
+    },
+    {
+      "id": 12,
+      "q": "What is the core architectural principle of a softswitch?",
+      "options": [
+        "Combining analog and optical switches",
+        "Eliminating IP routing",
+        "Separation of control and media planes",
+        "Using fixed copper circuits"
+      ],
+      "answer": 2,
+      "explanation": "Softswitches separate call control intelligence from the media transport hardware.",
+      "chapter": 9
+    },
+    {
+      "id": 13,
+      "q": "If AM carrier power is 100 W and m = 1, total power is:",
+      "options": [
+        "125 W",
+        "100 W",
+        "200 W",
+        "150 W"
+      ],
+      "answer": 3,
+      "explanation": "Total power Pt = Pc(1 + m²/2) = 100(1 + 0.5) = 150 W.",
+      "chapter": 6
+    },
+    {
+      "id": 14,
+      "q": "Which is NOT one of the four Coffman conditions for deadlock?",
+      "options": [
+        "Preemption",
+        "Mutual exclusion",
+        "Hold and wait",
+        "Circular wait"
+      ],
+      "answer": 0,
+      "explanation": "Deadlock requires No Preemption, not Preemption, along with the other three conditions.",
+      "chapter": 7
+    },
+    {
+      "id": 15,
+      "q": "Which C++ manipulator sets the minimum field width for output?",
+      "options": [
+        "setprecision()",
+        "setfill()",
+        "endl",
+        "setw()"
+      ],
+      "answer": 3,
+      "explanation": "setw(n) sets the minimum width of the next output field to n characters.",
+      "chapter": 3
+    },
+    {
+      "id": 16,
+      "q": "Thermal noise power in bandwidth B at temperature T is:",
+      "options": [
+        "kTB",
+        "kT / B",
+        "2kTB",
+        "kB / T"
+      ],
+      "answer": 0,
+      "explanation": "Available thermal noise power from a resistor is N = kTB.",
+      "chapter": 6
+    },
+    {
+      "id": 17,
+      "q": "In Breadth First Search (BFS), nodes are visited using a:",
+      "options": [
+        "Stack",
+        "Queue",
+        "Min-heap",
+        "Linked tree"
+      ],
+      "answer": 1,
+      "explanation": "BFS explores vertices level by level using a FIFO queue.",
+      "chapter": 7
+    },
+    {
+      "id": 18,
+      "q": "Which device forwards frames using MAC addresses at Layer 2?",
+      "options": [
+        "Hub",
+        "Repeater",
+        "Router",
+        "Switch"
+      ],
+      "answer": 3,
+      "explanation": "A Layer 2 switch reads destination MAC addresses to forward frames only to the target port.",
+      "chapter": 5
+    },
+    {
+      "id": 19,
+      "q": "How many page faults occur for FIFO on 1, 2, 3, 1, 4 with 3 frames?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Pages 1, 2, 3 fault, 1 hits, and 4 replaces 1 with a fault, giving 4 page faults.",
+      "chapter": 7
+    },
+    {
+      "id": 20,
+      "q": "Which of the following is NOT a looping statement in C?",
+      "options": [
+        "for",
+        "if-else",
+        "while",
+        "do-while"
+      ],
+      "answer": 1,
+      "explanation": "if-else is a conditional branching statement, not a loop.",
+      "chapter": 3
+    },
+    {
+      "id": 21,
+      "q": "Maximum theoretical efficiency of a Class B push-pull amplifier is:",
+      "options": [
+        "25%",
+        "50%",
+        "90%",
+        "78.5%"
+      ],
+      "answer": 3,
+      "explanation": "Class B push-pull amplifiers achieve a maximum theoretical efficiency of π / 4 ≈ 78.5%.",
+      "chapter": 1
+    },
+    {
+      "id": 22,
+      "q": "What is the maximum fine for violating NEC Act rules other than unregistered practice?",
+      "options": [
+        "Rs. 10,000",
+        "Rs. 50,000",
+        "Rs. 25,000",
+        "Rs. 5,000"
+      ],
+      "answer": 2,
+      "explanation": "Violations of the NEC Act or Rules other than unregistered practice carry a fine up to Rs. 25,000.",
+      "chapter": 10
+    },
+    {
+      "id": 23,
+      "q": "Type-2 grammars in the Chomsky hierarchy correspond to:",
+      "options": [
+        "Regular languages",
+        "Context-free languages",
+        "Context-sensitive languages",
+        "Unrestricted languages"
+      ],
+      "answer": 1,
+      "explanation": "Type-2 grammars are context-free grammars generating context-free languages.",
+      "chapter": 8
+    },
+    {
+      "id": 24,
+      "q": "What is the length of an IPv6 address?",
+      "options": [
+        "32 bits",
+        "48 bits",
+        "64 bits",
+        "128 bits"
+      ],
+      "answer": 3,
+      "explanation": "IPv6 uses 128-bit addresses to provide a vastly larger address space than IPv4.",
+      "chapter": 5
+    },
+    {
+      "id": 25,
+      "q": "What is the directivity of an ideal isotropic antenna?",
+      "options": [
+        "1.64",
+        "1",
+        "0",
+        "2.15"
+      ],
+      "answer": 1,
+      "explanation": "An isotropic antenna radiates equally in all directions, giving a directivity of 1 (0 dB).",
+      "chapter": 6
+    },
+    {
+      "id": 26,
+      "q": "Having multiple functions with the same name and different parameters is:",
+      "options": [
+        "Function overriding",
+        "Encapsulation",
+        "Function overloading",
+        "Inheritance"
+      ],
+      "answer": 2,
+      "explanation": "Function overloading allows multiple functions to share a name if their parameter lists differ.",
+      "chapter": 3
+    },
+    {
+      "id": 27,
+      "q": "What is the typical unit of Power Spectral Density (PSD)?",
+      "options": [
+        "Volts per second",
+        "Watts per Hertz",
+        "Joules per Hertz",
+        "Watts per second"
+      ],
+      "answer": 1,
+      "explanation": "PSD measures average signal power distributed per unit frequency, expressed in W/Hz.",
+      "chapter": 6
+    },
+    {
+      "id": 28,
+      "q": "Second Normal Form (2NF) eliminates which type of dependency?",
+      "options": [
+        "Transitive dependency",
+        "Partial dependency",
+        "Multivalued dependency",
+        "Join dependency"
+      ],
+      "answer": 1,
+      "explanation": "2NF removes partial dependencies of non-prime attributes on part of a composite key.",
+      "chapter": 7
+    },
+    {
+      "id": 29,
+      "q": "Which C function writes formatted text output to a file?",
+      "options": [
+        "fwrite()",
+        "fprintf()",
+        "fputs()",
+        "sprintf()"
+      ],
+      "answer": 1,
+      "explanation": "fprintf() works like printf() but directs formatted output to a specified FILE pointer.",
+      "chapter": 3
+    },
+    {
+      "id": 30,
+      "q": "Regular languages are closed under:",
+      "options": [
+        "Union and concatenation only",
+        "Intersection only",
+        "Union, intersection, and complement",
+        "Complement only"
+      ],
+      "answer": 2,
+      "explanation": "Regular languages are closed under union, intersection, complement, concatenation, and Kleene star.",
+      "chapter": 8
+    },
+    {
+      "id": 31,
+      "q": "In a 4-way set-associative cache with 64 lines, how many sets exist?",
+      "options": [
+        "4 sets",
+        "8 sets",
+        "16 sets",
+        "32 sets"
+      ],
+      "answer": 2,
+      "explanation": "Number of sets equals total lines divided by associativity: 64 / 4 = 16 sets.",
+      "chapter": 4
+    },
+    {
+      "id": 32,
+      "q": "How many usable host addresses are in a /26 IPv4 subnet?",
+      "options": [
+        "30",
+        "64",
+        "62",
+        "126"
+      ],
+      "answer": 2,
+      "explanation": "A /26 subnet has 6 host bits, giving 2^6 - 2 = 62 usable host addresses.",
+      "chapter": 5
+    },
+    {
+      "id": 33,
+      "q": "Adding zeros to the end of a discrete signal is called:",
+      "options": [
+        "Quantization",
+        "Windowing",
+        "Decimation",
+        "Zero padding"
+      ],
+      "answer": 3,
+      "explanation": "Zero padding appends zeros to increase DFT length and interpolate the frequency spectrum.",
+      "chapter": 6
+    },
+    {
+      "id": 34,
+      "q": "What is the SI unit of relative permittivity?",
+      "options": [
+        "Farad per meter",
+        "Unitless",
+        "Volt per meter",
+        "Coulomb per meter"
+      ],
+      "answer": 1,
+      "explanation": "Relative permittivity is a ratio of two permittivities, so it has no unit.",
+      "chapter": 6
+    },
+    {
+      "id": 35,
+      "q": "In wait-die deadlock prevention, an older transaction requesting a younger's lock will:",
+      "options": [
+        "Wait",
+        "Abort itself",
+        "Abort the younger",
+        "Release all locks"
+      ],
+      "answer": 0,
+      "explanation": "Wait-die is non-preemptive: older transactions wait, while younger ones abort (die).",
+      "chapter": 7
+    },
+    {
+      "id": 36,
+      "q": "What is the result of the bitwise expression 5 & 3 in C?",
+      "options": [
+        "0",
+        "2",
+        "7",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "In binary, 5 is 101 and 3 is 011; their bitwise AND is 001, which is 1.",
+      "chapter": 3
+    },
+    {
+      "id": 37,
+      "q": "What is the main drawback of a ripple counter?",
+      "options": [
+        "Complex combinational logic",
+        "Cumulative propagation delay",
+        "Needs extra flip-flops",
+        "Cannot count binary"
+      ],
+      "answer": 1,
+      "explanation": "In a ripple counter, clock transitions ripple through each stage, adding up propagation delays.",
+      "chapter": 2
+    },
+    {
+      "id": 38,
+      "q": "In VHDL, which object updates its value immediately inside a process?",
+      "options": [
+        "Signal",
+        "Port",
+        "Variable",
+        "Generic"
+      ],
+      "answer": 2,
+      "explanation": "A VHDL variable updates immediately upon assignment (:=), unlike a signal which updates after a delta delay.",
+      "chapter": 4
+    },
+    {
+      "id": 39,
+      "q": "Aliasing occurs when a signal is sampled at a rate:",
+      "options": [
+        "Less than 2 fm",
+        "Greater than 2 fm",
+        "Equal to 2 fm",
+        "Equal to 4 fm"
+      ],
+      "answer": 0,
+      "explanation": "Undersampling below the Nyquist rate causes spectral overlap called aliasing.",
+      "chapter": 6
+    },
+    {
+      "id": 40,
+      "q": "After executing its final statement, a transaction enters which state?",
+      "options": [
+        "Partially committed",
+        "Active",
+        "Committed",
+        "Terminated"
+      ],
+      "answer": 0,
+      "explanation": "A transaction enters the partially committed state after its last statement before final commit.",
+      "chapter": 7
+    },
+    {
+      "id": 41,
+      "q": "Which memory scheme divides a program into logical units like code and stack?",
+      "options": [
+        "Paging",
+        "Swapping",
+        "Compaction",
+        "Segmentation"
+      ],
+      "answer": 3,
+      "explanation": "Segmentation maps variable-sized logical program segments to memory.",
+      "chapter": 7
+    },
+    {
+      "id": 42,
+      "q": "Which statement is INCORRECT about a C++ namespace?",
+      "options": [
+        "It can be nested",
+        "It can span multiple files",
+        "It has public and private access",
+        "It uses :: operator"
+      ],
+      "answer": 2,
+      "explanation": "Unlike classes, namespaces do not have public, protected, or private access specifiers.",
+      "chapter": 3
+    },
+    {
+      "id": 43,
+      "q": "How is a class type converted to a basic type in C++?",
+      "options": [
+        "Default constructor",
+        "Destructor",
+        "Conversion operator function",
+        "Friend function"
+      ],
+      "answer": 2,
+      "explanation": "A conversion operator (e.g., operator int()) converts a user-defined class object to a basic type.",
+      "chapter": 3
+    },
+    {
+      "id": 44,
+      "q": "A language is Turing-recognizable if and only if:",
+      "options": [
+        "An enumerator enumerates its strings",
+        "It is finite",
+        "A DFA accepts it",
+        "Its complement is regular"
+      ],
+      "answer": 0,
+      "explanation": "A language is Turing-recognizable iff some enumerator can list all its strings.",
+      "chapter": 8
+    },
+    {
+      "id": 45,
+      "q": "Which relationship between Class P and Class NP is known to be true?",
+      "options": [
+        "NP is a subset of P",
+        "P and NP are disjoint",
+        "P is a subset of NP",
+        "P equals NP is proven"
+      ],
+      "answer": 2,
+      "explanation": "Every problem solvable in deterministic polynomial time is also solvable in non-deterministic polynomial time.",
+      "chapter": 8
+    },
+    {
+      "id": 46,
+      "q": "For an unsigned integer x, x << 3 is equivalent to:",
+      "options": [
+        "x * 8",
+        "x * 3",
+        "x * 6",
+        "x / 8"
+      ],
+      "answer": 0,
+      "explanation": "Left-shifting an unsigned integer by n bits multiplies it by 2^n, so << 3 multiplies by 8.",
+      "chapter": 3
+    },
+    {
+      "id": 47,
+      "q": "Which technique may extend project duration to keep resource usage within limits?",
+      "options": [
+        "Resource smoothing",
+        "Project crashing",
+        "Fast tracking",
+        "Resource levelling"
+      ],
+      "answer": 3,
+      "explanation": "Resource levelling resolves resource overallocation even if it requires delaying the project finish date.",
+      "chapter": 10
+    },
+    {
+      "id": 48,
+      "q": "The ROC of a finite-duration discrete-time signal is:",
+      "options": [
+        "Entire z-plane except 0 or ∞",
+        "Only the unit circle",
+        "An annular ring",
+        "Empty set"
+      ],
+      "answer": 0,
+      "explanation": "A finite sum of powers of z converges everywhere except possibly at z = 0 or z = ∞.",
+      "chapter": 6
+    },
+    {
+      "id": 49,
+      "q": "Raising project funds from equity, bonds, and debentures is called:",
+      "options": [
+        "Working capital management",
+        "Cost accounting",
+        "Capital structure planning",
+        "Cash flow discounting"
+      ],
+      "answer": 2,
+      "explanation": "Capital structure planning determines the mix of debt (bonds, debentures) and equity financing.",
+      "chapter": 10
+    },
+    {
+      "id": 50,
+      "q": "Why are special-purpose processors designed?",
+      "options": [
+        "Run general office apps",
+        "Replace operating systems",
+        "Increase power usage",
+        "Handle specific tasks efficiently"
+      ],
+      "answer": 3,
+      "explanation": "Special-purpose processors are optimized to execute a particular task with high speed and efficiency.",
+      "chapter": 4
+    },
+    {
+      "id": 51,
+      "q": "What is the Gray code equivalent of binary 1011?",
+      "options": [
+        "1100",
+        "1010",
+        "1001",
+        "1110"
+      ],
+      "answer": 3,
+      "explanation": "Keep the MSB (1) and XOR each adjacent pair of binary bits to get 1110.",
+      "chapter": 2
+    },
+    {
+      "id": 52,
+      "q": "Ohm's law is NOT applicable to:",
+      "options": [
+        "Metallic conductors",
+        "Semiconductor diodes",
+        "Carbon resistors",
+        "Copper wires"
+      ],
+      "answer": 1,
+      "explanation": "Semiconductor diodes are non-linear devices and do not obey Ohm's law.",
+      "chapter": 1
+    },
+    {
+      "id": 53,
+      "q": "Which language is recognized by a Finite Automaton?",
+      "options": [
+        "Context-free language",
+        "Regular language",
+        "Context-sensitive language",
+        "Recursive language"
+      ],
+      "answer": 1,
+      "explanation": "Finite automata recognize exactly the class of regular languages.",
+      "chapter": 8
+    },
+    {
+      "id": 54,
+      "q": "What is the purpose of a jitter buffer in VoIP?",
+      "options": [
+        "Compress voice data",
+        "Encrypt RTP packets",
+        "Route SIP messages",
+        "Smooth variable packet arrival times"
+      ],
+      "answer": 3,
+      "explanation": "A jitter buffer temporarily holds packets to absorb variations in network delay.",
+      "chapter": 9
+    },
+    {
+      "id": 55,
+      "q": "A Branch Target Buffer (BTB) is mainly used to reduce:",
+      "options": [
+        "Structural hazards",
+        "Control hazards",
+        "Cache misses",
+        "Page faults"
+      ],
+      "answer": 1,
+      "explanation": "A BTB predicts branch outcomes and target addresses early to minimize control hazard stalls.",
+      "chapter": 4
+    },
+    {
+      "id": 56,
+      "q": "When a low-priority task blocks a high-priority task, it is called:",
+      "options": [
+        "Deadlock",
+        "Thrashing",
+        "Context switching",
+        "Priority inversion"
+      ],
+      "answer": 3,
+      "explanation": "Priority inversion occurs when a high-priority task waits on a resource held by a lower-priority task.",
+      "chapter": 4
+    },
+    {
+      "id": 57,
+      "q": "How does Initial Environmental Examination (IEE) compare with EIA?",
+      "options": [
+        "IEE is more detailed",
+        "IEE is for mega-projects",
+        "IEE replaces all permits",
+        "IEE is for smaller impacts"
+      ],
+      "answer": 3,
+      "explanation": "IEE is a preliminary study for projects with moderate or localized environmental impacts.",
+      "chapter": 10
+    },
+    {
+      "id": 58,
+      "q": "Which C++ file mode deletes existing file contents on open?",
+      "options": [
+        "ios::app",
+        "ios::trunc",
+        "ios::ate",
+        "ios::in"
+      ],
+      "answer": 1,
+      "explanation": "ios::trunc discards any existing contents when the file is opened.",
+      "chapter": 3
+    },
+    {
+      "id": 59,
+      "q": "What is the main advantage of C++ templates?",
+      "options": [
+        "Dynamic binding",
+        "Generic programming",
+        "Garbage collection",
+        "Multiple inheritance"
+      ],
+      "answer": 1,
+      "explanation": "Templates enable generic programming by letting functions and classes work with any data type.",
+      "chapter": 3
+    },
+    {
+      "id": 60,
+      "q": "For shift parameters i = 2 and j = 1, what is the cluster size N?",
+      "options": [
+        "3",
+        "4",
+        "7",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Cluster size is N = i^2 + ij + j^2 = 4 + 2 + 1 = 7.",
+      "chapter": 9
+    },
+    {
+      "id": 61,
+      "q": "class A {}; class B : public A {}; class C : public B {}; represents:",
+      "options": [
+        "Multiple inheritance",
+        "Hierarchical inheritance",
+        "Hybrid inheritance",
+        "Multilevel inheritance"
+      ],
+      "answer": 3,
+      "explanation": "Class C inherits from B, which inherits from A, forming a multilevel inheritance chain.",
+      "chapter": 3
+    },
+    {
+      "id": 62,
+      "q": "What is the exponent bias in IEEE 754 single-precision format?",
+      "options": [
+        "127",
+        "128",
+        "1023",
+        "63"
+      ],
+      "answer": 0,
+      "explanation": "For an 8-bit exponent, IEEE 754 single precision uses a bias of 2^(8-1) - 1 = 127.",
+      "chapter": 4
+    },
+    {
+      "id": 63,
+      "q": "Reversing any two supply lines of an RYB 3-phase system changes the phase sequence to:",
+      "options": [
+        "RBY",
+        "YBR",
+        "BRY",
+        "RYB"
+      ],
+      "answer": 0,
+      "explanation": "Swapping any two phases reverses the phase sequence from positive (RYB) to negative (RBY).",
+      "chapter": 1
+    },
+    {
+      "id": 64,
+      "q": "What is the typical radius of a microcell?",
+      "options": [
+        "10 to 30 km",
+        "0.1 to 1 km",
+        "1 to 10 m",
+        "50 to 100 km"
+      ],
+      "answer": 1,
+      "explanation": "Microcells cover small urban areas with a typical radius of 0.1 to 1 km.",
+      "chapter": 9
+    },
+    {
+      "id": 65,
+      "q": "What is the default access specifier for members of a C++ struct?",
+      "options": [
+        "private",
+        "public",
+        "protected",
+        "static"
+      ],
+      "answer": 1,
+      "explanation": "Members of a C++ struct are public by default.",
+      "chapter": 3
+    },
+    {
+      "id": 66,
+      "q": "For a 1:2 DMUX with input d and select s, the sensitivity list is:",
+      "options": [
+        "PROCESS(y)",
+        "PROCESS(s)",
+        "PROCESS(d, s)",
+        "PROCESS(d, y)"
+      ],
+      "answer": 2,
+      "explanation": "A combinational process must list all inputs (d and s) in its sensitivity list.",
+      "chapter": 4
+    },
+    {
+      "id": 67,
+      "q": "Which protocol carries real-time voice and video streams in VoIP?",
+      "options": [
+        "RTP",
+        "TCP",
+        "HTTP",
+        "SNMP"
+      ],
+      "answer": 0,
+      "explanation": "Real-time Transport Protocol (RTP) delivers audio and video packets over UDP.",
+      "chapter": 9
+    },
+    {
+      "id": 68,
+      "q": "Race-around condition occurs in a JK flip-flop when:",
+      "options": [
+        "J=1, K=1 and clock is HIGH",
+        "J=0, K=0 and clock is HIGH",
+        "J=1, K=0 and clock is LOW",
+        "J=0, K=1 and clock is HIGH"
+      ],
+      "answer": 0,
+      "explanation": "When J=K=1 and the clock pulse width exceeds propagation delay, the output toggles continuously.",
+      "chapter": 2
+    },
+    {
+      "id": 69,
+      "q": "Peak factor of an AC waveform is the ratio of:",
+      "options": [
+        "RMS to average value",
+        "Average to RMS value",
+        "Peak to RMS value",
+        "Peak to average value"
+      ],
+      "answer": 2,
+      "explanation": "Peak factor (crest factor) is defined as the maximum value divided by the RMS value.",
+      "chapter": 1
+    },
+    {
+      "id": 70,
+      "q": "Which distortion occurs in the bilinear transformation for IIR design?",
+      "options": [
+        "Frequency warping",
+        "Aliasing",
+        "Gibbs phenomenon",
+        "Slope overload"
+      ],
+      "answer": 0,
+      "explanation": "Bilinear transform nonlinearly compresses the analog frequency axis, causing frequency warping.",
+      "chapter": 6
+    },
+    {
+      "id": 71,
+      "q": "Total phase shift around the feedback loop of an oscillator must be:",
+      "options": [
+        "90°",
+        "180°",
+        "270°",
+        "0° or 360°"
+      ],
+      "answer": 3,
+      "explanation": "Positive feedback requires the returned signal to be in phase with the input, meaning 0° or 360° loop phase shift.",
+      "chapter": 1
+    },
+    {
+      "id": 72,
+      "q": "The divergence theorem converts a volume integral into a:",
+      "options": [
+        "Line integral",
+        "Closed surface integral",
+        "Open surface integral",
+        "Path integral"
+      ],
+      "answer": 1,
+      "explanation": "The divergence theorem equates the volume integral of divergence to outward flux through the boundary.",
+      "chapter": 6
+    },
+    {
+      "id": 73,
+      "q": "What is the standard rate of Value Added Tax (VAT) in Nepal?",
+      "options": [
+        "10%",
+        "15%",
+        "13%",
+        "18%"
+      ],
+      "answer": 2,
+      "explanation": "Nepal applies a standard flat Value Added Tax (VAT) rate of 13% on taxable goods and services.",
+      "chapter": 10
+    },
+    {
+      "id": 74,
+      "q": "What is the default storage class for local variables in C?",
+      "options": [
+        "auto",
+        "static",
+        "extern",
+        "register"
+      ],
+      "answer": 0,
+      "explanation": "Local variables declared inside a function default to the auto storage class.",
+      "chapter": 3
+    },
+    {
+      "id": 75,
+      "q": "A priority encoder resolves conflict when:",
+      "options": [
+        "Multiple inputs are active",
+        "All inputs are zero",
+        "Clock stops pulsing",
+        "Output overflows"
+      ],
+      "answer": 0,
+      "explanation": "When two or more inputs are active simultaneously, a priority encoder outputs the code of the highest-priority input.",
+      "chapter": 2
+    },
+    {
+      "id": 76,
+      "q": "Can you directly instantiate an object of an abstract class in C++?",
+      "options": [
+        "Yes",
+        "Only with new",
+        "Only as static",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Abstract classes cannot be instantiated directly; you can only create pointers or references to them.",
+      "chapter": 3
+    },
+    {
+      "id": 77,
+      "q": "At 300 MHz, what is the minimum antenna spacing (λ/2) for space diversity?",
+      "options": [
+        "0.1 m",
+        "0.5 m",
+        "1.0 m",
+        "2.0 m"
+      ],
+      "answer": 1,
+      "explanation": "At 300 MHz, wavelength λ = c/f = 1 m, so λ/2 = 0.5 m.",
+      "chapter": 9
+    },
+    {
+      "id": 78,
+      "q": "What is the formula for Cost Performance Index (CPI)?",
+      "options": [
+        "EV / AC",
+        "EV / PV",
+        "AC / EV",
+        "PV / AC"
+      ],
+      "answer": 0,
+      "explanation": "Cost Performance Index equals Earned Value (EV) divided by Actual Cost (AC).",
+      "chapter": 10
+    },
+    {
+      "id": 79,
+      "q": "A single-purpose processor is commonly modeled as an:",
+      "options": [
+        "FSMD",
+        "RTOS",
+        "ALU only",
+        "Interrupt controller"
+      ],
+      "answer": 0,
+      "explanation": "A Finite State Machine with Datapath (FSMD) models the controller and datapath of a single-purpose processor.",
+      "chapter": 4
+    },
+    {
+      "id": 80,
+      "q": "Virtual circuit packet switching is:",
+      "options": [
+        "Connection-oriented",
+        "Connectionless",
+        "Circuit-dedicated",
+        "Unordered"
+      ],
+      "answer": 0,
+      "explanation": "Virtual circuit switching establishes a logical path before sending packets in order.",
+      "chapter": 9
+    },
+    {
+      "id": 81,
+      "q": "Which network device operates at the Physical layer?",
+      "options": [
+        "Switch",
+        "Router",
+        "Hub",
+        "Gateway"
+      ],
+      "answer": 2,
+      "explanation": "A hub simply repeats electrical signals to all ports at Layer 1 without inspecting addresses.",
+      "chapter": 5
+    },
+    {
+      "id": 82,
+      "q": "Which softswitch component controls call setup and signaling?",
+      "options": [
+        "Media Gateway",
+        "Call Agent (MGC)",
+        "DSLAM",
+        "Jitter buffer"
+      ],
+      "answer": 1,
+      "explanation": "The Call Agent or Media Gateway Controller (MGC) handles call control and signaling.",
+      "chapter": 9
+    },
+    {
+      "id": 83,
+      "q": "Which LC oscillator uses a split capacitor in its tank circuit?",
+      "options": [
+        "Hartley oscillator",
+        "Phase-shift oscillator",
+        "Wien bridge oscillator",
+        "Colpitts oscillator"
+      ],
+      "answer": 3,
+      "explanation": "A Colpitts oscillator uses two series capacitors and one inductor to form its resonant tank circuit.",
+      "chapter": 1
+    },
+    {
+      "id": 84,
+      "q": "In Chomsky Normal Form (CNF), every production has the form:",
+      "options": [
+        "A -> aB or A -> a",
+        "A -> BC or A -> a",
+        "A -> ABC or A -> a",
+        "A -> aB or A -> ε"
+      ],
+      "answer": 1,
+      "explanation": "CNF restricts productions to either two non-terminals (A -> BC) or a single terminal (A -> a).",
+      "chapter": 8
+    },
+    {
+      "id": 85,
+      "q": "Why are homogeneous coordinates used in 2D graphics transformations?",
+      "options": [
+        "To reduce memory usage",
+        "To eliminate rotation",
+        "To unify transformations as matrix multiplication",
+        "To convert 2D to 1D"
+      ],
+      "answer": 2,
+      "explanation": "Homogeneous coordinates allow translation, rotation, and scaling to be combined via matrix multiplication.",
+      "chapter": 8
+    },
+    {
+      "id": 86,
+      "q": "An attribute whose value is calculated from other attributes is a:",
+      "options": [
+        "Composite attribute",
+        "Multivalued attribute",
+        "Key attribute",
+        "Derived attribute"
+      ],
+      "answer": 3,
+      "explanation": "A derived attribute, such as age from date of birth, is computed from stored attributes.",
+      "chapter": 7
+    },
+    {
+      "id": 87,
+      "q": "What is the electrostatic energy density stored in an electric field?",
+      "options": [
+        "(1/2) ε E²",
+        "ε E²",
+        "(1/2) μ H²",
+        "(1/2) ε E"
+      ],
+      "answer": 0,
+      "explanation": "Energy stored per unit volume in an electric field is w_e = (1/2) D·E = (1/2) ε E².",
+      "chapter": 6
+    },
+    {
+      "id": 88,
+      "q": "Which attack floods a server with traffic to make it unavailable?",
+      "options": [
+        "Sniffing",
+        "DoS attack",
+        "Spoofing",
+        "Replay attack"
+      ],
+      "answer": 1,
+      "explanation": "A Denial of Service (DoS) attack overwhelms a target with traffic to disrupt normal service.",
+      "chapter": 5
+    },
+    {
+      "id": 89,
+      "q": "Which socket call does a TCP server use to accept a client connection?",
+      "options": [
+        "connect()",
+        "accept()",
+        "send()",
+        "bind()"
+      ],
+      "answer": 1,
+      "explanation": "After bind() and listen(), a TCP server calls accept() to complete an incoming connection.",
+      "chapter": 5
+    },
+    {
+      "id": 90,
+      "q": "Which key enforces referential integrity between two tables?",
+      "options": [
+        "Primary key",
+        "Candidate key",
+        "Foreign key",
+        "Superkey"
+      ],
+      "answer": 2,
+      "explanation": "A foreign key ensures values match a primary key in the referenced table or are NULL.",
+      "chapter": 7
+    },
+    {
+      "id": 91,
+      "q": "During crash recovery, uncommitted transactions in the log must be:",
+      "options": [
+        "Redone",
+        "Committed",
+        "Ignored",
+        "Undone"
+      ],
+      "answer": 3,
+      "explanation": "Uncommitted transactions are rolled back (undone) to preserve atomicity.",
+      "chapter": 7
+    },
+    {
+      "id": 92,
+      "q": "Which addressing mode adds an index register to a base address?",
+      "options": [
+        "Immediate addressing",
+        "Register addressing",
+        "Indexed addressing",
+        "Direct addressing"
+      ],
+      "answer": 2,
+      "explanation": "Indexed addressing computes the effective address by adding an index register value to a base address.",
+      "chapter": 4
+    },
+    {
+      "id": 93,
+      "q": "A cash flow increasing by a constant amount each year is called:",
+      "options": [
+        "Arithmetic gradient series",
+        "Geometric gradient series",
+        "Uniform payment series",
+        "Single payment series"
+      ],
+      "answer": 0,
+      "explanation": "An arithmetic gradient series changes by a fixed dollar or rupee amount every period.",
+      "chapter": 10
+    },
+    {
+      "id": 94,
+      "q": "In control-system terms, the human hand acts as an:",
+      "options": [
+        "Sensor",
+        "Controller",
+        "Actuator",
+        "Comparator"
+      ],
+      "answer": 2,
+      "explanation": "The human hand performs physical movement based on brain commands, acting as an actuator.",
+      "chapter": 4
+    },
+    {
+      "id": 95,
+      "q": "Where is the head office of NEC located under Section 3 of the Act?",
+      "options": [
+        "Pokhara",
+        "Kathmandu Valley",
+        "Biratnagar",
+        "Butwal"
+      ],
+      "answer": 1,
+      "explanation": "The head office of NEC is in Kathmandu Valley, with provincial branches as needed.",
+      "chapter": 10
+    },
+    {
+      "id": 96,
+      "q": "Where is the de-emphasis circuit placed in an FM communication system?",
+      "options": [
+        "In the power amplifier",
+        "At the receiver",
+        "At the transmitting antenna",
+        "Before the modulator"
+      ],
+      "answer": 1,
+      "explanation": "De-emphasis at the receiver restores original audio balance while attenuating high-frequency noise.",
+      "chapter": 6
+    },
+    {
+      "id": 97,
+      "q": "In Flynn's taxonomy, a standard single-core uniprocessor is classified as:",
+      "options": [
+        "SIMD",
+        "MIMD",
+        "SISD",
+        "MISD"
+      ],
+      "answer": 2,
+      "explanation": "SISD (Single Instruction, Single Data) describes a traditional sequential uniprocessor.",
+      "chapter": 4
+    },
+    {
+      "id": 98,
+      "q": "Which multiplexing divides bandwidth into non-overlapping frequency bands?",
+      "options": [
+        "FDM",
+        "TDM",
+        "CDMA",
+        "Spatial multiplexing"
+      ],
+      "answer": 0,
+      "explanation": "Frequency Division Multiplexing (FDM) assigns each user a separate frequency band.",
+      "chapter": 6
+    },
+    {
+      "id": 99,
+      "q": "What shape is formed when a cylinder's lateral surface is unwrapped flat?",
+      "options": [
+        "Sector",
+        "Rectangle",
+        "Triangle",
+        "Trapezoid"
+      ],
+      "answer": 1,
+      "explanation": "Unwrapping a right circular cylinder produces a rectangle with width equal to its circumference.",
+      "chapter": 10
+    },
+    {
+      "id": 100,
+      "q": "What is the average time complexity of sequential search?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": 2,
+      "explanation": "Sequential search checks about n/2 elements on average, which is O(n).",
+      "chapter": 7
+    }
+  ]
+}

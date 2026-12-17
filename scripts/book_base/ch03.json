@@ -1,0 +1,181 @@
+{
+  "id": 3,
+  "code": "ACtE03",
+  "title": "Programming Language and Its Applications",
+  "shortTitle": "C & C++ Programming",
+  "subtopics": [
+    {
+      "id": "3.1",
+      "code": "ACtE0301",
+      "title": "Introduction to C programming",
+      "summary": "Covers core C building blocks: tokens, operators, formatted I/O, control flow, recursion, storage classes, arrays, and null-terminated strings.",
+      "concept": [
+        "C is a structured, middle-level programming language that sits close to computer hardware while still offering readable high-level control structures. Every C program is broken down by the compiler into smallest meaningful units called tokens—keywords (such as `int`, `return`, `while`), identifiers (variable and function names), constants, string literals, operators, and punctuators. Understanding how operators evaluate is crucial: logical operators (`&&`, `||`) stop early as soon as the final truth value is known (short-circuit evaluation), whereas bitwise operators (`&`, `|`, `^`, `~`, `<<`, `>>`) work directly on the individual binary bits of integers, making bit shifts a fast hardware-level way to multiply or divide unsigned numbers by powers of $2$.",
+        "Program execution flows through decision statements (`if-else`, `switch`) and loops (`for`, `while`, `do-while`). Entry-controlled loops check their condition before entering the body, so they may execute $0$ times if the condition starts false, while `do-while` checks at the exit and always runs at least once. When a function calls itself—a technique called recursion—each call pushes a fresh stack frame holding its local variables and return address onto the call stack. Without a clear base case to stop the calls, the stack grows endlessly until it causes a stack overflow.",
+        "Where a variable lives in memory and how long it survives is controlled by its storage class. Normal local variables are `auto` by default: they live on the stack, start with unpredictable garbage values, and vanish when the function returns. In contrast, `static` variables are stored in a fixed data segment, initialized to $0$ only once, and remember their values between function calls. Finally, C groups homogeneous data into contiguous, $0$-indexed arrays; C has no built-in string type, so a string is simply a `char` array terminated by the null character `'\\0'`, which tells library functions like `strlen()` where the text ends."
+      ],
+      "workedExample": "Consider a function containing `static int count = 0; count++; return count;` called three times in a row. On the first call, `count` is initialized to $0$ once, incremented to $1$, and returned; on the second and third calls, the initialization is skipped, so it returns $2$ and then $3$. Similarly, for `char s[] = \"NEC\";`, the string stores `'N'`, `'E'`, `'C'`, and `'\\0'` in $4$ consecutive bytes, so `strlen(s)` returns $3$ while `sizeof(s)` returns $4$.",
+      "keyPoints": [
+        "C tokens include keywords ($32$ in ANSI C89/C90), identifiers, constants, string literals, operators, and punctuators.",
+        "Bitwise shifts: left shift (`x << n`) multiplies unsigned values by $2^n$; right shift (`x >> n`) divides by $2^n$ (floor). Logical `&&` and `||` short-circuit; bitwise `&`, `|`, `^`, `~` do not.",
+        "Common format specifiers: `%d` (`int`), `%u` (`unsigned`), `%ld` (`long`), `%f` (`float`), `%lf` (`double` in `scanf`), `%c` (`char`), `%s` (string), `%p` (pointer), and `%x`/`%o` (hex/octal).",
+        "Entry-controlled loops (`for`, `while`) may run $0$ times; exit-controlled (`do-while`) runs at least once. `switch` requires integral or `char` expressions and `break` to prevent fall-through.",
+        "Storage classes: `auto` (stack, garbage init, block scope), `register` (CPU register hint, cannot use `&`), `static` ($0$ init, persists across calls/internal linkage), and `extern` (global linkage).",
+        "Recursion requires a base case to prevent stack overflow; each recursive call pushes a new stack frame.",
+        "Arrays occupy contiguous $0$-indexed memory; C strings end with `'\\0'`, so `\"NEC\"` occupies $4$ bytes (`strlen` $= 3$, `sizeof` $= 4$)."
+      ],
+      "formulas": [
+        "Bitwise Shifts (unsigned): $x \\ll n = x \\cdot 2^n, \\quad x \\gg n = \\lfloor x / 2^n \\rfloor$",
+        "ANSI C89: $32\\text{ keywords}$  |  $\\text{sizeof}(\\text{\"abc\"}) = \\text{strlen}(\\text{\"abc\"}) + 1 = 4$",
+        "1D Array Element Address: $\\text{Addr}(A[i]) = \\text{Base}(A) + i \\times \\text{sizeof}(\\text{type})$"
+      ],
+      "examTips": [
+        "`scanf(\"%s\", str)` stops at whitespace and needs NO `&` for array names, whereas `scanf(\"%d\", &n)` requires `&`.",
+        "Local `static` variables initialize only once (default $0$) and retain their values across function calls—a frequent NEC output-tracing question."
+      ]
+    },
+    {
+      "id": "3.2",
+      "code": "ACtE0302",
+      "title": "Pointers, structure and data files in C",
+      "summary": "Covers pointer arithmetic, array-pointer equivalence, structures vs unions, text and binary file I/O, random file positioning, and non-local jumps.",
+      "concept": [
+        "A pointer is simply a variable that stores the memory address of another variable rather than a direct data value. What makes C pointers powerful is scaled pointer arithmetic: adding an integer $k$ to a pointer `ptr` does not add $k$ bytes, but instead advances the address by $k \\times \\text{sizeof}(*\\text{ptr})$ bytes so it lands neatly on the $k$-th next element of that type. Because an array name automatically decays into a constant pointer to its first element, indexing `a[i]` is literally translated by the compiler as `*(a + i)`. However, unlike a pointer variable, an array name is fixed to its starting address, so `a++` is illegal.",
+        "When you need to bundle related data of different types—such as a student's roll number, name, and GPA—C provides `struct` and `union`. A `struct` allocates separate, side-by-side memory slots for every member (plus optional alignment padding so the CPU can read fields efficiently), meaning all members can hold values simultaneously. A `union`, by contrast, overlays all its members onto the exact same memory block, so its total size equals that of its largest member (aligned), and writing to one member overwrites the others. Members are accessed with the dot operator (`.`) on normal variables and the arrow operator (`->`) on pointers.",
+        "To save data permanently beyond a program's execution, C uses `FILE*` streams from `<stdio.h>`. Text I/O functions (`fprintf`, `fscanf`, `fgets`) convert data into human-readable characters, whereas binary I/O (`fread`, `fwrite`) copies raw bytes directly between RAM and disk—faster and exact for writing entire `struct` records. Random access inside a file is managed by `fseek()` (moving the file position indicator relative to the start, current position, or end), `ftell()` (reporting the current byte offset), and `rewind()`. For rare error-recovery cases across deeply nested calls, `<setjmp.h>` provides `setjmp()` to snapshot the call stack and `longjmp()` to jump straight back to that saved point."
+      ],
+      "workedExample": "Suppose `int a[4] = {10, 20, 30, 40};` starts at memory address $1000$ on a system where `sizeof(int)` $= 4$ bytes, and `int *p = a;`. Then `p + 2` points to byte address $1000 + 2 \\times 4 = 1008$, so `*(p + 2)` evaluates to $30$, and `(p + 3) - p` yields $3$ (the element count, not $12$ bytes). Meanwhile, a `union` containing a `char` ($1$ byte) and a `double` ($8$ bytes) has `sizeof` $= 8$ bytes, whereas a `struct` with the same members occupies at least $1 + 8 = 9$ bytes (typically $16$ bytes with $8$-byte alignment padding).",
+      "keyPoints": [
+        "Pointer arithmetic scales by target type size: `ptr + k` advances by $k \\times \\text{sizeof}(*\\text{ptr})$ bytes; subtracting two pointers in the same array yields the element count.",
+        "An array name decays to a constant pointer to its first element (`a == &a[0]`, `a[i] == *(a + i)`); array names cannot be incremented (`a++` is illegal), unlike pointer variables.",
+        "`struct` allocates separate memory for every member ($\\text{size} \\ge \\sum \\text{members} + \\text{padding}$); `union` shares one memory block ($\\text{size} = \\max$ member size, aligned).",
+        "Access members using dot (`.`) for variables (`s.x`) and arrow (`->`) for pointers (`p->x`, identical to `(*p).x`).",
+        "Text file I/O (`fgetc`/`fputc`, `fgets`/`fputs`, `fprintf`/`fscanf`) handles characters and newline translation; binary I/O (`fread`/`fwrite`) transfers raw memory blocks directly.",
+        "Random access: `fseek(fp, offset, origin)` moves the file pointer using `SEEK_SET` ($0$), `SEEK_CUR` ($1$), or `SEEK_END` ($2$); `ftell(fp)` returns the current byte offset; `rewind(fp)` resets to the start.",
+        "Non-local jumps (`<setjmp.h>`): `setjmp(env)` saves stack context and returns $0$ initially; `longjmp(env, val)` restores context and makes `setjmp()` return `val`."
+      ],
+      "formulas": [
+        "Pointer Arithmetic: $\\text{ptr} + n \\implies \\text{byte addr} = \\text{ptr} + n \\times \\text{sizeof}(*\\text{ptr})$",
+        "Aggregate Sizes: $\\text{sizeof}(\\text{union}) = \\max_i(\\text{sizeof}(m_i)), \\quad \\text{sizeof}(\\text{struct}) \\ge \\sum_i \\text{sizeof}(m_i)$",
+        "Arrow Operator: $\\text{p->member} \\iff (*\\text{p}).\\text{member}$"
+      ],
+      "examTips": [
+        "`sizeof(pointer)` depends only on CPU architecture ($4\\text{ B}$ on $32$-bit, $8\\text{ B}$ on $64$-bit), NOT the pointed type (`sizeof(char*) == sizeof(double*)`).",
+        "Calling `longjmp(env, 0)` forces `setjmp()` to return $1$, never $0$, to distinguish a jump from the initial save."
+      ]
+    },
+    {
+      "id": "3.3",
+      "code": "ACtE0303",
+      "title": "C++ language constructs with objects and classes",
+      "summary": "Introduces C++ enhancements over C along with encapsulation, constructors/destructors, dynamic memory, and special class qualifiers.",
+      "concept": [
+        "C++ builds directly on C by adding safer abstractions and Object-Oriented Programming (OOP). Before even touching classes, C++ improves everyday coding with namespaces (preventing name clashes in large projects, like `std::cout`), function overloading (allowing multiple functions to share a name as long as their parameter lists differ), default arguments (filled from right to left), `inline` hints to avoid call overhead, and references (`int &r = x;`), which act as safe, non-null aliases bound permanently to an existing variable.",
+        "The heart of C++ is encapsulation through classes: bundling data members and the member functions that operate on them into a single unit while hiding internal details using access specifiers (`private`, `protected`, `public`). By default, members of a `class` are `private` (enforcing data hiding), whereas members of a `struct` are `public` for C compatibility. Every object's lifetime is automatically managed by a constructor (called at creation to initialize state) and a destructor (`~ClassName()`, called at destruction to clean up resources like files or heap memory). Unlike C's `malloc()` and `free()`, C++'s `new` and `delete` operators both manage heap memory and automatically invoke constructors and destructors.",
+        "Inside any non-static member function, C++ silently passes a hidden constant pointer called `this` that points to the exact object on which the function was called. In contrast, a `static` data member belongs to the class as a whole—only one shared copy exists across all objects—so `static` member functions do not receive a `this` pointer and can only touch other `static` members. Marking a member function `const` promises the compiler it will not modify the object's state, allowing it to be safely called on `const` objects."
+      ],
+      "workedExample": "Suppose `class Box` has a `static int count;` (defined outside as `int Box::count = 0;`) that increments in `Box()` and decrements in `~Box()`. If you allocate `Box *arr = new Box[3];`, the constructor runs $3$ times so `Box::count` becomes $3$. When you free the array with `delete[] arr;` (not plain `delete arr;`), the destructor runs $3$ times in reverse order and `Box::count` returns cleanly to $0$.",
+      "keyPoints": [
+        "Namespaces prevent global name collisions (`std::cout`); function overloading allows the same name with different parameter count, types, or order (return type alone cannot overload).",
+        "`inline` hints the compiler to expand the function body at call sites to avoid call overhead; default arguments must be specified strictly from right to left.",
+        "References (`int &r = x;`) are aliases that must be initialized at declaration, cannot be `NULL`, and cannot be rebound to another variable.",
+        "Access specifiers: `private` (default in `class`), `public` (default in `struct`), and `protected` (accessible in derived classes). `friend` functions/classes access private members but are not members themselves.",
+        "Constructors (same name as class, no return type, overloadable: default, parameterized, copy) initialize objects; destructors (`~Class()`, no args, non-overloadable) release resources.",
+        "`new`/`delete` (and `new[]`/`delete[]`) allocate/free heap memory AND automatically invoke constructors/destructors, unlike C's `malloc`/`free`.",
+        "`this` is an implicit constant pointer to the invoking object; `static` data members are shared across all objects (defined outside the class), `static` functions lack `this`, and `const` member functions cannot modify object state."
+      ],
+      "formulas": [
+        "Default Member Access: $\\text{class} \\to \\text{private}$  |  $\\text{struct} \\to \\text{public}$",
+        "Dynamic Array Lifecycle: `T* p = new T[n]; ... delete[] p;`"
+      ],
+      "examTips": [
+        "Friendship is NOT symmetric, NOT transitive, and NOT inherited: if `A` is a friend of `B`, `B` is not automatically a friend of `A`.",
+        "Constructors cannot be `virtual`, `static`, or `const`; destructors CAN (and should in base classes) be `virtual`."
+      ]
+    },
+    {
+      "id": "3.4",
+      "code": "ACtE0304",
+      "title": "Features of OOP",
+      "summary": "Covers operator overloading rules, user-defined type conversions, inheritance hierarchies, diamond problem resolution, and object lifecycle order.",
+      "concept": [
+        "Operator overloading lets you teach C++'s built-in operators—like `+`, `-`, `==`, or `<<`—how to work naturally with your own classes, such as adding two `Complex` numbers with `c1 + c2`. It is purely syntactic sugar for a function call (`operator+`), so you cannot invent new operator symbols or alter an operator's precedence, associativity, or number of operands. When an operator is overloaded as a member function, the left-hand operand is passed implicitly via `this` (so binary `+` takes $1$ parameter); when the left operand is not an object of your class (like `cout << obj` or `5 + obj`), you must use a non-member `friend` function instead.",
+        "C++ also supports user-defined type conversions so objects can convert smoothly to and from built-in types or other classes: a single-argument constructor converts a basic type into a class object, while a conversion operator like `operator double()` converts a class object back into a basic type. Alongside this, inheritance lets a derived class reuse and extend the properties of one or more base classes across single, multilevel, hierarchical, multiple, or hybrid hierarchies. Regardless of inheritance mode, `private` members of a base class remain hidden from derived classes.",
+        "Multiple and hybrid inheritance introduce the famous diamond problem: if `B` and `C` both inherit from `A`, and `D` inherits from both `B` and `C`, then an object of `D` ends up containing two separate copies of `A`'s members, causing ambiguity. Declaring `A` as a `virtual` base class (`class B : virtual public A`) tells the compiler to share a single common `A` subobject inside `D`. Whenever a derived object is created, constructors always execute top-down—virtual bases first, then non-virtual bases, then member objects, and finally the derived class—while destructors tear down in the exact reverse order."
+      ],
+      "workedExample": "In diamond inheritance where `class B : virtual public A`, `class C : virtual public A`, and `class D : public B, public C`, instantiating `D obj;` calls constructors in the order `A()` $\\to$ `B()` $\\to$ `C()` $\\to$ `D()` (`A()` runs only once because it is virtual). When `obj` goes out of scope, destructors run in exact reverse: `~D()` $\\to$ `~C()` $\\to$ `~B()` $\\to$ `~A()`. For operator overloading on `class Counter`, `Counter operator++()` implements prefix `++c`, while `Counter operator++(int)` (with a dummy `int`) implements postfix `c++`.",
+      "keyPoints": [
+        "Operator overloading extends existing C++ operators to user-defined types without changing precedence, associativity, or operand count (arity).",
+        "Member vs `friend` overloading: member unary takes $0$ args, binary takes $1$ arg (left operand must be a class object); `friend` unary takes $1$ arg, binary takes $2$ args (required for `cout << obj` or `5 + obj`).",
+        "Five operators CANNOT be overloaded: scope resolution (`::`), member access (`.`), pointer-to-member (`.*`), ternary (`?:`), and `sizeof`. Assignment (`=`), `()`, `[]`, and `->` must be non-static members.",
+        "Type conversions: basic-to-class uses a $1$-arg constructor; class-to-basic uses a conversion operator (`operator int()`); class-to-class uses either a destination constructor or source conversion operator.",
+        "Inheritance types: single, multiple, multilevel, hierarchical, and hybrid. `private` members of a base class are never directly accessible in derived classes.",
+        "The diamond problem occurs in hybrid inheritance when two paths share a common base, duplicating base members; it is solved by declaring the base as `virtual` (`class B : virtual public A`).",
+        "Execution order: constructors execute top-down (virtual base $\\to$ non-virtual base $\\to$ member objects $\\to$ derived); destructors execute in exact reverse order."
+      ],
+      "formulas": [
+        "Non-Overloadable C++ Operators: `::`, `.`, `.*`, `?:`, `sizeof`"
+      ],
+      "examTips": [
+        "Postfix `++`/`--` overloading takes a dummy `int` parameter (`operator++(int)`) to distinguish it from prefix (`operator++()`).",
+        "Memorize the $5$ non-overloadable operators (`::`, `.`, `.*`, `?:`, `sizeof`)—one of the most frequently tested NEC C++ facts."
+      ]
+    },
+    {
+      "id": "3.5",
+      "code": "ACtE0305",
+      "title": "Pure virtual function and file handling",
+      "summary": "Explains runtime polymorphism via virtual functions and abstract classes, plus C++ file stream classes, positioning, error flags, and I/O manipulators.",
+      "concept": [
+        "By default, C++ uses compile-time (early/static) binding: if a base-class pointer `Base* p` points to a `Derived` object and you call a normal function `p->show()`, the compiler binds the call to `Base::show()` based solely on the pointer's declared type. Marking `show()` as `virtual` in `Base` switches on runtime polymorphism (late/dynamic binding). Under the hood, the compiler builds a lookup table of function pointers called a `vtable` for each polymorphic class and embeds a hidden pointer (`vptr`) inside every object; at runtime, `p->show()` follows the object's `vptr` to the `Derived` `vtable` and calls `Derived::show()`.",
+        "Sometimes a base class represents a general idea—like `Shape`—that has no meaningful default implementation for `area()`. Writing `virtual double area() = 0;` declares a pure virtual function and turns `Shape` into an abstract class. You cannot create a standalone `Shape` object directly, because it is incomplete; instead, derived classes like `Circle` and `Rectangle` must override every pure virtual function to become concrete, while your code can still use `Shape*` pointers or `Shape&` references to treat all shapes uniformly.",
+        "For persistent storage, C++ replaces C's `FILE*` API with object-oriented streams in `<fstream>`: `ifstream` for reading, `ofstream` for writing, and `fstream` for both. Streams support flexible open modes (`ios::in`, `ios::out`, `ios::app`, `ios::ate`, `ios::trunc`, `ios::binary`) and maintain separate read (get) and write (put) pointers controlled via `seekg`/`tellg` and `seekp`/`tellp`. Stream health is monitored through status flags (`eof()`, `fail()`, `bad()`, `good()`), and `<iomanip>` provides clean formatting manipulators like `setw(n)`, `setprecision(n)`, and `fixed`."
+      ],
+      "workedExample": "Suppose `class Base` defines `virtual void speak()` (printing `\"Base\"`) and a non-virtual `void tag()` (printing `\"B\"`), while `class Derived : public Base` overrides both to print `\"Derived\"` and `\"D\"`. After executing `Base* p = new Derived();`, calling `p->speak()` uses dynamic dispatch via the `vtable` and prints `\"Derived\"`, whereas `p->tag()` uses static binding on the pointer type `Base*` and prints `\"B\"`.",
+      "keyPoints": [
+        "Virtual functions enable runtime polymorphism (late/dynamic binding) when invoked through a base class pointer or reference; non-virtual calls use compile-time (early/static) binding.",
+        "Dynamic dispatch uses a per-class `vtable` (table of virtual function pointers) and a hidden `vptr` inside each object pointing to its class's `vtable`.",
+        "A pure virtual function (`virtual void f() = 0;`) makes a class abstract; abstract classes cannot be instantiated until a derived class overrides all pure virtual functions.",
+        "File stream classes (`<fstream>`): `ifstream` (input), `ofstream` (output), and `fstream` (both). Open modes include `ios::in`, `ios::out`, `ios::app`, `ios::ate`, `ios::trunc`, and `ios::binary`.",
+        "Random file access uses `seekg`/`tellg` (get/read pointer) and `seekp`/`tellp` (put/write pointer) with reference flags `ios::beg`, `ios::cur`, and `ios::end`.",
+        "Stream error flags are checked via `eof()`, `fail()`, `bad()`, and `good()`, and cleared with `clear()`. Formatting manipulators (`<iomanip>`) include `endl`, `setw(n)`, `setprecision(n)`, `fixed`, `setfill(c)`, and `hex`/`oct`/`dec`."
+      ],
+      "formulas": [
+        "Pure Virtual Function: `virtual void f() = 0;` (makes class abstract)",
+        "Constructor / Destructor Order: Construction $\\text{Base} \\to \\text{Derived}$; Destruction $\\text{Derived} \\to \\text{Base}$"
+      ],
+      "examTips": [
+        "You cannot instantiate an abstract class object, but you CAN declare pointers or references to an abstract class (`Base* ptr = new Derived();`).",
+        "`ios::app` forces every write to the end of the file, whereas `ios::ate` starts at the end on open but allows seeking anywhere."
+      ]
+    },
+    {
+      "id": "3.6",
+      "code": "ACtE0306",
+      "title": "Generic programming and exception handling",
+      "summary": "Covers compile-time generics with templates, Standard Template Library (STL) architecture, and structured C++ exception handling with stack unwinding.",
+      "concept": [
+        "Generic programming lets you write an algorithm or data structure once so it works for any data type without duplicating code. In C++, this is done with function templates and class templates (`template <typename T>`). Unlike `#define` macros—which blindly paste text before compilation and can cause subtle bugs—templates are processed by the compiler with full type checking and scope rules: whenever you call `maxVal(3, 5)` or `maxVal(2.5, 4.1)`, the compiler automatically stamps out concrete, type-safe `int` and `double` versions at compile time.",
+        "The Standard Template Library (STL) is the crown jewel of C++ generic programming. Rather than writing separate sorting or searching routines for every data structure, STL decouples its design into three parts: Containers that hold data (`vector`, `list`, `deque`, `set`, `map`, and adapters like `stack` and `queue`), Algorithms that process data (`sort`, `find`, `binary_search`), and Iterators that act as generalized pointers connecting any algorithm to any compatible container.",
+        "For runtime error handling, C++ separates normal logic from error-recovery logic using `try`, `throw`, and `catch`. When an error occurs inside a `try` block, `throw` raises an exception object and immediately exits the current function, searching up the call stack for the first `catch` block whose parameter type matches exactly (no implicit numeric conversions like `int` to `double`). As execution unwinds each exited stack frame—a process called stack unwinding—C++ automatically invokes the destructors of all local stack objects so resources are never leaked. If no matching handler is found, `std::terminate()` aborts the program."
+      ],
+      "workedExample": "Given `template <typename T> T add(T a, T b) { return a + b; }`, calling `add(2, 3)` instantiates `add<int>` returning $5$, while `add(1.5, 2.5)` instantiates `add<double>` returning $4.0$. In a `try` block, if a local object `FileGuard g;` is created and then `throw 404;` executes, C++ immediately calls `~FileGuard()` during stack unwinding before transferring control to `catch (int code)` (not `catch (double)`, because implicit conversions do not apply to `catch` matching).",
+      "keyPoints": [
+        "Function templates (`template <typename T>`) and class templates enable type-independent code; the compiler instantiates concrete code for each used type at compile time.",
+        "Templates vs macros: templates are compiler-processed with strict type checking and scope rules; `#define` macros are blind preprocessor text substitutions prone to side-effect bugs.",
+        "STL consists of Containers (sequence: `vector`, `list`, `deque`; associative: `set`, `map`; adapters: `stack`, `queue`), Algorithms (`sort`, `find`, `binary_search`), and Iterators connecting them.",
+        "Exception handling uses `try` (monitored block), `throw` (raises exception object), and `catch` (handles matching type); `catch` blocks do not perform implicit numeric type conversions.",
+        "`catch(...)` is the catch-all handler and MUST be placed last; derived exception classes must be caught before their base classes.",
+        "Stack unwinding automatically calls destructors for all constructed local stack objects as control exits scopes searching for a matching `catch`; uncaught exceptions call `std::terminate()`."
+      ],
+      "formulas": [
+        "Template Syntax: `template <typename T>` $\\iff$ `template <class T>`",
+        "STL Architecture: $\\text{STL} = \\text{Containers} + \\text{Iterators} + \\text{Algorithms}$"
+      ],
+      "examTips": [
+        "In template declarations, `typename` and `class` are completely interchangeable for type parameters.",
+        "Never allow a destructor to throw an unhandled exception during stack unwinding—it immediately triggers `std::terminate()`."
+      ]
+    }
+  ]
+}

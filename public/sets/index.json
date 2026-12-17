@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "examName": "NEC AEiE Registration Examination",
+  "passMarkPercent": 50,
+  "durationMinutes": 120,
+  "chapters": [
+    {
+      "id": 1,
+      "code": "AExE01",
+      "shortTitle": "Basic Electrical & Electronics",
+      "title": "Concept of Basic Electrical and Electronics Engineering"
+    },
+    {
+      "id": 2,
+      "code": "AExE02",
+      "shortTitle": "Digital Logic & Microprocessor",
+      "title": "Digital Logic and Microprocessor"
+    },
+    {
+      "id": 3,
+      "code": "ACtE03",
+      "shortTitle": "C & C++ Programming",
+      "title": "Programming Language and Its Applications"
+    },
+    {
+      "id": 4,
+      "code": "ACtE04",
+      "shortTitle": "Comp. Org. & Embedded",
+      "title": "Computer Organization and Embedded System"
+    },
+    {
+      "id": 5,
+      "code": "ACtE05",
+      "shortTitle": "Networks & Security",
+      "title": "Concept of Computer Network and Network Security System"
+    },
+    {
+      "id": 6,
+      "code": "AEiE06",
+      "shortTitle": "EM, Comm. & DSP",
+      "title": "Electromagnetic and Communication System"
+    },
+    {
+      "id": 7,
+      "code": "AEiE07",
+      "shortTitle": "DSA, DBMS & OS",
+      "title": "Data Structures, Database and Operating System"
+    },
+    {
+      "id": 8,
+      "code": "AEiE08",
+      "shortTitle": "TOC & Computer Graphics",
+      "title": "Theory of Computation and Computer Graphics"
+    },
+    {
+      "id": 9,
+      "code": "AEiE09",
+      "shortTitle": "Telecom & Soft Switching",
+      "title": "Telecommunication and Soft Switching"
+    },
+    {
+      "id": 10,
+      "code": "AALL10",
+      "shortTitle": "Project Mgmt & NEC Act",
+      "title": "Project Planning, Design and Implementation"
+    }
+  ],
+  "sets": [
+    {
+      "id": "set-01",
+      "title": "Practice Set 1",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-01.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-02",
+      "title": "Practice Set 2",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-02.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-03",
+      "title": "Practice Set 3",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-03.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-04",
+      "title": "Practice Set 4",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-04.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-05",
+      "title": "Practice Set 5",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-05.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-06",
+      "title": "Practice Set 6",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-06.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-07",
+      "title": "Practice Set 7",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-07.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-08",
+      "title": "Practice Set 8",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-08.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-09",
+      "title": "Practice Set 9",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-09.json",
+      "questionCount": 100
+    },
+    {
+      "id": "set-10",
+      "title": "Practice Set 10",
+      "description": "100 mixed NEC AEiE exam-style MCQs",
+      "file": "set-10.json",
+      "questionCount": 100
+    }
+  ]
+}

@@ -1,0 +1,1307 @@
+{
+  "id": "set-05",
+  "title": "Practice Set 5",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "A balanced star of three 6 Ω resistors equals delta branch resistance of:",
+      "options": [
+        "2 Ω",
+        "6 Ω",
+        "18 Ω",
+        "12 Ω"
+      ],
+      "answer": 2,
+      "explanation": "In a balanced star-to-delta conversion, each delta resistor is 3 × R_star = 3 × 6 = 18 Ω.",
+      "chapter": 1
+    },
+    {
+      "id": 2,
+      "q": "Three 2 Ω resistors in delta give equivalent resistance between any two terminals of:",
+      "options": [
+        "2 Ω",
+        "4 Ω",
+        "0.67 Ω",
+        "1.33 Ω"
+      ],
+      "answer": 3,
+      "explanation": "Between two terminals, one 2 Ω resistor is in parallel with two in series (4 Ω), giving 8/6 = 1.33 Ω.",
+      "chapter": 1
+    },
+    {
+      "id": 3,
+      "q": "If int *p holds address 1000 and int is 4 bytes, what is p + 2?",
+      "options": [
+        "1008",
+        "1002",
+        "1004",
+        "1016"
+      ],
+      "answer": 0,
+      "explanation": "Pointer arithmetic scales by the size of the type: 1000 + 2 * 4 = 1008.",
+      "chapter": 3
+    },
+    {
+      "id": 4,
+      "q": "What is the minimum header size of a TCP segment?",
+      "options": [
+        "20 bytes",
+        "8 bytes",
+        "32 bytes",
+        "40 bytes"
+      ],
+      "answer": 0,
+      "explanation": "A standard TCP header without options is 20 bytes long.",
+      "chapter": 5
+    },
+    {
+      "id": 5,
+      "q": "What are the two operating modes of the 8086 microprocessor?",
+      "options": [
+        "Real and Protected",
+        "User and Kernel",
+        "Minimum and Maximum",
+        "Direct and Indirect"
+      ],
+      "answer": 2,
+      "explanation": "The 8086 operates in Minimum mode (single processor) or Maximum mode (multiprocessor systems).",
+      "chapter": 2
+    },
+    {
+      "id": 6,
+      "q": "In 3D reflection across the XY-plane, a point (x, y, z) maps to:",
+      "options": [
+        "(-x, y, z)",
+        "(x, y, -z)",
+        "(x, -y, z)",
+        "(-x, -y, -z)"
+      ],
+      "answer": 1,
+      "explanation": "Reflecting across the XY-plane negates only the z-coordinate, giving (x, y, -z).",
+      "chapter": 8
+    },
+    {
+      "id": 7,
+      "q": "Which network device connects different networks at Layer 3?",
+      "options": [
+        "Router",
+        "Bridge",
+        "Hub",
+        "Switch"
+      ],
+      "answer": 0,
+      "explanation": "A router operates at the Network layer and forwards packets between different IP networks.",
+      "chapter": 5
+    },
+    {
+      "id": 8,
+      "q": "Which passive attack captures network traffic without altering it?",
+      "options": [
+        "Spoofing",
+        "DoS attack",
+        "SQL injection",
+        "Sniffing"
+      ],
+      "answer": 3,
+      "explanation": "Sniffing passively listens to network packets without modifying the transmitted data.",
+      "chapter": 5
+    },
+    {
+      "id": 9,
+      "q": "What minimum experience is required for the Chairperson of NEC?",
+      "options": [
+        "10 years",
+        "7 years",
+        "15 years",
+        "20 years"
+      ],
+      "answer": 2,
+      "explanation": "The NEC Chairperson must have at least 15 years of engineering experience.",
+      "chapter": 10
+    },
+    {
+      "id": 10,
+      "q": "What is the maximum CPU utilization bound for EDF scheduling?",
+      "options": [
+        "50%",
+        "69%",
+        "100%",
+        "75%"
+      ],
+      "answer": 2,
+      "explanation": "Preemptive EDF can schedule any periodic task set whose total CPU utilization is at most 100%.",
+      "chapter": 4
+    },
+    {
+      "id": 11,
+      "q": "Which statement correctly compares DPDA and NPDA?",
+      "options": [
+        "NPDA is more powerful than DPDA",
+        "DPDA and NPDA have equal power",
+        "DPDA is more powerful than NPDA",
+        "Neither recognizes regular languages"
+      ],
+      "answer": 0,
+      "explanation": "Unlike finite automata, non-deterministic PDAs recognize strictly more languages than deterministic PDAs.",
+      "chapter": 8
+    },
+    {
+      "id": 12,
+      "q": "A hash table of size 10 uses h(k) = k mod 10. Where does key 47 go?",
+      "options": [
+        "Index 7",
+        "Index 4",
+        "Index 3",
+        "Index 0"
+      ],
+      "answer": 0,
+      "explanation": "47 mod 10 equals 7, so key 47 maps to bucket index 7.",
+      "chapter": 7
+    },
+    {
+      "id": 13,
+      "q": "Which is a valid parameter syntax to pass a 2D array to a C function?",
+      "options": [
+        "void fn(int arr[][MAX])",
+        "void fn(int arr[][])",
+        "void fn(int arr[MAX][])",
+        "void fn(int arr[])"
+      ],
+      "answer": 0,
+      "explanation": "When passing a 2D array in C, the column size (second dimension) must be specified.",
+      "chapter": 3
+    },
+    {
+      "id": 14,
+      "q": "Across any boundary between two magnetic media, which component of B is continuous?",
+      "options": [
+        "Parallel component",
+        "Surface component",
+        "Tangential component",
+        "Normal component"
+      ],
+      "answer": 3,
+      "explanation": "From ∇ · B = 0, the normal component of magnetic flux density is always continuous.",
+      "chapter": 6
+    },
+    {
+      "id": 15,
+      "q": "A JK flip-flop (J=1, K=1) with 20 kHz clock outputs:",
+      "options": [
+        "10 kHz",
+        "20 kHz",
+        "40 kHz",
+        "5 kHz"
+      ],
+      "answer": 0,
+      "explanation": "With J=1 and K=1, the flip-flop toggles on every clock pulse, dividing the frequency by 2 to 10 kHz.",
+      "chapter": 2
+    },
+    {
+      "id": 16,
+      "q": "In which contract does the contractor handle both design and construction as one package?",
+      "options": [
+        "Unit rate contract",
+        "Item rate contract",
+        "Labour contract",
+        "Turnkey contract"
+      ],
+      "answer": 3,
+      "explanation": "A turnkey contract makes one contractor responsible for design, construction, and commissioning.",
+      "chapter": 10
+    },
+    {
+      "id": 17,
+      "q": "An attribute that can be split into smaller subparts is a:",
+      "options": [
+        "Composite attribute",
+        "Simple attribute",
+        "Derived attribute",
+        "Single-valued attribute"
+      ],
+      "answer": 0,
+      "explanation": "A composite attribute like Address can be divided into street, city, and zip code.",
+      "chapter": 7
+    },
+    {
+      "id": 18,
+      "q": "A Zener diode operates as a voltage regulator in:",
+      "options": [
+        "Reverse bias",
+        "Forward bias",
+        "Zero bias",
+        "Cut-off mode"
+      ],
+      "answer": 0,
+      "explanation": "Zener breakdown occurs in reverse bias, where voltage remains steady despite current changes.",
+      "chapter": 1
+    },
+    {
+      "id": 19,
+      "q": "In a Class B amplifier, the Q-point lies in the:",
+      "options": [
+        "Cut-off region",
+        "Middle of active region",
+        "Saturation region",
+        "Breakdown region"
+      ],
+      "answer": 0,
+      "explanation": "Class B amplifiers are biased at cut-off so each transistor conducts for only half of the input cycle.",
+      "chapter": 1
+    },
+    {
+      "id": 20,
+      "q": "A society based on raising cattle and domestic animals is called a:",
+      "options": [
+        "Agrarian society",
+        "Industrial society",
+        "Hunting society",
+        "Pastoral society"
+      ],
+      "answer": 3,
+      "explanation": "A pastoral society relies primarily on herding and tending domesticated livestock for livelihood.",
+      "chapter": 10
+    },
+    {
+      "id": 21,
+      "q": "Which line clipping algorithm is based on region codes?",
+      "options": [
+        "Cohen-Sutherland",
+        "Liang-Barsky",
+        "Midpoint subdivision",
+        "Bresenham"
+      ],
+      "answer": 0,
+      "explanation": "Cohen-Sutherland assigns a 4-bit region code to each endpoint to quickly accept or reject lines.",
+      "chapter": 8
+    },
+    {
+      "id": 22,
+      "q": "A standard Turing machine is formally defined as a:",
+      "options": [
+        "4-tuple",
+        "5-tuple",
+        "6-tuple",
+        "7-tuple"
+      ],
+      "answer": 3,
+      "explanation": "A Turing machine is defined as a 7-tuple (Q, Σ, Γ, δ, q0, q_accept, q_reject).",
+      "chapter": 8
+    },
+    {
+      "id": 23,
+      "q": "Which SQL command belongs to Data Definition Language (DDL)?",
+      "options": [
+        "ALTER",
+        "INSERT",
+        "UPDATE",
+        "SELECT"
+      ],
+      "answer": 0,
+      "explanation": "DDL commands such as CREATE, ALTER, and DROP define or modify database structures.",
+      "chapter": 7
+    },
+    {
+      "id": 24,
+      "q": "In control systems, actions on the environment are performed by:",
+      "options": [
+        "Sensors",
+        "Actuators",
+        "Comparators",
+        "Encoders"
+      ],
+      "answer": 1,
+      "explanation": "Actuators convert control signals into physical actions on the environment.",
+      "chapter": 4
+    },
+    {
+      "id": 25,
+      "q": "A PDA with at most one move per configuration is called:",
+      "options": [
+        "Non-deterministic PDA",
+        "Deterministic PDA",
+        "Two-way PDA",
+        "Universal PDA"
+      ],
+      "answer": 1,
+      "explanation": "A deterministic PDA (DPDA) allows at most one transition from any state, input, and stack top.",
+      "chapter": 8
+    },
+    {
+      "id": 26,
+      "q": "How many times does the NEC Council normally meet in a year?",
+      "options": [
+        "2 times",
+        "6 times",
+        "4 times",
+        "12 times"
+      ],
+      "answer": 2,
+      "explanation": "Under Section 10 of the NEC Act, the Council normally holds 4 meetings per year.",
+      "chapter": 10
+    },
+    {
+      "id": 27,
+      "q": "The fwrite() function is mainly used with:",
+      "options": [
+        "Binary files",
+        "Text files",
+        "Header files",
+        "Source files"
+      ],
+      "answer": 0,
+      "explanation": "fwrite() writes raw blocks of memory directly to binary files.",
+      "chapter": 3
+    },
+    {
+      "id": 28,
+      "q": "The cycle stealing method is used in:",
+      "options": [
+        "Programmed I/O",
+        "DMA data transfer",
+        "Interrupt-driven I/O",
+        "Polling"
+      ],
+      "answer": 1,
+      "explanation": "In cycle stealing, the DMA controller temporarily borrows CPU bus cycles to transfer data.",
+      "chapter": 4
+    },
+    {
+      "id": 29,
+      "q": "Which cache mapping allows a block to be placed in any line?",
+      "options": [
+        "Direct mapping",
+        "Fully associative mapping",
+        "Set-associative mapping",
+        "Indexed mapping"
+      ],
+      "answer": 1,
+      "explanation": "Fully associative cache lets any main memory block occupy any available cache line.",
+      "chapter": 4
+    },
+    {
+      "id": 30,
+      "q": "Transmitting the same data on separated carrier frequencies provides:",
+      "options": [
+        "Frequency diversity",
+        "Time diversity",
+        "Space diversity",
+        "Code diversity"
+      ],
+      "answer": 0,
+      "explanation": "Frequency diversity sends the same signal on frequencies separated beyond coherence bandwidth.",
+      "chapter": 9
+    },
+    {
+      "id": 31,
+      "q": "How many links are needed for a full mesh topology with n nodes?",
+      "options": [
+        "n - 1",
+        "n(n - 1) / 2",
+        "n",
+        "2n"
+      ],
+      "answer": 1,
+      "explanation": "In a full mesh, every pair of the n nodes has a dedicated link, totaling n(n - 1) / 2.",
+      "chapter": 5
+    },
+    {
+      "id": 32,
+      "q": "Which linear equalizer minimizes both ISI and additive noise?",
+      "options": [
+        "MMSE equalizer",
+        "Zero-Forcing equalizer",
+        "Matched filter",
+        "High-pass filter"
+      ],
+      "answer": 0,
+      "explanation": "The Minimum Mean Square Error (MMSE) equalizer balances ISI removal and noise suppression.",
+      "chapter": 9
+    },
+    {
+      "id": 33,
+      "q": "Compared to a rectangular window, a Hamming window provides:",
+      "options": [
+        "More Gibbs ripple",
+        "Higher sidelobes",
+        "Narrower main lobe",
+        "Lower sidelobes"
+      ],
+      "answer": 3,
+      "explanation": "A Hamming window trades a wider main lobe for much lower sidelobe levels.",
+      "chapter": 6
+    },
+    {
+      "id": 34,
+      "q": "Which contract type places the highest financial risk on the contractor?",
+      "options": [
+        "Cost-plus percentage",
+        "Unit rate contract",
+        "Lump-sum contract",
+        "Cost-plus fixed fee"
+      ],
+      "answer": 2,
+      "explanation": "In a lump-sum contract, the contractor commits to a fixed price and absorbs any cost overruns.",
+      "chapter": 10
+    },
+    {
+      "id": 35,
+      "q": "Which line type is used to represent center lines and axes of symmetry?",
+      "options": [
+        "Continuous thick line",
+        "Short dashed line",
+        "Long-dash short-dash line",
+        "Freehand wavy line"
+      ],
+      "answer": 2,
+      "explanation": "A thin chain line (alternating long and short dashes) denotes center lines and symmetry axes.",
+      "chapter": 10
+    },
+    {
+      "id": 36,
+      "q": "Maximum theoretical efficiency of a resistive-load Class A amplifier is:",
+      "options": [
+        "50%",
+        "25%",
+        "78.5%",
+        "100%"
+      ],
+      "answer": 1,
+      "explanation": "A direct-coupled (resistive load) Class A amplifier has a maximum theoretical efficiency of 25%.",
+      "chapter": 1
+    },
+    {
+      "id": 37,
+      "q": "The Halting Problem for Turing machines is:",
+      "options": [
+        "Decidable",
+        "Regular",
+        "In class P",
+        "Undecidable"
+      ],
+      "answer": 3,
+      "explanation": "Alan Turing proved that no algorithm can decide whether an arbitrary TM halts on a given input.",
+      "chapter": 8
+    },
+    {
+      "id": 38,
+      "q": "Which memory commonly stores firmware in low-cost embedded systems?",
+      "options": [
+        "SRAM",
+        "ROM or Flash",
+        "DRAM",
+        "Cache memory"
+      ],
+      "answer": 1,
+      "explanation": "Non-volatile ROM or Flash memory retains firmware even when power is turned off.",
+      "chapter": 4
+    },
+    {
+      "id": 39,
+      "q": "How many primary 3D shearing axes exist?",
+      "options": [
+        "2 (X, Y)",
+        "4",
+        "6",
+        "3 (X, Y, Z)"
+      ],
+      "answer": 3,
+      "explanation": "3D shearing is categorized along the three coordinate axes: X-axis, Y-axis, and Z-axis.",
+      "chapter": 8
+    },
+    {
+      "id": 40,
+      "q": "What is the angle between the three main axes in an isometric projection?",
+      "options": [
+        "90°",
+        "60°",
+        "120°",
+        "45°"
+      ],
+      "answer": 2,
+      "explanation": "The three isometric axes are spaced equally at 120° from each other.",
+      "chapter": 10
+    },
+    {
+      "id": 41,
+      "q": "In Europe (E1), Primary Rate Interface (PRI) ISDN consists of:",
+      "options": [
+        "30B + D",
+        "23B + D",
+        "2B + D",
+        "16B + D"
+      ],
+      "answer": 0,
+      "explanation": "European E1-based PRI ISDN provides 30 B-channels and one 64 kbps D-channel.",
+      "chapter": 9
+    },
+    {
+      "id": 42,
+      "q": "In C, the statement a = &10; causes a:",
+      "options": [
+        "Runtime error",
+        "Logical error",
+        "Valid assignment",
+        "Compile-time error"
+      ],
+      "answer": 3,
+      "explanation": "The address-of operator (&) cannot be applied to a constant literal like 10.",
+      "chapter": 3
+    },
+    {
+      "id": 43,
+      "q": "Where is the address of the next instruction stored?",
+      "options": [
+        "Accumulator",
+        "Program Counter",
+        "Stack Pointer",
+        "Flag Register"
+      ],
+      "answer": 1,
+      "explanation": "The Program Counter (PC) always holds the memory address of the next instruction to be fetched.",
+      "chapter": 2
+    },
+    {
+      "id": 44,
+      "q": "What is the TTL logic LOW input voltage range?",
+      "options": [
+        "0 to 0.8 V",
+        "0 to 1.5 V",
+        "0.8 to 2.0 V",
+        "2.0 to 5.0 V"
+      ],
+      "answer": 0,
+      "explanation": "Standard TTL logic recognizes input voltages from 0 V to 0.8 V as logic LOW.",
+      "chapter": 2
+    },
+    {
+      "id": 45,
+      "q": "By what percentage are true lengths foreshortened in an isometric projection?",
+      "options": [
+        "50.0%",
+        "70.7%",
+        "90.0%",
+        "81.6%"
+      ],
+      "answer": 3,
+      "explanation": "Isometric lengths are scaled to cos(35.26°) ≈ 0.816, or 81.6% of true length.",
+      "chapter": 10
+    },
+    {
+      "id": 46,
+      "q": "How many output lines does a 3-to-8 decoder have?",
+      "options": [
+        "3",
+        "6",
+        "8",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "A 3-to-8 decoder converts 3 binary inputs into 2^3 = 8 mutually exclusive output lines.",
+      "chapter": 2
+    },
+    {
+      "id": 47,
+      "q": "Antenna gain is equal to directivity multiplied by:",
+      "options": [
+        "Input impedance",
+        "Radiation efficiency",
+        "Bandwidth",
+        "Beamwidth"
+      ],
+      "answer": 1,
+      "explanation": "Antenna gain accounts for ohmic losses by multiplying directivity by radiation efficiency.",
+      "chapter": 6
+    },
+    {
+      "id": 48,
+      "q": "Handling multiple simultaneous device interrupts is called:",
+      "options": [
+        "Polling",
+        "Multiple interrupt processing",
+        "Memory mapping",
+        "Bus arbitration"
+      ],
+      "answer": 1,
+      "explanation": "Managing several interrupt requests arriving at the same time is known as multiple interrupt processing.",
+      "chapter": 2
+    },
+    {
+      "id": 49,
+      "q": "In which handover is the old link broken before making the new one?",
+      "options": [
+        "Soft handover",
+        "Hard handover",
+        "Softer handover",
+        "Vertical handover"
+      ],
+      "answer": 1,
+      "explanation": "Hard handover follows a break-before-make process when switching base stations.",
+      "chapter": 9
+    },
+    {
+      "id": 50,
+      "q": "A bistable multivibrator is also commonly known as a:",
+      "options": [
+        "Flip-flop",
+        "Free-running oscillator",
+        "One-shot timer",
+        "Schmitt trigger"
+      ],
+      "answer": 0,
+      "explanation": "A bistable multivibrator has two stable states and stores one bit, functioning as a flip-flop.",
+      "chapter": 1
+    },
+    {
+      "id": 51,
+      "q": "How many representations of zero exist in 1's complement?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "1's complement has both positive zero (all 0s) and negative zero (all 1s).",
+      "chapter": 2
+    },
+    {
+      "id": 52,
+      "q": "Which statement about the Chomsky hierarchy is FALSE?",
+      "options": [
+        "Context-sensitive is a subset of context-free",
+        "Regular is a subset of context-free",
+        "Context-free is a subset of context-sensitive",
+        "Context-sensitive is a subset of Type-0"
+      ],
+      "answer": 0,
+      "explanation": "Context-free languages are a subset of context-sensitive languages, not the other way around.",
+      "chapter": 8
+    },
+    {
+      "id": 53,
+      "q": "Which first Wi-Fi encryption standard is now considered weak?",
+      "options": [
+        "WPA2",
+        "WEP",
+        "WPA3",
+        "IPsec"
+      ],
+      "answer": 1,
+      "explanation": "Wired Equivalent Privacy (WEP) was the original Wi-Fi security standard and is easily cracked.",
+      "chapter": 5
+    },
+    {
+      "id": 54,
+      "q": "Output V-I characteristics of an enhancement MOSFET show:",
+      "options": [
+        "Cut-off at low VDS, ohmic at high VDS",
+        "Saturation at low VDS, ohmic at high VDS",
+        "Constant current at all VDS",
+        "Ohmic at low VDS, saturation at high VDS"
+      ],
+      "answer": 3,
+      "explanation": "An enhancement MOSFET operates in the ohmic region at low VDS and enters saturation at higher VDS.",
+      "chapter": 1
+    },
+    {
+      "id": 55,
+      "q": "Noise margin of a logic gate measures its:",
+      "options": [
+        "Immunity to noise",
+        "Switching speed",
+        "Fan-out capacity",
+        "Power dissipation"
+      ],
+      "answer": 0,
+      "explanation": "Noise margin is the maximum unwanted voltage noise a gate input can tolerate without false switching.",
+      "chapter": 2
+    },
+    {
+      "id": 56,
+      "q": "Which of the following languages is NOT regular?",
+      "options": [
+        "{a^n b^n | n >= 0}",
+        "a*b*",
+        "(ab)*",
+        "{a^n | n is even}"
+      ],
+      "answer": 0,
+      "explanation": "Counting equal numbers of a's and b's requires unbounded memory, which finite automata lack.",
+      "chapter": 8
+    },
+    {
+      "id": 57,
+      "q": "CDMA allows:",
+      "options": [
+        "One user per frequency band",
+        "Multiple users on same channel simultaneously",
+        "Time-slotted voice only",
+        "Analog transmission only"
+      ],
+      "answer": 1,
+      "explanation": "CDMA assigns unique codes so multiple users share the same frequency band at once.",
+      "chapter": 9
+    },
+    {
+      "id": 58,
+      "q": "Which LC oscillator uses a split inductor in its tank circuit?",
+      "options": [
+        "Colpitts oscillator",
+        "Wien bridge oscillator",
+        "Hartley oscillator",
+        "Crystal oscillator"
+      ],
+      "answer": 2,
+      "explanation": "A Hartley oscillator uses a tapped or split inductor with a single capacitor in its resonant tank.",
+      "chapter": 1
+    },
+    {
+      "id": 59,
+      "q": "Why are C++ templates safer than #define macros?",
+      "options": [
+        "Templates run faster",
+        "Templates provide type safety",
+        "Macros need headers",
+        "Templates use less RAM"
+      ],
+      "answer": 1,
+      "explanation": "Templates are checked by the compiler for data types, whereas macros perform blind text substitution.",
+      "chapter": 3
+    },
+    {
+      "id": 60,
+      "q": "What prevents a recursive function from running infinitely?",
+      "options": [
+        "Loop counter",
+        "Global variable",
+        "Static variable",
+        "Base case"
+      ],
+      "answer": 3,
+      "explanation": "A base case defines the stopping condition that terminates further recursive calls.",
+      "chapter": 3
+    },
+    {
+      "id": 61,
+      "q": "Which order shows increasing geographic scope of networks?",
+      "options": [
+        "LAN < PAN < MAN < WAN",
+        "PAN < MAN < LAN < WAN",
+        "WAN < MAN < LAN < PAN",
+        "PAN < LAN < MAN < WAN"
+      ],
+      "answer": 3,
+      "explanation": "Network coverage grows from Personal (PAN) to Local (LAN), Metropolitan (MAN), and Wide (WAN).",
+      "chapter": 5
+    },
+    {
+      "id": 62,
+      "q": "Which VHDL data type models 9-valued logic including 'U', 'X', and 'Z'?",
+      "options": [
+        "bit",
+        "std_logic",
+        "boolean",
+        "integer"
+      ],
+      "answer": 1,
+      "explanation": "IEEE std_logic supports 9 logic states including uninitialized ('U'), unknown ('X'), and high-impedance ('Z').",
+      "chapter": 4
+    },
+    {
+      "id": 63,
+      "q": "Bandwidth of a resonant circuit with resonant frequency f0 and quality factor Q is:",
+      "options": [
+        "f0 × Q",
+        "Q / f0",
+        "f0 / Q",
+        "2π f0 Q"
+      ],
+      "answer": 2,
+      "explanation": "Bandwidth equals resonant frequency divided by quality factor: BW = f0 / Q.",
+      "chapter": 1
+    },
+    {
+      "id": 64,
+      "q": "What does a Cost Performance Index (CPI) value of less than 1 indicate?",
+      "options": [
+        "Under budget",
+        "Over budget",
+        "Ahead of schedule",
+        "On budget"
+      ],
+      "answer": 1,
+      "explanation": "A CPI below 1 means actual spending exceeds the earned value, so the project is over budget.",
+      "chapter": 10
+    },
+    {
+      "id": 65,
+      "q": "How do you rethrow the currently caught exception in C++?",
+      "options": [
+        "rethrow;",
+        "throw;",
+        "raise;",
+        "catch;"
+      ],
+      "answer": 1,
+      "explanation": "A bare throw; statement inside a catch block rethrows the active exception.",
+      "chapter": 3
+    },
+    {
+      "id": 66,
+      "q": "What does a multiprocessor system do?",
+      "options": [
+        "Executes multiple tasks simultaneously",
+        "Executes one task serially",
+        "Eliminates cache memory",
+        "Uses only one ALU"
+      ],
+      "answer": 0,
+      "explanation": "A multiprocessor system uses two or more CPUs to execute multiple tasks in parallel.",
+      "chapter": 4
+    },
+    {
+      "id": 67,
+      "q": "Class P problems are solved in polynomial time by a:",
+      "options": [
+        "Non-deterministic Turing Machine",
+        "Pushdown Automaton",
+        "Deterministic Turing Machine",
+        "Finite Automaton"
+      ],
+      "answer": 2,
+      "explanation": "Class P consists of decision problems solvable in polynomial time by a deterministic Turing machine.",
+      "chapter": 8
+    },
+    {
+      "id": 68,
+      "q": "The ROC of a Z-transform can never contain any:",
+      "options": [
+        "Real numbers",
+        "Unit circle points",
+        "Poles",
+        "Zeros"
+      ],
+      "answer": 2,
+      "explanation": "At a pole, the Z-transform becomes infinite and therefore does not converge.",
+      "chapter": 6
+    },
+    {
+      "id": 69,
+      "q": "Which IEEE standard specifies Token Ring?",
+      "options": [
+        "IEEE 802.3",
+        "IEEE 802.4",
+        "IEEE 802.5",
+        "IEEE 802.15"
+      ],
+      "answer": 2,
+      "explanation": "IEEE 802.5 defines the Token Ring LAN standard.",
+      "chapter": 5
+    },
+    {
+      "id": 70,
+      "q": "In infrastructure financing, what does the acronym BOT stand for?",
+      "options": [
+        "Bid-Order-Transfer",
+        "Build-Own-Terminate",
+        "Build-Operate-Transfer",
+        "Budget-Operate-Test"
+      ],
+      "answer": 2,
+      "explanation": "In a Build-Operate-Transfer (BOT) model, a private firm builds, operates, and later transfers the asset.",
+      "chapter": 10
+    },
+    {
+      "id": 71,
+      "q": "In 8255 PPI, BSR mode sets or resets individual bits of:",
+      "options": [
+        "Port A",
+        "Port B",
+        "Control register",
+        "Port C"
+      ],
+      "answer": 3,
+      "explanation": "Bit Set/Reset (BSR) mode allows individual bits of Port C to be set or reset independently.",
+      "chapter": 2
+    },
+    {
+      "id": 72,
+      "q": "Peak Inverse Voltage (PIV) of a center-tapped full-wave rectifier is:",
+      "options": [
+        "Vm",
+        "Vm / 2",
+        "4 Vm",
+        "2 Vm"
+      ],
+      "answer": 3,
+      "explanation": "In a center-tapped full-wave rectifier, the non-conducting diode must withstand twice the peak secondary voltage (2 Vm).",
+      "chapter": 1
+    },
+    {
+      "id": 73,
+      "q": "In BCD addition, an invalid sum is corrected by adding:",
+      "options": [
+        "0011",
+        "0100",
+        "0110",
+        "1001"
+      ],
+      "answer": 2,
+      "explanation": "When a BCD sum exceeds 9 or generates a carry, adding 6 (0110) skips the six invalid states.",
+      "chapter": 2
+    },
+    {
+      "id": 74,
+      "q": "Vector processors and GPUs primarily belong to which Flynn category?",
+      "options": [
+        "SISD",
+        "MISD",
+        "MIMD",
+        "SIMD"
+      ],
+      "answer": 3,
+      "explanation": "SIMD (Single Instruction, Multiple Data) applies one instruction simultaneously across many data elements.",
+      "chapter": 4
+    },
+    {
+      "id": 75,
+      "q": "Which amplifier class eliminates crossover distortion while maintaining high efficiency?",
+      "options": [
+        "Class A",
+        "Class AB",
+        "Class B",
+        "Class C"
+      ],
+      "answer": 1,
+      "explanation": "Class AB biases transistors slightly above cut-off to remove crossover distortion while staying efficient.",
+      "chapter": 1
+    },
+    {
+      "id": 76,
+      "q": "Which GSM database stores permanent subscriber profile information?",
+      "options": [
+        "VLR",
+        "EIR",
+        "BSC",
+        "HLR"
+      ],
+      "answer": 3,
+      "explanation": "The Home Location Register (HLR) permanently stores subscriber details and service profiles.",
+      "chapter": 9
+    },
+    {
+      "id": 77,
+      "q": "Which traffic shaping algorithm converts bursty traffic into a steady output rate?",
+      "options": [
+        "Slow Start",
+        "Sliding Window",
+        "Go-Back-N",
+        "Leaky Bucket"
+      ],
+      "answer": 3,
+      "explanation": "The Leaky Bucket algorithm smooths bursty packet arrivals into a constant transmission rate.",
+      "chapter": 5
+    },
+    {
+      "id": 78,
+      "q": "Using multiple antennas at both transmitter and receiver is called:",
+      "options": [
+        "SISO",
+        "SIMO",
+        "MIMO",
+        "MISO"
+      ],
+      "answer": 2,
+      "explanation": "Multiple-Input Multiple-Output (MIMO) uses multiple antennas at both ends of a link.",
+      "chapter": 9
+    },
+    {
+      "id": 79,
+      "q": "DSB-SC modulation suppresses which part of a standard AM signal?",
+      "options": [
+        "Carrier",
+        "Lower sideband",
+        "Upper sideband",
+        "Message signal"
+      ],
+      "answer": 0,
+      "explanation": "Double Sideband Suppressed Carrier (DSB-SC) removes the unmodulated carrier to save power.",
+      "chapter": 6
+    },
+    {
+      "id": 80,
+      "q": "If scaling factors are sx < 1 and sy < 1, the object:",
+      "options": [
+        "Enlarges",
+        "Shrinks",
+        "Rotates",
+        "Reflects"
+      ],
+      "answer": 1,
+      "explanation": "Scaling factors between 0 and 1 reduce the size of the object along both axes.",
+      "chapter": 8
+    },
+    {
+      "id": 81,
+      "q": "How many software interrupts (RST 0 to RST 7) exist in 8085?",
+      "options": [
+        "8",
+        "5",
+        "4",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "The 8085 provides 8 software restart instructions: RST 0 through RST 7.",
+      "chapter": 2
+    },
+    {
+      "id": 82,
+      "q": "Which C function resets the file pointer to the beginning of a file?",
+      "options": [
+        "ftell()",
+        "fgetc()",
+        "fclose()",
+        "rewind()"
+      ],
+      "answer": 3,
+      "explanation": "rewind() moves the file position indicator back to the start of the stream.",
+      "chapter": 3
+    },
+    {
+      "id": 83,
+      "q": "Phase difference between adjacent phases in a balanced 3-phase system is:",
+      "options": [
+        "90°",
+        "60°",
+        "120°",
+        "180°"
+      ],
+      "answer": 2,
+      "explanation": "The three phases are equally spaced around 360°, giving 360° / 3 = 120° between phases.",
+      "chapter": 1
+    },
+    {
+      "id": 84,
+      "q": "In first-angle projection, where is the top view placed relative to the front view?",
+      "options": [
+        "Above front view",
+        "Below front view",
+        "Right of front view",
+        "Left of front view"
+      ],
+      "answer": 1,
+      "explanation": "In first-angle projection, the top view is projected directly below the front view.",
+      "chapter": 10
+    },
+    {
+      "id": 85,
+      "q": "Which factor increases path loss in free space?",
+      "options": [
+        "Lower frequency and shorter distance",
+        "Higher antenna gain",
+        "Higher frequency and larger distance",
+        "Higher transmit power"
+      ],
+      "answer": 2,
+      "explanation": "Free-space path loss increases with both higher carrier frequency and greater distance.",
+      "chapter": 9
+    },
+    {
+      "id": 86,
+      "q": "Which softswitch component bridges SS7 signaling with IP networks?",
+      "options": [
+        "Signaling Gateway",
+        "Media Gateway",
+        "DSLAM",
+        "Router"
+      ],
+      "answer": 0,
+      "explanation": "The Signaling Gateway (SG) translates SS7 signaling messages for IP-based call agents.",
+      "chapter": 9
+    },
+    {
+      "id": 87,
+      "q": "Which transport protocol is connectionless and unreliable?",
+      "options": [
+        "TCP",
+        "SCTP",
+        "UDP",
+        "FTP"
+      ],
+      "answer": 2,
+      "explanation": "User Datagram Protocol (UDP) sends datagrams without handshakes, acknowledgments, or retransmissions.",
+      "chapter": 5
+    },
+    {
+      "id": 88,
+      "q": "What happens when fopen(\"data.txt\", \"w\") opens an existing file?",
+      "options": [
+        "It returns NULL",
+        "Its contents are erased",
+        "Data is appended",
+        "File becomes read-only"
+      ],
+      "answer": 1,
+      "explanation": "Opening an existing file in \"w\" mode truncates its length to zero, erasing old data.",
+      "chapter": 3
+    },
+    {
+      "id": 89,
+      "q": "Which memory allocation strategy selects the smallest free hole that fits?",
+      "options": [
+        "Best fit",
+        "First fit",
+        "Worst fit",
+        "Next fit"
+      ],
+      "answer": 0,
+      "explanation": "Best fit searches for the smallest available hole large enough for the process.",
+      "chapter": 7
+    },
+    {
+      "id": 90,
+      "q": "Which serial bus uses SDA and SCL lines for short-distance communication?",
+      "options": [
+        "SPI",
+        "I2C",
+        "UART",
+        "USB"
+      ],
+      "answer": 1,
+      "explanation": "I2C (Inter-Integrated Circuit) uses two bidirectional lines: Serial Data (SDA) and Serial Clock (SCL).",
+      "chapter": 4
+    },
+    {
+      "id": 91,
+      "q": "Kirchhoff's Voltage Law (KVL) is used in:",
+      "options": [
+        "Nodal analysis",
+        "Mesh analysis",
+        "Superposition",
+        "Norton's theorem"
+      ],
+      "answer": 1,
+      "explanation": "KVL sums voltages around a closed loop, which is the basis of mesh analysis.",
+      "chapter": 1
+    },
+    {
+      "id": 92,
+      "q": "An interrupt that can be disabled by software is called:",
+      "options": [
+        "Maskable interrupt",
+        "Non-maskable interrupt",
+        "Hardware reset",
+        "Trap interrupt"
+      ],
+      "answer": 0,
+      "explanation": "A maskable interrupt can be ignored or disabled by the CPU using interrupt mask instructions.",
+      "chapter": 2
+    },
+    {
+      "id": 93,
+      "q": "What is the prefix form of A - B / (C * D ^ E)?",
+      "options": [
+        "- A / B * C ^ D E",
+        "- / A B * C ^ D E",
+        "/ - A B * C ^ D E",
+        "- A * / B C ^ D E"
+      ],
+      "answer": 0,
+      "explanation": "Evaluating by precedence (^, *, /, -) gives - A / B * C ^ D E.",
+      "chapter": 7
+    },
+    {
+      "id": 94,
+      "q": "What is the time complexity of dequeue in a linked-list queue?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "Dequeue removes the front node by updating the front pointer in O(1) time.",
+      "chapter": 7
+    },
+    {
+      "id": 95,
+      "q": "Which memory type requires periodic refreshing to retain data?",
+      "options": [
+        "SRAM",
+        "DRAM",
+        "ROM",
+        "Flash"
+      ],
+      "answer": 1,
+      "explanation": "DRAM stores bits as charges on tiny capacitors that leak and must be refreshed periodically.",
+      "chapter": 4
+    },
+    {
+      "id": 96,
+      "q": "Which classic algorithm is used for deadlock avoidance?",
+      "options": [
+        "Peterson's algorithm",
+        "Banker's algorithm",
+        "Dijkstra's algorithm",
+        "SCAN algorithm"
+      ],
+      "answer": 1,
+      "explanation": "Banker's algorithm checks whether granting a resource keeps the system in a safe state.",
+      "chapter": 7
+    },
+    {
+      "id": 97,
+      "q": "If a circle is translated to a new position, what is translated?",
+      "options": [
+        "Its radius",
+        "Its circumference",
+        "Its area",
+        "Its center"
+      ],
+      "answer": 3,
+      "explanation": "Translation moves a circle by shifting its center coordinates while keeping the radius unchanged.",
+      "chapter": 8
+    },
+    {
+      "id": 98,
+      "q": "What is the correct packet sequence in a TCP three-way handshake?",
+      "options": [
+        "SYN, SYN-ACK, ACK",
+        "SYN, ACK, FIN",
+        "ACK, SYN, SYN-ACK",
+        "FIN, ACK, SYN"
+      ],
+      "answer": 0,
+      "explanation": "TCP establishes a connection using SYN from client, SYN-ACK from server, and ACK from client.",
+      "chapter": 5
+    },
+    {
+      "id": 99,
+      "q": "Dijkstra's shortest path algorithm requires all edge weights to be:",
+      "options": [
+        "Equal",
+        "Positive integers only",
+        "Non-negative",
+        "Less than V"
+      ],
+      "answer": 2,
+      "explanation": "Dijkstra's greedy selection fails if the graph contains negative edge weights.",
+      "chapter": 7
+    },
+    {
+      "id": 100,
+      "q": "Which C++ operator can be overloaded using a friend function?",
+      "options": [
+        "*",
+        "=",
+        "()",
+        "->"
+      ],
+      "answer": 0,
+      "explanation": "The * operator can be overloaded as a friend function, while =, (), and -> must be member functions.",
+      "chapter": 3
+    }
+  ]
+}

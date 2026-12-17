@@ -1,0 +1,925 @@
+{
+  "id": 5,
+  "code": "ACtE05",
+  "title": "Concept of Computer Network and Network Security System",
+  "shortTitle": "Networks & Security",
+  "intro": "Every time you tap a link or send a message, your data embarks on a remarkable journey—from high-level application commands down through reliable transport streams, global IP routing, local Ethernet or Wi-Fi frames, and finally into electrical voltages or pulses of laser light. This chapter unpacks the entire networking stack from the bottom up, showing why engineers layered the Internet the way they did, how protocols cooperate to turn noisy wires into dependable communication channels, and how modern cryptography and network defenses protect that traffic against eavesdroppers and attackers.",
+  "subtopics": [
+    {
+      "id": "5.1",
+      "code": "ACtE0501",
+      "title": "Introduction to computer networks and physical layer",
+      "summary": "Covers network classifications, topologies, OSI vs TCP/IP reference models, networking devices by layer, cabling, and guided/unguided transmission media.",
+      "bigPicture": "At its heart, a computer network solves a simple human problem: how do we let two machines separated by a desk, a campus, or an ocean exchange information reliably and share expensive resources? Early networks were fragile, vendor-specific tangles of wire where changing a cable type meant rewriting application software. Modern networking conquered that complexity through two foundational ideas: organizing physical connectivity into clean topologies matched to geographic scale, and dividing communication responsibilities into independent stacked layers. At the very base of that stack sits the Physical layer, where abstract binary $1$s and $0$s meet the laws of physics as electrical voltages, pulses of light, or electromagnetic waves.",
+      "sections": [
+        {
+          "heading": "Network Scales and Topologies: Designing the Physical Blueprint",
+          "body": [
+            "Networks are first classified by the geographic footprint they span, because distance dictates transmission technology, latency, and cost. A **Personal Area Network (PAN)** links personal gadgets within roughly $10\\text{ m}$—think of Bluetooth earbuds paired with a phone or a smartwatch syncing with a laptop. A **Local Area Network (LAN)** serves a single room, office building, or university campus using high-speed Ethernet or Wi-Fi under private administrative control. Scaling outward, a **Metropolitan Area Network (MAN)** interconnects multiple campuses or cable-TV infrastructure across a city, while a **Wide Area Network (WAN)** stretches across countries and continents via leased fiber backbones and satellites—the global Internet being the largest WAN ever built.",
+            "Equally important is the **network topology**, which describes how nodes are wired together and how gracefully the network survives a broken cable. In a **Bus topology**, every station taps into a single shared backbone cable capped with impedance-matching **terminators** at both ends to absorb signals and prevent reflections; it is cheap to wire, but a single backbone break downs the entire network. A **Ring topology** links each node to exactly two neighbors in a closed loop, often passing a special **token** so only one station talks at a time. Today's office LANs overwhelmingly favor the **Star topology**, where every host connects via a dedicated drop cable to a central switch; if one cable snaps, only that single computer goes offline, making fault isolation effortless.",
+            "When uptime is mission-critical—such as core ISP routers or military command centers—engineers turn to a **Mesh topology**. In a full mesh of $n$ nodes, every device has a dedicated point-to-point link to every other device, requiring $L = \\frac{n(n - 1)}{2}$ links and $n - 1$ interface ports per node. While this quadratic growth in cabling makes full mesh expensive for large campuses, it eliminates single points of failure and guarantees that traffic can reroute instantly if a link is severed."
+          ],
+          "analogy": "Think of topologies like road layouts between cities. A Bus is a single highway where one landslide cuts the road for everyone; a Star is a hub-and-spoke airline network centered on Kathmandu where a closed regional runway never shuts down the other routes; and a Full Mesh is building a direct private expressway between every single pair of cities—unbeatable reliability, but astronomically expensive as the number of cities grows."
+        },
+        {
+          "heading": "Why Layering Exists: The OSI 7-Layer and TCP/IP 4-Layer Models",
+          "body": [
+            "Imagine trying to write a web browser if your code had to care whether the user's laptop was plugged into copper Ethernet, connected over 5 GHz Wi-Fi, or tethered to 5G cellular. Software would become unmaintainable overnight. To prevent this chaos, network architects borrowed the principle of **layered abstraction**: split communication into a vertical stack of layers where each layer solves one well-defined problem, offers a clean service to the layer directly above it, and hides its internal implementation details. Because layers only interact across clean interfaces, engineers can swap copper for optical fiber at Layer 1 without changing a single line of IP, TCP, or browser code.",
+            "As data travels down the sender's stack, each layer wraps the payload from above with its own **header** containing control information—a process called **encapsulation**. Application **data** becomes a Transport **segment** (adding port numbers), then a Network **packet** (adding IP addresses), then a Data Link **frame** (adding MAC addresses and an error-checking trailer), and finally raw **bits** on the wire. At the receiver, the reverse process (**decapsulation**) strips off one header per layer until the original application data emerges intact.",
+            "Two reference models dominate networking education and practice. The **OSI (Open Systems Interconnection) model** is a clean 7-layer conceptual blueprint: **Physical** (Layer 1), **Data Link** (Layer 2), **Network** (Layer 3), **Transport** (Layer 4), **Session** (Layer 5, dialog control and checkpointing), **Presentation** (Layer 6, translation, encryption, compression), and **Application** (Layer 7). In contrast, the real-world Internet runs on the leaner **4-layer TCP/IP model**, which merges OSI's Physical and Data Link layers into the **Network Interface** (or Link) layer, renames Network to **Internet**, keeps **Transport**, and folds Session, Presentation, and Application into a single **Application** layer."
+          ],
+          "analogy": "Layered encapsulation works just like international air travel. You buy a ticket (Application), check your bags (Transport), pass through a boarding gate (Network), taxi onto a runway (Data Link), and fly through airspace (Physical). At the destination airport, you unwind those exact steps in reverse—runway, gate, baggage claim, exit—without the pilot ever needing to know what clothes are inside your suitcase.",
+          "table": {
+            "caption": "Comparison of the OSI 7-Layer Model and TCP/IP 4-Layer Model",
+            "headers": [
+              "OSI Layer",
+              "TCP/IP Layer",
+              "PDU Name",
+              "Core Responsibility",
+              "Key Devices / Protocols"
+            ],
+            "rows": [
+              [
+                "7. Application",
+                "Application",
+                "Data",
+                "User-facing network services",
+                "HTTP, DNS, SMTP, FTP, SSH"
+              ],
+              [
+                "6. Presentation",
+                "Application",
+                "Data",
+                "Encoding, compression, encryption",
+                "TLS/SSL, JPEG, UTF-8"
+              ],
+              [
+                "5. Session",
+                "Application",
+                "Data",
+                "Dialog management, session sync",
+                "RPC, NetBIOS, SIP"
+              ],
+              [
+                "4. Transport",
+                "Transport",
+                "Segment / Datagram",
+                "Process-to-process delivery, reliability",
+                "TCP, UDP, Ports"
+              ],
+              [
+                "3. Network",
+                "Internet",
+                "Packet",
+                "Logical addressing, global routing",
+                "Router, IP, ICMP, OSPF"
+              ],
+              [
+                "2. Data Link",
+                "Network Interface",
+                "Frame",
+                "Framing, MAC addressing, error control",
+                "Switch, Bridge, Ethernet, Wi-Fi"
+              ],
+              [
+                "1. Physical",
+                "Network Interface",
+                "Bits",
+                "Voltages, light pulses, radio signals",
+                "Hub, Repeater, Cables, NIC"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Networking Devices, Collision Domains, and Broadcast Domains",
+          "body": [
+            "Every networking box in a server rack belongs to a specific OSI layer, and knowing its layer immediately tells you how smart it is—especially regarding **collision domains** (a shared electrical or radio segment where two simultaneous transmissions corrupt each other) and **broadcast domains** (the set of devices that receive a Layer 2 broadcast frame like an ARP request). At Layer 1, a **Repeater** simply regenerates weakened signals to extend cable distance, while a **Hub** is a multi-port repeater that blindly copies every incoming electrical bit out of all other ports. Because a hub understands neither MAC nor IP addresses, all devices plugged into it share **1 collision domain** and **1 broadcast domain**.",
+            "Stepping up to Layer 2, a **Bridge** or **Switch** inspects the 48-bit destination MAC address inside each frame and builds a forwarding table mapping MAC addresses to physical ports. When PC-A sends a frame to PC-B, the switch forwards it *only* out of PC-B's port rather than shouting it everywhere. Consequently, a switch breaks the network into **separate collision domains—one per switch port**—allowing full-duplex simultaneous conversations. However, if a host sends a broadcast frame (`FF:FF:FF:FF:FF:FF`), a switch must still flood it to every port, meaning a standard switch remains **1 single broadcast domain**.",
+            "At Layer 3, a **Router** reads destination IP addresses to connect distinct networks (such as your office LAN to your ISP). Crucially, routers do *not* forward Layer 2 broadcasts across their interfaces, so every router interface separates **both collision domains and broadcast domains**. Above Layer 3, a **Gateway** operates across Layers 4–7 to translate between completely different protocol stacks or application formats. Finally, when wiring devices physically with twisted-pair copper, remember the pinout rule: a **straight-through cable** connects *unlike* devices (PC to Switch, Switch to Router), whereas a **crossover cable** swaps transmit and receive pairs to connect *like* devices (PC to PC, Switch to Switch, Router to Router), though modern gigabit interfaces often negotiate this automatically via **Auto-MDIX**."
+          ]
+        },
+        {
+          "heading": "Guided and Unguided Transmission Media",
+          "body": [
+            "The Physical layer turns binary bits into physical energy traveling across either **guided media** (confined inside a solid cable) or **unguided media** (radiated through air or space). The workhorse of office LANs is **Twisted-Pair cable**, available as **UTP (Unshielded Twisted Pair)** and **STP (Shielded Twisted Pair)**. Engineers twist the two copper wires tightly around each other for a clever electromagnetic reason: external electromagnetic interference (EMI) induces nearly equal noise voltages on both wires over each twist, so a differential receiver subtracts the two voltages and cancels the noise out. **Coaxial cable** wraps a single copper core inside an insulating dielectric and a braided metallic shield, giving superior noise immunity for cable broadband and legacy Ethernet.",
+            "Historically, Ethernet cable standards encoded their speed, signaling, and distance right in their names: **10Base5 (Thicknet)** ran $10\\text{ Mbps}$ baseband over thick coaxial cable up to $500\\text{ m}$, **10Base2 (Thinnet)** ran over thinner coax up to $185\\text{ m}$, and **10BaseT** moved to cheap UTP twisted pair in a star topology with a $100\\text{ m}$ segment limit (the same $100\\text{ m}$ copper limit still governs modern 1000BaseT Gigabit Ethernet). When networks demand multi-gigabit speed over kilometers without noise, **Optical Fiber** reigns supreme. By guiding laser or LED light pulses down a hair-thin glass core via **total internal reflection**, optical fiber delivers the highest bandwidth, the lowest attenuation, and complete immunity to EMI and lightning surges.",
+            "When pulling cables is impractical—for mobile phones, laptops, or mountain-to-mountain links across Nepal's rugged terrain—**unguided media** carry bits as electromagnetic waves. **Radio waves** propagate omnidirectionally and penetrate walls well (ideal for Wi-Fi and cellular), **microwaves** use focused line-of-sight directional dishes for high-capacity terrestrial backhaul and satellite links, and **infrared** handles short-range, line-of-sight communication (like TV remotes) that cannot pass through walls."
+          ],
+          "analogy": "Comparing media is like sending a message across a noisy stadium: UTP twisted pair is shouting through a cardboard tube, coaxial cable is shouting through a thick soundproof pipe, and optical fiber is flashing a laser beam down a mirrored glass tunnel—no amount of crowd noise (EMI) can disturb light.",
+          "table": {
+            "caption": "Comparison of Guided and Unguided Transmission Media",
+            "headers": [
+              "Medium",
+              "Signal Type",
+              "Bandwidth / Distance",
+              "EMI Immunity",
+              "Typical Use Case"
+            ],
+            "rows": [
+              [
+                "Twisted Pair (UTP/STP)",
+                "Electrical voltage",
+                "Up to $10\\text{ Gbps}$ ($100\\text{ m}$)",
+                "Low (UTP) to Moderate (STP)",
+                "Office LANs (10BaseT / 1000BaseT)"
+              ],
+              [
+                "Coaxial Cable",
+                "Electrical voltage",
+                "High ($185\\text{–}500\\text{ m}$ legacy)",
+                "Good (braided shield)",
+                "Cable TV, broadband, 10Base2/5"
+              ],
+              [
+                "Optical Fiber",
+                "Light pulses (LED/Laser)",
+                "Tbps+ (tens of km)",
+                "Complete (immune to EMI)",
+                "ISP backbones, FTTH, submarine links"
+              ],
+              [
+                "Radio / Microwave / IR",
+                "EM waves (unguided)",
+                "Mbps to Gbps (m to km)",
+                "Susceptible to interference",
+                "Wi-Fi, 4G/5G, microwave backhaul, remotes"
+              ]
+            ]
+          }
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Full Mesh Core Router Interconnect and Scaling Cost",
+          "problem": "An ISP in Kathmandu wants to connect $n = 6$ core routers in a full Mesh topology for maximum fault tolerance. (a) How many dedicated point-to-point links and how many ports per router are required? (b) What copper cable type is needed to connect two routers directly if Auto-MDIX is disabled? (c) How many additional links are needed if the ISP expands to $n = 8$ routers?",
+          "steps": [
+            "For a full mesh of $n = 6$ routers, every pair of routers requires one dedicated link. Applying the mesh formula: $$L_6 = \\frac{n(n - 1)}{2} = \\frac{6 \\times 5}{2} = 15\\text{ links}.$$",
+            "Each individual router must connect to all other $n - 1$ routers, so every router requires $6 - 1 = 5$ network interface ports.",
+            "Because two routers are **like devices** (both Layer 3 devices with identical transmit/receive pin assignments), connecting them directly without Auto-MDIX requires a **crossover cable**.",
+            "If the ISP expands to $n = 8$ routers, the new total link count becomes $$L_8 = \\frac{8 \\times 7}{2} = 28\\text{ links}.$$ Therefore, adding just $2$ routers requires $28 - 15 = 13$ brand-new physical links."
+          ],
+          "takeaway": "Full mesh delivers unmatched redundancy, but its $O(n^2)$ link growth explains why real-world WANs use partial meshes—keeping full mesh only among a small core of critical routers."
+        },
+        {
+          "title": "Counting Collision and Broadcast Domains in a Mixed Topology",
+          "problem": "A campus router has two active LAN interfaces. Interface `G0/0` connects to a 4-port Hub with 3 PCs attached. Interface `G0/1` connects to a 4-port Switch; two of the switch's ports connect directly to PCs, and a third port connects to another 4-port Hub with 2 PCs attached. Find the total number of (a) broadcast domains and (b) collision domains.",
+          "steps": [
+            "Identify **broadcast domains**: Only Layer 3 routers block Layer 2 broadcasts. Since the router has $2$ active LAN interfaces (`G0/0` and `G0/1`), the entire topology is split into exactly **$2$ broadcast domains**—one on the left side of the router and one on the right.",
+            "Count **collision domains** on `G0/0` (left side): The router interface plugs into a Hub, and all $3$ PCs plug into that same Hub. A Hub repeats every signal to every port, so the entire left side forms **$1$ collision domain**.",
+            "Count **collision domains** on `G0/1` (right side): A Switch isolates each of its active ports into its own collision domain. Here the switch has $4$ active ports: (1) the uplink to router `G0/1`, (2) PC-1, (3) PC-2, and (4) the port going to the second Hub (both PCs on that Hub share that single collision domain). That gives **$4$ collision domains** on the right side.",
+            "Summing both sides: Total collision domains $= 1 + 4 = 5$, and total broadcast domains $= 2$."
+          ],
+          "takeaway": "Always count domains from the top layer down: every router port spawns a new broadcast domain, every switch port spawns a new collision domain, and hubs never split either."
+        }
+      ],
+      "commonMistakes": [
+        "**Confusing Hub vs. Switch Broadcast Behavior:** Students often assume that because a switch is 'smarter' than a hub, it splits broadcast domains too. In reality, a standard Layer 2 switch isolates *collision* domains per port, but still floods Layer 2 broadcasts to all ports—only a Layer 3 router (or VLAN boundary) breaks a broadcast domain.",
+        "**Mixing Up Straight-Through and Crossover Cables:** A frequent exam slip is assuming PC-to-Router uses a straight-through cable because they look like different devices. In Ethernet pinout logic, a PC's NIC and a Router's NIC both transmit on pins 1–2 and receive on pins 3–6, making them *like* devices that require a crossover cable (whereas a Switch swaps those pins internally, so PC-to-Switch and Switch-to-Router use straight-through).",
+        "**Believing the Internet Implements the 7-Layer OSI Model Literally:** The OSI model is an invaluable teaching and troubleshooting vocabulary (e.g., 'Layer 2 switch' or 'Layer 3 router'), but actual Internet protocols are built on the 4-layer TCP/IP architecture where Session and Presentation functions live inside application code."
+      ],
+      "keyPoints": [
+        "OSI has $7$ layers (Physical, Data Link, Network, Transport, Session, Presentation, Application); TCP/IP has $4$ layers (Network Interface, Internet, Transport, Application).",
+        "Network scale: PAN ($\\approx 10\\text{ m}$, Bluetooth), LAN (building/campus), MAN (city-wide), WAN (country/global, e.g., Internet).",
+        "Topologies: Bus (single backbone with terminators), Star (central hub/switch, easy fault isolation), Ring (token passing), Mesh (dedicated point-to-point links, highest fault tolerance).",
+        "Devices by OSI layer: Repeater and Hub (Layer $1$ Physical), Bridge and Switch (Layer $2$ Data Link, MAC-based), Router (Layer $3$ Network, IP-based), Gateway (Layers $4\\text{–}7$ protocol translation).",
+        "Crossover cable connects like devices (PC-PC, Switch-Switch, Router-Router, PC-Router); straight-through cable connects unlike devices (PC-Switch, Switch-Router).",
+        "Guided media: Twisted pair (UTP/STP, cheap), Coaxial (better shielding), Optical fiber (highest bandwidth, lowest attenuation, immune to EMI). Unguided: radio, microwave, infrared.",
+        "Ethernet cable standards: 10Base5 (Thicknet coax, $500\\text{ m}$), 10Base2 (Thinnet coax, $185\\text{ m}$), 10BaseT (UTP twisted pair, $100\\text{ m}$, star topology)."
+      ],
+      "formulas": [
+        "Mesh Topology Links ($n$ nodes): $L = \\frac{n(n - 1)}{2}$ ($n - 1$ ports per node)",
+        "Ethernet Cable Limits: 10Base5 $= 500\\text{ m}$  |  10Base2 $= 185\\text{ m}$  |  10BaseT $= 100\\text{ m}$ (UTP)"
+      ],
+      "examTips": [
+        "Hub broadcasts to all ports ($1$ collision domain, $1$ broadcast domain); Switch separates collision domains per port; Router separates both collision and broadcast domains.",
+        "Remember OSI bottom-up with 'Please Do Not Throw Sausage Pizza Away' (Physical $\\to$ Application); Session and Presentation merge into Application in TCP/IP."
+      ]
+    },
+    {
+      "id": "5.2",
+      "code": "ACtE0502",
+      "title": "Data link layer",
+      "summary": "Covers framing, error detection/correction, flow and error control ARQ protocols, MAC access methods, IEEE 802 LAN standards, ARP/RARP, and PPP.",
+      "bigPicture": "To the Physical layer, a cable or radio channel is just an endless river of raw $1$s and $0$s—it has no concept of where a message begins, whether lightning flipped three bits in transit, or whether two laptops just shouted over each other on the same Wi-Fi channel. The Data Link layer takes that raw, error-prone physical pipe and turns it into a clean, dependable single-hop link between directly connected neighbors. It accomplishes this through four core mechanisms: carving bitstreams into recognizable frames, detecting or correcting transmission errors, pacing frames with Automatic Repeat reQuest (ARQ) protocols, and coordinating fair access to shared media.",
+      "sections": [
+        {
+          "heading": "Framing and Bit Stuffing: Carving Bits into Messages",
+          "body": [
+            "Before a receiver can check a message for errors or read an address, it must know exactly where one **frame** ends and the next begins. Simply putting a byte count at the start of each frame is fragile: if a single noise burst corrupts the length field, the receiver loses synchronization with every subsequent frame. Instead, practical link protocols mark frame boundaries with special **flag** patterns—such as the 8-bit sequence `01111110` used in **HDLC** and **PPP**.",
+            "That creates an immediate puzzle: what if the user's actual binary payload—say, a compressed JPEG image—accidentally contains the exact bit pattern `01111110`? Without intervention, the receiver would prematurely chop the frame in half. The elegant fix is **bit stuffing** (or **character/byte stuffing** in byte-oriented protocols). Whenever the sender's hardware sees **five consecutive `1`s** anywhere inside the payload, it automatically stuffs an extra `0` bit right after them before putting the bits on the wire. The receiver runs the exact inverse rule: whenever it sees five consecutive `1`s followed by a `0`, it strips that `0` back out; if it sees five `1`s followed by a sixth `1`, it knows for certain it has reached a genuine boundary flag."
+          ],
+          "analogy": "Bit stuffing is identical to escaping quotation marks in C or Python strings. Because double quotes `\"` mark the start and end of a string, putting a literal quote inside the text requires inserting a backslash `\\\"` so the compiler knows it is data, not the end of the string."
+        },
+        {
+          "heading": "Error Detection and Correction: Parity, Checksum, CRC, and Hamming Code",
+          "body": [
+            "Real-world links suffer from thermal noise, crosstalk, and fading, so the Data Link layer appends redundant check bits to catch—or even repair—corrupted bits. The simplest scheme is a **Parity bit**, which makes the total number of `1`s either even or odd; it catches any single-bit (or odd-number) error, but completely misses two-bit flips. A **Checksum** (used heavily in IP, TCP, and UDP) splits data into fixed-width words, adds them using $1$'s complement arithmetic, and transmits the bitwise complement so the receiver's sum yields all `1`s if intact.",
+            "For wired and wireless links where noise often arrives in contiguous **burst errors**, the gold standard for detection is **CRC (Cyclic Redundancy Check)**. Both sender and receiver agree on a generator polynomial $G(x)$ of degree $r$ (represented as an $(r+1)$-bit binary divisor). The sender appends $r$ zeros to the data bits, divides by $G(x)$ using fast modulo-2 arithmetic (where addition and subtraction are both simple `XOR` with no carries), and replaces those $r$ zeros with the $r$-bit remainder. At the receiver, dividing the entire received frame by $G(x)$ must produce a remainder of zero; any non-zero remainder proves the frame was corrupted.",
+            "What if retransmitting is too slow or impossible (like deep-space probes or noisy links)? **Forward Error Correction (FEC)** such as **Hamming Code** embeds multiple overlapping parity bits at positions that are powers of two ($1, 2, 4, 8, \\dots$). To protect $m$ data bits against any single-bit error, the number of redundant parity bits $r$ must satisfy $2^r \\ge m + r + 1$, because $r$ check bits generate $2^r$ possible binary syndromes: one for 'no error' and $m + r$ to pinpoint the exact position of any single flipped bit so the receiver can flip it right back."
+          ],
+          "code": {
+            "language": "pseudocode",
+            "caption": "Sender-side Bit Stuffing and Modulo-2 CRC Concept",
+            "snippet": "// HDLC Bit Stuffing (Flag = 01111110)\\nones_count = 0\\nfor each bit b in payload:\\n    emit(b)\\n    if b == 1:\\n        ones_count += 1\\n        if ones_count == 5:\\n            emit(0)          // stuff a 0 so payload never mimics flag\\n            ones_count = 0\\n    else:\\n        ones_count = 0"
+          }
+        },
+        {
+          "heading": "Flow and Error Control: Stop-and-Wait, Go-Back-N, and Selective Repeat",
+          "body": [
+            "Once frames can be checked for errors, two new problems emerge: preventing a fast sender from drowning a slow receiver (**flow control**) and recovering lost or damaged frames (**error control**). **Automatic Repeat reQuest (ARQ)** protocols solve both using acknowledgments (`ACK`s) and retransmission timers. The simplest protocol, **Stop-and-Wait ARQ**, transmits just $1$ frame and sits completely idle until the `ACK` returns. On a long-distance or high-speed link where the round-trip propagation time dwarfs the frame transmission time, Stop-and-Wait leaves the wire empty over $90\\%$ of the time.",
+            "To keep the pipe full, **sliding-window protocols** allow multiple unacknowledged frames to be in flight simultaneously (pipelining), numbered with $k$-bit sequence numbers ($0$ to $2^k - 1$). In **Go-Back-$N$ (GBN)**, the sender can keep up to $W_s \\le 2^k - 1$ frames in flight, while the receiver keeps things dirt simple with a receive window of $W_r = 1$. If frame $2$ is lost while frames $3, 4, 5$ arrive safely, the receiver discards $3, 4, 5$ because they are out of order; when the sender's timer for frame $2$ expires, it goes back and retransmits $2, 3, 4,$ and $5$.",
+            "**Selective Repeat (SR)** avoids wasting bandwidth on healthy frames by giving the receiver a buffer of size $W_r > 1$ to hold out-of-order frames and acknowledge each frame individually—only the missing frame $2$ is resent. However, SR pays a subtle mathematical constraint: to ensure a delayed duplicate from an old window is never mistaken for a fresh frame after sequence numbers wrap around, the sender and receiver windows must each be at most **half the sequence space**: $W_s = W_r \\le 2^{k-1}$."
+          ],
+          "analogy": "Imagine mailing a 10-chapter manuscript one chapter at a time. Stop-and-Wait means waiting for your editor's postcard confirming Chapter 1 before mailing Chapter 2. Go-Back-N means mailing Chapters 1–5 together, but if Chapter 2 gets lost in the rain, your editor throws Chapters 3–5 in the trash and makes you re-mail 2–5. Selective Repeat means your editor files Chapters 3–5 safely in a folder and asks you to re-mail only Chapter 2.",
+          "table": {
+            "caption": "Comparison of Data Link ARQ Protocols ($k$-bit Sequence Numbers)",
+            "headers": [
+              "Protocol",
+              "Max Sender Window ($W_s$)",
+              "Receiver Window ($W_r$)",
+              "Out-of-Order Handling",
+              "Retransmission on Loss"
+            ],
+            "rows": [
+              [
+                "Stop-and-Wait",
+                "$1$",
+                "$1$",
+                "Not applicable",
+                "Resends the single lost frame"
+              ],
+              [
+                "Go-Back-$N$ (GBN)",
+                "$2^k - 1$",
+                "$1$",
+                "Discards out-of-order frames",
+                "Resends lost frame and all subsequent frames"
+              ],
+              [
+                "Selective Repeat (SR)",
+                "$2^{k-1}$",
+                "$2^{k-1}$",
+                "Buffers out-of-order frames",
+                "Resends only the specific lost frame"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Multiple Access Protocols: ALOHA, CSMA/CD, and CSMA/CA",
+          "body": [
+            "On a broadcast medium—like a shared Ethernet cable or a Wi-Fi radio channel—multiple stations share the same physical spectrum. If two stations transmit at once, their signals superimpose into a garbled **collision**. The earliest random-access experiment, **Pure ALOHA**, simply let any station transmit whenever it had data; if an `ACK` failed to arrive, it waited a random time and tried again. Because a frame of duration $T_f$ is vulnerable to overlapping with another transmission starting anywhere in a $2T_f$ window, Pure ALOHA peaks at a tiny throughput of $S_{\\max} = \\frac{1}{2e} \\approx 18.4\\%$. **Slotted ALOHA** forces stations to transmit only at synchronized time-slot boundaries, halving the vulnerable window to $T_f$ and doubling maximum efficiency to $S_{\\max} = \\frac{1}{e} \\approx 36.8\\%$.",
+            "Wired Ethernet (**IEEE 802.3**) improves dramatically with **CSMA/CD (Carrier Sense Multiple Access with Collision Detection)**: listen before talking (carrier sense), keep listening *while* talking, and if a voltage spike reveals a collision, abort immediately, broadcast a brief **jam signal** so everyone notices, and back off for a random number of slots chosen via **binary exponential backoff** (doubling the contention range after each consecutive collision).",
+            "Wireless LANs (**IEEE 802.11 Wi-Fi**) cannot use CSMA/CD for two physical reasons: a Wi-Fi radio's own outgoing transmission is millions of times stronger than a distant station's signal (drowning out collision detection), and the **hidden terminal problem** means Station A and Station C may both reach Access Point B while being out of radio range of each other. Consequently, Wi-Fi uses **CSMA/CA (Collision Avoidance)**—waiting for the channel to stay idle, counting down a random backoff timer before transmitting, requiring explicit link-layer `ACK`s, and optionally reserving the airtime with a short **RTS/CTS (Request to Send / Clear to Send)** handshake that silences hidden neighbors."
+          ],
+          "analogy": "CSMA/CD is a polite roundtable meeting: you wait for silence, start speaking, and if someone talks at the exact same moment, you both hear the clash instantly, stop, and wait a random moment. Wi-Fi's hidden terminal problem is two people standing on opposite sides of a thick wall talking to a moderator in the doorway—they cannot hear each other, so the moderator's CTS ('A has the floor, everyone else stay quiet!') prevents collisions."
+        },
+        {
+          "heading": "MAC Addressing, ARP/RARP, IEEE 802 Standards, and PPP",
+          "body": [
+            "Every Ethernet or Wi-Fi network interface card (NIC) is burned at the factory with a globally unique **48-bit (6-byte) MAC address** written in hexadecimal (e.g., `00:1A:2B:3C:4D:5E`). The first $24$ bits form the **OUI (Organizationally Unique Identifier)** assigned to the hardware manufacturer, while the last $24$ bits uniquely identify the card. When your computer wants to send an IP packet to a neighbor on the same LAN, it knows the neighbor's Layer 3 IP address but needs its Layer 2 MAC address to build the Ethernet frame. **ARP (Address Resolution Protocol)** bridges this gap: the sender broadcasts an ARP Request ('Who has IP `192.168.1.5`? Tell me!') to `FF:FF:FF:FF:FF:FF`, and the matching host responds with a **unicast** ARP Reply containing its MAC address, which the sender caches. **RARP** historically performed the reverse lookup ($\\text{MAC} \\to \\text{IP}$) for diskless workstations (largely superseded by DHCP).",
+            "The **IEEE 802** committee standardized local area networks into numbered working groups you will frequently encounter on exams: **802.3** (Ethernet with CSMA/CD), **802.4** (Token Bus), **802.5** (Token Ring), and **802.11** (Wi-Fi WLAN). Finally, for dedicated point-to-point serial links (such as DSL or router-to-router WAN links where no MAC contention exists), **PPP (Point-to-Point Protocol)** provides lightweight Layer 2 framing using three modular components: **LCP (Link Control Protocol)** to establish and test the link, **NCP (Network Control Protocol)** to negotiate Layer 3 parameters like IP addresses, and **PAP** (plaintext) or **CHAP** (challenge-handshake) for authentication."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "CRC Remainder Calculation and Receiver Verification",
+          "problem": "A Data Link sender wants to transmit the 6-bit message `110101` protected by the CRC generator polynomial $G(x) = x^3 + x + 1$ (binary `1011`). (a) Compute the transmitted CRC codeword. (b) Verify that an error-free receiver obtains a zero remainder.",
+          "steps": [
+            "The generator $G(x) = x^3 + x + 1$ has degree $r = 3$ (a 4-bit divisor `1011`). Append $r = 3$ zeros to the message `110101` to form the dividend `110101000`.",
+            "Perform modulo-2 division (bitwise `XOR` whenever the leading bit is `1`, bringing down the next bit each step):\\n- `1101` $\\oplus$ `1011` $=$ `0110`; bring down `0` $\\to$ `1100`\\n- `1100` $\\oplus$ `1011` $=$ `0111`; bring down `1` $\\to$ `1111`\\n- `1111` $\\oplus$ `1011` $=$ `0100`; bring down `0` $\\to$ `1000`\\n- `1000` $\\oplus$ `1011` $=$ `0011`; bring down `0` $\\to$ `0110`\\n- Leading bit is `0`, so `0110` $\\oplus$ `0000` $=$ `0110`; bring down `0` $\\to$ `1100`\\n- `1100` $\\oplus$ `1011` $=$ `0111` $\\to$ 3-bit remainder is `111`.",
+            "Replace the 3 appended zeros with the remainder `111`. The transmitted frame is **`110101111`**.",
+            "At the receiver, divide `110101111` by `1011`: the first three steps match (`1101` $\\to$ `1100` $\\to$ `1111` $\\to$ `0100`), then bringing down `1` gives `1001` $\\oplus$ `1011` $=$ `0010`, bring down `1` $\\to$ `0101` (leading `0`), bring down `1` $\\to$ `1011` $\\oplus$ `1011` $=$ `0000`. The remainder is `000`, confirming no detected errors."
+          ],
+          "takeaway": "Because modulo-2 division has no carries, CRC can be implemented in hardware with a tiny shift register and a few XOR gates running at multi-gigabit line rates."
+        },
+        {
+          "title": "Hamming Redundancy and Sliding-Window Sizing",
+          "problem": "(a) How many redundant parity bits $r$ are needed to encode an $m = 8$-bit data word using single-bit error-correcting Hamming code, and what is the total codeword length? (b) If a sliding-window protocol uses $k = 3$-bit sequence numbers, find the maximum sender window size for Go-Back-$N$ versus Selective Repeat.",
+          "steps": [
+            "For Hamming code, the number of parity bits $r$ must satisfy the inequality $$2^r \\ge m + r + 1.$$ Substituting $m = 8$ gives $2^r \\ge r + 9$.",
+            "Test small integer values of $r$: for $r = 3$, $2^3 = 8 < 3 + 9 = 12$ (insufficient). For $r = 4$, $2^4 = 16 \\ge 4 + 9 = 13$ (satisfied). Thus we need **$r = 4$ parity bits** (placed at bit positions $1, 2, 4, 8$), giving a total codeword length of $8 + 4 = 12\\text{ bits}$.",
+            "For $k = 3$-bit sequence numbers, there are $2^3 = 8$ distinct sequence numbers ($0$ through $7$).",
+            "In **Go-Back-$N$**, $W_s \\le 2^k - 1 = 8 - 1 = 7$. In **Selective Repeat**, $W_s = W_r \\le 2^{k-1} = 2^2 = 4$."
+          ],
+          "takeaway": "Selective Repeat's $2^{k-1}$ ceiling is not arbitrary: with $k=3$, if $W_s$ were $5$ (sending frames $0,1,2,3,4$) and all ACKs were lost, the receiver's window would advance to $\\{5,6,7,0,1\\}$—making a retransmitted old frame `0` indistinguishable from a brand-new frame `0`."
+        }
+      ],
+      "commonMistakes": [
+        "**Using CSMA/CD in Wi-Fi Networks:** Exam questions love pairing IEEE 802.11 with CSMA/CD as a distractor. Wireless radios cannot reliably detect collisions while transmitting due to self-interference and the hidden terminal problem, so Wi-Fi always uses **CSMA/CA**.",
+        "**Setting Selective Repeat Window Size to $2^k - 1$:** Students frequently apply the Go-Back-$N$ formula ($2^k - 1$) to Selective Repeat. Remember that Selective Repeat requires $W_s = W_r \\le 2^{k-1}$ (strictly half the sequence space) to prevent sequence-number wraparound ambiguity.",
+        "**Thinking ARP Replies Are Broadcasts:** While the initial ARP *Request* is a Layer 2 broadcast (`FF:FF:FF:FF:FF:FF`) because the sender does not yet know the target's MAC address, the ARP *Reply* is sent as a direct **unicast** frame straight back to the requester's MAC."
+      ],
+      "keyPoints": [
+        "Framing marks frame boundaries using character/byte stuffing or bit stuffing (HDLC inserts a $0$ after five consecutive $1$s to avoid mimicking flag `01111110`).",
+        "Error control: Parity detects odd-bit errors; Checksum uses $1$'s complement addition; CRC uses polynomial division (strongest for burst errors); Hamming code corrects single-bit errors.",
+        "ARQ protocols: Stop-and-Wait sends $1$ frame at a time; Go-Back-$N$ retransmits from the lost frame onward (receiver window $W_r = 1$); Selective Repeat retransmits only lost frames.",
+        "Random access: Pure ALOHA ($18.4\\%$ max efficiency), Slotted ALOHA ($36.8\\%$); CSMA/CD (wired Ethernet) detects collisions and sends a jam signal plus exponential backoff; CSMA/CA (Wi-Fi) avoids collisions using RTS/CTS.",
+        "MAC address is a $48$-bit ($6$-byte) physical hex address (first $24$ bits $=$ OUI). ARP resolves $\\text{IP} \\to \\text{MAC}$ (broadcast request, unicast reply); RARP resolves $\\text{MAC} \\to \\text{IP}$.",
+        "IEEE $802$ standards: $802.3$ (Ethernet/CSMA-CD), $802.4$ (Token Bus), $802.5$ (Token Ring), $802.11$ (Wi-Fi/WLAN).",
+        "PPP (Point-to-Point Protocol) is a Layer $2$ framing protocol for serial links featuring LCP (link setup), NCP (network-layer config), and PAP/CHAP authentication."
+      ],
+      "formulas": [
+        "Hamming Code Redundant Bits ($r$): $2^r \\ge m + r + 1$ ($m =$ data bits)",
+        "ALOHA Max Throughput: Pure $S_{\\max} = \\frac{1}{2e} \\approx 18.4\\%$  |  Slotted $S_{\\max} = \\frac{1}{e} \\approx 36.8\\%$",
+        "Sliding Window ($k$-bit seq): GBN $W_s \\le 2^k - 1$  |  SR $W_s = W_r \\le 2^{k-1}$"
+      ],
+      "examTips": [
+        "CSMA/CD is for wired Ethernet ($802.3$) and CANNOT be used in Wi-Fi ($802.11$) due to the hidden terminal problem; Wi-Fi uses CSMA/CA.",
+        "In Selective Repeat with $k$-bit sequence numbers, max window size is $2^{k-1}$ (half the sequence space), NOT $2^k - 1$."
+      ]
+    },
+    {
+      "id": "5.3",
+      "code": "ACtE0503",
+      "title": "Network layer",
+      "summary": "Covers IPv4 addressing, subnetting/CIDR, packet fragmentation, routing algorithms and protocols (RIP, OSPF, BGP), ICMP, and IPv6 transition.",
+      "bigPicture": "The Data Link layer only knows how to hop across a single wire or Wi-Fi room using flat MAC addresses—it has no map of the wider world. To carry a packet from a smartphone in Pokhara to a data center in Frankfurt across twenty different ISPs, the Network layer introduces two powerful ideas: hierarchical logical addressing (**IP**) so routers can aggregate millions of destinations into compact routing tables, and distributed **routing protocols** that continuously discover the best paths around broken fibers and congested links.",
+      "sections": [
+        {
+          "heading": "IPv4 Addressing: From Classful Blocks to CIDR and Subnetting",
+          "body": [
+            "An **IPv4 address** is a $32$-bit binary number written for human convenience as four decimal octets separated by dots (such as `192.168.10.1`). Every IP address splits into a **network prefix** (identifying which network the host lives on) and a **host identifier** (identifying the specific device inside that network). In the early Internet, this boundary was rigidly fixed into five **address classes**: **Class A** (`1–126`, default `/8`), **Class B** (`128–191`, `/16`), **Class C** (`192–223`, `/24`), **Class D** (`224–239`, reserved for **Multicast**), and **Class E** (`240–255`, reserved for experimental use). Notice the gap at `127`: the entire `127.0.0.0/8` block is reserved for **loopback** testing (`127.0.0.1` tests your own TCP/IP stack without touching the wire). To further conserve public IPv4 space, RFC 1918 carved out three **private IPv4 ranges** (`10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`) that any organization can reuse internally behind a **NAT (Network Address Translation)** router.",
+            "Classful addressing was notoriously wasteful: a university needing $500$ IPs was too big for a Class C ($254$ hosts) and had to be handed an entire Class B ($65{,}534$ hosts), stranding $65{,}000$ addresses. **CIDR (Classless Inter-Domain Routing)** abolished fixed classes by attaching an explicit prefix length `/n` (like `/26`), allowing the boundary to sit on *any* bit. With $n$ network bits and $h = 32 - n$ host bits, a subnet contains $2^h$ total addresses and **$2^h - 2$ usable host addresses**, because the all-$0$s host address is reserved as the **Network ID** and the all-$1$s host address is reserved as the **Broadcast address**. CIDR also enables **route aggregation (supernetting)**, letting an ISP advertise dozens of contiguous customer subnets as a single compact prefix."
+          ],
+          "analogy": "Flat MAC addresses are like national citizenship numbers—they uniquely identify you, but give a mail carrier zero clue where you live. Hierarchical IP addresses are like postal addresses (Country $\\to$ City $\\to$ Street $\\to$ House): international routers only look at the 'Country/City' prefix until the packet arrives at your local neighborhood router."
+        },
+        {
+          "heading": "IPv4 Packet Anatomy, TTL, Fragmentation, and ICMP",
+          "body": [
+            "Every IPv4 packet carries a variable-length header ($20\\text{ bytes}$ minimum, up to $60\\text{ bytes}$ with options) containing source/destination IPs, protocol number, header checksum, and two ingenious operational fields. First is **TTL (Time to Live)**: every router along the path decrements TTL by $1$, and if TTL reaches $0$, the router drops the packet and sends back an **ICMP Time Exceeded** message. TTL prevents misconfigured routing loops from keeping zombie packets circulating forever—and as a bonus, `traceroute` exploits TTL ($1, 2, 3, \\dots$) to reveal every router hop along a path.",
+            "Second is **IPv4 Fragmentation**. Different physical links enforce different **MTU (Maximum Transmission Unit)** limits—Ethernet typically carries $1500\\text{ bytes}$, while an older WAN link might cap packets at $576\\text{ bytes}$. If a router receives a packet larger than the outgoing link's MTU and the **DF (Don't Fragment)** flag is $0$, it slices the payload into smaller fragments, copies the same **Identification** number into each fragment's header, sets **MF (More Fragments)** to $1$ on all fragments except the last, and records each slice's **Fragment Offset** measured in **8-byte units**. Only the final destination host reassembles the fragments. Meanwhile, **ICMP (Internet Control Message Protocol)** rides directly inside IP (Layer 3) to report errors like *Destination Unreachable* and power `ping` (*Echo Request / Echo Reply*)."
+          ]
+        },
+        {
+          "heading": "Routing Algorithms and Protocols: RIP, OSPF, and BGP",
+          "body": [
+            "Routers distinguish between **forwarding** (the nanosecond hardware lookup that moves a packet from an input port to an output port using a local table) and **routing** (the distributed control-plane algorithm that builds those tables). Within a single organization or ISP—called an **Autonomous System (AS)**—Interior Gateway Protocols (IGPs) take two classic approaches. **Distance-Vector** routing (implemented by **RIP**, Routing Information Protocol) runs the **Bellman-Ford** algorithm: each router periodically tells its direct neighbors how many hops away every network is. RIP is simple, but it uses raw hop count as its metric (ignoring link speed), caps valid paths at **$15$ hops** (treating **$16$ as unreachable**), and suffers from slow convergence and the *count-to-infinity* loop problem.",
+            "**Link-State** routing (implemented by **OSPF**, Open Shortest Path First) takes the opposite philosophy: every router floods small Link-State Advertisements (LSAs) describing its immediate neighbors and link **costs** (inversely proportional to bandwidth) to the entire area. Once every router holds an identical topology map, each independently runs **Dijkstra's shortest-path algorithm** to compute loop-free paths with fast convergence. Between different Autonomous Systems across the global Internet, neither RIP nor OSPF scales or respects commercial business policies. Instead, the Internet relies on **BGP (Border Gateway Protocol)**, a **Path-Vector** protocol running over TCP that exchanges complete **AS-PATH** sequences—guaranteeing loop freedom (if a router sees its own AS number in a path, it rejects it) while letting ISPs choose routes based on peering agreements and policy."
+          ],
+          "analogy": "Distance-Vector (RIP) is like navigating a city by asking street-corner signs 'how many blocks to the airport?'—if a road closes, bad rumors bounce back and forth slowly. Link-State (OSPF) is giving every driver a live, complete GPS map of every road and speed limit so everyone instantly computes the fastest route themselves.",
+          "table": {
+            "caption": "Comparison of Dynamic Routing Protocols: RIP vs. OSPF vs. BGP",
+            "headers": [
+              "Feature",
+              "RIP (v1/v2)",
+              "OSPF",
+              "BGP (v4)"
+            ],
+            "rows": [
+              [
+                "Routing Type",
+                "Distance-Vector (IGP)",
+                "Link-State (IGP)",
+                "Path-Vector (EGP / Inter-AS)"
+              ],
+              [
+                "Core Algorithm",
+                "Bellman-Ford",
+                "Dijkstra Shortest Path",
+                "Policy-based Path Selection"
+              ],
+              [
+                "Primary Metric",
+                "Hop count (max $15$; $16 = \\infty$)",
+                "Cost (based on link bandwidth)",
+                "AS-PATH, Local Pref, Policy"
+              ],
+              [
+                "Transport / Encap",
+                "UDP port $520$",
+                "Directly over IP (Proto $89$)",
+                "TCP port $179$"
+              ],
+              [
+                "Best Suited For",
+                "Small, simple LANs",
+                "Medium-to-large enterprise/ISP",
+                "Global Internet backbone"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "IPv6 Architecture and Transition Mechanisms",
+          "body": [
+            "With only $2^{32} \\approx 4.3$ billion addresses, IPv4 was exhausted years ago by smartphones, cloud servers, and IoT sensors. **IPv6** solves exhaustion permanently with **$128$-bit hexadecimal addresses** (written as eight 16-bit colon-separated groups like `2001:0db8::1`), providing $3.4 \\times 10^{38}$ addresses. Beyond sheer address space, IPv6 streamlines router hardware with a **fixed $40$-byte header** (no variable options inside the base header, no header checksum, and no router fragmentation—senders discover Path MTU end-to-end). IPv6 also abolishes **broadcast** traffic completely, replacing it with efficient **multicast** and **anycast** (delivering to the nearest server sharing an address), and replaces ARP with the **Neighbor Discovery Protocol (NDP)**.",
+            "Because billions of existing IPv4 devices cannot be replaced overnight, networks transition gradually using three coexistence strategies: **Dual Stack** (hosts and routers run both IPv4 and IPv6 stacks side by side), **Tunneling** (wrapping IPv6 packets inside IPv4 payloads to cross IPv4-only islands), and **NAT64 / Header Translation** (translating packets at a gateway so IPv6-only clients can talk to legacy IPv4-only servers)."
+          ],
+          "table": {
+            "caption": "Key Architectural Differences Between IPv4 and IPv6",
+            "headers": [
+              "Attribute",
+              "IPv4",
+              "IPv6"
+            ],
+            "rows": [
+              [
+                "Address Length",
+                "$32$-bit dotted decimal",
+                "$128$-bit hexadecimal (colon-separated)"
+              ],
+              [
+                "Header Size",
+                "$20\\text{–}60\\text{ bytes}$ (variable)",
+                "$40\\text{ bytes}$ (fixed base header)"
+              ],
+              [
+                "Fragmentation",
+                "Done by sender and routers",
+                "Done only by sender (Path MTU)"
+              ],
+              [
+                "Broadcast & ARP",
+                "Supports Broadcast; uses ARP",
+                "NO Broadcast; uses Multicast/Anycast & NDP"
+              ],
+              [
+                "Header Checksum",
+                "Yes (recomputed at every hop)",
+                "Removed (relies on L2/L4 checksums)"
+              ]
+            ]
+          }
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "CIDR Subnetting and VLSM Allocation",
+          "problem": "An engineering office is assigned the subnet `192.168.10.0/26`. (a) Find its subnet mask, block size, network ID, broadcast address, and usable host range. (b) Next, take the adjacent block `192.168.10.64/26` and split it into two equal subnets to serve two labs of $25$ PCs each.",
+          "steps": [
+            "For `192.168.10.0/26`, the prefix length is $n = 26$, leaving $h = 32 - 26 = 6$ host bits. Writing $26$ leading `1`s gives subnet mask `255.255.255.192` (since the last octet is `11000000` $= 128 + 64 = 192$).",
+            "The total block size is $2^6 = 64$ addresses (`192.168.10.0` through `192.168.10.63`). Reserving the first address as the **Network ID** (`.0`) and the last as the **Broadcast address** (`.63`), the number of usable hosts is $$2^6 - 2 = 62\\text{ hosts}\\quad (\\text{`192.168.10.1` to `192.168.10.62`}).$$",
+            "To serve $25$ PCs per lab, we need $2^h - 2 \\ge 25 \\implies 2^h \\ge 27$, which requires $h = 5$ host bits ($2^5 - 2 = 30$ usable hosts) and prefix length $n = 32 - 5 = 27$ (mask `255.255.255.224`, block size $32$).",
+            "Splitting `192.168.10.64/26` into two `/27` subnets yields:\\n- **Lab 1:** `192.168.10.64/27` (usable `.65–.94`, broadcast `.95`)\\n- **Lab 2:** `192.168.10.96/27` (usable `.97–.126`, broadcast `.127`)."
+          ],
+          "takeaway": "Always size a subnet from the *host requirement up* ($2^h - 2 \\ge \\text{needed hosts}$), then subtract $h$ from $32$ to get the CIDR prefix—this eliminates off-by-one errors."
+        },
+        {
+          "title": "IPv4 Packet Fragmentation Across a Smaller MTU Link",
+          "problem": "A $3000$-byte IPv4 datagram (with a standard $20$-byte header and $2980$-byte payload) arrives at a router whose outgoing Ethernet link has an $\\text{MTU} = 1500\\text{ bytes}$. Calculate the payload size, total length, MF flag, and Fragment Offset of every resulting fragment.",
+          "steps": [
+            "Each fragment needs its own $20$-byte IPv4 header, so the maximum payload per fragment is $1500 - 20 = 1480\\text{ bytes}$. Check that $1480$ is a multiple of $8$: $1480 / 8 = 185$ (exact, so we can use the full $1480\\text{ bytes}$).",
+            "**Fragment 1:** Carries payload bytes $0\\text{–}1479$ ($1480\\text{ B}$). Total length $= 1480 + 20 = 1500\\text{ B}$, $\\text{MF} = 1$ (more fragments follow), $\\text{Fragment Offset} = 0 / 8 = 0$.",
+            "**Fragment 2:** Carries payload bytes $1480\\text{–}2959$ ($1480\\text{ B}$). Total length $= 1480 + 20 = 1500\\text{ B}$, $\\text{MF} = 1$, $\\text{Fragment Offset} = 1480 / 8 = 185$.",
+            "**Fragment 3:** Carries the remaining $2980 - 2960 = 20\\text{ B}$ of payload (bytes $2960\\text{–}2979$). Total length $= 20 + 20 = 40\\text{ B}$, $\\text{MF} = 0$ (final fragment), $\\text{Fragment Offset} = 2960 / 8 = 370$."
+          ],
+          "takeaway": "Because Fragment Offset is stored in 8-byte blocks, every non-final fragment's *payload* (not total length) must be divisible by $8$—if $\\text{MTU} - 20$ is not a multiple of $8$, you must round it down to the nearest multiple of $8$."
+        }
+      ],
+      "commonMistakes": [
+        "**Treating `127.x.x.x` as a Normal Class A Address:** Students often write Class A as `1–127`. Remember that `127.0.0.0/8` is strictly reserved for local loopback testing, so valid Class A host networks span `1–126`.",
+        "**Writing Fragment Offset in Raw Bytes Instead of 8-Byte Units:** For a fragment starting at byte $1480$, the IPv4 header field stores $1480 / 8 = 185$, not $1480$. Forgetting to divide by $8$ is a classic numerical trap.",
+        "**Assuming IPv6 Still Uses Broadcast and ARP:** IPv6 completely eliminated broadcast addresses (which caused broadcast storms on large LANs) and replaced ARP with multicast-based Neighbor Discovery Protocol (NDP)."
+      ],
+      "keyPoints": [
+        "IPv4 is $32$-bit dotted-decimal with $5$ classes: A ($1\\text{–}126$, $/8$), B ($128\\text{–}191$, $/16$), C ($192\\text{–}223$, $/24$), D ($224\\text{–}239$, Multicast), E ($240\\text{–}255$, Reserved/Experimental).",
+        "`127.0.0.1` (`127.0.0.0/8`) is reserved for loopback testing; private IPv4 ranges are `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`.",
+        "CIDR (Classless Inter-Domain Routing) uses variable-length prefix masks ($/n$) to reduce IPv4 waste and enable route aggregation (supernetting).",
+        "IPv4 header TTL (Time to Live) is decremented by $1$ at each router hop to kill routing loops; fragmentation uses Identification, DF/MF flags, and Fragment Offset (in $8$-byte units).",
+        "Routing: Distance-Vector uses Bellman-Ford (RIP: hop count metric, max $15$, $16 =$ unreachable); Link-State uses Dijkstra (OSPF: cost/bandwidth metric); Path-Vector is BGP (inter-AS Internet routing).",
+        "ICMP (Layer $3$) reports network errors (Destination Unreachable, Time Exceeded) and powers diagnostic tools like `ping` (Echo Request/Reply) and `traceroute`.",
+        "IPv6 uses $128$-bit hex addresses, fixed $40$-byte header, NO broadcast (uses multicast and anycast), and transitions from IPv4 via Dual Stack, Tunneling, or NAT64 translation."
+      ],
+      "formulas": [
+        "Usable Hosts per Subnet: $2^h - 2$ ($h = 32 - \\text{prefix length}$)",
+        "RIP Hop Limit: $\\text{Max valid hops} = 15$ ($16 = \\infty$ unreachable)",
+        "IP Headers: IPv4 $= 20\\text{–}60\\text{ B}$ ($32$-bit)  |  IPv6 $= 40\\text{ B fixed}$ ($128$-bit)",
+        "IPv4 Fragment Offset: $\\text{Offset} = \\frac{\\text{Payload Byte Index}}{8}$"
+      ],
+      "examTips": [
+        "`127.x.x.x` is NOT a valid Class A host address—it is reserved for loopback, so Class A first octet is $1\\text{–}126$.",
+        "IPv6 completely eliminates broadcast addresses and ARP (replaced by Neighbor Discovery Protocol using multicast)."
+      ]
+    },
+    {
+      "id": "5.4",
+      "code": "ACtE0504",
+      "title": "Transport layer",
+      "summary": "Covers process-to-process delivery via ports and sockets, TCP vs UDP, 3-way handshake, flow control, and congestion control algorithms.",
+      "bigPicture": "An IP address delivers a packet to the front door of the right computer, but your laptop is rarely running just one program—it might simultaneously have a web browser, a Zoom call, an SSH terminal, and a file download all sharing the same IP address. The Transport layer extends host-to-host delivery into **process-to-process delivery**. It sorts incoming traffic to the exact running application via port numbers, and offers developers a fundamental choice between two opposite philosophies: ironclad, ordered reliability with **TCP**, or bare-metal, low-latency speed with **UDP**.",
+      "sections": [
+        {
+          "heading": "Multiplexing, Demultiplexing, Ports, and Sockets",
+          "body": [
+            "To distinguish dozens of programs running on one machine, the Transport layer assigns each application endpoint a **$16$-bit port number** ranging from $0$ to $65{,}535$. Ports $0\\text{–}1023$ are **well-known ports** reserved for standard servers (like HTTP on $80$ and HTTPS on $443$), $1024\\text{–}49151$ are registered ports, and $49152\\text{–}65535$ are ephemeral ports picked dynamically by client applications. Pairing an IP address with a port number creates a **Socket** (for example, `192.168.1.10:52314`), which uniquely identifies one communicating process anywhere on the Internet.",
+            "On the sending host, the Transport layer gathers data chunks from multiple sockets, stamps each with source and destination port numbers, and hands them to the Network layer (**multiplexing**). On the receiving host, it reads those port numbers to hand each segment to the right socket (**demultiplexing**). Notice an important distinction: a **UDP socket** is identified solely by a 2-tuple `(dest IP, dest port)`, so two different clients sending to port $53$ land in the same server socket, whereas a **TCP socket** is identified by a full 4-tuple `(src IP, src port, dest IP, dest port)`, allowing a web server on port $443$ to maintain thousands of separate, isolated client connections simultaneously."
+          ],
+          "analogy": "Think of an apartment building with one street address (IP address) and 65,535 numbered mailboxes (port numbers). The postal service (IP) only delivers letters to the building lobby; the building's mailroom clerk (Transport layer) reads the apartment number on each envelope and drops it into the exact resident's mailbox."
+        },
+        {
+          "heading": "TCP vs. UDP: Reliability vs. Speed",
+          "body": [
+            "**TCP (Transmission Control Protocol)** is the Internet's dependable workhorse. It is **connection-oriented**, **reliable**, and delivers an **ordered byte stream**: the sender slices application data into chunks sized to the **MSS (Maximum Segment Size)**, tags every byte with a sequence number, verifies integrity with a checksum, and retransmits any segment that goes unacknowledged. Because TCP also manages flow control and congestion control, its header requires a minimum of **$20\\text{ bytes}$** (up to $60\\text{ bytes}$ with options). Web browsing, email, file transfers, and banking all depend on TCP because a single missing byte would corrupt a document or transaction.",
+            "**UDP (User Datagram Protocol)** strips transport down to the bare minimum: **connectionless**, **unreliable**, message-oriented datagrams wrapped in a tiny **fixed $8$-byte header** (source port, destination port, length, checksum). UDP performs zero handshakes, keeps no connection state, and never pauses to retransmit lost packets. Why would anyone choose an unreliable protocol? For real-time **VoIP**, **live video streaming**, and online gaming, a voice packet delayed by $300\\text{ ms}$ waiting for a TCP retransmission is useless—it is far better to drop one millisecond of audio and keep playing smoothly. UDP's zero-handshake speed also makes it ideal for short request-response protocols like **DNS** and **DHCP**."
+          ],
+          "table": {
+            "caption": "Comparison of TCP and UDP Transport Protocols",
+            "headers": [
+              "Property",
+              "TCP",
+              "UDP"
+            ],
+            "rows": [
+              [
+                "Connection Setup",
+                "Connection-oriented (3-way handshake)",
+                "Connectionless (send immediately)"
+              ],
+              [
+                "Reliability & Order",
+                "Guaranteed lossless, in-order byte stream",
+                "Best-effort, unordered datagrams"
+              ],
+              [
+                "Header Overhead",
+                "$20\\text{–}60\\text{ bytes}$",
+                "$8\\text{ bytes}$ fixed"
+              ],
+              [
+                "Flow & Congestion Control",
+                "Yes ($\\text{rwnd}$ and $\\text{cwnd}$)",
+                "None (application must manage if needed)"
+              ],
+              [
+                "Speed / Latency",
+                "Higher overhead, predictable throughput",
+                "Minimal latency, lowest overhead"
+              ],
+              [
+                "Typical Applications",
+                "HTTP/HTTPS, SSH, FTP, SMTP",
+                "DNS, DHCP, VoIP, Live Video, SNMP"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "TCP Connection Lifecycle: 3-Way Handshake and 4-Way Teardown",
+          "body": [
+            "Before a single byte of user data flows over TCP, client and server must synchronize their initial sequence numbers (ISNs) and confirm both directions work using the **3-way handshake**. First, the client sends a `SYN` segment carrying its random initial sequence number (`Seq = x`). Second, the server allocates buffers and replies with `SYN-ACK`, carrying its own sequence number (`Seq = y`) and acknowledging the client's `SYN` with `Ack = x + 1`. Third, the client replies with `ACK` (`Ack = y + 1`), establishing the full-duplex connection.",
+            "Closing a TCP connection requires a **4-way teardown** (`FIN` $\\to$ `ACK`, followed by `FIN` $\\to$ `ACK`) because TCP is **full-duplex**: when the client finishes sending and transmits `FIN`, the server acknowledges it (`ACK`), may still finish sending its own remaining data, and then sends its own `FIN` when ready. After sending the final `ACK`, the initiating side waits briefly in the `TIME_WAIT` state so that if the final `ACK` is lost, it can retransmit it and prevent stray delayed packets from polluting a future connection on the same port."
+          ],
+          "code": {
+            "language": "pseudocode",
+            "caption": "TCP 3-Way Handshake and 4-Way Teardown Message Exchange",
+            "snippet": "Client                                        Server\\n  | ---- SYN (Seq = x) -----------------------> |  (1) Client requests connection\\n  | <--- SYN-ACK (Seq = y, Ack = x + 1) ------- |  (2) Server accepts & syncs ISN\\n  | ---- ACK (Seq = x + 1, Ack = y + 1) ------> |  (3) Connection ESTABLISHED\\n  | <=========== Full-Duplex Data ============> |\\n  | ---- FIN ---------------------------------> |  (1) Client half-closes\\n  | <--- ACK ---------------------------------- |  (2) Server acknowledges FIN\\n  | <--- FIN ---------------------------------- |  (3) Server finishes & closes\\n  | ---- ACK ---------------------------------> |  (4) Client enters TIME_WAIT"
+          }
+        },
+        {
+          "heading": "Flow Control, Congestion Control (Slow Start & AIMD), and Traffic Shaping",
+          "body": [
+            "A well-behaved TCP sender obeys two completely separate speed limits simultaneously. **Flow control** is an end-to-end mechanism that protects the *receiver's* finite memory buffer: in every `ACK`, the receiver advertises its remaining free buffer space as **$\\text{rwnd}$ (receive window)**, and the sender guarantees it never has more unacknowledged bytes in flight than $\\text{rwnd}$. **Congestion control**, by contrast, protects the *shared routers in the middle of the network* from buffer overflow and collapse by maintaining a sender-side **$\\text{cwnd}$ (congestion window)**. At every instant, the sender's actual transmission limit is the smaller of the two: $$W_{\\text{eff}} = \\min(\\text{cwnd},\\; \\text{rwnd}).$$",
+            "Because the sender cannot see the capacity of every router along the path, TCP probes the network dynamically. It begins in **Slow Start** with $\\text{cwnd} = 1\\text{ MSS}$ and *doubles* $\\text{cwnd}$ every RTT (exponential growth: $1, 2, 4, 8, \\dots$) until reaching a threshold called **$\\text{ssthresh}$**. Above $\\text{ssthresh}$, TCP enters **Congestion Avoidance**, governed by **AIMD (Additive Increase, Multiplicative Decrease)**: it probes cautiously by adding just $+1\\text{ MSS}$ per RTT, and the moment packet loss signals congestion, it cuts back aggressively—setting $\\text{ssthresh} = \\text{cwnd} / 2$ and either halving $\\text{cwnd}$ on **3 duplicate ACKs** (Fast Recovery, TCP Reno) or dropping $\\text{cwnd}$ all the way back to $1\\text{ MSS}$ on a severe **timeout**.",
+            "At network edges, routers also enforce smooth bandwidth limits using two classic **traffic shaping** algorithms. A **Leaky Bucket** feeds irregular bursts of packets into a queue that drains onto the network at a strictly **constant output rate** (no bursts allowed; overflow packets are dropped). A **Token Bucket** generates tokens at a steady rate into a bucket of finite capacity; a packet can only leave if it consumes a token, which means an idle connection can save up tokens and transmit a **controlled burst** at peak speed while still obeying a long-term average rate."
+          ],
+          "analogy": "Flow control is pouring water no faster than your friend can drink from their cup ($\\text{rwnd}$); congestion control is slowing your car down on Kathmandu's Ring Road so you don't cause a city-wide traffic jam ($\\text{cwnd}$). Likewise, a Leaky Bucket is a tiny pinhole in a water tank that drips at one fixed speed forever, whereas a Token Bucket is a prepaid mobile data rollover plan that lets you burst when you have saved-up credit."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Tracing TCP Slow Start, AIMD, and Packet Loss Response",
+          "problem": "A TCP Reno sender has $\\text{MSS} = 1\\text{ KB}$, advertised receiver window $\\text{rwnd} = 16\\text{ KB}$, initial $\\text{cwnd} = 1\\text{ KB}$, and initial $\\text{ssthresh} = 8\\text{ KB}$. (a) Trace $\\text{cwnd}$ and $W_{\\text{eff}}$ across the first $6$ RTTs assuming no packet loss. (b) Suppose at $\\text{cwnd} = 10\\text{ KB}$, congestion occurs. Compare the new $\\text{ssthresh}$ and $\\text{cwnd}$ if the loss is detected by (i) $3$ duplicate ACKs versus (ii) a retransmission timeout.",
+          "steps": [
+            "Start at RTT 0: $\\text{cwnd} = 1\\text{ KB} < \\text{ssthresh} = 8\\text{ KB}$, so TCP is in **Slow Start** (exponential doubling per RTT):\\n- RTT 1: $\\text{cwnd} = 2\\text{ KB}$, $W_{\\text{eff}} = \\min(2, 16) = 2\\text{ KB}$\\n- RTT 2: $\\text{cwnd} = 4\\text{ KB}$, $W_{\\text{eff}} = 4\\text{ KB}$\\n- RTT 3: $\\text{cwnd} = 8\\text{ KB}$, $W_{\\text{eff}} = 8\\text{ KB}$.",
+            "At RTT 3, $\\text{cwnd}$ hits $\\text{ssthresh} = 8\\text{ KB}$, switching TCP into **Congestion Avoidance (AIMD)** where $\\text{cwnd}$ grows linearly by $+1\\text{ MSS}$ ($+1\\text{ KB}$) per RTT:\\n- RTT 4: $\\text{cwnd} = 9\\text{ KB}$\\n- RTT 5: $\\text{cwnd} = 10\\text{ KB}$\\n- RTT 6: $\\text{cwnd} = 11\\text{ KB}$ (and $W_{\\text{eff}}$ will never exceed $\\text{rwnd} = 16\\text{ KB}$).",
+            "If loss occurs at $\\text{cwnd} = 10\\text{ KB}$ via **$3$ duplicate ACKs** (mild congestion—segments are still getting through): TCP Reno sets $\\text{ssthresh} = 10 / 2 = 5\\text{ KB}$ and cuts $\\text{cwnd}$ to **$5\\text{ KB}$**, continuing linearly from $5\\text{ KB}$.",
+            "If loss occurs via a **retransmission timeout** (severe congestion): TCP sets $\\text{ssthresh} = 10 / 2 = 5\\text{ KB}$ and resets $\\text{cwnd}$ all the way back to **$1\\text{ KB}$**, re-entering Slow Start."
+          ],
+          "takeaway": "This sawtooth behavior—gentle additive climb followed by sharp multiplicative cut—is mathematically proven to converge all competing TCP flows on a shared bottleneck link toward fair, equal bandwidth shares."
+        },
+        {
+          "title": "TCP Handshake and Data Transfer Sequence/ACK Number Trace",
+          "problem": "A browser opens a TCP connection to a web server. The client picks initial sequence number $\\text{ISN}_c = 1000$ and the server picks $\\text{ISN}_s = 5000$. After the 3-way handshake, the client sends a $200$-byte HTTP GET request, and the server replies with a $500$-byte HTTP response. Write the exact `Seq` and `Ack` numbers for all $5$ segments.",
+          "steps": [
+            "**Segment 1 (Client $\\to$ Server, `SYN`):** `Seq = 1000`. Although a `SYN` carries $0$ payload bytes, TCP rules dictate that `SYN` consumes $1$ phantom sequence number.",
+            "**Segment 2 (Server $\\to$ Client, `SYN-ACK`):** `Seq = 5000`, `Ack = 1001` (expecting client's next byte at $1001$). Server's `SYN` also consumes $1$ sequence number.",
+            "**Segment 3 (Client $\\to$ Server, `ACK`):** `Seq = 1001`, `Ack = 5001`. Connection is now established.",
+            "**Segment 4 (Client $\\to$ Server, $200\\text{ B}$ HTTP GET):** `Seq = 1001`, `Ack = 5001`. These $200$ bytes occupy sequence numbers $1001$ through $1200$.",
+            "**Segment 5 (Server $\\to$ Client, $500\\text{ B}$ HTTP Response):** `Seq = 5001`, `Ack = 1201` (acknowledging all $200$ bytes up to $1200$ and expecting $1201$ next). The $500$ response bytes occupy $5001$ through $5500$."
+          ],
+          "takeaway": "TCP `Ack` numbers are always *cumulative* and point to the **next expected byte**—knowing that `SYN` and `FIN` each consume $1$ sequence number while pure `ACK`s consume $0$ makes any TCP trace effortless."
+        }
+      ],
+      "commonMistakes": [
+        "**Confusing Flow Control with Congestion Control:** They sound similar, but solve opposite problems: Flow control ($\\text{rwnd}$) stops a fast sender from overflowing the *destination host's* buffer; Congestion control ($\\text{cwnd}$) stops all senders from overflowing *intermediate routers*.",
+        "**Mixing Up Leaky Bucket and Token Bucket:** Students frequently invert which one allows bursts. Remember: **Leaky** Bucket enforces a strict constant drip (no bursts), while **Token** Bucket saves up tokens to permit controlled bursts.",
+        "**Believing UDP Has No Error Detection:** UDP is unreliable (no retransmissions or ordering), but its $8$-byte header *does* include a 16-bit checksum to detect corrupted datagrams and discard them."
+      ],
+      "keyPoints": [
+        "Transport layer provides end-to-end process-to-process delivery using $16$-bit port numbers ($0\\text{–}65535$; $0\\text{–}1023$ well-known); a $\\text{Socket} = \\text{IP address} + \\text{Port number}$.",
+        "TCP is connection-oriented, reliable, byte-stream, ordered, with a $20$-byte minimum header, flow control, and congestion control.",
+        "UDP is connectionless, unreliable, datagram-based, with a fixed $8$-byte header and minimal overhead—ideal for DNS, VoIP, DHCP, and live streaming.",
+        "TCP establishes connections via a 3-way handshake (`SYN` $\\to$ `SYN-ACK` $\\to$ `ACK`) and closes via a 4-way `FIN`/`ACK` exchange.",
+        "Segmentation divides application data into MSS-sized segments with sequence numbers; multiplexing/demultiplexing routes segments using source/destination ports.",
+        "TCP flow control uses a sliding window where the receiver advertises $\\text{rwnd}$ (receive window) to prevent overflowing its buffer.",
+        "TCP congestion control uses Slow Start (exponential $\\text{cwnd}$ growth up to $\\text{ssthresh}$) and AIMD (linear $+1\\text{ MSS/RTT}$ growth, halve on loss); traffic shaping uses Leaky Bucket (constant rate) vs Token Bucket (allows bursts)."
+      ],
+      "formulas": [
+        "TCP Effective Window: $W_{\\text{eff}} = \\min(\\text{cwnd},\\; \\text{rwnd})$",
+        "Transport Headers & Ports: TCP $= 20\\text{–}60\\text{ B}$, UDP $= 8\\text{ B fixed}$, Ports $= 0\\text{–}65535$ ($2^{16}$)"
+      ],
+      "examTips": [
+        "Flow control protects the receiver's buffer (end-to-end, $\\text{rwnd}$); Congestion control protects the network routers ($\\text{cwnd}$).",
+        "Leaky Bucket outputs packets at a strict constant rate (no bursts); Token Bucket accumulates tokens to permit controlled bursts."
+      ]
+    },
+    {
+      "id": "5.5",
+      "code": "ACtE0505",
+      "title": "Application layer",
+      "summary": "Covers core application protocols and port numbers (HTTP, FTP, SSH, SMTP/POP3/IMAP, DNS), proxy servers, socket programming, and network management tools.",
+      "bigPicture": "Layers 1 through 4 are the invisible plumbing of the Internet; the **Application layer** is where humans actually live. Whenever you load a webpage, look up a domain name, send an email, or SSH into a Linux server, you are interacting with standardized application-layer protocols that define message syntax, semantics, and timing over TCP or UDP sockets. Understanding how these protocols work—and how developers invoke them via the Socket API and monitor them with tools like SNMP and Wireshark—completes the picture of how networked software actually operates.",
+      "sections": [
+        {
+          "heading": "Web, File Transfer, and Remote Access: HTTP/HTTPS, FTP, SSH, and Telnet",
+          "body": [
+            "The World Wide Web runs on **HTTP (Hypertext Transfer Protocol, TCP port $80$)** and its encrypted twin **HTTPS (TCP port $443$, HTTP over TLS)**. HTTP follows a clean client-server request/response model (`GET`, `POST`, `PUT`, `DELETE` returning status codes like `200 OK` or `404 Not Found`) and is intentionally **stateless**: the server forgets everything about a client the moment it finishes a response, keeping servers simple and scalable (web apps layer **cookies** or session tokens on top when login state is needed). Modern HTTP uses **persistent connections** so multiple images and scripts reuse a single TCP connection instead of wasting a 3-way handshake on every object.",
+            "**FTP (File Transfer Protocol)** uses an unusual **out-of-band** architecture with **two separate TCP connections**: **port $21$** stays open for the entire session to carry text control commands (`USER`, `PASS`, `RETR`), while **port $20$** opens on demand to transfer the actual file data. For remote command-line administration, legacy **Telnet (TCP port $23$)** sends every keystroke—including passwords—in raw plaintext, making it trivial to sniff on a LAN. Modern administrators therefore rely exclusively on **SSH (Secure Shell, TCP port $22$)**, which authenticates the server and encrypts the entire terminal session."
+          ]
+        },
+        {
+          "heading": "Electronic Mail Architecture: SMTP, POP3, and IMAP",
+          "body": [
+            "Internet email cleanly separates *pushing* outgoing mail from *pulling* incoming mail because recipients' laptops are not always online. **SMTP (Simple Mail Transfer Protocol, TCP port $25$)** is a **push** protocol: your mail client pushes a message to your outgoing mail server, which then opens a TCP connection to the recipient's mail server and pushes the message into their mailbox. SMTP was never designed for a user to pull mail off a server.",
+            "To read messages sitting in a server mailbox, recipients use a mail-access protocol. **POP3 (Post Office Protocol v3, TCP port $110$)** follows a simple download-and-delete model—it pulls messages onto one device and typically removes them from the server, which is lightweight but awkward if you check email on both a phone and a laptop. **IMAP (Internet Message Access Protocol, TCP port $143$)** solves multi-device access by keeping all messages and folders synchronized directly on the server, downloading headers or bodies on demand so deleting or filing an email on your phone updates your laptop instantly."
+          ],
+          "analogy": "SMTP is the postal truck that drops letters into your P.O. box. POP3 is emptying the P.O. box into your backpack and taking the paper letters home (so nobody else sees them at the post office); IMAP is reading and organizing your letters inside a shared cloud locker accessible from every device."
+        },
+        {
+          "heading": "DNS and Proxy Servers: The Internet's Phonebook and Intermediaries",
+          "body": [
+            "Humans remember names like `nec.gov.np`, whereas routers only forward $32$-bit or $128$-bit IP addresses. **DNS (Domain Name System, port $53$)** bridges this gap as a globally distributed, hierarchical database—avoiding the single-point-of-failure disaster of one giant central phonebook. When your browser needs the IP of `nec.gov.np`, your local resolver queries a **Root name server** (which points to the `.np` **Top-Level Domain (TLD)** server), which in turn points to the **Authoritative name server** holding the actual `A` (IPv4) or `AAAA` (IPv6) record (other key records include `MX` for mail servers, `CNAME` for aliases, and `NS` for name servers). Resolvers cache answers for a specified TTL so repeat lookups happen in milliseconds. Standard DNS queries use lightweight **UDP port $53$**, switching to **TCP port $53$** for zone transfers between servers or responses exceeding $512\\text{ bytes}$. By standard, a **Fully Qualified Domain Name (FQDN)** can be at most **$255$ characters** long, with each dot-separated label capped at **$63$ characters**.",
+            "Between clients and origin servers, organizations often deploy **Proxy Servers**. A **Forward Proxy** sits on the client side (such as a university campus) to cache popular web objects, filter restricted sites, enforce access policies, and mask internal client IP addresses. A **Reverse Proxy** sits in front of origin web servers to absorb traffic spikes via load balancing, terminate HTTPS encryption, and cache static pages so backend databases stay fast."
+          ],
+          "table": {
+            "caption": "Essential Application-Layer Protocols and Well-Known Ports",
+            "headers": [
+              "Protocol",
+              "Transport & Port",
+              "Primary Function"
+            ],
+            "rows": [
+              [
+                "FTP",
+                "TCP $20$ (Data), $21$ (Control)",
+                "Dual-connection file transfer"
+              ],
+              [
+                "SSH / Telnet",
+                "TCP $22$ (SSH) / TCP $23$ (Telnet)",
+                "Encrypted vs. plaintext remote terminal"
+              ],
+              [
+                "SMTP",
+                "TCP $25$",
+                "Push outgoing/inter-server email"
+              ],
+              [
+                "DNS",
+                "UDP/TCP $53$",
+                "Hierarchical domain name $\\to$ IP resolution"
+              ],
+              [
+                "DHCP",
+                "UDP $67$ (Server), $68$ (Client)",
+                "Dynamic IP, mask, gateway, DNS assignment"
+              ],
+              [
+                "HTTP / HTTPS",
+                "TCP $80$ / TCP $443$",
+                "Stateless web transfer (plain / TLS-encrypted)"
+              ],
+              [
+                "POP3 / IMAP",
+                "TCP $110$ / TCP $143$",
+                "Pull email (download-delete vs. server-synced)"
+              ],
+              [
+                "SNMP",
+                "UDP $161$ (Poll), $162$ (Trap)",
+                "Network device monitoring via MIBs"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Socket Programming and Network Management Tools",
+          "body": [
+            "Every networked program—whether a web server or a chat app—talks to the operating system's transport stack through the **Socket API**. A TCP server follows a strict six-step lifecycle: it creates an endpoint with `socket()`, binds it to a local IP and port with `bind()`, marks it passive with `listen()`, blocks waiting for incoming clients with `accept()` (which returns a brand-new socket for each connected client), exchanges bytes with `read()`/`write()` (or `send()`/`recv()`), and releases resources with `close()`. The TCP client's path is shorter: it simply calls `socket()`, triggers the 3-way handshake with `connect()`, exchanges data via `read()`/`write()`, and calls `close()`.",
+            "Once networks are deployed, engineers rely on management protocols and diagnostic tools to keep them healthy. **SNMP (Simple Network Management Protocol)** lets a central manager poll routers and switches over **UDP port $161$** (and receive urgent asynchronous alerts called **Traps** on **UDP port $162$**), reading structured counters stored in each device's **MIB (Management Information Base)**. For hands-on troubleshooting and design, **Wireshark** captures and decodes live packets on the wire, **MRTG (Multi Router Traffic Grapher)** plots historical router bandwidth utilization graphs using SNMP, and **Cisco Packet Tracer** simulates multi-router topologies before touching production hardware."
+          ],
+          "code": {
+            "language": "c",
+            "caption": "Standard TCP Server vs. Client Socket API Call Sequence",
+            "snippet": "/* TCP Server Lifecycle */                  /* TCP Client Lifecycle */\\nint s = socket(AF_INET, SOCK_STREAM, 0);    int c = socket(AF_INET, SOCK_STREAM, 0);\\nbind(s, &server_addr, sizeof(server_addr)); connect(c, &server_addr, sizeof(server_addr));\\nlisten(s, BACKLOG);                         write(c, request, req_len);\\nint conn = accept(s, NULL, NULL);           read(c, response, sizeof(response));\\nread(conn, buf, sizeof(buf));               close(c);\\nwrite(conn, reply, reply_len);\\nclose(conn); close(s);"
+          }
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "End-to-End Trace of Visiting `https://nec.gov.np`",
+          "problem": "Trace every Application and Transport step that occurs when you type `https://nec.gov.np` into your browser, including DNS constraints and the Socket API calls on both client and server.",
+          "steps": [
+            "**DNS Validation & Resolution:** The FQDN `nec.gov.np` is $10$ characters long ($\\le 255$ max) and its longest label is $3$ characters ($\\le 63$ max). Because the IP is not yet cached, your OS sends a **UDP port $53$** query to your local DNS resolver, which walks **Root $\\to$ `.np` TLD $\\to$ Authoritative** server and returns the `A` record IP address.",
+            "**Server Readiness:** On the `nec.gov.np` web server, the daemon has already executed `socket()` $\\to$ `bind()` (to TCP port $443$) $\\to$ `listen()` and is waiting inside `accept()`.",
+            "**Client Connection:** Your browser calls `socket()` and `connect()` targeting that IP on **TCP port $443$**, triggering the TCP 3-way handshake (`SYN` $\\to$ `SYN-ACK` $\\to$ `ACK`).",
+            "**TLS & HTTP Exchange:** Once `accept()` returns on the server, both sides perform a TLS handshake to establish an encrypted channel, after which the browser calls `write()` to send an encrypted `HTTP GET /` request and `read()` to receive the HTML page before calling `close()`."
+          ],
+          "takeaway": "A single web click seamlessly coordinates UDP (for fast DNS lookup), TCP (for reliable transport), TLS (for encryption), and HTTP (for document retrieval) through the exact same OS Socket API."
+        },
+        {
+          "title": "Non-Persistent vs. Persistent HTTP Page Load Latency",
+          "problem": "A webpage consists of a base HTML file plus $4$ embedded images hosted on the same server. The round-trip time between browser and server is $\\text{RTT} = 40\\text{ ms}$, and transmission times are negligible. Compare the total load time using (a) **Non-Persistent HTTP** (serial connections) versus (b) **Persistent HTTP with pipelining**.",
+          "steps": [
+            "In **Non-Persistent HTTP**, every single object requires its own TCP 3-way handshake ($1\\text{ RTT}$) plus $1\\text{ RTT}$ for the HTTP request and response, totaling **$2\\text{ RTT}$ per object**.",
+            "With $1$ HTML file $+ 4$ images $= 5$ objects fetched serially: $$T_{\\text{non-persistent}} = 5 \\times 2\\text{ RTT} = 10 \\times 40\\text{ ms} = 400\\text{ ms}.$$",
+            "In **Persistent HTTP with pipelining**, the browser opens **one** TCP connection ($1\\text{ RTT}$), fetches the HTML file ($1\\text{ RTT}$), and then pipelines all $4$ image requests back-to-back over that already-open connection ($1\\text{ RTT}$).",
+            "Total persistent load time: $$T_{\\text{persistent}} = (1 + 1 + 1)\\text{ RTT} = 3 \\times 40\\text{ ms} = 120\\text{ ms}.$$"
+          ],
+          "takeaway": "Persistent connections cut load time by $70\\%$ here because eliminating repeated TCP handshakes (and TCP Slow Start resets) is one of the biggest wins in web performance."
+        }
+      ],
+      "commonMistakes": [
+        "**Thinking SMTP Downloads Email to Your Phone:** SMTP is strictly a *push* protocol for sending mail to or between servers. To *read* mail from your inbox, your client must use **POP3** (port $110$) or **IMAP** (port $143$).",
+        "**Swapping FTP Ports 20 and 21:** Students often guess that the lower port (`20`) is control and `21` is data. In reality, **port $21$ is the control connection** (where you log in and issue commands) and **port $20$ is the data connection**.",
+        "**Assuming DNS Uses UDP Exclusively:** While standard short lookups use UDP $53$ for speed, DNS switches to **TCP $53$** whenever a response exceeds $512\\text{ bytes}$ (e.g., DNSSEC records) or when secondary servers perform **zone transfers**."
+      ],
+      "keyPoints": [
+        "Web and remote access ports: HTTP (TCP $80$, stateless), HTTPS (TCP $443$, HTTP over TLS), FTP (TCP $20$ data, $21$ control), SSH (TCP $22$, encrypted), Telnet (TCP $23$, plaintext).",
+        "Email protocols: SMTP (TCP $25$, sends/pushes mail), POP3 (TCP $110$, downloads and typically deletes from server), IMAP (TCP $143$, keeps folders synced on server).",
+        "DNS (UDP/TCP $53$) resolves domain names to IPs hierarchically ($\\text{Root} \\to \\text{TLD} \\to \\text{Authoritative}$); max full domain name (FQDN) length is $255$ characters ($63$ chars max per label).",
+        "Proxy server sits between clients and servers to provide caching, content filtering, anonymity, and access control (forward proxy for clients, reverse proxy for servers).",
+        "TCP socket API sequence: Server calls `socket()` $\\to$ `bind()` $\\to$ `listen()` $\\to$ `accept()` $\\to$ `read()`/`write()` $\\to$ `close()`; Client calls `socket()` $\\to$ `connect()` $\\to$ `read()`/`write()` $\\to$ `close()`.",
+        "SNMP (UDP $161$ for queries, UDP $162$ for traps) monitors/manages network devices using MIB (Management Information Base) databases.",
+        "Common tools: Wireshark (live packet capture/analyzer), Cisco Packet Tracer (network simulator), MRTG (Multi Router Traffic Grapher for bandwidth graphs)."
+      ],
+      "formulas": [
+        "Well-Known Ports: FTP $20/21$, SSH $22$, Telnet $23$, SMTP $25$, DNS $53$, HTTP $80$, POP3 $110$, IMAP $143$, SNMP $161/162$, HTTPS $443$",
+        "DNS FQDN Limit: $\\le 255\\text{ chars}$ total ($\\le 63\\text{ chars}$ per label)"
+      ],
+      "examTips": [
+        "FTP uses TWO TCP ports: port $21$ for control commands and port $20$ for actual data transfer.",
+        "DNS uses UDP $53$ for standard queries, but switches to TCP $53$ for zone transfers or responses larger than $512\\text{ bytes}$."
+      ]
+    },
+    {
+      "id": "5.6",
+      "code": "ACtE0506",
+      "title": "Network security",
+      "summary": "Covers the CIA triad, passive vs active attacks, symmetric and asymmetric cryptography, digital signatures, PGP, SSL/TLS, IPsec/VPN, Wi-Fi security, and firewalls.",
+      "bigPicture": "The original Internet was designed by a small community of mutually trusting university researchers who assumed nobody on the wire was trying to steal passwords or forge packets. Today, that exact same packet-switched fabric carries banking transfers, medical records, and national infrastructure across hostile networks. Network security retrofits trust onto an untrusted medium using two interlocking pillars: **mathematics** (symmetric ciphers, public-key cryptography, and cryptographic hashes) to make intercepted packets unreadable and unforgeable, and **defensive protocols and perimeters** (TLS, IPsec, WPA3, and firewalls) to enforce security at every layer of the stack.",
+      "sections": [
+        {
+          "heading": "The CIA Triad and Passive vs. Active Attacks",
+          "body": [
+            "Every security control in engineering traces back to three fundamental objectives known as the **CIA Triad**. **Confidentiality** ensures that sensitive data remains private and unreadable to unauthorized eavesdroppers. **Integrity** guarantees that messages have not been tampered with, corrupted, or altered in transit. **Availability** ensures that legitimate users can reliably access systems and services when needed. In networked transactions, these three are reinforced by **Authentication** (proving a user or server truly is who they claim to be) and **Non-repudiation** (preventing a sender from later denying they sent a signed message).",
+            "Network threats divide cleanly into two families. **Passive attacks**—such as **eavesdropping** (sniffing plaintext packets on Wi-Fi) and **traffic analysis** (observing packet sizes and timing even when traffic is encrypted)—silently monitor communication without altering a single bit. Because they leave no trace on the wire, passive attacks are very hard to detect, so defense focuses on **prevention** via encryption. **Active attacks**—including **masquerading** (impersonating another host), **replay attacks** (re-sending a captured login packet), **data modification**, and **DoS/DDoS (Denial of Service)** floods—directly alter packets or overwhelm servers; they are easier to detect, so defenses combine authentication, freshness nonces, and traffic filtering."
+          ],
+          "analogy": "A passive attacker is a wiretapper silently photocopying your letters inside the post office without breaking the wax seal—you never notice anything missing. An active attacker is someone who erases the amount on your check, impersonates your signature, or parks a truck across the post office doors so nobody can enter (DoS)."
+        },
+        {
+          "heading": "Symmetric vs. Asymmetric Cryptography: AES, RSA, and Diffie-Hellman",
+          "body": [
+            "**Symmetric (secret-key) cryptography** uses a **single shared secret key** for both encryption and decryption. Legacy **DES (Data Encryption Standard)** encrypted $64$-bit blocks with a $56$-bit key—long broken by brute-force hardware. Today's global standard is **AES (Advanced Encryption Standard)**, which encrypts $128$-bit blocks using **$128$-, $192$-, or $256$-bit keys** at gigabits per second in hardware. Symmetric ciphers are blazingly fast for bulk data, but they suffer from the **key distribution problem**: how do you safely share a secret key with a website in another country over an eavesdropped Internet?",
+            "**Asymmetric (public-key) cryptography** solved key distribution by giving each user a mathematically linked **public key** (freely broadcast to the world) and **private key** (kept strictly secret). In **RSA**, security rests on the computational difficulty of factoring the product $n = pq$ of two massive prime numbers. Using Euler's totient $\\phi(n) = (p - 1)(q - 1)$, we choose public exponent $e$ coprime to $\\phi(n)$ and compute private exponent $d$ such that $ed \\equiv 1 \\pmod{\\phi(n)}$. Anyone can encrypt plaintext $M$ using the receiver's public key $(e, n)$ via $C = M^e \\bmod n$, and only the receiver can decrypt it with $M = C^d \\bmod n$. Complementing RSA, **Diffie-Hellman Key Exchange** lets two strangers agree on a shared secret key $K = g^{ab} \\bmod p$ right in front of an eavesdropper, protected by the hardness of the discrete logarithm problem."
+          ],
+          "analogy": "Symmetric encryption is a shared padlock with two identical physical keys—fast and simple, but risky to mail the key. Asymmetric encryption is a locked mailbox with a public mail slot: *anyone* can drop a confidential letter through the slot (public key), but *only* the mailbox owner holding the private key can unlock the door and read it.",
+          "table": {
+            "caption": "Comparison of Symmetric vs. Asymmetric Cryptography",
+            "headers": [
+              "Feature",
+              "Symmetric (Secret-Key)",
+              "Asymmetric (Public-Key)"
+            ],
+            "rows": [
+              [
+                "Keys Used",
+                "One shared secret key",
+                "Mathematically linked public + private pair"
+              ],
+              [
+                "Speed / Overhead",
+                "Very fast (bulk data encryption)",
+                "100–1000x slower (modular exponentiation)"
+              ],
+              [
+                "Key Distribution",
+                "Hard over untrusted networks",
+                "Easy (public key shared openly via PKI)"
+              ],
+              [
+                "Primary Algorithms",
+                "DES ($56$-bit), AES ($128/192/256$-bit)",
+                "RSA, Diffie-Hellman, ECC"
+              ],
+              [
+                "Typical Role",
+                "Encrypting files, VPN/TLS bulk traffic",
+                "Key exchange, digital signatures, auth"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Digital Signatures, PKI, and Hybrid Protocols (PGP, SSL/TLS)",
+          "body": [
+            "Public-key math also unlocks **Digital Signatures**. Instead of encrypting with the *receiver's* public key, the sender hashes the message with a one-way cryptographic hash (like SHA-256) and encrypts that short digest with their own **PRIVATE key**. Anyone can decrypt the signature using the sender's **PUBLIC key** and compare the hash: if it matches, it proves **authentication** (only the holder of the private key could have created it), **integrity** (altering one character changes the hash completely), and **non-repudiation** (the sender cannot deny signing it). To stop a Man-in-the-Middle attacker from handing you a fake public key, **PKI (Public Key Infrastructure)** uses trusted **Certificate Authorities (CAs)** to digitally sign **X.509 certificates** binding a domain name to its authentic public key.",
+            "Because asymmetric math is too slow for gigabytes of video or email, real-world security protocols use **hybrid cryptography** to get the best of both worlds. **SSL/TLS** (powering HTTPS) uses asymmetric certificates and Diffie-Hellman/RSA during its initial handshake to authenticate the server and negotiate a temporary symmetric **session key**, then switches to fast **AES** for the actual web traffic. **PGP (Pretty Good Privacy)** applies the exact same hybrid trick to email: it compresses and encrypts the email with a random one-time symmetric session key, encrypts that session key with the recipient's RSA public key, and attaches a digital signature."
+          ]
+        },
+        {
+          "heading": "Layer 3 VPNs (IPsec), Wi-Fi Security, and Firewalls",
+          "body": [
+            "While TLS secures individual applications above TCP, **IPsec (Internet Protocol Security)** secures *all* IP traffic transparently at **Layer 3**, forming the backbone of corporate **VPNs**. IPsec comprises three key protocols: **AH (Authentication Header)** provides authentication and integrity *only* (no encryption), **ESP (Encapsulating Security Payload)** provides both **encryption (confidentiality)** and authentication, and **IKE (Internet Key Exchange)** negotiates keys and security associations. IPsec runs in either **Transport mode** (encrypting only the IP payload for host-to-host links) or **Tunnel mode** (encrypting the entire original IP packet inside a new outer IP header for gateway-to-gateway VPNs).",
+            "Wireless security has evolved through four generations as attackers broke earlier designs: **WEP** (RC4 with short reused IVs—completely broken in minutes), **WPA** (introduced TKIP as a stopgap), **WPA2** (switched to strong **AES-CCMP** encryption), and **WPA3** (replaces vulnerable pre-shared-key handshakes with **SAE—Simultaneous Authentication of Equals**—providing **forward secrecy** and resisting offline dictionary attacks). Finally, at network perimeters, **Firewalls** enforce access control across three escalating levels of intelligence: **Stateless Packet Filtering** (Layer 3/4 rules on IPs and ports), **Stateful Inspection** (tracks active TCP/UDP connection tables so unsolicited inbound replies are blocked), and **Application / Proxy Firewalls** (Layer 7 deep inspection of HTTP/DNS/SQL commands)."
+          ],
+          "table": {
+            "caption": "Layered Network Security Protocols and Defense Mechanisms",
+            "headers": [
+              "Mechanism",
+              "Operating Layer",
+              "Core Protection Provided"
+            ],
+            "rows": [
+              [
+                "PGP",
+                "Application (L7)",
+                "End-to-end email confidentiality, integrity, and signatures"
+              ],
+              [
+                "SSL / TLS (HTTPS)",
+                "Transport / App (L4–L7)",
+                "Server auth (PKI) + symmetric session encryption"
+              ],
+              [
+                "IPsec (AH / ESP)",
+                "Network (L3)",
+                "VPN security: AH (auth only), ESP (encryption + auth)"
+              ],
+              [
+                "WPA2 / WPA3",
+                "Data Link (L2 Wi-Fi)",
+                "AES-CCMP encryption; WPA3 adds SAE forward secrecy"
+              ],
+              [
+                "Firewalls",
+                "L3/L4 (Packet/Stateful) & L7 (Proxy)",
+                "Perimeter filtering, session tracking, deep inspection"
+              ]
+            ]
+          }
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Complete RSA Key Generation, Encryption, and Decryption Trace",
+          "problem": "Using the small prime numbers $p = 3$ and $q = 11$, (a) generate a valid RSA public/private key pair with public exponent $e = 3$, (b) encrypt the plaintext message $M = 4$, and (c) decrypt the resulting ciphertext $C$ to verify recovery of $M$.",
+          "steps": [
+            "Compute the modulus $n$ and Euler's totient $\\phi(n)$: $$n = p \\times q = 3 \\times 11 = 33, \\qquad \\phi(n) = (p - 1)(q - 1) = 2 \\times 10 = 20.$$",
+            "Verify that $e = 3$ is coprime to $\\phi(n) = 20$: $\\gcd(3, 20) = 1$ (valid). Now find the private exponent $d$ satisfying $e \\cdot d \\equiv 1 \\pmod{20}$, i.e., $3d \\equiv 1 \\pmod{20}$. Testing small integers gives $3 \\times 7 = 21 \\equiv 1 \\pmod{20}$, so **$d = 7$**. Public key $= (3, 33)$, Private key $= (7, 33)$.",
+            "**Encryption** (using receiver's public key $e = 3$): $$C = M^e \\bmod n = 4^3 \\bmod 33 = 64 \\bmod 33 = 31.$$",
+            "**Decryption** (using receiver's private key $d = 7$): Notice $31 \\equiv -2 \\pmod{33}$, which simplifies the power cleanly: $$M = C^d \\bmod n = 31^7 \\bmod 33 \\equiv (-2)^7 \\bmod 33 = -128 \\bmod 33.$$ Since $4 \\times 33 = 132$, $-128 + 132 = 4$, recovering the exact original plaintext **$M = 4$**."
+          ],
+          "takeaway": "Notice the symmetry of RSA: for confidentiality, encrypt with the receiver's *public* $e$ and decrypt with *private* $d$; for a digital signature, flip them—sign with the sender's *private* $d$ and verify with *public* $e$."
+        },
+        {
+          "title": "Diffie-Hellman Key Exchange Over an Untrusted Channel",
+          "problem": "Alice and Bob publicly agree on prime modulus $p = 23$ and generator $g = 5$. Alice chooses secret integer $a = 6$, and Bob chooses secret integer $b = 15$. Compute the public values they exchange and show that both independently derive the exact same shared secret key $K$.",
+          "steps": [
+            "**Alice computes her public share $A$:** $$A = g^a \\bmod p = 5^6 \\bmod 23.$$ Using modular squaring: $5^2 = 25 \\equiv 2 \\pmod{23}$, $5^4 \\equiv 2^2 = 4 \\pmod{23}$, so $5^6 = 5^4 \\cdot 5^2 \\equiv 4 \\cdot 2 = 8 \\pmod{23}$. Alice sends **$A = 8$** openly.",
+            "**Bob computes his public share $B$:** $$B = g^b \\bmod p = 5^{15} \\bmod 23.$$ Since $5^8 \\equiv 4^2 = 16 \\pmod{23}$, we have $5^{15} = 5^8 \\cdot 5^6 \\cdot 5^1 \\equiv 16 \\cdot 8 \\cdot 5 = 640 \\pmod{23}$. Dividing $640 = 27 \\times 23 + 19$ gives **$B = 19$**, which Bob sends openly.",
+            "**Alice computes the shared key $K$ using Bob's $B$:** $$K = B^a \\bmod 23 = 19^6 \\bmod 23 \\equiv (-4)^6 = 4^6 = 64^2 \\equiv 18^2 \\equiv (-5)^2 = 25 \\equiv 2 \\pmod{23}.$$",
+            "**Bob computes the shared key $K$ using Alice's $A$:** $$K = A^b \\bmod 23 = 8^{15} \\bmod 23 = (2^3)^{15} = 2^{45} \\bmod 23.$$ Since $2^{11} = 2048 = 89 \\times 23 + 1 \\equiv 1 \\pmod{23}$, we get $2^{45} = (2^{11})^4 \\cdot 2^1 \\equiv 1^4 \\cdot 2 = 2 \\pmod{23}$. Both share **$K = 2$** without ever transmitting $a, b,$ or $K$."
+          ],
+          "takeaway": "An eavesdropper sees $p = 23, g = 5, A = 8,$ and $B = 19$, yet for $2048$-bit primes cannot feasibly recover $a$ or $b$—making Diffie-Hellman the engine behind modern forward-secret TLS and WPA3."
+        }
+      ],
+      "commonMistakes": [
+        "**Mixing Up Which Key Encrypts vs. Signs in RSA:** A classic exam trap is reversing the keys. Always anchor on the *owner*: to keep a secret for Bob, encrypt with **Bob's PUBLIC key**; to sign as Alice (proving Alice wrote it), encrypt the hash with **Alice's PRIVATE key**.",
+        "**Thinking IPsec AH Encrypts Packets:** Students often assume all IPsec headers provide encryption. In fact, **AH (Authentication Header)** provides authentication and integrity *only*—confidentiality requires **ESP (Encapsulating Security Payload)**.",
+        "**Assuming HTTPS Encrypts Web Pages Directly with RSA:** RSA is far too slow for bulk data. SSL/TLS uses **hybrid cryptography**: asymmetric crypto only during the handshake to authenticate and agree on a session key, followed by fast symmetric **AES** for the actual webpage data."
+      ],
+      "keyPoints": [
+        "CIA Triad: Confidentiality (data privacy), Integrity (data unaltered), Availability (service accessible); complemented by Authentication and Non-repudiation.",
+        "Passive attacks (eavesdropping, traffic analysis) only monitor data and are hard to detect; Active attacks (masquerade, replay, modification, DoS/DDoS) alter data or disrupt service.",
+        "Symmetric encryption uses one shared secret key (fast, bulk data: DES $56$-bit key, AES $128/192/256$-bit key); Asymmetric uses public/private key pairs (slower: RSA based on factoring large primes).",
+        "Digital signature encrypts a message hash with the sender's PRIVATE key and is verified with the sender's PUBLIC key—ensuring authentication, integrity, and non-repudiation.",
+        "PGP (Pretty Good Privacy) secures email using hybrid cryptography (session key $+$ RSA $+$ digital signature); SSL/TLS secures transport-layer traffic (e.g., HTTPS) via asymmetric handshake $+$ symmetric session encryption.",
+        "IPsec secures Layer $3$ IP packets for VPNs: AH (authentication/integrity only), ESP (encryption $+$ authentication), IKE (key exchange); supports Transport mode (host-to-host) and Tunnel mode (gateway-to-gateway).",
+        "Wi-Fi security: WEP (RC4, broken) $<$ WPA (TKIP) $<$ WPA2 (AES-CCMP) $<$ WPA3 (SAE handshake, forward secrecy). Firewalls: Packet Filtering (L3/L4), Stateful Inspection, Application/Proxy (L7)."
+      ],
+      "formulas": [
+        "Symmetric Ciphers: DES $= 64\\text{-bit block, }56\\text{-bit key}$  |  AES $= 128\\text{-bit block, }128/192/256\\text{-bit key}$",
+        "RSA Algorithm: $n = pq,\\; \\phi(n) = (p-1)(q-1),\\; ed \\equiv 1 \\pmod{\\phi(n)},\\; C = M^e \\bmod n,\\; M = C^d \\bmod n$",
+        "Diffie-Hellman Shared Key: $A = g^a \\bmod p,\\; B = g^b \\bmod p,\\; K = B^a \\bmod p = A^b \\bmod p = g^{ab} \\bmod p$"
+      ],
+      "examTips": [
+        "Don't mix up encryption vs digital signature in RSA: Encrypt with receiver's PUBLIC key (confidentiality); Sign with sender's PRIVATE key (authentication/non-repudiation).",
+        "In IPsec, AH does NOT provide confidentiality (no encryption)—only ESP provides encryption."
+      ]
+    }
+  ]
+}

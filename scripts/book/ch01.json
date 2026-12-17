@@ -1,0 +1,1312 @@
+{
+  "id": 1,
+  "code": "AExE01",
+  "title": "Concept of Basic Electrical and Electronics Engineering",
+  "shortTitle": "Basic Electrical & Electronics",
+  "intro": "Every modern electronic marvel—from Nepal's $400\\text{ V}$ national hydropower grid to the billion-transistor processor inside your phone—obeys the same compact set of electrical laws. In this chapter, we build your intuition from the ground up: starting with DC charge and energy conservation, simplifying tangled networks with powerful theorems, stepping into sinusoidal and three-phase AC power, unlocking the physics of diodes and transistors, and finally combining them into oscillators and precision amplifiers.",
+  "subtopics": [
+    {
+      "id": "1.1",
+      "code": "AExE0101",
+      "title": "Basic concept",
+      "summary": "Covers fundamental DC circuit laws (Ohm's law, KVL, KCL), series-parallel and star-delta reductions, and basic classification of electrical circuit elements.",
+      "bigPicture": "Every circuit, from a torch to a telecom exchange, rests on one idea: **charge is conserved and energy is conserved**. Current is charge flowing, voltage is the energy given to each unit of charge, and resistance is the material's opposition to that flow. Kirchhoff's laws are nothing more than those two conservation statements written for a node and a loop. Ohm's law, power, dividers, maximum power transfer and the star–delta transformation then fall out as consequences. This section builds them from the microscopic picture upwards.",
+      "sections": [
+        {
+          "heading": "Electric charge",
+          "body": [
+            "All matter contains charged particles. **Charge is a conserved quantity**: it can be moved from place to place but never created or destroyed. Its SI unit is the **coulomb (C)**. The smallest free charge is that of the electron, $e = 1.602\\times10^{-19}\\,\\text{C}$, so one coulomb corresponds to about $6.24\\times10^{18}$ electrons.",
+            "Conservation of charge is the physical basis of **Kirchhoff's current law**, which we meet later in this section. Keep it in mind: whenever a circuit law looks arbitrary, ask what is being conserved."
+          ]
+        },
+        {
+          "heading": "Electric current and carrier drift",
+          "body": [
+            "When charges move in an organised way through a material, a **current** flows. Current is the rate at which charge crosses a given cross-section:",
+            "$$i(t) = \\frac{dq}{dt}, \\qquad I = \\frac{Q}{t}\\ \\text{(steady current)}$$",
+            "The unit is the ampere: $1\\,\\text{A} = 1\\,\\text{C/s}$. By historical convention the direction of current is the direction in which *positive* charge would move, from the positive terminal to the negative terminal through the external circuit. In metals the real carriers are electrons moving the opposite way; analysis is unaffected as long as you stay consistent.",
+            "**Current in terms of carrier motion.** Take a conductor of cross-sectional area $A$ with $n$ free carriers per unit volume, each of charge $q$, moving with average drift velocity $v_d$. In time $\\Delta t$, every carrier within a length $v_d\\Delta t$ of a cross-section passes through it. That region has volume $A v_d\\Delta t$, so the charge crossing is $\\Delta Q = n q A v_d \\Delta t$, and therefore",
+            "$$I = n\\,q\\,A\\,v_d \\tag{1.1}$$",
+            "The **current density** (current per unit area) is $J = I/A = n q v_d$. **Direct current (DC)** has constant magnitude and fixed direction; **alternating current (AC)** reverses periodically, usually as a sinusoid."
+          ],
+          "diagram": "drift",
+          "analogy": "Picture cars on a motorway. The cars' speed ($v_d$) is slow, but if the road is packed ($n$ large) and wide ($A$ large), many cars per second still pass a checkpoint. Electrons drift at fractions of a millimetre per second, yet the current is huge because $n$ is enormous."
+        },
+        {
+          "heading": "Voltage, potential difference and EMF",
+          "body": [
+            "Moving a charge against an electric field requires work. The **potential difference** between two points is the work done per unit charge moving between them:",
+            "$$V = \\frac{W}{Q} \\tag{1.2}$$",
+            "with unit the volt, $1\\,\\text{V} = 1\\,\\text{J/C}$. Voltage is always defined *between two points*, and one point is usually chosen as the reference (ground, $0\\,\\text{V}$).",
+            "The **electromotive force (EMF)** $E$ of a source such as a battery is the energy the source supplies per unit charge to drive it around the complete circuit. A real source has internal resistance $r$, so when it delivers current $I$ the voltage at its terminals is",
+            "$$V_{\\text{terminal}} = E - I r \\tag{1.3}$$",
+            "This is lower than $E$ under load and equals $E$ only on open circuit ($I=0$)."
+          ],
+          "diagram": "source",
+          "analogy": "Voltage is *pressure* in a water pipe, current is the *flow rate*. The EMF is the pump's rated pressure; the pump's own internal friction (internal resistance) eats some of that pressure the harder you make it work."
+        },
+        {
+          "heading": "Resistance and Ohm's law: where it comes from",
+          "body": [
+            "In a conductor, free electrons are repeatedly accelerated by the field $E$ and then scatter off lattice ions. Let $\\tau$ be the average time between collisions (the **relaxation time**). Between collisions an electron of mass $m$ and charge $e$ accelerates at $a = eE/m$, so the average velocity gained — the drift velocity — is",
+            "$$v_d = a\\tau = \\frac{e\\tau}{m}E$$",
+            "Substituting into $J = n e v_d$:",
+            "$$J = \\frac{n e^2\\tau}{m}E = \\sigma E \\tag{1.4}$$",
+            "where $\\sigma = n e^2\\tau/m$ is the **conductivity** and $\\rho = 1/\\sigma$ the **resistivity**. Equation (1.4) is the *point form* of Ohm's law: current density is proportional to the applied field.",
+            "**Macroscopic form.** For a uniform conductor of length $L$ and area $A$ with potential difference $V$ across its ends, the field is $E = V/L$ and $I = JA$. Using (1.4), $I = \\sigma (V/L) A$, so $V = I\\,(\\rho L/A)$. The factor multiplying $I$ defines the resistance:",
+            "$$R = \\frac{\\rho L}{A} \\tag{1.5}$$",
+            "$$V = I R \\tag{1.6}$$",
+            "Equation (1.6) is **Ohm's law**: at constant temperature, current through a conductor is proportional to the potential difference across it. The unit of $R$ is the ohm, $1\\,\\Omega = 1\\,\\text{V/A}$; the reciprocal $G = 1/R$ is conductance, in siemens (S). Resistance rises with length, falls with area, and depends on the material through $\\rho$.",
+            "**Limitations.** Ohm's law holds only where $\\tau$ (hence $\\sigma$) does not depend on field or current, giving a straight V–I line through the origin. It fails for diodes, transistors, thermistors, electric arcs, gas-discharge tubes, and any component that heats appreciably with current."
+          ],
+          "diagram": "vi",
+          "analogy": "Resistance is a pipe packed with gravel: longer pipe (large $L$) resists more, a fatter pipe (large $A$) resists less, and the type of gravel ($\\rho$) sets how coarse the obstruction is."
+        },
+        {
+          "heading": "Effect of temperature",
+          "body": [
+            "As a metal heats up, lattice vibrations grow, which reduces $\\tau$ and raises resistivity. Over moderate ranges the variation is nearly linear:",
+            "$$R_T = R_0\\left[1 + \\alpha\\,(T - T_0)\\right] \\tag{1.7}$$",
+            "where $\\alpha$ is the temperature coefficient of resistance at $T_0$. For metals $\\alpha > 0$. For carbon, electrolytes and semiconductors $\\alpha < 0$, because heating releases extra carriers and this outweighs the extra scattering."
+          ]
+        },
+        {
+          "heading": "Electrical power and energy",
+          "body": [
+            "When charge $dQ$ moves through a potential difference $V$, the energy transferred is $dW = V\\,dQ$. Power is the rate of energy transfer, $P = dW/dt = V\\,(dQ/dt) = VI$. Combining with Ohm's law gives three equivalent forms:",
+            "$$P = VI = I^2R = \\frac{V^2}{R} \\tag{1.8}$$",
+            "For a resistor this power is dissipated as heat (**Joule heating**). Over time $t$ the energy is",
+            "$$W = Pt = VIt = I^2Rt \\tag{1.9}$$",
+            "The SI unit is the joule, but electricity is billed in the **kilowatt-hour**: $1\\,\\text{kWh} = 1000\\times3600 = 3.6\\times10^6\\,\\text{J}$ — the 'unit' on your bill. Efficiency of any device is $\\eta = P_{\\text{out}}/P_{\\text{in}} = P_{\\text{out}}/(P_{\\text{out}}+P_{\\text{losses}})$."
+          ]
+        },
+        {
+          "heading": "Maximum power transfer theorem",
+          "body": [
+            "A practical source (EMF $E$, internal resistance $R_s$) drives a load $R_L$. The current is $I = E/(R_s+R_L)$, so the load power is",
+            "$$P_L = I^2R_L = \\frac{E^2R_L}{(R_s+R_L)^2}$$",
+            "To find the load that extracts the most power, differentiate with respect to $R_L$ and set to zero:",
+            "$$\\frac{dP_L}{dR_L} = E^2\\,\\frac{(R_s+R_L)^2 - 2R_L(R_s+R_L)}{(R_s+R_L)^4} = 0 \\;\\Rightarrow\\; (R_s+R_L) - 2R_L = 0$$",
+            "$$R_L = R_s \\tag{1.10}$$",
+            "The maximum power is $P_{\\max} = E^2/(4R_s)$. At this point exactly half the total power is lost inside the source, so the efficiency is only **50%**. That is acceptable for small-signal sources (communications, audio) but never used in power systems, where efficiency matters more."
+          ],
+          "diagram": "mpt",
+          "analogy": "If the load is tiny, current is huge but voltage across the load collapses; if the load is huge, voltage is high but current dies. Power = $V\\times I$ peaks where the two compromise: $R_L = R_s$."
+        },
+        {
+          "heading": "Conducting, insulating and semiconducting materials",
+          "body": [
+            "Materials differ enormously in how easily they conduct, and **band theory** explains why. In an isolated atom electrons occupy discrete levels. In a solid these merge into allowed *bands* separated by forbidden *gaps*. The highest filled band is the **valence band**; the next one up is the **conduction band**. Only electrons in the conduction band (or a partially filled band) can respond to a field and carry current.",
+            "**Conductors.** Bands overlap or the top band is only partly filled, so free electrons are abundant even at room temperature. Resistivity $\\sim10^{-8}\\,\\Omega\\text{m}$. Silver is best, then copper, gold, aluminium. Copper dominates wiring (conductivity, ductility, cost); aluminium is lighter and used in overhead lines; tungsten has a very high melting point (filaments); nichrome has high resistivity and resists oxidation (heating elements).",
+            "**Insulators.** A wide forbidden gap (several eV) leaves almost no electrons able to reach the conduction band. Resistivity $\\sim10^{10}$–$10^{16}\\,\\Omega\\text{m}$. Examples: rubber, glass, mica, porcelain, PVC, paper. A good insulator also needs high **dielectric strength** (kV/mm), low dielectric loss and thermal stability.",
+            "**Semiconductors.** The gap is small ($\\approx1.1\\,\\text{eV}$ Si, $0.67\\,\\text{eV}$ Ge), so thermal energy lifts a few electrons across; conductivity lies between the extremes and *rises* with temperature. It can also be tuned over many orders of magnitude by **doping**, the foundation of all electronics."
+          ],
+          "diagram": "bands"
+        },
+        {
+          "heading": "Series and parallel circuits",
+          "body": [
+            "**Series.** Elements are in series when connected end to end so the same current flows through each. By KVL the source voltage equals the sum of drops, $V = I(R_1+R_2+\\dots+R_n)$, so",
+            "$$R_{eq} = R_1 + R_2 + \\dots + R_n \\tag{1.11}$$",
+            "**Voltage divider.** Since $I = V/R_{eq}$, the voltage across the $k$-th resistor is",
+            "$$V_k = V\\,\\frac{R_k}{R_{eq}} \\tag{1.12}$$",
+            "Voltage splits in proportion to resistance; the largest resistor takes the largest share. If any element opens, the whole series circuit stops conducting.",
+            "**Parallel.** Elements are in parallel when both ends of each connect to the same two nodes, so each has the same voltage. By KCL, $I = V(1/R_1 + 1/R_2 + \\dots + 1/R_n)$, hence",
+            "$$\\frac{1}{R_{eq}} = \\sum_{k}\\frac{1}{R_k}, \\quad\\text{i.e. } G_{eq} = G_1+G_2+\\dots+G_n \\tag{1.13}$$",
+            "For two resistors, $R_{eq} = R_1R_2/(R_1+R_2)$. The equivalent is always *smaller than the smallest branch*, since each branch adds another path.",
+            "**Current divider** (two branches). The voltage across the pair is $V = I\\,R_1R_2/(R_1+R_2)$, so",
+            "$$I_1 = I\\,\\frac{R_2}{R_1+R_2}, \\qquad I_2 = I\\,\\frac{R_1}{R_1+R_2} \\tag{1.14}$$",
+            "Note the cross-over: each branch current has the *other* resistance in the numerator, and the smaller resistor carries more current. Domestic wiring is parallel so that every appliance gets full supply voltage and works independently.",
+            "**Series–parallel networks.** Replace the innermost series or parallel group by its equivalent, redraw, repeat until one resistance remains, then work back outwards for individual currents and voltages."
+          ],
+          "diagram": "series_parallel",
+          "analogy": "Series: one-lane road — every car passes every toll booth, one closed booth blocks everyone. Parallel: many lanes — more lanes always means less total resistance to traffic."
+        },
+        {
+          "heading": "Kirchhoff's laws",
+          "body": [
+            "Ohm's law with series–parallel reduction fails for networks with several sources or bridge-like structure. Kirchhoff's two laws apply to any lumped circuit. **Terminology:** a *node* is where two or more elements join; a *branch* is a path with one element between two nodes; a *loop* is any closed path; a *mesh* is a loop containing no other loop.",
+            "**KCL.** The algebraic sum of currents at a node is zero:",
+            "$$\\sum I = 0 \\quad\\text{(equivalently } \\sum I_{in} = \\sum I_{out}) \\tag{1.15}$$",
+            "*Basis:* a node has no volume and cannot store charge. Since charge is conserved, whatever flows in per second must flow out — KCL is **conservation of charge**.",
+            "**KVL.** The algebraic sum of voltages around any closed loop is zero:",
+            "$$\\sum V = 0 \\quad\\text{(around any loop)} \\tag{1.16}$$",
+            "*Basis:* the electrostatic field is conservative — the work on a unit charge taken round a closed path is zero, otherwise energy could be gained from nothing. KVL is **conservation of energy**.",
+            "**Sign convention.** Choose a direction of travel. Crossing a source from − to + is a rise ($+E$); crossing a resistor in the direction of assumed current is a drop ($-IR$). If a solved current is negative, the real current is opposite to the assumed one; the magnitude is still right.",
+            "**Mesh analysis.** For a planar network assign a circulating current to each mesh and write KVL round each. A shared branch carries the *difference* of the two mesh currents. With $b$ branches and $n$ nodes there are $b-n+1$ independent meshes, and that many equations.",
+            "**Nodal analysis.** The dual method picks a reference node and writes KCL at each other node, with branch currents as (voltage difference)$/R$. With $n$ nodes this gives $n-1$ equations — more efficient when there are fewer nodes than meshes."
+          ],
+          "diagram": "kirchhoff"
+        },
+        {
+          "heading": "Star–delta transformation",
+          "body": [
+            "A bridge of five resistors is neither purely series nor parallel, so Section reductions fail. But any three resistors in a triangle (**delta, $\\Delta$**) can be replaced by three in a **star (Y)** — or vice versa — without changing behaviour at the three external terminals A, B, C. This usually turns a bridge into a series–parallel network.",
+            "**Derivation.** Two networks are equivalent if the resistance between every pair of terminals is the same with the third left open. With $S = R_{AB}+R_{BC}+R_{CA}$:",
+            "$$R_A + R_B = \\frac{R_{AB}(R_{BC}+R_{CA})}{S} \\tag{i}$$",
+            "$$R_B + R_C = \\frac{R_{BC}(R_{CA}+R_{AB})}{S} \\tag{ii}$$",
+            "$$R_C + R_A = \\frac{R_{CA}(R_{AB}+R_{BC})}{S} \\tag{iii}$$",
+            "**Delta to star.** Add (i) and (iii), subtract (ii): $2R_A = 2R_{AB}R_{CA}/S$, and by cyclic symmetry",
+            "$$R_A = \\frac{R_{AB}R_{CA}}{S},\\quad R_B = \\frac{R_{AB}R_{BC}}{S},\\quad R_C = \\frac{R_{BC}R_{CA}}{S} \\tag{1.17}$$",
+            "Each star resistor equals the product of the two delta resistors adjacent to its terminal over the sum of all three.",
+            "**Star to delta.** Form $P = R_AR_B + R_BR_C + R_CR_A$ from (1.17). It simplifies to $P = R_{AB}R_{BC}R_{CA}/S$. Dividing by $R_C = R_{BC}R_{CA}/S$ gives $P/R_C = R_{AB}$, so by cyclic permutation",
+            "$$R_{AB} = \\frac{P}{R_C},\\quad R_{BC} = \\frac{P}{R_A},\\quad R_{CA} = \\frac{P}{R_B} \\tag{1.18}$$",
+            "i.e. $R_{AB} = R_A + R_B + R_AR_B/R_C$. Each delta resistor is the sum of pairwise star products divided by the star resistor *opposite* to it.",
+            "**Balanced case.** If $R_{AB}=R_{BC}=R_{CA}=R_\\Delta$ then $S = 3R_\\Delta$ and (1.17) gives",
+            "$$R_Y = \\frac{R_\\Delta}{3},\\qquad R_\\Delta = 3R_Y \\tag{1.19}$$"
+          ],
+          "diagram": "star_delta",
+          "analogy": "Think of a three-way junction: you can describe the same traffic behaviour either as three roads meeting at a roundabout (star) or as three roads linking the towns directly in a ring (delta). The towns can't tell the difference."
+        },
+        {
+          "heading": "Classification of circuits and elements",
+          "body": [
+            "**Linear vs non-linear.** An element is linear if it satisfies *homogeneity* (scale the input by $k$, the output scales by $k$) and *additivity* (response to a sum is the sum of responses). Together: superposition. For a resistor, $R(i_1+i_2) = v_1+v_2$, and the V–I graph is a line through the origin. Resistors, ideal capacitors ($i=C\\,dv/dt$) and ideal inductors ($v=L\\,di/dt$) are linear, so superposition, Thevenin and Norton apply. A diode, $I = I_s(e^{V/V_T}-1)$, is non-linear: doubling $V$ does not double $I$. Transistors, thyristors, thermistors and saturated iron-core inductors are also non-linear; they are analysed graphically, iteratively, or by linearising about an operating point.",
+            "**Bilateral vs unilateral.** A bilateral element has a V–I characteristic symmetric about the origin, $v(i) = -v(-i)$, so terminal reversal changes nothing (R, L, C). A unilateral element (diode, rectifier, transistor) behaves differently by current direction, so polarity matters. The two classifications are independent: a bilateral element can be non-linear.",
+            "**Active vs passive.** A passive element never delivers net energy ($\\int v\\,i\\,dt \\ge 0$): it dissipates (resistor) or stores and returns it (capacitor $\\tfrac12CV^2$, inductor $\\tfrac12LI^2$). An active element can deliver net energy: batteries, generators, transistors, op-amps (the last two as controlled converters from a DC supply, but they provide power gain).",
+            "**Lumped vs distributed.** Lumped circuits assume each element sits at a point and signals cross the circuit instantly — valid when dimensions $\\ll$ wavelength. Long lines and very high frequencies need distributed-parameter models.",
+            "**Ideal vs practical sources.** An ideal voltage source holds fixed voltage at any current ($R_s=0$); an ideal current source holds fixed current at any voltage ($R_s=\\infty$). A practical voltage source ($E$ in series with $R_s$) and practical current source ($I_s = E/R_s$ in parallel with $R_s$) are equivalent at the terminals, enabling **source conversion**. **Independent** sources have self-fixed values; **dependent** (controlled) sources are set by a voltage or current elsewhere — they appear in transistor and op-amp models."
+          ],
+          "table": {
+            "caption": "Element classification at a glance",
+            "headers": [
+              "Element",
+              "Linear",
+              "Bilateral",
+              "Active / Passive"
+            ],
+            "rows": [
+              [
+                "Resistor, capacitor, inductor",
+                "Yes",
+                "Yes",
+                "Passive"
+              ],
+              [
+                "Diode / SCR",
+                "No",
+                "No (unilateral)",
+                "Passive (as a device)"
+              ],
+              [
+                "BJT / MOSFET",
+                "No (large-signal)",
+                "No",
+                "Active"
+              ],
+              [
+                "Op-amp",
+                "Linear in its linear region",
+                "No",
+                "Active"
+              ],
+              [
+                "Battery / generator",
+                "—",
+                "—",
+                "Active"
+              ]
+            ]
+          }
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Stretching a wire",
+          "problem": "A wire has resistance $5\\,\\Omega$. It is stretched uniformly to double its length. Find its new resistance.",
+          "steps": [
+            "Volume $AL$ stays constant, so doubling $L$ halves $A$.",
+            "$R' = \\rho\\dfrac{2L}{A/2} = 4\\rho\\dfrac{L}{A} = 4R = 20\\,\\Omega$."
+          ],
+          "takeaway": "$R\\propto L^2$ at fixed volume — a very common NEC trick."
+        },
+        {
+          "title": "Cost of running a heater",
+          "problem": "A $1.5\\,\\text{kW}$ heater runs 4 h/day for 30 days at Rs. 10 per unit. Find the monthly cost.",
+          "steps": [
+            "Energy $= 1.5\\times4\\times30 = 180\\,\\text{kWh}$.",
+            "Cost $= 180\\times10 = $ Rs. $1800$."
+          ],
+          "takeaway": "A 'unit' on the bill is exactly one kWh."
+        },
+        {
+          "title": "Series–parallel network",
+          "problem": "$R_1 = 6\\,\\Omega$ is in series with the parallel pair $R_2 = 12\\,\\Omega$, $R_3 = 4\\,\\Omega$, across $18\\,\\text{V}$. Find all currents.",
+          "steps": [
+            "Parallel part: $\\dfrac{12\\times4}{12+4} = 3\\,\\Omega$.",
+            "$R_{eq} = 6+3 = 9\\,\\Omega$, so $I = 18/9 = 2\\,\\text{A}$.",
+            "Voltage across the parallel part $= 2\\times3 = 6\\,\\text{V}$, so $I_2 = 6/12 = 0.5\\,\\text{A}$, $I_3 = 6/4 = 1.5\\,\\text{A}$.",
+            "Check: $0.5+1.5 = 2\\,\\text{A}$ ✓ (KCL)."
+          ],
+          "takeaway": "Always finish with a KCL/KVL check; it catches arithmetic slips."
+        },
+        {
+          "title": "Two-mesh network",
+          "problem": "Mesh 1: $10\\,\\text{V}$ source and $R_1 = 2\\,\\Omega$. Mesh 2: $4\\,\\text{V}$ source (opposing the clockwise direction) and $R_3 = 3\\,\\Omega$. Shared branch $R_2 = 4\\,\\Omega$. Both mesh currents clockwise.",
+          "steps": [
+            "Mesh 1: $10 = 2I_1 + 4(I_1 - I_2) \\Rightarrow 6I_1 - 4I_2 = 10$.",
+            "Mesh 2: $-4 = 3I_2 + 4(I_2 - I_1) \\Rightarrow -4I_1 + 7I_2 = -4$.",
+            "Determinant $\\Delta = 6\\cdot7 - (-4)(-4) = 26$.",
+            "$I_1 = \\dfrac{10\\cdot7 - (-4)(-4)}{26} = \\dfrac{54}{26}\\approx2.077\\,\\text{A}$; $I_2 = \\dfrac{6(-4) - (-4)(10)}{26} = \\dfrac{16}{26}\\approx0.615\\,\\text{A}$.",
+            "Shared branch: $I_1 - I_2 \\approx 1.46\\,\\text{A}$."
+          ],
+          "takeaway": "Shared branches carry the difference of mesh currents."
+        },
+        {
+          "title": "Delta to star conversion",
+          "problem": "Delta: $R_{AB}=10\\,\\Omega$, $R_{BC}=20\\,\\Omega$, $R_{CA}=30\\,\\Omega$. Find the equivalent star.",
+          "steps": [
+            "$S = 60\\,\\Omega$.",
+            "$R_A = \\dfrac{10\\times30}{60} = 5\\,\\Omega$, $R_B = \\dfrac{10\\times20}{60} = 3.33\\,\\Omega$, $R_C = \\dfrac{20\\times30}{60} = 10\\,\\Omega$.",
+            "Check via (1.18): $P = 5(3.33)+3.33(10)+10(5) = 100$, so $R_{AB} = P/R_C = 10\\,\\Omega$ ✓."
+          ],
+          "takeaway": "Convert back as a check — if you recover the delta, the star is right."
+        }
+      ],
+      "commonMistakes": [
+        "**Treating Ohm's law as universal.** It describes ohmic conductors only; diodes, transistors and thermistors do not obey it.",
+        "**Confusing current direction.** Conventional current runs + to −, electrons drift the other way; analysis only needs consistency.",
+        "**Assuming maximum power means maximum efficiency.** At $R_L = R_s$ efficiency is just $50\\%$."
+      ],
+      "keyPoints": [
+        "$I = nqAv_d$; $V = W/Q$; $R = \\rho L/A$; $V = IR$.",
+        "$R_T = R_0[1+\\alpha(T-T_0)]$: metals $\\alpha>0$; carbon, electrolytes, semiconductors $\\alpha<0$.",
+        "$P = VI = I^2R = V^2/R$; $1\\,\\text{kWh} = 3.6\\times10^6\\,\\text{J}$.",
+        "Max power transfer: $R_L = R_s$, $P_{\\max} = E^2/4R_s$, efficiency $50\\%$.",
+        "Series: $R_{eq} = \\sum R$, voltage divides. Parallel: $1/R_{eq} = \\sum 1/R$, current divides, $R_{eq} <$ smallest branch.",
+        "KCL = conservation of charge; KVL = conservation of energy; independent meshes $= b-n+1$; nodal equations $= n-1$.",
+        "$\\Delta\\to Y$: product of adjacent / sum; $Y\\to\\Delta$: pairwise sum / opposite; balanced $R_\\Delta = 3R_Y$."
+      ],
+      "formulas": [
+        "Ohm's Law & Power: $V = I R, \\quad P = V I = I^2 R = \\frac{V^2}{R}$",
+        "Voltage & Current Divider: $V_1 = V \\frac{R_1}{R_1 + R_2}, \\quad I_1 = I \\frac{R_2}{R_1 + R_2}$",
+        "Delta to Star ($\\Delta \\to Y$): $R_a = \\frac{R_{ab} R_{ca}}{R_{ab} + R_{bc} + R_{ca}}$",
+        "Star to Delta ($Y \\to \\Delta$): $R_{ab} = R_a + R_b + \\frac{R_a R_b}{R_c}, \\quad R_\\Delta = 3 R_Y\\text{ (equal }R\\text{)}$"
+      ],
+      "examTips": [
+        "KCL = Conservation of Charge; KVL = Conservation of Energy — one of the most frequently repeated NEC MCQs.",
+        "An ideal voltage source has zero internal resistance ($R_s = 0$); an ideal current source has infinite internal resistance ($R_s = \\infty$).",
+        "When converting between equal-valued Star and Delta networks, remember Delta is always bigger: $R_\\Delta = 3R_Y$ (think: a Delta triangle has 3 sides)."
+      ]
+    },
+    {
+      "id": "1.2",
+      "code": "AExE0102",
+      "title": "Network theorems",
+      "summary": "Covers DC/AC circuit simplification theorems (Superposition, Thevenin, Norton, Maximum Power Transfer), RL/RC/RLC resonance, and AC power triangle.",
+      "bigPicture": "Real circuits have many sources, loops and reactive parts. Network theorems let you shrink them without losing the answer: superposition splits a many-source problem into one-source problems, Thevenin/Norton collapse everything behind two terminals to a source and a resistor, and maximum power transfer tells you what load to attach. Extending the same ideas to AC through impedance explains resonance — the principle behind every radio tuner — and the power triangle explains why a poor power factor costs real money.",
+      "sections": [
+        {
+          "heading": "Why we need network theorems",
+          "body": [
+            "Kirchhoff's laws always work, but for a circuit with many sources and loops they give many simultaneous equations. **Network theorems** are shortcuts that exploit one property — *linearity* — to turn a big circuit into a small one. Every theorem in this section assumes the network is made of linear elements (R, L, C, linear dependent sources) and independent sources. Diodes and transistors in their non-linear region are excluded.",
+            "The big ideas are: (1) a circuit with several sources is the *sum* of circuits with one source each (superposition); (2) a circuit seen from two terminals is just a source plus one resistor (Thevenin/Norton); (3) a load extracts the most power when it matches the source (maximum power transfer)."
+          ]
+        },
+        {
+          "heading": "Superposition theorem",
+          "body": [
+            "**Statement.** In a linear bilateral network with several independent sources, the voltage across (or current through) any element equals the algebraic sum of the voltages (or currents) produced by *each source acting alone*, with all the other independent sources set to zero.",
+            "**Why it works.** Writing KVL/KCL for a linear network gives linear equations, $\\mathbf{R}\\,\\mathbf{i} = \\mathbf{v}_s$. A linear system's response to a sum of inputs is the sum of its responses: if $\\mathbf{v}_s = \\mathbf{v}_1 + \\mathbf{v}_2$, then $\\mathbf{i} = \\mathbf{i}_1 + \\mathbf{i}_2$.",
+            "**Procedure.** (1) Keep one independent source; replace every other *voltage* source by a **short circuit** and every *current* source by an **open circuit**. (2) Solve for the desired quantity. (3) Repeat for each source. (4) Add the results with their signs. Dependent sources are never turned off — they stay in every sub-circuit.",
+            "**Power is not superposable.** Because $P = I^2R$ is quadratic, $P \\neq P_1 + P_2$. Find the total current first by superposition, then compute $I^2R$."
+          ],
+          "diagram": "superposition",
+          "analogy": "Two people push a trolley from opposite sides. The net motion is what you get by adding the motion each push would cause alone — but the *energy* spent is not the sum of the two energies taken separately."
+        },
+        {
+          "heading": "Thevenin's theorem",
+          "body": [
+            "**Statement.** Any linear two-terminal network can be replaced, as seen from its terminals, by a single voltage source $V_{th}$ in series with a resistance $R_{th}$.",
+            "**Derivation.** Connect a variable load. Since the network is linear, the terminal voltage is a straight line in the load current: $V_{ab} = V_{oc} - R_{th}I$. At $I = 0$ the terminals are open, so the intercept is the open-circuit voltage; at $V_{ab}=0$ the terminals are shorted and $I = I_{sc} = V_{oc}/R_{th}$. Therefore",
+            "$$V_{th} = V_{oc},\\qquad R_{th} = \\frac{V_{oc}}{I_{sc}} \\tag{1.20}$$",
+            "**Procedure.** (1) Remove the load and mark terminals $a$–$b$. (2) Compute $V_{oc}$. (3) Deactivate independent sources (short V, open I) and find the resistance looking into $a$–$b$; or divide $V_{oc}$ by $I_{sc}$. If dependent sources are present, apply a test source $V_t$ and find $R_{th} = V_t/I_t$. (4) Draw $V_{th}$ in series with $R_{th}$ and reconnect the load: $I_L = V_{th}/(R_{th}+R_L)$."
+          ],
+          "diagram": "thevenin"
+        },
+        {
+          "heading": "Norton's theorem and source transformation",
+          "body": [
+            "**Norton's theorem** is the dual: the network is equivalent to a current source $I_N = I_{sc}$ in parallel with $R_N = R_{th}$. The two equivalents are interchangeable:",
+            "$$I_N = \\frac{V_{th}}{R_{th}},\\qquad R_N = R_{th} \\tag{1.21}$$",
+            "This also gives **source transformation**: a voltage source $E$ in series with $R$ is equivalent to a current source $E/R$ in parallel with $R$. Use it to merge parallel branches or collapse series ones while reducing a circuit step by step. The sources are equivalent *at the terminals only* — the internal power dissipation differs (an open circuit dissipates $0$ in the Thevenin form but $I_N^2R_N$ in the Norton form)."
+          ]
+        },
+        {
+          "heading": "Maximum power transfer",
+          "body": [
+            "For a DC load fed by a Thevenin source, $P_L = V_{th}^2R_L/(R_{th}+R_L)^2$. Setting $dP_L/dR_L = 0$ gives $R_L = R_{th}$ (see Section 1.1), and",
+            "$$P_{\\max} = \\frac{V_{th}^2}{4R_{th}},\\qquad \\eta = 50\\% \\tag{1.22}$$",
+            "**AC case.** With source impedance $Z_{th} = R_{th}+jX_{th}$ and load $Z_L = R_L+jX_L$, the current magnitude is $|I| = V/\\sqrt{(R_{th}+R_L)^2+(X_{th}+X_L)^2}$. Power in $R_L$ is largest when the reactive term vanishes ($X_L = -X_{th}$) and then, as in DC, $R_L = R_{th}$. So",
+            "$$Z_L = Z_{th}^{*} \\quad(\\text{complex-conjugate match}) \\tag{1.23}$$",
+            "If only $R_L$ can be varied (with $X_L$ fixed), the best choice is $R_L = \\sqrt{R_{th}^2 + (X_{th}+X_L)^2}$. Matching is used in radio and audio, where signal power is precious; power utilities do the opposite — make source impedance tiny — because 50% loss would be unaffordable."
+          ],
+          "diagram": "mpt"
+        },
+        {
+          "heading": "AC circuit basics: reactance, impedance and phasors",
+          "body": [
+            "In AC steady state, voltages and currents are sinusoids of the same frequency, so we describe each by a **phasor** — a complex number carrying amplitude (RMS) and phase. Resistors keep $V = IR$. Inductors and capacitors oppose current by their **reactance**:",
+            "$$X_L = \\omega L = 2\\pi fL,\\qquad X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi fC} \\tag{1.24}$$",
+            "$X_L$ grows with frequency (an inductor resists change in current), while $X_C$ shrinks (a capacitor passes fast changes easily). The combined opposition is the **impedance** $Z = R + j(X_L - X_C)$, magnitude $|Z| = \\sqrt{R^2 + (X_L-X_C)^2}$ and phase $\\phi = \\tan^{-1}[(X_L-X_C)/R]$. Ohm's law becomes $\\mathbf{V} = \\mathbf{I}\\,\\mathbf{Z}$, and every DC theorem above works unchanged with $Z$ in place of $R$. The reciprocal of impedance is **admittance** $Y = 1/Z = G + jB$."
+          ]
+        },
+        {
+          "heading": "Series RLC resonance",
+          "body": [
+            "In a series RLC circuit $Z = R + j(\\omega L - 1/\\omega C)$. At low frequency the capacitor dominates (current leads); at high frequency the inductor dominates (current lags). In between, there is a frequency where the two reactances cancel: $\\omega_0L = 1/\\omega_0C$, so",
+            "$$\\omega_0 = \\frac{1}{\\sqrt{LC}},\\qquad f_0 = \\frac{1}{2\\pi\\sqrt{LC}} \\tag{1.25}$$",
+            "At resonance $Z = R$ (minimum), so current peaks at $I_0 = V/R$ with unity power factor. The voltage across $L$ or $C$ is $I_0X$, which exceeds the source voltage by the **quality factor**:",
+            "$$Q = \\frac{\\omega_0L}{R} = \\frac{1}{\\omega_0CR} = \\frac{1}{R}\\sqrt{\\frac{L}{C}} = \\frac{f_0}{BW} \\tag{1.26}$$",
+            "So $V_L = V_C = QV$ — a high-$Q$ circuit gives *voltage magnification*. The half-power (−3 dB) points are where $|Z| = \\sqrt2R$ (current $= I_0/\\sqrt2$); the bandwidth between them is $BW = f_0/Q = R/2\\pi L$. High $Q$ means narrow bandwidth and sharp tuning. A series resonant circuit is an **acceptor**: it passes its resonant frequency readily."
+          ],
+          "diagram": "1.2",
+          "analogy": "A playground swing: pushing at exactly its natural frequency builds large swings with small effort ($Q$ magnifies). Less friction (smaller $R$) means a taller peak and a narrower range of pushing rates that work."
+        },
+        {
+          "heading": "Parallel resonance",
+          "body": [
+            "For an ideal parallel LC tank the inductor current lags and the capacitor current leads the supply voltage by $90^\\circ$, so they point in opposite directions and cancel at $\\omega_0 = 1/\\sqrt{LC}$. The line current falls to a minimum while the circulating current inside the tank is large. For a practical coil of series resistance $R$ in parallel with a capacitor:",
+            "$$f_0 \\approx \\frac{1}{2\\pi\\sqrt{LC}},\\qquad Z_{\\max} = \\frac{L}{CR} = Q\\,\\omega_0L \\tag{1.27}$$",
+            "The impedance is **maximum** and the current **minimum** — a **rejector** circuit, used to block an unwanted frequency or as the load of tuned amplifiers. Current magnification equals $Q$. Remember the duality: series resonance = min $Z$/max $I$; parallel resonance = max $Z$/min $I$."
+          ],
+          "table": {
+            "caption": "Series vs parallel resonance",
+            "headers": [
+              "Property",
+              "Series RLC",
+              "Parallel (tank)"
+            ],
+            "rows": [
+              [
+                "Impedance at $f_0$",
+                "Minimum ($=R$)",
+                "Maximum ($=L/CR$)"
+              ],
+              [
+                "Line current",
+                "Maximum",
+                "Minimum"
+              ],
+              [
+                "Magnifies",
+                "Voltage ($Q\\times V$)",
+                "Current ($Q\\times I$)"
+              ],
+              [
+                "Behaviour",
+                "Acceptor",
+                "Rejector"
+              ],
+              [
+                "Power factor",
+                "Unity",
+                "Unity"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "AC power and the power triangle",
+          "body": [
+            "With $v = V_m\\sin\\omega t$ and $i = I_m\\sin(\\omega t - \\phi)$, instantaneous power $vi$ has an average (real) part and an oscillating part at $2f$. The average power, the one that does work, is",
+            "$$P = VI\\cos\\phi\\ \\ (\\text{W}) \\tag{1.28}$$",
+            "with $V, I$ RMS. Inductors and capacitors store energy and return it every quarter cycle; that exchange is **reactive power** $Q = VI\\sin\\phi$ (VAR). The vector sum is **apparent power** $S = VI$ (VA), which is what the supply and cables must carry:",
+            "$$S^2 = P^2 + Q^2,\\qquad \\text{p.f.} = \\cos\\phi = \\frac{P}{S} \\tag{1.29}$$",
+            "A low power factor means large current for the same useful power, hence larger cable and generator ratings and higher $I^2R$ losses — which is why utilities penalise low p.f. and industries fit capacitor banks. To improve the p.f. from $\\cos\\phi_1$ to $\\cos\\phi_2$ at constant $P$, the capacitor must supply",
+            "$$Q_C = P(\\tan\\phi_1 - \\tan\\phi_2) \\tag{1.30}$$"
+          ],
+          "diagram": "power_triangle"
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Superposition with two sources",
+          "problem": "A $10\\,\\text{V}$ source and a $2\\,\\text{A}$ current source feed a $5\\,\\Omega$ resistor $R$. The $10\\,\\text{V}$ source is in series with $R$; the $2\\,\\text{A}$ source is connected in parallel with $R$ (with $R_1 = 5\\,\\Omega$ in series with the voltage source). Find the current in $R$.",
+          "steps": [
+            "Voltage source alone (current source open): total series resistance $R_1+R = 10\\,\\Omega$, so $I' = 10/10 = 1\\,\\text{A}$.",
+            "Current source alone (voltage source shorted): $R_1$ and $R$ are in parallel and the $2\\,\\text{A}$ splits equally, so $I'' = 2\\times\\frac{5}{5+5} = 1\\,\\text{A}$ (same direction as $I'$).",
+            "Total $I = I' + I'' = 2\\,\\text{A}$."
+          ],
+          "takeaway": "Each source is solved with simple series/parallel rules; no simultaneous equations."
+        },
+        {
+          "title": "Thevenin equivalent",
+          "problem": "A $24\\,\\text{V}$ source feeds $R_1 = 6\\,\\Omega$ in series with a branch where $R_2 = 12\\,\\Omega$ is across terminals $a$–$b$. Find the Thevenin equivalent seen at $a$–$b$ and the current in a $4\\,\\Omega$ load.",
+          "steps": [
+            "$V_{th}$ = open-circuit voltage across $R_2$ = divider: $24\\times\\frac{12}{6+12} = 16\\,\\text{V}$.",
+            "$R_{th}$: short the 24 V source; $R_1\\parallel R_2 = \\frac{6\\times12}{18} = 4\\,\\Omega$.",
+            "Load current $I_L = \\frac{16}{4+4} = 2\\,\\text{A}$.",
+            "Check: $P_{\\max}$ occurs for $R_L = 4\\,\\Omega$ here: $\\frac{16^2}{4\\times4} = 16\\,\\text{W}$."
+          ],
+          "takeaway": "The load given happens to equal $R_{th}$, so it is also the maximum-power case."
+        },
+        {
+          "title": "Series resonance design",
+          "problem": "A coil $L = 100\\,\\text{mH}$ with $R = 20\\,\\Omega$ is in series with $C$ across a $10\\,\\text{V}$ supply. Choose $C$ for resonance at $1\\,\\text{kHz}$; find $I$, $Q$, $V_C$ and $BW$.",
+          "steps": [
+            "$C = \\frac{1}{(2\\pi f_0)^2L} = \\frac{1}{(6283)^2\\times0.1} = 0.253\\,\\mu\\text{F}$.",
+            "At resonance $Z = R$: $I = 10/20 = 0.5\\,\\text{A}$.",
+            "$Q = \\frac{\\omega_0L}{R} = \\frac{6283\\times0.1}{20} = 31.4$.",
+            "$V_C = QV = 31.4\\times10 = 314\\,\\text{V}$ — far above the supply!",
+            "$BW = f_0/Q = 1000/31.4 = 31.8\\,\\text{Hz}$."
+          ],
+          "takeaway": "High $Q$ voltage magnification can exceed component ratings."
+        },
+        {
+          "title": "Power-factor correction",
+          "problem": "A $2\\,\\text{kW}$ load at $230\\,\\text{V}$, $50\\,\\text{Hz}$ has p.f. $0.6$ lagging. Find the capacitor needed to raise p.f. to $0.95$.",
+          "steps": [
+            "$\\phi_1 = \\cos^{-1}0.6 = 53.13^\\circ$, $\\tan\\phi_1 = 1.333$; $\\phi_2 = \\cos^{-1}0.95 = 18.19^\\circ$, $\\tan\\phi_2 = 0.329$.",
+            "$Q_C = 2000\\,(1.333-0.329) = 2008\\,\\text{VAR}$.",
+            "$C = \\frac{Q_C}{\\omega V^2} = \\frac{2008}{314.16\\times230^2} = 121\\,\\mu\\text{F}$.",
+            "Line current falls from $2000/(230\\times0.6) = 14.5\\,\\text{A}$ to $2000/(230\\times0.95) = 9.15\\,\\text{A}$."
+          ],
+          "takeaway": "The capacitor cancels reactive power; real power $P$ is unchanged."
+        }
+      ],
+      "commonMistakes": [
+        "**Applying superposition to power.** $P = I^2R$ is quadratic; add currents or voltages, never powers.",
+        "**Zeroing the wrong way.** Voltage sources become shorts, current sources become opens — and dependent sources stay.",
+        "**Thinking max power transfer = max efficiency.** At $R_L = R_{th}$, $\\eta = 50\\%$; efficiency rises with $R_L$ but power then falls.",
+        "**Mixing up resonance types.** Series = min $Z$, max $I$ (acceptor); parallel = max $Z$, min $I$ (rejector)."
+      ],
+      "keyPoints": [
+        "Superposition: linear bilateral networks, voltage/current only (not power); short V sources, open I sources.",
+        "Thevenin: $V_{th} = V_{oc}$, $R_{th} = V_{oc}/I_{sc}$; Norton: $I_N = V_{th}/R_{th}$, $R_N = R_{th}$.",
+        "Max power: DC $R_L = R_{th}$, $P_{\\max} = V_{th}^2/4R_{th}$, $\\eta = 50\\%$; AC $Z_L = Z_{th}^*$.",
+        "$X_L = 2\\pi fL$, $X_C = 1/2\\pi fC$; series resonance $f_0 = 1/2\\pi\\sqrt{LC}$, $Z = R$, $V_L = V_C = QV$.",
+        "$Q = f_0/BW = \\frac1R\\sqrt{L/C}$; parallel resonance: $Z_{\\max} = L/CR$, current minimum.",
+        "$P = VI\\cos\\phi$, $Q = VI\\sin\\phi$, $S^2 = P^2+Q^2$; correction capacitor $Q_C = P(\\tan\\phi_1-\\tan\\phi_2)$."
+      ],
+      "formulas": [
+        "Max Power Transfer (DC): $P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}}$ at $R_L = R_{\\text{th}}$ ($\\eta = 50\\%$)",
+        "Resonant Frequency: $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$",
+        "Series RLC Quality Factor: $Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}} = \\frac{f_0}{\\text{BW}}$",
+        "AC Power Triangle: $S = VI\\text{ (VA)}, \\quad P = VI\\cos\\phi\\text{ (W)}, \\quad Q = VI\\sin\\phi\\text{ (VAR)}, \\quad S^2 = P^2 + Q^2$"
+      ],
+      "examTips": [
+        "Efficiency at maximum power transfer is always $\\eta = 50\\%$ (not $100\\%$) — a classic NEC exam trap.",
+        "Series resonance = Acceptor (min $Z$, max $I$); Parallel resonance = Rejector (max $Z$, min $I$).",
+        "Always check whether a circuit contains dependent sources before shorting/opening sources to find $R_{\\text{th}}$—dependent sources can NEVER be turned off."
+      ]
+    },
+    {
+      "id": "1.3",
+      "code": "AExE0103",
+      "title": "Alternating current fundamentals",
+      "summary": "Covers sinusoidal AC generation, waveform metrics (RMS, average, form and peak factors), Nepal's $50\\text{ Hz}$ grid standards, and balanced 3-phase Star/Delta systems.",
+      "bigPicture": "Alternating current exists because spinning a coil in a field is the easiest way to generate electricity, and because AC can be stepped up and down by transformers for efficient transmission. A sine wave is described by its peak, frequency and phase — but engineers prefer one effective number, the RMS value, which matches heating power. Three phases, $120^\\circ$ apart, make power delivery smooth and copper-efficient, and the star and delta connections give the two simple rules (with $\\sqrt3$) that appear in almost every exam.",
+      "sections": [
+        {
+          "heading": "How alternating voltage is generated",
+          "body": [
+            "Take a rectangular coil of $N$ turns and area $A$ and spin it at angular speed $\\omega$ in a uniform magnetic field $B$. The flux linking the coil is $\\Phi = BA\\cos\\omega t$. By **Faraday's law** the induced EMF is $e = -N\\,d\\Phi/dt$, so",
+            "$$e(t) = NBA\\omega\\,\\sin\\omega t = E_m\\sin(2\\pi ft) \\tag{1.31}$$",
+            "The EMF is a sine wave because the flux linkage varies as a cosine and its slope as a sine. It reverses direction twice per revolution. For a machine with $P$ poles running at $N_s$ rpm, one revolution passes $P/2$ pole-pairs, so",
+            "$$f = \\frac{P\\,N_s}{120} \\tag{1.32}$$",
+            "**Terms.** *Cycle*: one complete set of positive and negative values. *Period* $T = 1/f$. *Frequency* $f$ in hertz. *Angular frequency* $\\omega = 2\\pi f$. *Phase*: angular offset from a reference. Nepal's grid is $50\\,\\text{Hz}$, so $T = 20\\,\\text{ms}$ and $\\omega = 314.16\\,\\text{rad/s}$; a 4-pole alternator must run at $120\\times50/4 = 1500\\,\\text{rpm}$."
+          ],
+          "diagram": "sine"
+        },
+        {
+          "heading": "Effective (RMS) value",
+          "body": [
+            "An AC voltage changes continuously, so which single number describes its strength? The practical answer is *heating power*. The **RMS (effective) value** is the DC value that would dissipate the same average power in a resistor. Equating $I_{rms}^2R$ with the average of $i^2R$:",
+            "$$I_{rms} = \\sqrt{\\frac1T\\int_0^Ti^2\\,dt} \\tag{1.33}$$",
+            "The name says the procedure: **S**quare the waveform, take the **M**ean, then the square **R**oot. For $i = I_m\\sin\\theta$:",
+            "$$I_{rms}^2 = \\frac{I_m^2}{2\\pi}\\int_0^{2\\pi}\\sin^2\\theta\\,d\\theta = \\frac{I_m^2}{2\\pi}\\cdot\\pi = \\frac{I_m^2}{2}\\ \\Rightarrow\\ I_{rms} = \\frac{I_m}{\\sqrt2} = 0.707\\,I_m \\tag{1.34}$$",
+            "Because $\\sin^2$ averages to $\\tfrac12$, the sine's RMS value is $0.707$ of its peak. AC voltmeters and ammeters read RMS; a '$230\\,\\text{V}$ supply' means $V_{rms} = 230\\,\\text{V}$ and peak $325\\,\\text{V}$."
+          ]
+        },
+        {
+          "heading": "Average value, form factor and peak factor",
+          "body": [
+            "A full sine cycle has zero mean (positive and negative halves cancel), so its *average* is defined over a **half cycle**:",
+            "$$I_{avg} = \\frac1\\pi\\int_0^\\pi I_m\\sin\\theta\\,d\\theta = \\frac{2I_m}{\\pi} = 0.637\\,I_m \\tag{1.35}$$",
+            "Two dimensionless ratios describe a waveform's *shape*:",
+            "$$\\text{Form factor} = \\frac{V_{rms}}{V_{avg}} = \\frac{0.707}{0.637} = 1.11,\\qquad \\text{Peak factor} = \\frac{V_m}{V_{rms}} = \\sqrt2 = 1.414 \\tag{1.36}$$",
+            "The form factor links the reading of an average-responding meter to the RMS value; the peak (crest) factor tells you the insulation stress relative to the heating value. Other waveforms differ: a square wave has $V_{rms} = V_{avg} = V_m$ so both factors are $1$; a triangular wave has $V_{rms} = V_m/\\sqrt3$, $V_{avg} = V_m/2$, form factor $1.155$, peak factor $1.732$."
+          ],
+          "table": {
+            "caption": "Waveform factors (±$V_m$ symmetric waves)",
+            "headers": [
+              "Waveform",
+              "$V_{rms}$",
+              "$V_{avg}$ (half cycle)",
+              "Form factor",
+              "Peak factor"
+            ],
+            "rows": [
+              [
+                "Sine",
+                "$0.707V_m$",
+                "$0.637V_m$",
+                "1.11",
+                "1.414"
+              ],
+              [
+                "Square",
+                "$V_m$",
+                "$V_m$",
+                "1.0",
+                "1.0"
+              ],
+              [
+                "Triangle",
+                "$0.577V_m$",
+                "$0.5V_m$",
+                "1.155",
+                "1.732"
+              ],
+              [
+                "Half-wave rectified sine",
+                "$0.5V_m$",
+                "$0.318V_m$",
+                "1.57",
+                "2"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Phase and phasors",
+          "body": [
+            "Two sinusoids of the same frequency differ only in amplitude and **phase**: $v = V_m\\sin(\\omega t)$ and $i = I_m\\sin(\\omega t - \\phi)$. If $i$ reaches its peak later, it *lags*; earlier, it *leads*. Because adding sines of the same frequency gives another sine of that frequency, we can drop the time dependence and represent each as a rotating arrow frozen at $t=0$ — a **phasor** with length (RMS) and angle (phase). Phasor addition is vector addition, which is how Kirchhoff's laws are used in AC.",
+            "**Pure elements.** Resistor: $\\mathbf V = \\mathbf I R$, in phase. Inductor: $v = L\\,di/dt$ gives $\\mathbf V = j\\omega L\\,\\mathbf I$, so $I$ **lags** $V$ by $90^\\circ$. Capacitor: $i = C\\,dv/dt$ gives $\\mathbf I = j\\omega C\\,\\mathbf V$, so $I$ **leads** $V$ by $90^\\circ$. Mnemonic: *ELI the ICE man* — in an inductor ($L$) voltage ($E$) leads current ($I$); in a capacitor ($C$) current leads voltage."
+          ],
+          "diagram": "phasor"
+        },
+        {
+          "heading": "Single-phase vs three-phase supply",
+          "body": [
+            "A single-phase supply delivers power that pulses at $2f$ (it drops to zero twice per cycle). **Three-phase** uses three windings placed $120^\\circ$ apart, producing three voltages of equal magnitude displaced by $120^\\circ$:",
+            "$$v_R = V_m\\sin\\omega t,\\quad v_Y = V_m\\sin(\\omega t - 120^\\circ),\\quad v_B = V_m\\sin(\\omega t - 240^\\circ)$$",
+            "Their instantaneous sum is zero, and the total instantaneous power of a balanced load is *constant* — hence smooth torque in motors. Three-phase also moves more power per kilogram of copper (three conductors carry $\\sqrt3$ times the power of two for single-phase), which is why generation and transmission are three-phase. Nepal's distribution is $400\\,\\text{V}$ line-to-line, $230\\,\\text{V}$ line-to-neutral, $50\\,\\text{Hz}$."
+          ]
+        },
+        {
+          "heading": "Star (Y) and delta (Δ) connections",
+          "body": [
+            "**Star.** The three windings share a common point (neutral). Each line connects to one winding, so $I_L = I_{ph}$. The line voltage is the phasor difference of two phase voltages $120^\\circ$ apart:",
+            "$$V_{RY} = v_R - v_Y = V_{ph}\\left(\\tfrac32 + j\\tfrac{\\sqrt3}{2}\\right)\\ \\Rightarrow\\ V_L = \\sqrt3\\,V_{ph}\\ \\text{(leading } v_R \\text{ by } 30^\\circ) \\tag{1.37}$$",
+            "**Delta.** Windings form a triangle; each is across two lines, so $V_L = V_{ph}$. KCL at a corner gives line current as the phasor difference of two phase currents: $I_L = \\sqrt3\\,I_{ph}$ (lagging $I_{ph}$ by $30^\\circ$).",
+            "**Power.** For a balanced load, each phase carries $V_{ph}I_{ph}\\cos\\phi$, so in both connections",
+            "$$P = 3V_{ph}I_{ph}\\cos\\phi = \\sqrt3\\,V_LI_L\\cos\\phi,\\quad Q = \\sqrt3\\,V_LI_L\\sin\\phi,\\quad S = \\sqrt3\\,V_LI_L \\tag{1.38}$$",
+            "Here $\\phi$ is the angle between *phase* voltage and *phase* current — not between line quantities. Star gives access to a neutral and two voltage levels (230/400 V); delta has no neutral but tolerates the loss of one winding in an open-delta emergency."
+          ],
+          "diagram": "three_phase",
+          "table": {
+            "caption": "Star vs delta (balanced)",
+            "headers": [
+              "Quantity",
+              "Star (Y)",
+              "Delta (Δ)"
+            ],
+            "rows": [
+              [
+                "Line voltage",
+                "$\\sqrt3\\,V_{ph}$",
+                "$V_{ph}$"
+              ],
+              [
+                "Line current",
+                "$I_{ph}$",
+                "$\\sqrt3\\,I_{ph}$"
+              ],
+              [
+                "Neutral available",
+                "Yes",
+                "No"
+              ],
+              [
+                "Phase angle between $V_L$ and $V_{ph}$ / $I_L$ and $I_{ph}$",
+                "$V_L$ leads $V_{ph}$ by $30^\\circ$",
+                "$I_L$ lags $I_{ph}$ by $30^\\circ$"
+              ],
+              [
+                "Power",
+                "$\\sqrt3 V_LI_L\\cos\\phi$",
+                "$\\sqrt3 V_LI_L\\cos\\phi$"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Measuring three-phase power",
+          "body": [
+            "In a three-wire system the total power can be measured with **two wattmeters** (Aron connection), without any neutral. Their readings are $W_1 = V_LI_L\\cos(30^\\circ-\\phi)$ and $W_2 = V_LI_L\\cos(30^\\circ+\\phi)$. Then",
+            "$$P = W_1 + W_2,\\qquad \\tan\\phi = \\sqrt3\\,\\frac{W_1 - W_2}{W_1 + W_2} \\tag{1.39}$$",
+            "At unity p.f. the two readings are equal; at $0.5$ p.f. one reads zero; below $0.5$ one reading reverses sign. For a balanced load the two readings therefore also give you the power factor."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "RMS of a rectified wave",
+          "problem": "Find $V_{rms}$ of a half-wave rectified $10\\,\\text{V}$ peak sine.",
+          "steps": [
+            "Only the positive half-cycle conducts, so over a full period $V_{rms}^2 = \\frac1{2\\pi}\\int_0^\\pi V_m^2\\sin^2\\theta\\,d\\theta = \\frac{V_m^2}{2\\pi}\\cdot\\frac\\pi2 = \\frac{V_m^2}{4}$.",
+            "$V_{rms} = V_m/2 = 5\\,\\text{V}$.",
+            "$V_{avg} = V_m/\\pi = 3.18\\,\\text{V}$; form factor $= 5/3.18 = 1.57$."
+          ],
+          "takeaway": "Squaring then averaging makes the half-wave's RMS $1/\\sqrt2$ of the full-wave's."
+        },
+        {
+          "title": "Balanced star load",
+          "problem": "A balanced star load on a $400\\,\\text{V}$, $50\\,\\text{Hz}$ supply draws $I_L = 10\\,\\text{A}$ at p.f. $0.8$ lagging. Find $V_{ph}$, $I_{ph}$, $P$, $Q$, $S$.",
+          "steps": [
+            "$V_{ph} = 400/\\sqrt3 = 231\\,\\text{V}$; $I_{ph} = I_L = 10\\,\\text{A}$.",
+            "$S = \\sqrt3\\times400\\times10 = 6.93\\,\\text{kVA}$.",
+            "$P = S\\cos\\phi = 6.93\\times0.8 = 5.54\\,\\text{kW}$; $Q = S\\sin\\phi = 6.93\\times0.6 = 4.16\\,\\text{kVAR}$.",
+            "Per-phase impedance $|Z| = 231/10 = 23.1\\,\\Omega$ with $R = 18.5\\,\\Omega$, $X = 13.9\\,\\Omega$."
+          ],
+          "takeaway": "Convert once to per-phase values and everything else follows."
+        },
+        {
+          "title": "Same load in delta",
+          "problem": "The same three impedances ($23.1\\,\\Omega$ at p.f. $0.8$) are connected in delta across $400\\,\\text{V}$. Compare line currents.",
+          "steps": [
+            "$V_{ph} = V_L = 400\\,\\text{V}$, so $I_{ph} = 400/23.1 = 17.3\\,\\text{A}$.",
+            "$I_L = \\sqrt3\\times17.3 = 30\\,\\text{A}$ — three times the star line current.",
+            "$P = \\sqrt3\\times400\\times30\\times0.8 = 16.6\\,\\text{kW}$ — also three times."
+          ],
+          "takeaway": "Delta draws 3× the power of star for identical impedances; that's the basis of star-delta motor starting."
+        },
+        {
+          "title": "Two-wattmeter method",
+          "problem": "Two wattmeters read $5\\,\\text{kW}$ and $2\\,\\text{kW}$ on a balanced load. Find total power and p.f.",
+          "steps": [
+            "$P = 5+2 = 7\\,\\text{kW}$.",
+            "$\\tan\\phi = \\sqrt3\\,\\frac{5-2}{5+2} = 0.742\\Rightarrow\\phi = 36.6^\\circ$.",
+            "p.f. $=\\cos36.6^\\circ = 0.80$."
+          ],
+          "takeaway": "The difference of readings carries the reactive information."
+        }
+      ],
+      "commonMistakes": [
+        "**Confusing RMS with peak.** '$230\\,\\text{V}$' is RMS; the peak is $325\\,\\text{V}$.",
+        "**Using the full-cycle average of a sine.** It is zero; the useful average is over a half cycle ($0.637V_m$).",
+        "**Mixing star and delta rules.** Star: $V_L=\\sqrt3V_{ph}$, $I_L=I_{ph}$. Delta: the opposite. Power formula $\\sqrt3V_LI_L\\cos\\phi$ is the same, with $\\phi$ the phase (not line) angle."
+      ],
+      "keyPoints": [
+        "$e = E_m\\sin\\omega t$; $f = PN_s/120$; Nepal: $50\\,\\text{Hz}$, $230/400\\,\\text{V}$.",
+        "$V_{rms} = V_m/\\sqrt2$, $V_{avg}=2V_m/\\pi$ (half cycle), FF $=1.11$, PF $=1.414$ for a sine.",
+        "Inductor: $I$ lags $V$ by $90^\\circ$; capacitor: $I$ leads by $90^\\circ$ (ELI the ICE man).",
+        "Star: $V_L=\\sqrt3V_{ph}$, $I_L=I_{ph}$; Delta: $V_L=V_{ph}$, $I_L=\\sqrt3I_{ph}$.",
+        "$P=\\sqrt3V_LI_L\\cos\\phi$ for both; two-wattmeter: $P=W_1+W_2$."
+      ],
+      "formulas": [
+        "Sine Wave: $V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m, \\quad V_{\\text{avg}} = \\frac{2 V_m}{\\pi} \\approx 0.637\\,V_m$",
+        "Form & Peak Factors: $\\text{FF} = \\frac{V_{\\text{rms}}}{V_{\\text{avg}}} = 1.11, \\quad \\text{PF} = \\frac{V_m}{V_{\\text{rms}}} = \\sqrt{2} \\approx 1.414$",
+        "3-Phase Relations: Star ($Y$): $V_L = \\sqrt{3}\\,V_{\\text{ph}},\\ I_L = I_{\\text{ph}}$  |  Delta ($\\Delta$): $V_L = V_{\\text{ph}},\\ I_L = \\sqrt{3}\\,I_{\\text{ph}}$",
+        "3-Phase Power ($Y$ or $\\Delta$): $P = \\sqrt{3}\\,V_L I_L \\cos\\phi = 3 V_{\\text{ph}} I_{\\text{ph}} \\cos\\phi$"
+      ],
+      "examTips": [
+        "Memorize Form Factor ($\\text{FF} = 1.11$) and Peak Factor ($\\text{PF} = 1.414$) for a sine wave; for a square wave, both are $1.0$.",
+        "Nepal's $230\\text{ V}$ domestic RMS supply has a peak voltage of $230 \\times \\sqrt{2} \\approx 325\\text{ V}$ — do not confuse RMS with peak.",
+        "Remember the $30^\\circ$ phase shift: in Star, $V_L$ leads $V_{\\text{ph}}$ by $30^\\circ$; in Delta, $I_L$ lags $I_{\\text{ph}}$ by $30^\\circ$."
+      ]
+    },
+    {
+      "id": "1.4",
+      "code": "AExE0104",
+      "title": "Semiconductor devices",
+      "summary": "Covers PN-junction and Zener diodes, rectifier circuits, BJT configurations and Q-point biasing, MOSFET operating regions, and low-power CMOS logic.",
+      "bigPicture": "Semiconductors are the materials that let us control current rather than merely carry it. A PN junction is a one-way valve; two junctions back to back give a transistor in which a small input steers a large output; and an insulated gate gives the MOSFET, which switches with an electric field and almost no current. Rectifiers, regulators, amplifiers and every digital chip are built from these three ideas.",
+      "sections": [
+        {
+          "heading": "Intrinsic and doped semiconductors",
+          "body": [
+            "Pure silicon or germanium (**intrinsic**) has four valence electrons, each bonded to a neighbour. At room temperature a few bonds break, freeing an electron and leaving a *hole* that behaves like a positive carrier; electrons and holes are created in equal numbers, $n = p = n_i$. Conductivity is poor and rises steeply with temperature.",
+            "**Doping** adds a tiny amount of impurity. A *pentavalent* donor (P, As, Sb) supplies an extra electron, giving **N-type** material where electrons are the majority carriers. A *trivalent* acceptor (B, Ga, In) creates a hole, giving **P-type** with holes as majority. The **mass-action law** $np = n_i^2$ holds at equilibrium, so adding electrons suppresses holes. Doping with one impurity atom per $10^{7}$ silicon atoms raises conductivity by orders of magnitude.",
+            "Current has two parts: **drift** (carriers pushed by a field, $J = q(n\\mu_n + p\\mu_p)E$) and **diffusion** (carriers moving from high to low concentration). The PN junction exists because of the tension between them."
+          ],
+          "diagram": "bands"
+        },
+        {
+          "heading": "The PN junction",
+          "body": [
+            "Join P and N material. Electrons diffuse from N to P and holes from P to N; near the interface they recombine, leaving fixed ionised atoms — positive donors on the N side, negative acceptors on the P side. This **depletion region** has an electric field that opposes further diffusion, setting up a **barrier potential** $V_0 \\approx 0.7\\,\\text{V}$ (Si) or $0.3\\,\\text{V}$ (Ge), falling about $2\\,\\text{mV}/^\\circ\\text{C}$.",
+            "**Forward bias** (P to +): the external voltage cancels part of the barrier; the depletion region narrows and majority carriers cross, so current rises exponentially once $V$ exceeds the knee. **Reverse bias**: the barrier grows, the region widens, and only a tiny minority-carrier **reverse saturation current** $I_s$ flows (it roughly doubles for every $10^\\circ\\text{C}$). The Shockley equation summarises both:",
+            "$$I = I_s\\left(e^{V/\\eta V_T} - 1\\right),\\qquad V_T = \\frac{kT}{q}\\approx 26\\,\\text{mV at } 300\\,\\text{K} \\tag{1.40}$$",
+            "Large reverse voltage causes **breakdown**: *Zener* (field-induced, below about 5 V, negative temperature coefficient) or *avalanche* (impact ionisation, above about 5 V, positive coefficient). Around 5–6 V they cancel, giving a temperature-stable reference."
+          ],
+          "diagram": "1.4"
+        },
+        {
+          "heading": "Diode circuits: Zener regulation and clipping",
+          "body": [
+            "A **Zener diode** is doped to break down at a precise voltage $V_Z$ and run safely in reverse breakdown. In a shunt regulator a series resistor $R_s$ drops the surplus voltage: $I_S = (V_{in}-V_Z)/R_s$, split between the load $I_L = V_Z/R_L$ and the Zener $I_Z = I_S - I_L$. The Zener must always carry at least $I_{Z,\\min}$ and never exceed $I_{Z,\\max}$ (set by its power rating $P_Z = V_ZI_{Z,\\max}$). So $R_s$ must satisfy",
+            "$$\\frac{V_{in,\\max}-V_Z}{I_{Z,\\max}+I_{L,\\min}} \\le R_s \\le \\frac{V_{in,\\min}-V_Z}{I_{Z,\\min}+I_{L,\\max}} \\tag{1.41}$$",
+            "**Clippers** cut off the portion of a waveform above or below a level (a diode with a bias battery); **clampers** (a capacitor, diode and resistor) shift the DC level of a waveform without changing its shape. For these, use the *constant-drop model*: the diode is an open circuit below $0.7\\,\\text{V}$ and a $0.7\\,\\text{V}$ battery above it."
+          ]
+        },
+        {
+          "heading": "Rectifiers",
+          "body": [
+            "A rectifier converts AC to pulsating DC using the diode's one-way conduction. The *half-wave* circuit passes only the positive half-cycles. The *full-wave* circuit passes both — either with a centre-tapped transformer and two diodes, or a four-diode **bridge** (no tap needed, only two diodes conduct at a time).",
+            "**Half-wave efficiency.** With $i = I_m\\sin\\theta$ for $0<\\theta<\\pi$: $I_{dc} = I_m/\\pi$ and $I_{rms} = I_m/2$. Then $P_{dc} = I_{dc}^2R_L$, $P_{ac} = I_{rms}^2R_L$, so",
+            "$$\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{4}{\\pi^2} = 40.6\\% \\tag{1.42}$$",
+            "**Full-wave:** $I_{dc} = 2I_m/\\pi$, $I_{rms} = I_m/\\sqrt2$, giving",
+            "$$\\eta = \\frac{8}{\\pi^2} = 81.2\\% \\tag{1.43}$$",
+            "The **ripple factor** $\\gamma = \\sqrt{(I_{rms}/I_{dc})^2-1}$ measures the AC left in the output: $1.21$ (half-wave) and $0.482$ (full-wave). A **filter** capacitor reduces ripple; with load current $I$, the ripple is approximately $V_r \\approx I/(fC)$ for half-wave and $I/(2fC)$ for full-wave. The **PIV** each diode must withstand is $V_m$ for half-wave and bridge, but $2V_m$ for the centre-tapped circuit."
+          ],
+          "diagram": "rectifier",
+          "table": {
+            "caption": "Rectifier comparison",
+            "headers": [
+              "Parameter",
+              "Half-wave",
+              "Centre-tap FW",
+              "Bridge FW"
+            ],
+            "rows": [
+              [
+                "Diodes",
+                "1",
+                "2",
+                "4"
+              ],
+              [
+                "$V_{dc}$",
+                "$V_m/\\pi$",
+                "$2V_m/\\pi$",
+                "$2V_m/\\pi$"
+              ],
+              [
+                "Efficiency",
+                "40.6%",
+                "81.2%",
+                "81.2%"
+              ],
+              [
+                "Ripple factor",
+                "1.21",
+                "0.482",
+                "0.482"
+              ],
+              [
+                "Ripple frequency",
+                "$f$",
+                "$2f$",
+                "$2f$"
+              ],
+              [
+                "PIV per diode",
+                "$V_m$",
+                "$2V_m$",
+                "$V_m$"
+              ],
+              [
+                "Transformer",
+                "Plain",
+                "Centre-tapped",
+                "Plain"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "The bipolar junction transistor (BJT)",
+          "body": [
+            "A BJT is two back-to-back junctions: NPN (N–P–N) or PNP. The **emitter** is heavily doped and emits carriers; the **base** is thin and lightly doped; the **collector** is large and collects them. In the **active region** the base–emitter junction is forward biased and the base–collector junction reverse biased. Emitter electrons enter the thin base, a small fraction recombine (forming the base current), and almost all are swept across to the collector. Hence",
+            "$$I_E = I_B + I_C,\\qquad I_C = \\beta I_B,\\qquad \\alpha = \\frac{I_C}{I_E} = \\frac{\\beta}{\\beta+1},\\qquad \\beta = \\frac{\\alpha}{1-\\alpha} \\tag{1.44}$$",
+            "**Operating regions:** *cutoff* (both junctions reverse — switch OFF), *active* (amplifier), *saturation* (both forward, $V_{CE(sat)}\\approx0.2\\,\\text{V}$ — switch ON). Writing KVL around the collector loop gives the **load line** $V_{CE} = V_{CC} - I_CR_C$; the intersection with the device curve is the **Q-point**. For undistorted amplification centre it so the signal swings equally towards cutoff and saturation.",
+            "**Biasing.** *Fixed bias* is simple but $\\beta$-dependent. *Emitter feedback* adds $R_E$ for stability. *Voltage-divider bias* uses a stiff divider for $V_B$ and $R_E$ to set $I_E \\approx (V_B-0.7)/R_E$ independently of $\\beta$ — the best thermal stability and the standard choice."
+          ],
+          "diagram": "bjt_curves"
+        },
+        {
+          "heading": "BJT configurations",
+          "body": [
+            "A BJT is a three-terminal device; one terminal is common to input and output. This yields three amplifier configurations with distinct personalities."
+          ],
+          "table": {
+            "caption": "BJT configurations",
+            "headers": [
+              "Property",
+              "Common Emitter",
+              "Common Base",
+              "Common Collector"
+            ],
+            "rows": [
+              [
+                "Voltage gain",
+                "High",
+                "High",
+                "≈ 1"
+              ],
+              [
+                "Current gain",
+                "High ($\\beta$)",
+                "≈ 1 ($\\alpha$)",
+                "High ($\\beta+1$)"
+              ],
+              [
+                "Input resistance",
+                "Medium",
+                "Low",
+                "High"
+              ],
+              [
+                "Output resistance",
+                "Medium-high",
+                "High",
+                "Low"
+              ],
+              [
+                "Phase shift",
+                "$180^\\circ$",
+                "$0^\\circ$",
+                "$0^\\circ$"
+              ],
+              [
+                "Typical use",
+                "General amplifier",
+                "High-frequency, current buffer",
+                "Buffer / emitter follower"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "The MOSFET",
+          "body": [
+            "A MOSFET controls current with an electric field. A metal gate sits over an oxide insulator; the oxide means the gate draws essentially **no DC current** (input resistance $\\approx\\infty$). In an **n-channel enhancement** device, applying $V_{GS} > V_T$ attracts electrons to the surface and forms a conducting *channel* between source and drain.",
+            "**Triode (ohmic) region**, $V_{DS} < V_{GS}-V_T$: the channel acts as a voltage-controlled resistor. **Saturation region**, $V_{DS} \\ge V_{GS}-V_T$: the channel pinches off at the drain and the current becomes nearly independent of $V_{DS}$:",
+            "$$I_D = \\tfrac12 k_n\\left(V_{GS}-V_T\\right)^2\\ \\text{(saturation)},\\qquad I_D = k_n\\left[(V_{GS}-V_T)V_{DS} - \\tfrac12V_{DS}^2\\right]\\ \\text{(triode)} \\tag{1.45}$$",
+            "Use the saturation region for amplification and the triode/cutoff regions for switching. *Depletion* MOSFETs (and JFETs) conduct at $V_{GS}=0$ and need negative bias to turn off. MOSFETs are voltage-controlled, tiny, and need almost no drive power — the reason ICs are built from them."
+          ],
+          "diagram": "mosfet"
+        },
+        {
+          "heading": "CMOS logic",
+          "body": [
+            "A **CMOS** gate pairs a PMOS pull-up network with an NMOS pull-down network driven by the same inputs. In a CMOS inverter, input HIGH turns the NMOS on and the PMOS off (output LOW); input LOW does the reverse. In steady state one transistor is always off, so there is **no DC path** from $V_{DD}$ to ground and static power is nearly zero.",
+            "Power is dissipated only while switching, when the load capacitance $C_L$ is charged and discharged:",
+            "$$P_{dyn} = C_L\\,V_{DD}^2\\,f \\tag{1.46}$$",
+            "This is why lowering $V_{DD}$ is the most effective way to cut power (it appears squared), and why clock frequency directly raises heat. CMOS has high noise margins, rail-to-rail swing and high packing density."
+          ]
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Zener regulator",
+          "problem": "$V_{in} = 15\\,\\text{V}$, $V_Z = 9.1\\,\\text{V}$, $R_s = 220\\,\\Omega$, $R_L = 1\\,\\text{k}\\Omega$. Find the currents.",
+          "steps": [
+            "$I_S = (15-9.1)/220 = 26.8\\,\\text{mA}$.",
+            "$I_L = 9.1/1000 = 9.1\\,\\text{mA}$.",
+            "$I_Z = 26.8-9.1 = 17.7\\,\\text{mA}$; $P_Z = 9.1\\times17.7\\,\\text{mA} = 161\\,\\text{mW}$."
+          ],
+          "takeaway": "The Zener absorbs whatever the load does not take, holding $V_L$ fixed."
+        },
+        {
+          "title": "Bridge rectifier output",
+          "problem": "A bridge rectifier is fed by a $12\\,\\text{V}$ RMS secondary into $R_L = 100\\,\\Omega$ (silicon diodes). Find $V_{dc}$ and $I_{dc}$ accounting for diode drops.",
+          "steps": [
+            "$V_m = 12\\sqrt2 = 16.97\\,\\text{V}$.",
+            "Two diodes conduct: peak at load $= 16.97 - 1.4 = 15.57\\,\\text{V}$.",
+            "$V_{dc} = 2\\times15.57/\\pi = 9.91\\,\\text{V}$; $I_{dc} = 99\\,\\text{mA}$.",
+            "PIV $\\approx V_m = 17\\,\\text{V}$."
+          ],
+          "takeaway": "Always subtract two diode drops for a bridge."
+        },
+        {
+          "title": "BJT bias point",
+          "problem": "NPN, $\\beta = 100$, $V_{CC} = 10\\,\\text{V}$, $R_C = 2\\,\\text{k}\\Omega$, $I_B = 20\\,\\mu\\text{A}$. Find $I_C$, $I_E$, $V_{CE}$.",
+          "steps": [
+            "$I_C = \\beta I_B = 2\\,\\text{mA}$.",
+            "$I_E = I_C + I_B = 2.02\\,\\text{mA}$.",
+            "$V_{CE} = 10 - 2\\,\\text{mA}\\times2\\,\\text{k}\\Omega = 6\\,\\text{V}$ — comfortably active (above $0.2\\,\\text{V}$)."
+          ],
+          "takeaway": "Check $V_{CE}>0.2\\,\text{V}$ to confirm the active region."
+        },
+        {
+          "title": "MOSFET saturation current",
+          "problem": "An n-MOSFET has $k_n = 2\\,\\text{mA/V}^2$, $V_T = 1\\,\\text{V}$, $V_{GS} = 3\\,\\text{V}$. Find $I_D$ in saturation and the minimum $V_{DS}$ for saturation.",
+          "steps": [
+            "$I_D = \\tfrac12\\times2\\times(3-1)^2 = 4\\,\\text{mA}$.",
+            "Saturation requires $V_{DS}\\ge V_{GS}-V_T = 2\\,\\text{V}$."
+          ],
+          "takeaway": "Overdrive voltage $V_{GS}-V_T$ sets both current and the saturation boundary."
+        },
+        {
+          "title": "CMOS dynamic power",
+          "problem": "A gate has $C_L = 50\\,\\text{fF}$, $V_{DD} = 1.2\\,\\text{V}$, switching at $1\\,\\text{GHz}$. Find dynamic power; then at $V_{DD} = 0.9\\,\\text{V}$.",
+          "steps": [
+            "$P = 50\\times10^{-15}\\times1.44\\times10^9 = 72\\,\\mu\\text{W}$.",
+            "At $0.9\\,\\text{V}$: $50\\text{ fF}\\times0.81\\times1\\text{ GHz} = 40.5\\,\\mu\\text{W}$ — a $44\\%$ saving."
+          ],
+          "takeaway": "Power scales with $V_{DD}^2$."
+        }
+      ],
+      "commonMistakes": [
+        "**Believing a diode obeys Ohm's law.** Its V–I curve is exponential; below $\\approx0.7\\,\\text{V}$ (Si) it barely conducts.",
+        "**Forgetting the bridge needs two drops.** Peak output is $V_m - 2V_D$, not $V_m - V_D$.",
+        "**Confusing BJT and MOSFET control.** BJT: current-controlled ($I_B$), draws base current. MOSFET: voltage-controlled ($V_{GS}$), near-zero gate current.",
+        "**Assuming CMOS uses no power.** Static power is near zero, but dynamic power $C_LV_{DD}^2f$ grows with speed."
+      ],
+      "keyPoints": [
+        "Barrier $0.7\\,\\text{V}$ (Si), $0.3\\,\\text{V}$ (Ge); $I_s$ doubles per $10^\\circ\\text{C}$; Zener $<5\\,\\text{V}$, avalanche $>5\\,\\text{V}$.",
+        "Efficiency: half-wave $40.6\\%$, full-wave $81.2\\%$; ripple $1.21$ / $0.482$; PIV $V_m$ (HW, bridge), $2V_m$ (centre-tap).",
+        "$I_C=\\beta I_B$, $I_E=I_B+I_C$, $\\alpha=\\beta/(\\beta+1)$; CE: $180^\\circ$, CC: $A_v\\approx1$, CB: wide bandwidth.",
+        "Voltage-divider bias gives the best Q-point stability.",
+        "MOSFET: triode $V_{DS}<V_{GS}-V_T$; saturation $I_D=\\tfrac12k_n(V_{GS}-V_T)^2$.",
+        "CMOS: near-zero static power; $P_{dyn}=C_LV_{DD}^2f$."
+      ],
+      "formulas": [
+        "BJT Currents: $I_E = I_B + I_C, \\quad I_C = \\beta I_B, \\quad \\alpha = \\frac{\\beta}{\\beta + 1}$",
+        "Rectifier Ripple Factor ($\\gamma$): Half-Wave $= 1.21$  |  Full-Wave $= 0.482$",
+        "MOSFET Saturation Current: $I_D = \\frac{1}{2} k_n (V_{GS} - V_T)^2$",
+        "CMOS Dynamic Power: $P_{\\text{dyn}} = C_L V_{DD}^2 f$"
+      ],
+      "examTips": [
+        "Bridge rectifier $\\text{PIV} = V_m$, whereas center-tapped full-wave $\\text{PIV} = 2V_m$ — a very common NEC comparison trap.",
+        "Do not confuse MOSFET saturation (linear amplifier) with BJT saturation (fully ON switch with both junctions forward-biased).",
+        "Voltage-divider bias with an emitter resistor $R_E$ gives the best Q-point stability against temperature and $\\beta$ variations."
+      ]
+    },
+    {
+      "id": "1.5",
+      "code": "AExE0105",
+      "title": "Signal generator",
+      "summary": "Covers feedback oscillator theory (Barkhausen criterion), RC/LC/Crystal sinusoidal oscillators, and waveform-shaping multivibrators including Schmitt triggers.",
+      "bigPicture": "An oscillator is an amplifier that listens to itself. Feed a fraction of the output back in phase, and if the loop gain is exactly one, the circuit sustains a steady wave — its pitch chosen by the frequency-selective feedback network: an RC network for audio, an LC tank for radio, a quartz crystal for precision. Relaxation oscillators take a different route, repeatedly charging a capacitor to a threshold to make square waves, and the Schmitt trigger cleans up noisy edges with hysteresis.",
+      "sections": [
+        {
+          "heading": "What a signal generator does",
+          "body": [
+            "A signal generator produces a periodic waveform — sine, square, triangle or pulse — **without an input signal**. It converts DC power into AC. Every receiver's local oscillator, every digital clock and every function-generator on a lab bench is one. All oscillators follow the same recipe: an amplifier, a frequency-selective feedback network, and a loop that returns just enough signal to sustain itself.",
+            "The two big families: **sinusoidal (harmonic) oscillators** (RC for audio, LC and crystal for radio frequencies) and **relaxation oscillators** (multivibrators, 555 timer) that charge and discharge a capacitor between thresholds to give square or pulse waves."
+          ]
+        },
+        {
+          "heading": "Feedback and the Barkhausen criterion",
+          "body": [
+            "Place a feedback network $\\beta$ around an amplifier of gain $A$. With *negative* feedback the closed-loop gain is $A/(1+A\\beta)$ (stable, lower gain). With **positive** feedback the returned signal adds in phase:",
+            "$$A_f = \\frac{A}{1-A\\beta} \\tag{1.47}$$",
+            "An oscillator produces output with **no input**, so $A_f$ must be infinite: the denominator must vanish, $A\\beta = 1$. Because $A\\beta$ is complex, this means two conditions — the **Barkhausen criterion**:",
+            "$$|A\\beta| = 1\\quad\\text{and}\\quad \\angle A\\beta = 0^\\circ\\ \\text{or}\\ 360^\\circ \\tag{1.48}$$",
+            "If $|A\\beta|<1$ oscillations die out; if $>1$ they grow until the amplifier saturates and clips. Practical circuits start with $|A\\beta|$ slightly above 1 (so noise at start-up builds up) and let non-linearity or an amplitude-control element (lamp, diode) trim it to exactly 1. The feedback network fixes *at which frequency* the phase is $0^\\circ$ — that frequency is the oscillator's."
+          ],
+          "diagram": "barkhausen",
+          "analogy": "A microphone placed too close to its own loudspeaker 'howls': the speaker output re-enters the mic, is amplified and comes back in phase with loop gain $\\ge 1$. An oscillator is that howl, deliberately tuned to one pure pitch."
+        },
+        {
+          "heading": "RC oscillators (audio frequencies)",
+          "body": [
+            "**RC phase-shift oscillator.** An inverting amplifier gives $180^\\circ$. Three cascaded RC sections each add up to $60^\\circ$ lag, and exactly $60^\\circ$ each at one frequency, giving the remaining $180^\\circ$ for $360^\\circ$ total:",
+            "$$f = \\frac{1}{2\\pi RC\\sqrt6},\\qquad |A| \\ge 29 \\tag{1.49}$$",
+            "The three-stage network attenuates by a factor $1/29$ at that frequency, so the amplifier needs gain of at least 29.",
+            "**Wien-bridge oscillator.** A non-inverting amplifier with a series-RC / parallel-RC network (the Wien network). At $f_0$ the network has zero phase shift and attenuation $1/3$:",
+            "$$f = \\frac{1}{2\\pi RC},\\qquad A \\ge 3 \\tag{1.50}$$",
+            "The amplifier gain is set by a resistor ratio ($1+R_f/R_1 = 3$) and stabilised by a lamp or thermistor in the feedback, producing a very clean low-distortion sine wave. RC oscillators are practical to about $1\\,\\text{MHz}$; beyond that, resistor/capacitor parasitics and amplifier phase shift make LC and crystal designs better."
+          ]
+        },
+        {
+          "heading": "LC and crystal oscillators (radio frequencies)",
+          "body": [
+            "An LC **tank** circuit is a resonant circuit: energy swaps between the inductor's magnetic field and the capacitor's electric field at $f_0 = 1/(2\\pi\\sqrt{LC})$. Resistance damps it, so an amplifier feeds back energy to keep it ringing. Two classic arrangements differ in how they tap the tank:",
+            "$$\\text{Hartley: } f = \\frac{1}{2\\pi\\sqrt{(L_1+L_2)\\,C}}\\qquad\\text{Colpitts: } f = \\frac{1}{2\\pi\\sqrt{L\\,\\dfrac{C_1C_2}{C_1+C_2}}} \\tag{1.51}$$",
+            "**Hartley** uses a *tapped inductor* (two inductors $L_1, L_2$ and one capacitor); **Colpitts** uses a *capacitive divider* ($C_1, C_2$ and one inductor) and is easier to build. Both have feedback ratio set by the tap — for Hartley $\\beta = L_1/L_2$, for Colpitts $\\beta = C_1/C_2$.",
+            "**Crystal oscillator.** A slice of quartz vibrates mechanically when a voltage is applied (the **piezoelectric effect**), behaving as an extremely high-$Q$ ($10^4$–$10^6$) resonant circuit with a series resonance $f_s$ and a slightly higher parallel resonance $f_p$. Frequency stability reaches parts per million, which is why clocks, microcontrollers and radio transmitters use quartz."
+          ],
+          "table": {
+            "caption": "Oscillator selection guide",
+            "headers": [
+              "Type",
+              "Frequency",
+              "Gain condition",
+              "Stability / use"
+            ],
+            "rows": [
+              [
+                "RC phase-shift",
+                "$1/(2\\pi RC\\sqrt6)$",
+                "$\\ge 29$",
+                "Low-cost audio"
+              ],
+              [
+                "Wien bridge",
+                "$1/(2\\pi RC)$",
+                "$\\ge 3$",
+                "Low-distortion audio"
+              ],
+              [
+                "Hartley",
+                "$1/2\\pi\\sqrt{(L_1+L_2)C}$",
+                "$L_2/L_1$-dependent",
+                "RF, tunable"
+              ],
+              [
+                "Colpitts",
+                "$1/2\\pi\\sqrt{LC_{eq}}$",
+                "$C_2/C_1$-dependent",
+                "RF, higher frequency"
+              ],
+              [
+                "Crystal",
+                "$f_s$ / $f_p$",
+                "~1",
+                "Very stable clocks"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Multivibrators, 555 timer and Schmitt trigger",
+          "body": [
+            "Relaxation oscillators use a capacitor that charges through a resistor until a threshold is reached, then flips a switch. Three kinds exist: **astable** (no stable state, free-running square wave), **monostable** (one stable state; a trigger produces a single pulse of fixed width) and **bistable** (two stable states — a flip-flop).",
+            "**555 timer.** Astable: $f = \\dfrac{1.44}{(R_1+2R_2)C}$, duty cycle $=\\dfrac{R_1+R_2}{R_1+2R_2}$. Monostable pulse width: $T = 1.1\\,RC$. Internally the capacitor charges between $\\tfrac13V_{CC}$ and $\\tfrac23V_{CC}$.",
+            "**Schmitt trigger.** A comparator with *positive* feedback has two thresholds: it switches HIGH at the **upper trip point** $V_{UT}$ and LOW at the **lower trip point** $V_{LT}$. The gap $V_{UT}-V_{LT}$ is **hysteresis**:",
+            "$$V_{H} = V_{UT} - V_{LT} \\tag{1.52}$$",
+            "Hysteresis prevents a noisy, slowly changing input from making the output chatter, and it converts slow or irregular signals into clean digital edges."
+          ],
+          "diagram": "schmitt"
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Wien-bridge design",
+          "problem": "Design a Wien-bridge oscillator for $1\\,\\text{kHz}$ with $C = 10\\,\\text{nF}$.",
+          "steps": [
+            "$R = \\frac{1}{2\\pi fC} = \\frac{1}{2\\pi\\times1000\\times10^{-8}} = 15.9\\,\\text{k}\\Omega$.",
+            "Amplifier gain $=1+R_f/R_1 \\ge 3\\Rightarrow R_f \\ge 2R_1$ (set $R_f$ slightly above $2R_1$, e.g. $R_1 = 10\\,\\text{k}\\Omega$, $R_f = 21\\,\\text{k}\\Omega$)."
+          ],
+          "takeaway": "Frequency comes from the bridge; sustain-and-stabilise comes from the amplifier."
+        },
+        {
+          "title": "Colpitts frequency",
+          "problem": "A Colpitts oscillator has $C_1 = 100\\,\\text{pF}$, $C_2 = 400\\,\\text{pF}$, $L = 50\\,\\mu\\text{H}$. Find $f$ and the feedback factor.",
+          "steps": [
+            "$C_{eq} = \\frac{100\\times400}{500} = 80\\,\\text{pF}$.",
+            "$f = \\frac{1}{2\\pi\\sqrt{50\\times10^{-6}\\times80\\times10^{-12}}} = \\frac{1}{2\\pi\\times2\\times10^{-8}} = 7.96\\,\\text{MHz}$.",
+            "$\\beta \\approx C_1/C_2 = 0.25$, so a gain $A\\ge4$ is needed."
+          ],
+          "takeaway": "The two capacitors in series set frequency; their ratio sets feedback."
+        },
+        {
+          "title": "555 astable",
+          "problem": "$R_1 = 1\\,\\text{k}\\Omega$, $R_2 = 10\\,\\text{k}\\Omega$, $C = 0.1\\,\\mu\\text{F}$. Find $f$ and duty cycle.",
+          "steps": [
+            "$f = \\frac{1.44}{(1000+20000)\\times10^{-7}} = 686\\,\\text{Hz}$.",
+            "Duty $= \\frac{11000}{21000} = 52.4\\%$."
+          ],
+          "takeaway": "Duty cycle is always above 50% for the basic astable (since $R_2$ is in both charge and discharge paths)."
+        },
+        {
+          "title": "Schmitt trigger thresholds",
+          "problem": "An inverting Schmitt trigger has $\\pm V_{sat} = \\pm12\\,\\text{V}$, $R_1 = 10\\,\\text{k}\\Omega$, $R_2 = 90\\,\\text{k}\\Omega$ (positive feedback from output to $+$ input through $R_2$, $R_1$ to ground).",
+          "steps": [
+            "$\\beta = \\frac{R_1}{R_1+R_2} = 0.1$.",
+            "$V_{UT} = +\\beta V_{sat} = +1.2\\,\\text{V}$; $V_{LT} = -1.2\\,\\text{V}$.",
+            "Hysteresis $= 2.4\\,\\text{V}$."
+          ],
+          "takeaway": "Noise below the hysteresis width is ignored."
+        }
+      ],
+      "commonMistakes": [
+        "**Quoting $|A\\beta|=1$ alone.** The phase condition ($0^\\circ$/$360^\\circ$) is equally essential.",
+        "**Thinking oscillators create energy.** They convert DC supply power to AC; the loop only compensates losses.",
+        "**Confusing Hartley and Colpitts.** Hartley = tapped *inductor*; Colpitts = tapped *capacitor*."
+      ],
+      "keyPoints": [
+        "Barkhausen: $|A\\beta|=1$ and loop phase $0^\\circ/360^\\circ$; $A_f=A/(1-A\\beta)$.",
+        "RC phase-shift: $f=1/(2\\pi RC\\sqrt6)$, $|A|\\ge29$; Wien: $f=1/2\\pi RC$, $A\\ge3$.",
+        "Hartley: tapped inductor; Colpitts: tapped capacitor; crystal: piezoelectric, very stable.",
+        "555: astable $f=1.44/[(R_1+2R_2)C]$; monostable $T=1.1RC$.",
+        "Schmitt trigger: positive feedback, hysteresis $V_{UT}-V_{LT}$ rejects noise."
+      ],
+      "formulas": [
+        "Barkhausen Criterion: $|A\\beta| = 1 \\quad \\text{and} \\quad \\angle(A\\beta) = 0^\\circ \\text{ or } 360^\\circ$",
+        "RC Phase-Shift Oscillator: $f = \\frac{1}{2\\pi R C \\sqrt{6}} \\quad (|A| \\ge 29)$",
+        "Wien Bridge Oscillator: $f = \\frac{1}{2\\pi R C} \\quad (|A| \\ge 3)$",
+        "LC Oscillators: Hartley $f = \\frac{1}{2\\pi\\sqrt{(L_1 + L_2)C}}$  |  Colpitts $f = \\frac{1}{2\\pi\\sqrt{L\\,\\frac{C_1 C_2}{C_1 + C_2}}}$"
+      ],
+      "examTips": [
+        "Fast memory hook: Hartley has Henrys (2 inductors, $L_1, L_2$); Colpitts has Capacitors (2 capacitors, $C_1, C_2$).",
+        "Hysteresis (two thresholds: $\\text{UTP}$ and $\\text{LTP}$) is what gives a Schmitt trigger superior noise immunity.",
+        "If an NEC question asks for the highest frequency stability oscillator, the answer is always a **Quartz Crystal oscillator** (due to its huge $Q$ factor)."
+      ]
+    },
+    {
+      "id": "1.6",
+      "code": "AExE0106",
+      "title": "Amplifiers",
+      "summary": "Covers Class A/B/AB/C power output stages, push-pull and crossover distortion, RF tuned amplifiers, and ideal/practical operational amplifier parameters and circuits.",
+      "bigPicture": "Amplification is the art of making a small signal control a large supply. Transistor stages are organised by how long they conduct — class A for fidelity, B and AB for efficient audio power, C for radio — and the op-amp packages a high-gain differential amplifier so that negative feedback, rather than the transistors, determines the behaviour. With two rules (inputs equal, no input current) you can derive every op-amp circuit in this section.",
+      "sections": [
+        {
+          "heading": "What an amplifier does",
+          "body": [
+            "An amplifier increases the amplitude of a signal by taking energy from a DC supply and shaping it to follow the input. Voltage gain is $A_v = V_{out}/V_{in}$, usually in decibels: $A_{dB} = 20\\log_{10}A_v$ (power gain: $10\\log_{10}A_p$). Ideal amplifiers reproduce the input exactly; real ones have limited bandwidth, noise and distortion. Amplifiers divide into **small-signal** (voltage amplifiers, near-linear) and **large-signal** (power amplifiers, which deliver watts to loudspeakers, antennas or motors)."
+          ]
+        },
+        {
+          "heading": "Power amplifier classes",
+          "body": [
+            "Power amplifiers are classified by the fraction of the input cycle during which the output device conducts — the **conduction angle**. A larger conduction angle gives lower distortion; a smaller one gives higher efficiency.",
+            "**Class A** (360°): the transistor conducts at all times, biased in the middle of its load line. Linear and simple but wasteful — it burns power even with no signal. Maximum efficiency is $25\\%$ (resistive load) or $50\\%$ (transformer/inductor-coupled). **Class B** (180°): two complementary transistors in a push-pull pair, each handling one half-cycle. No idle current; maximum efficiency $\\pi/4 = 78.5\\%$, but there is **crossover distortion** near zero where neither conducts. **Class AB** (180°–360°): a small bias keeps both transistors slightly on near zero, removing crossover distortion at a modest efficiency cost (~$50$–$70\\%$). **Class C** (<180°): conducts for only a fraction of the cycle; very efficient (over $80\\%$) but highly distorted, so it needs a resonant tank to restore the sine — used for **tuned RF amplifiers** in transmitters.",
+            "Class B's maximum efficiency follows from $P_{dc} = V_{CC}I_{dc}$ with $I_{dc} = 2I_m/\\pi$ and $P_{ac} = V_mI_m/2$ at $V_m = V_{CC}$: $\\eta = P_{ac}/P_{dc} = \\pi/4$.",
+            "$$\\eta_{B,\\max} = \\frac{\\pi}{4} = 78.5\\% \\tag{1.53}$$"
+          ],
+          "diagram": "amp_classes",
+          "table": {
+            "caption": "Power-amplifier classes",
+            "headers": [
+              "Class",
+              "Conduction",
+              "Max efficiency",
+              "Distortion",
+              "Use"
+            ],
+            "rows": [
+              [
+                "A",
+                "360°",
+                "25% (50% coupled)",
+                "Lowest",
+                "Hi-fi preamps"
+              ],
+              [
+                "B",
+                "180°",
+                "78.5%",
+                "Crossover",
+                "Push-pull audio output"
+              ],
+              [
+                "AB",
+                "180–360°",
+                "50–70%",
+                "Low",
+                "Audio power amps"
+              ],
+              [
+                "C",
+                "<180°",
+                ">80%",
+                "High (tuned out)",
+                "RF transmitters"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Tuned amplifiers",
+          "body": [
+            "A **tuned amplifier** replaces the resistive collector load with a parallel LC tank. The tank's impedance is large only near $f_0 = 1/(2\\pi\\sqrt{LC})$, so gain peaks at that frequency and falls elsewhere — the amplifier doubles as a filter. Selectivity is set by $Q$ and bandwidth $BW = f_0/Q$. Used in radio and IF stages, with class C operation in transmitter output stages (the tank supplies the missing half-cycles by 'flywheel' action)."
+          ]
+        },
+        {
+          "heading": "The operational amplifier",
+          "body": [
+            "An **op-amp** is a high-gain DC-coupled differential amplifier in an IC, with an inverting (−) input, non-inverting (+) input and one output: $V_{out} = A_{OL}(V_+ - V_-)$. A good voltage amplifier has high input and low output resistance, so an **ideal op-amp** has $A_{OL}=\\infty$, $R_{in}=\\infty$, $R_{out}=0$, infinite bandwidth, zero offset, and infinite CMRR.",
+            "A **practical** op-amp (e.g. 741) has $A_{OL}\\approx10^5$, $R_{in}\\approx2\\,\\text{M}\\Omega$, $R_{out}\\approx75\\,\\Omega$, unity-gain bandwidth $\\approx1\\,\\text{MHz}$ and slew rate $0.5\\,\\text{V}/\\mu\\text{s}$. Because a differential amplifier should amplify the *difference* and reject the *common* signal, we define the **common-mode rejection ratio**:",
+            "$$\\text{CMRR} = \\frac{A_d}{A_{cm}},\\qquad \\text{CMRR}_{dB} = 20\\log_{10}\\frac{A_d}{A_{cm}} \\tag{1.54}$$",
+            "The **slew rate** is the maximum rate at which the output can change, $SR = (dV_{out}/dt)_{\\max}$ (V/µs). For an undistorted sine of peak $V_p$ the highest usable frequency is $f_{\\max} = SR/(2\\pi V_p)$ — the *full-power bandwidth*."
+          ]
+        },
+        {
+          "heading": "Negative feedback and the virtual short",
+          "body": [
+            "With the output connected back to the inverting input, any difference at the inputs is amplified and fed back to cancel itself. Since $A_{OL}$ is enormous, $V_+ - V_- = V_{out}/A_{OL}\\approx0$, and the input current is $\\approx0$ because $R_{in}$ is huge. These give the two **golden rules** of op-amp circuits with negative feedback: (1) the inputs sit at the same voltage — the **virtual short**; (2) no current flows into either input. Negative feedback also trades gain for stability, bandwidth and low distortion, and sets gain by resistor ratios, independent of the op-amp itself."
+          ]
+        },
+        {
+          "heading": "Inverting, non-inverting and buffer amplifiers",
+          "body": [
+            "**Inverting.** The $+$ input is grounded, so the $-$ node is a virtual ground. The input current $V_{in}/R_{in}$ cannot enter the op-amp, so it flows through $R_f$, dropping $-V_{out}$ there:",
+            "$$\\frac{V_{in}}{R_{in}} = -\\frac{V_{out}}{R_f}\\ \\Rightarrow\\ A_v = -\\frac{R_f}{R_{in}},\\qquad R_{in(\\text{circuit})} = R_{in} \\tag{1.55}$$",
+            "**Non-inverting.** $V_{in}$ is applied to $+$; the virtual short puts the same voltage at $-$, set by the divider $R_{in}$ & $R_f$: $V_{in} = V_{out}R_{in}/(R_{in}+R_f)$, so",
+            "$$A_v = 1 + \\frac{R_f}{R_{in}} \\tag{1.56}$$",
+            "The input resistance is enormous. With $R_f = 0$ (and $R_{in}=\\infty$) the gain is $1$: the **voltage follower / buffer**, used to isolate a high-impedance source from a heavy load. A **summing amplifier** (inverting with several inputs) gives $V_{out} = -R_f\\sum V_k/R_k$, and the **difference amplifier** gives $V_{out} = (R_f/R_1)(V_2-V_1)$ when resistors are matched."
+          ],
+          "diagram": "opamp_inv"
+        },
+        {
+          "heading": "Integrator and differentiator",
+          "body": [
+            "Replace $R_f$ by a capacitor and use the golden rules. The input current is $V_{in}/R$ and the capacitor current is $C\\,d(0-V_{out})/dt$. Equating:",
+            "$$V_{out} = -\\frac{1}{RC}\\int V_{in}\\,dt \\tag{1.57}$$",
+            "This **integrator** turns a constant input into a linearly rising ramp, and a square wave into a triangle. Swapping the positions of $R$ and $C$ gives the **differentiator**:",
+            "$$V_{out} = -RC\\,\\frac{dV_{in}}{dt} \\tag{1.58}$$",
+            "which turns a triangle into a square wave. Practical circuits add a small resistor/capacitor to limit noise gain (differentiator) and a feedback resistor in parallel with $C$ to stop DC drift (integrator). Together with summers they form **analog computers** that solve differential equations in real time."
+          ],
+          "diagram": "integrator"
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Inverting amplifier gain",
+          "problem": "$R_{in} = 2\\,\\text{k}\\Omega$, $R_f = 20\\,\\text{k}\\Omega$, $V_{in} = 0.3\\,\\text{V}$. Find $A_v$, $V_{out}$, and input current.",
+          "steps": [
+            "$A_v = -20/2 = -10$.",
+            "$V_{out} = -10\\times0.3 = -3\\,\\text{V}$.",
+            "$I_{in} = 0.3/2000 = 150\\,\\mu\\text{A}$ (flows through $R_f$)."
+          ],
+          "takeaway": "Gain depends only on resistors."
+        },
+        {
+          "title": "Non-inverting amplifier",
+          "problem": "Design a non-inverting amplifier with gain $11$ using $R_{in} = 1\\,\\text{k}\\Omega$.",
+          "steps": [
+            "$A_v = 1 + R_f/R_{in} = 11\\Rightarrow R_f = 10\\,\\text{k}\\Omega$.",
+            "For $V_{in} = 0.5\\,\\text{V}$: $V_{out} = 5.5\\,\\text{V}$."
+          ],
+          "takeaway": "Non-inverting gain is always $\\ge1$."
+        },
+        {
+          "title": "Slew-rate limit",
+          "problem": "An op-amp with $SR = 0.5\\,\\text{V}/\\mu\\text{s}$ drives a $10\\,\\text{V}$-peak sine. Find the maximum undistorted frequency.",
+          "steps": [
+            "$f_{\\max} = \\frac{SR}{2\\pi V_p} = \\frac{0.5\\times10^6}{2\\pi\\times10} = 7.96\\,\\text{kHz}$."
+          ],
+          "takeaway": "Above this the sine turns into a triangle."
+        },
+        {
+          "title": "Integrator output",
+          "problem": "An integrator with $R = 10\\,\\text{k}\\Omega$, $C = 0.1\\,\\mu\\text{F}$ receives a constant $+2\\,\\text{V}$ step. Find $V_{out}$ after $5\\,\\text{ms}$.",
+          "steps": [
+            "$RC = 10^4\\times10^{-7} = 1\\,\\text{ms}$.",
+            "$V_{out} = -\\frac{2}{RC}\\,t = -2\\times5 = -10\\,\\text{V}$ (ramp, until saturation)."
+          ],
+          "takeaway": "A DC level in = a ramp out; the circuit saturates without a DC-stabilising resistor."
+        },
+        {
+          "title": "CMRR in dB",
+          "problem": "A differential amplifier has $A_d = 5000$, $A_{cm} = 0.5$. Find CMRR.",
+          "steps": [
+            "CMRR $= 5000/0.5 = 10^4$.",
+            "$20\\log_{10}10^4 = 80\\,\\text{dB}$."
+          ],
+          "takeaway": "Higher CMRR means better rejection of noise common to both inputs."
+        }
+      ],
+      "commonMistakes": [
+        "**Using the virtual-short rule without negative feedback.** In a comparator or Schmitt trigger (positive feedback/open loop) the inputs are *not* equal.",
+        "**Forgetting the sign.** The inverting amplifier gain is $-R_f/R_{in}$; the non-inverting is $1 + R_f/R_{in}$.",
+        "**Assuming class B is distortion-free.** Without bias it has crossover distortion; class AB fixes it."
+      ],
+      "keyPoints": [
+        "Efficiency: A $25$–$50\\%$, B $78.5\\%$, AB between, C $>80\\%$; class C needs a tuned load.",
+        "Ideal op-amp: $A=\\infty$, $R_{in}=\\infty$, $R_{out}=0$; CMRR $=A_d/A_{cm}$; $SR=2\\pi f V_p$.",
+        "Inverting $A_v=-R_f/R_{in}$; non-inverting $A_v=1+R_f/R_{in}$; buffer $A_v=1$.",
+        "Integrator $V_{out}=-\\frac1{RC}\\int V_{in}dt$; differentiator $V_{out}=-RC\\,dV_{in}/dt$.",
+        "Negative feedback: virtual short and zero input current."
+      ],
+      "formulas": [
+        "Op-Amp Gain: Inverting $A_v = -\\frac{R_f}{R_{\\text{in}}}$  |  Non-Inverting $A_v = 1 + \\frac{R_f}{R_{\\text{in}}}$",
+        "CMRR: $\\text{CMRR} = \\frac{A_d}{A_{cm}}, \\quad \\text{CMRR}_{\\text{dB}} = 20\\log_{10}\\!\\left(\\frac{A_d}{A_{cm}}\\right)$",
+        "Slew Rate: $\\text{SR} = \\left.\\frac{dV_{\\text{out}}}{dt}\\right|_{\\max} = 2\\pi f_{\\max} V_{\\text{peak}} \\;\\; (\\text{V}/\\mu\\text{s})$",
+        "Op-Amp Calculus: Integrator $V_{\\text{out}} = -\\frac{1}{RC}\\int V_{\\text{in}}\\,dt$  |  Differentiator $V_{\\text{out}} = -RC\\frac{dV_{\\text{in}}}{dt}$"
+      ],
+      "examTips": [
+        "Class A ($25\\%$ / $50\\%$) and Class B ($78.5\\%$) efficiencies plus Class AB fixing crossover distortion are top NEC questions.",
+        "A high-frequency sine wave at an op-amp output distorts into a triangular wave when $2\\pi f V_{\\text{peak}}$ exceeds the Slew Rate ($\\text{SR}$).",
+        "Remember the inverting vs. non-inverting gain difference: inverting is $-R_f/R_{\\text{in}}$ (can attenuate below $1$), while non-inverting is $1 + R_f/R_{\\text{in}}$ (always $\\ge 1$)."
+      ]
+    }
+  ]
+}

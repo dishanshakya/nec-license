@@ -1,0 +1,1307 @@
+{
+  "id": "set-08",
+  "title": "Practice Set 8",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "If α = 0.98 for a BJT, its common-emitter current gain β is:",
+      "options": [
+        "98",
+        "49",
+        "50",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "Using β = α / (1 - α), we get 0.98 / (1 - 0.98) = 0.98 / 0.02 = 49.",
+      "chapter": 1
+    },
+    {
+      "id": 2,
+      "q": "What are the minimum and maximum shareholders in a Public Limited company in Nepal?",
+      "options": [
+        "1 and 101",
+        "5 and 500",
+        "7 and no limit",
+        "10 and no limit"
+      ],
+      "answer": 2,
+      "explanation": "A Public Limited company in Nepal requires at least 7 shareholders with no upper limit.",
+      "chapter": 10
+    },
+    {
+      "id": 3,
+      "q": "A Turing machine that simulates any other Turing machine is called:",
+      "options": [
+        "Multi-tape Turing machine",
+        "Linear bounded automaton",
+        "Deterministic Turing machine",
+        "Universal Turing machine"
+      ],
+      "answer": 3,
+      "explanation": "A Universal Turing Machine (UTM) takes the description of any TM and its input and simulates it.",
+      "chapter": 8
+    },
+    {
+      "id": 4,
+      "q": "How many total bits are in IEEE 754 double-precision floating point?",
+      "options": [
+        "32 bits",
+        "64 bits",
+        "80 bits",
+        "128 bits"
+      ],
+      "answer": 1,
+      "explanation": "IEEE 754 double precision uses 64 bits: 1 sign bit, 11 exponent bits, and 52 fraction bits.",
+      "chapter": 4
+    },
+    {
+      "id": 5,
+      "q": "Which equation states that isolated magnetic monopoles do not exist?",
+      "options": [
+        "∇ · E = 0",
+        "∇ · B = 0",
+        "∇ × H = J",
+        "∇ × B = 0"
+      ],
+      "answer": 1,
+      "explanation": "Zero divergence of B means magnetic field lines always form closed loops without monopoles.",
+      "chapter": 6
+    },
+    {
+      "id": 6,
+      "q": "Which abstraction level simulates algorithms in embedded system design?",
+      "options": [
+        "Algorithmic level",
+        "Gate level",
+        "Transistor level",
+        "Layout level"
+      ],
+      "answer": 0,
+      "explanation": "The algorithmic level models and simulates system behavior and algorithms before hardware synthesis.",
+      "chapter": 4
+    },
+    {
+      "id": 7,
+      "q": "Which non-volatile memory is electrically erased and reprogrammed in blocks?",
+      "options": [
+        "Mask ROM",
+        "PROM",
+        "SRAM",
+        "Flash memory"
+      ],
+      "answer": 3,
+      "explanation": "Flash memory is an EEPROM variant that erases and rewrites data in blocks for high density.",
+      "chapter": 4
+    },
+    {
+      "id": 8,
+      "q": "Strings over {0, 1} ending with 01 are represented by:",
+      "options": [
+        "01(0+1)*",
+        "(0+1)*10",
+        "0*1*",
+        "(0+1)*01"
+      ],
+      "answer": 3,
+      "explanation": "Any combination of 0s and 1s followed by 01 matches the regular expression (0+1)*01.",
+      "chapter": 8
+    },
+    {
+      "id": 9,
+      "q": "Which of the following sorting algorithms is NOT stable by default?",
+      "options": [
+        "Merge sort",
+        "Insertion sort",
+        "Heap sort",
+        "Bubble sort"
+      ],
+      "answer": 2,
+      "explanation": "Heap sort swaps distant elements during heapify, which can change the order of equal keys.",
+      "chapter": 7
+    },
+    {
+      "id": 10,
+      "q": "A microprocessor fetches instructions from:",
+      "options": [
+        "ALU",
+        "Control bus",
+        "Flag register",
+        "Memory"
+      ],
+      "answer": 3,
+      "explanation": "During the fetch cycle, the CPU reads the next instruction opcode from main memory.",
+      "chapter": 2
+    },
+    {
+      "id": 11,
+      "q": "Which tender type invites bids publicly from all qualified contractors?",
+      "options": [
+        "Limited tender",
+        "Single-source tender",
+        "Negotiated tender",
+        "Open tender"
+      ],
+      "answer": 3,
+      "explanation": "Open tendering advertises publicly so any eligible contractor can submit a competitive bid.",
+      "chapter": 10
+    },
+    {
+      "id": 12,
+      "q": "Under the IRR method, a project is economically viable when:",
+      "options": [
+        "IRR >= MARR",
+        "IRR < MARR",
+        "IRR = 0",
+        "IRR < inflation"
+      ],
+      "answer": 0,
+      "explanation": "A project should be accepted when its Internal Rate of Return meets or exceeds the MARR.",
+      "chapter": 10
+    },
+    {
+      "id": 13,
+      "q": "Back-face culling removes polygons facing away from the viewer using the:",
+      "options": [
+        "Surface normal vector",
+        "Pixel intensity",
+        "Frame buffer",
+        "Clipping window"
+      ],
+      "answer": 0,
+      "explanation": "Back-face culling checks the dot product of the surface normal and view vector to discard back faces.",
+      "chapter": 8
+    },
+    {
+      "id": 14,
+      "q": "Which MPLS router pushes or pops labels at the network edge?",
+      "options": [
+        "Label Switch Router",
+        "Label Edge Router",
+        "Media Gateway",
+        "Call Agent"
+      ],
+      "answer": 1,
+      "explanation": "A Label Edge Router (LER) adds labels at ingress and removes them at egress.",
+      "chapter": 9
+    },
+    {
+      "id": 15,
+      "q": "In 8086, if CS = 2000H and IP = 0500H, physical address is:",
+      "options": [
+        "2500H",
+        "20050H",
+        "20500H",
+        "25000H"
+      ],
+      "answer": 2,
+      "explanation": "Physical address = (CS × 10H) + IP = 20000H + 0500H = 20500H.",
+      "chapter": 2
+    },
+    {
+      "id": 16,
+      "q": "How many cardinality ratios are defined in ER modeling?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "The four cardinality ratios are 1:1, 1:N, N:1, and M:N.",
+      "chapter": 7
+    },
+    {
+      "id": 17,
+      "q": "Which non-volatile memory is electrically erasable byte-by-byte?",
+      "options": [
+        "PROM",
+        "EPROM",
+        "SRAM",
+        "EEPROM"
+      ],
+      "answer": 3,
+      "explanation": "EEPROM (Electrically Erasable Programmable ROM) can be erased and rewritten electrically one byte at a time.",
+      "chapter": 2
+    },
+    {
+      "id": 18,
+      "q": "Which hidden-surface removal algorithm uses a depth buffer per pixel?",
+      "options": [
+        "Cohen-Sutherland",
+        "Bresenham",
+        "Z-buffer algorithm",
+        "Liang-Barsky"
+      ],
+      "answer": 2,
+      "explanation": "The Z-buffer algorithm stores the depth of the closest surface at each pixel to resolve visibility.",
+      "chapter": 8
+    },
+    {
+      "id": 19,
+      "q": "How many select lines does an 8:1 multiplexer require?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "An 8:1 multiplexer needs log2(8) = 3 select lines to choose among 8 inputs.",
+      "chapter": 2
+    },
+    {
+      "id": 20,
+      "q": "Electric dipole moment per unit volume of a dielectric is called:",
+      "options": [
+        "Polarization",
+        "Permittivity",
+        "Susceptibility",
+        "Conductivity"
+      ],
+      "answer": 0,
+      "explanation": "Polarization P is defined as the net electric dipole moment per unit volume.",
+      "chapter": 6
+    },
+    {
+      "id": 21,
+      "q": "An FM signal has Δf = 75 kHz and fm = 15 kHz. Its bandwidth is:",
+      "options": [
+        "150 kHz",
+        "90 kHz",
+        "75 kHz",
+        "180 kHz"
+      ],
+      "answer": 3,
+      "explanation": "By Carson's rule, BW = 2(75 + 15) = 180 kHz.",
+      "chapter": 6
+    },
+    {
+      "id": 22,
+      "q": "What reduces crash recovery time by periodically flushing dirty buffers to disk?",
+      "options": [
+        "Checkpoint",
+        "Savepoint",
+        "Trigger",
+        "Lock table"
+      ],
+      "answer": 0,
+      "explanation": "Checkpoints limit how far back in the log the DBMS must scan during recovery.",
+      "chapter": 7
+    },
+    {
+      "id": 23,
+      "q": "What is the default port number of SSH?",
+      "options": [
+        "23",
+        "22",
+        "21",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "Secure Shell (SSH) uses TCP port 22 for encrypted remote login.",
+      "chapter": 5
+    },
+    {
+      "id": 24,
+      "q": "Which OS entity contains one or more threads of execution?",
+      "options": [
+        "Process",
+        "Register",
+        "Kernel timer",
+        "Data bus"
+      ],
+      "answer": 0,
+      "explanation": "A process acts as a container that can hold one or multiple threads sharing its memory.",
+      "chapter": 4
+    },
+    {
+      "id": 25,
+      "q": "Which TCP flag is used to gracefully close a connection?",
+      "options": [
+        "SYN",
+        "FIN",
+        "URG",
+        "PSH"
+      ],
+      "answer": 1,
+      "explanation": "The FIN (Finish) flag signals that a host has no more data to send and wants to close.",
+      "chapter": 5
+    },
+    {
+      "id": 26,
+      "q": "Which of the following is NOT a flip-flop operation?",
+      "options": [
+        "Set",
+        "Multiply",
+        "Reset",
+        "Toggle"
+      ],
+      "answer": 1,
+      "explanation": "Flip-flops perform hold, set, reset, and toggle operations, not arithmetic multiplication.",
+      "chapter": 2
+    },
+    {
+      "id": 27,
+      "q": "The code segment where a process accesses shared data is called a:",
+      "options": [
+        "Deadlock zone",
+        "Atomic block",
+        "Critical section",
+        "Monitor"
+      ],
+      "answer": 2,
+      "explanation": "A critical section accesses shared resources and must be executed by one process at a time.",
+      "chapter": 7
+    },
+    {
+      "id": 28,
+      "q": "In GSM, which entity handles call switching and mobility management?",
+      "options": [
+        "BTS",
+        "SIM",
+        "MSC",
+        "AuC"
+      ],
+      "answer": 2,
+      "explanation": "The Mobile Switching Center (MSC) performs switching and mobility functions in GSM.",
+      "chapter": 9
+    },
+    {
+      "id": 29,
+      "q": "At parallel RLC resonance, the circuit impedance is:",
+      "options": [
+        "Minimum",
+        "Maximum",
+        "Zero",
+        "Equal to XL"
+      ],
+      "answer": 1,
+      "explanation": "A parallel resonant (tank) circuit offers maximum impedance and draws minimum line current at resonance.",
+      "chapter": 1
+    },
+    {
+      "id": 30,
+      "q": "What is the default port number of SMTP?",
+      "options": [
+        "25",
+        "110",
+        "143",
+        "53"
+      ],
+      "answer": 0,
+      "explanation": "SMTP uses TCP port 25 by default for mail transfer between servers.",
+      "chapter": 5
+    },
+    {
+      "id": 31,
+      "q": "Which hardware unit translates logical addresses into physical addresses?",
+      "options": [
+        "ALU",
+        "Memory Management Unit",
+        "DMA controller",
+        "Control unit"
+      ],
+      "answer": 1,
+      "explanation": "The Memory Management Unit (MMU) performs runtime logical-to-physical address mapping.",
+      "chapter": 7
+    },
+    {
+      "id": 32,
+      "q": "The Fourier transform of a rectangular pulse is a:",
+      "options": [
+        "Gaussian function",
+        "Sinc function",
+        "Unit step function",
+        "Triangular pulse"
+      ],
+      "answer": 1,
+      "explanation": "Integrating a finite rectangular pulse yields a sinc function in the frequency domain.",
+      "chapter": 6
+    },
+    {
+      "id": 33,
+      "q": "When an interrupt occurs, CPU execution jumps to the:",
+      "options": [
+        "Bootloader",
+        "Assembler",
+        "DMA controller",
+        "Interrupt Service Routine"
+      ],
+      "answer": 3,
+      "explanation": "The processor suspends the main program and executes the Interrupt Service Routine (ISR) to handle the event.",
+      "chapter": 2
+    },
+    {
+      "id": 34,
+      "q": "What are the standard dimensions of an A3 drawing sheet in mm?",
+      "options": [
+        "297 × 420",
+        "210 × 297",
+        "420 × 594",
+        "594 × 841"
+      ],
+      "answer": 0,
+      "explanation": "An ISO A3 sheet measures 297 mm by 420 mm, which is twice the size of an A4 sheet.",
+      "chapter": 10
+    },
+    {
+      "id": 35,
+      "q": "Which color CRT technique uses two phosphor layers (red and green)?",
+      "options": [
+        "Shadow mask",
+        "LCD shutter",
+        "Beam penetration",
+        "Active matrix"
+      ],
+      "answer": 2,
+      "explanation": "Beam-penetration CRTs vary electron beam speed to penetrate red and green phosphor layers.",
+      "chapter": 8
+    },
+    {
+      "id": 36,
+      "q": "Which SQL command belongs to Data Manipulation Language (DML)?",
+      "options": [
+        "CREATE",
+        "DELETE",
+        "DROP",
+        "ALTER"
+      ],
+      "answer": 1,
+      "explanation": "DML commands like SELECT, INSERT, UPDATE, and DELETE manipulate table data.",
+      "chapter": 7
+    },
+    {
+      "id": 37,
+      "q": "Which IPv4 address class is reserved for multicast?",
+      "options": [
+        "Class D",
+        "Class A",
+        "Class C",
+        "Class E"
+      ],
+      "answer": 0,
+      "explanation": "Class D (224.0.0.0 to 239.255.255.255) is reserved for IPv4 multicast groups.",
+      "chapter": 5
+    },
+    {
+      "id": 38,
+      "q": "For maximum power transfer in DC circuits, load resistance RL must equal:",
+      "options": [
+        "Zero",
+        "Thevenin resistance Rth",
+        "Twice Rth",
+        "Half of Rth"
+      ],
+      "answer": 1,
+      "explanation": "Maximum power is delivered to the load when RL equals the equivalent source resistance Rth.",
+      "chapter": 1
+    },
+    {
+      "id": 39,
+      "q": "Which virtual memory technique loads pages into RAM only when needed?",
+      "options": [
+        "Pre-paging",
+        "Segmentation",
+        "Demand paging",
+        "Swapping"
+      ],
+      "answer": 2,
+      "explanation": "Demand paging brings a page into memory only when it is referenced during execution.",
+      "chapter": 7
+    },
+    {
+      "id": 40,
+      "q": "What is the main purpose of a bid bond in tendering?",
+      "options": [
+        "Ensure winner signs contract",
+        "Guarantee final quality",
+        "Pay worker wages",
+        "Insure site equipment"
+      ],
+      "answer": 0,
+      "explanation": "A bid bond protects the client if the winning bidder refuses to sign the contract.",
+      "chapter": 10
+    },
+    {
+      "id": 41,
+      "q": "What transformation sequence rotates an object around an arbitrary point?",
+      "options": [
+        "Rotate, Translate, Scale",
+        "Scale, Rotate, Translate",
+        "Translate, Rotate, Inverse Translate",
+        "Inverse Translate, Rotate, Translate"
+      ],
+      "answer": 2,
+      "explanation": "Translate the pivot point to the origin, perform rotation, then translate back to the original position.",
+      "chapter": 8
+    },
+    {
+      "id": 42,
+      "q": "In Phase Modulation (PM), phase deviation is directly proportional to:",
+      "options": [
+        "Message frequency",
+        "Carrier frequency",
+        "Integral of message",
+        "Message amplitude"
+      ],
+      "answer": 3,
+      "explanation": "In PM, the instantaneous phase shift of the carrier varies linearly with message amplitude.",
+      "chapter": 6
+    },
+    {
+      "id": 43,
+      "q": "Which project evaluation method ignores the time value of money?",
+      "options": [
+        "Net Present Value",
+        "Internal Rate of Return",
+        "Benefit-Cost Ratio",
+        "Accounting Rate of Return"
+      ],
+      "answer": 3,
+      "explanation": "Accounting Rate of Return (ARR) uses average profit without discounting cash flows over time.",
+      "chapter": 10
+    },
+    {
+      "id": 44,
+      "q": "What does PPE stand for in Occupational Health and Safety (OHS)?",
+      "options": [
+        "Personal Protective Equipment",
+        "Project Protection Estimate",
+        "Public Property Enforcement",
+        "Primary Power Equipment"
+      ],
+      "answer": 0,
+      "explanation": "Personal Protective Equipment includes helmets, gloves, goggles, and harnesses worn for worker safety.",
+      "chapter": 10
+    },
+    {
+      "id": 45,
+      "q": "What special bit sequence is sent in Ethernet CSMA/CD after a collision?",
+      "options": [
+        "Preamble",
+        "Jam signal",
+        "Beacon frame",
+        "Token bit"
+      ],
+      "answer": 1,
+      "explanation": "A station sends a jam signal after detecting a collision so all other nodes notice it.",
+      "chapter": 5
+    },
+    {
+      "id": 46,
+      "q": "In VHDL, statements placed outside a process block are:",
+      "options": [
+        "Sequential statements",
+        "Loop statements",
+        "Procedure calls only",
+        "Concurrent statements"
+      ],
+      "answer": 3,
+      "explanation": "Statements in the architecture body outside processes execute concurrently to model parallel hardware.",
+      "chapter": 4
+    },
+    {
+      "id": 47,
+      "q": "Which statement about DFA and NFA is true?",
+      "options": [
+        "Every NFA has an equivalent DFA",
+        "NFA recognizes more languages than DFA",
+        "DFA cannot have dead states",
+        "Every DFA has fewer states than NFA"
+      ],
+      "answer": 0,
+      "explanation": "Every NFA can be converted into an equivalent DFA using subset construction.",
+      "chapter": 8
+    },
+    {
+      "id": 48,
+      "q": "How does PERT differ from CPM in time estimation?",
+      "options": [
+        "PERT is deterministic",
+        "PERT is probabilistic",
+        "CPM uses three time estimates",
+        "PERT ignores critical path"
+      ],
+      "answer": 1,
+      "explanation": "PERT is probabilistic using three time estimates, while CPM is deterministic with a single estimate.",
+      "chapter": 10
+    },
+    {
+      "id": 49,
+      "q": "Which ACID property ensures committed changes survive system crashes?",
+      "options": [
+        "Consistency",
+        "Durability",
+        "Isolation",
+        "Atomicity"
+      ],
+      "answer": 1,
+      "explanation": "Durability guarantees that once a transaction commits, its updates persist permanently.",
+      "chapter": 7
+    },
+    {
+      "id": 50,
+      "q": "Which 3-phase connection provides a neutral for single-phase loads?",
+      "options": [
+        "Delta connection",
+        "Star with grounded neutral",
+        "Open delta connection",
+        "Ungrounded delta"
+      ],
+      "answer": 1,
+      "explanation": "A star connection has a common neutral point that can be grounded to supply single-phase loads.",
+      "chapter": 1
+    },
+    {
+      "id": 51,
+      "q": "In 8085, the TRAP interrupt is triggered by:",
+      "options": [
+        "Negative edge only",
+        "Positive edge and HIGH level",
+        "LOW level only",
+        "Negative edge and LOW level"
+      ],
+      "answer": 1,
+      "explanation": "TRAP is both positive edge-triggered and HIGH level-triggered to prevent false triggering from noise.",
+      "chapter": 2
+    },
+    {
+      "id": 52,
+      "q": "A TST digital switching network consists of:",
+      "options": [
+        "Three space stages",
+        "Three time stages",
+        "Time-Space-Time stages",
+        "Space-Time-Space stages"
+      ],
+      "answer": 2,
+      "explanation": "A TST switch has a space switching stage sandwiched between two time switching stages.",
+      "chapter": 9
+    },
+    {
+      "id": 53,
+      "q": "Which AM scheme requires the minimum transmission bandwidth?",
+      "options": [
+        "DSB-SC",
+        "VSB",
+        "DSB-FC",
+        "SSB"
+      ],
+      "answer": 3,
+      "explanation": "Single Sideband (SSB) transmits only one sideband, using bandwidth equal to fm.",
+      "chapter": 6
+    },
+    {
+      "id": 54,
+      "q": "In IP switching, short-lived traffic flows are forwarded using:",
+      "options": [
+        "Dedicated ATM cut-through",
+        "Static optical wavelengths",
+        "Broadcast flooding",
+        "Default hop-by-hop IP routing"
+      ],
+      "answer": 3,
+      "explanation": "Short flows like DNS queries use normal hop-by-hop IP routing to avoid setup overhead.",
+      "chapter": 9
+    },
+    {
+      "id": 55,
+      "q": "Type-0 grammars in the Chomsky hierarchy generate:",
+      "options": [
+        "Regular languages",
+        "Recursively enumerable languages",
+        "Context-free languages",
+        "Context-sensitive languages"
+      ],
+      "answer": 1,
+      "explanation": "Unrestricted (Type-0) grammars generate the class of recursively enumerable languages.",
+      "chapter": 8
+    },
+    {
+      "id": 56,
+      "q": "Which register holds the address of the top of stack?",
+      "options": [
+        "Program Counter",
+        "Instruction Register",
+        "Stack Pointer",
+        "Index Register"
+      ],
+      "answer": 2,
+      "explanation": "The 16-bit Stack Pointer (SP) points to the top memory location of the stack.",
+      "chapter": 2
+    },
+    {
+      "id": 57,
+      "q": "Within how many days can an appeal against an NEC decision be filed in High Court?",
+      "options": [
+        "15 days",
+        "30 days",
+        "35 days",
+        "60 days"
+      ],
+      "answer": 2,
+      "explanation": "Section 30A allows an aggrieved person to appeal to the High Court within 35 days.",
+      "chapter": 10
+    },
+    {
+      "id": 58,
+      "q": "The equivalent resistance of 1 Ω in parallel with 3 Ω is:",
+      "options": [
+        "0.75 Ω",
+        "4 Ω",
+        "1.33 Ω",
+        "0.5 Ω"
+      ],
+      "answer": 0,
+      "explanation": "Parallel resistance is (1 × 3) / (1 + 3) = 3 / 4 = 0.75 Ω.",
+      "chapter": 1
+    },
+    {
+      "id": 59,
+      "q": "What is the maximum segment length of 10Base5 Ethernet?",
+      "options": [
+        "100 meters",
+        "500 meters",
+        "185 meters",
+        "1000 meters"
+      ],
+      "answer": 1,
+      "explanation": "10Base5 (Thicknet) supports a maximum coaxial cable segment length of 500 meters.",
+      "chapter": 5
+    },
+    {
+      "id": 60,
+      "q": "Which pulse modulation keeps both pulse amplitude and width constant?",
+      "options": [
+        "PPM",
+        "PCM",
+        "PWM",
+        "PAM"
+      ],
+      "answer": 0,
+      "explanation": "Pulse Position Modulation (PPM) varies only the timing position of constant-shape pulses.",
+      "chapter": 6
+    },
+    {
+      "id": 61,
+      "q": "What is the primary use of a 'B' grade pencil in drawing?",
+      "options": [
+        "Fine construction lines",
+        "Center lines",
+        "Dimensioning lines",
+        "Sketching and shading"
+      ],
+      "answer": 3,
+      "explanation": "'B' grade pencils have soft, dark lead ideal for freehand sketching and shading.",
+      "chapter": 10
+    },
+    {
+      "id": 62,
+      "q": "In 8085, the instruction MVI A, 35H uses which addressing mode?",
+      "options": [
+        "Direct",
+        "Register",
+        "Indirect",
+        "Immediate"
+      ],
+      "answer": 3,
+      "explanation": "MVI A, 35H specifies the 8-bit data (35H) directly inside the instruction, which is immediate addressing.",
+      "chapter": 2
+    },
+    {
+      "id": 63,
+      "q": "Which traffic model assumes blocked calls are cleared immediately?",
+      "options": [
+        "Erlang-B",
+        "Erlang-C",
+        "Poisson queue",
+        "Markov chain"
+      ],
+      "answer": 0,
+      "explanation": "The Erlang-B formula models loss systems where blocked calls are dropped without queuing.",
+      "chapter": 9
+    },
+    {
+      "id": 64,
+      "q": "Which switching technique stores and forwards entire messages at each node?",
+      "options": [
+        "Circuit switching",
+        "Message switching",
+        "Cell switching",
+        "Time switching"
+      ],
+      "answer": 1,
+      "explanation": "Message switching stores the whole message at intermediate nodes before forwarding it.",
+      "chapter": 9
+    },
+    {
+      "id": 65,
+      "q": "The overall logical design of a database is called its:",
+      "options": [
+        "Instance",
+        "Tuple",
+        "Schema",
+        "Domain"
+      ],
+      "answer": 2,
+      "explanation": "A database schema defines the structure, tables, and constraints of the database.",
+      "chapter": 7
+    },
+    {
+      "id": 66,
+      "q": "Which DBMS component selects the lowest-cost query execution plan?",
+      "options": [
+        "Query parser",
+        "Transaction manager",
+        "Query optimizer",
+        "Buffer manager"
+      ],
+      "answer": 2,
+      "explanation": "The query optimizer evaluates plans and chooses the one with minimum estimated cost.",
+      "chapter": 7
+    },
+    {
+      "id": 67,
+      "q": "4G LTE is an all-IP network using which downlink access scheme?",
+      "options": [
+        "WCDMA",
+        "FDMA",
+        "TDMA",
+        "OFDMA"
+      ],
+      "answer": 3,
+      "explanation": "4G LTE uses Orthogonal Frequency Division Multiple Access (OFDMA) on the downlink.",
+      "chapter": 9
+    },
+    {
+      "id": 68,
+      "q": "In FHSS, the carrier frequency changes rapidly according to a:",
+      "options": [
+        "Fixed linear ramp",
+        "User voice pitch",
+        "Packet length",
+        "Pseudorandom sequence"
+      ],
+      "answer": 3,
+      "explanation": "Frequency Hopping Spread Spectrum hops across channels using a pseudorandom sequence.",
+      "chapter": 9
+    },
+    {
+      "id": 69,
+      "q": "Norton's equivalent circuit consists of a current source in:",
+      "options": [
+        "Parallel with Rn",
+        "Series with Rn",
+        "Parallel with load only",
+        "Series with Vth"
+      ],
+      "answer": 0,
+      "explanation": "A Norton equivalent has an ideal current source IN connected in parallel with Norton resistance Rn.",
+      "chapter": 1
+    },
+    {
+      "id": 70,
+      "q": "What is the Cohen-Sutherland region code for a point inside the window?",
+      "options": [
+        "1111",
+        "1010",
+        "0101",
+        "0000"
+      ],
+      "answer": 3,
+      "explanation": "A point inside the clipping window satisfies all four boundaries, giving the code 0000.",
+      "chapter": 8
+    },
+    {
+      "id": 71,
+      "q": "Which 1-based array represents a valid min-heap?",
+      "options": [
+        "[2, 1, 3, 4]",
+        "[1, 3, 2, 4]",
+        "[1, 4, 2, 3]",
+        "[3, 1, 2, 4]"
+      ],
+      "answer": 1,
+      "explanation": "In [1, 3, 2, 4], every parent is smaller than or equal to its children.",
+      "chapter": 7
+    },
+    {
+      "id": 72,
+      "q": "Which of the following is a symmetric encryption algorithm?",
+      "options": [
+        "RSA",
+        "Diffie-Hellman",
+        "AES",
+        "ECC"
+      ],
+      "answer": 2,
+      "explanation": "Advanced Encryption Standard (AES) is a symmetric cipher using the same key for encryption and decryption.",
+      "chapter": 5
+    },
+    {
+      "id": 73,
+      "q": "Horizontal microinstructions differ from vertical microinstructions by having:",
+      "options": [
+        "Shorter word length",
+        "Heavy instruction encoding",
+        "Longer word length, minimal decoding",
+        "Slower execution speed"
+      ],
+      "answer": 2,
+      "explanation": "Horizontal microinstructions use wider control words where bits directly drive control signals with little decoding.",
+      "chapter": 4
+    },
+    {
+      "id": 74,
+      "q": "In the 8255 PPI, Mode 2 is supported only by:",
+      "options": [
+        "Port B",
+        "Port C",
+        "Port A",
+        "All ports"
+      ],
+      "answer": 2,
+      "explanation": "Only Port A can operate in Mode 2 (strobed bidirectional bus I/O), using Port C pins for handshaking.",
+      "chapter": 2
+    },
+    {
+      "id": 75,
+      "q": "Which channel access method is used in IEEE 802.11 Wi-Fi?",
+      "options": [
+        "CSMA/CA",
+        "CSMA/CD",
+        "Token Passing",
+        "Pure ALOHA"
+      ],
+      "answer": 0,
+      "explanation": "Wi-Fi uses CSMA/CA (Collision Avoidance) because wireless nodes cannot easily detect collisions.",
+      "chapter": 5
+    },
+    {
+      "id": 76,
+      "q": "What is the first octet range of Class A IPv4 addresses?",
+      "options": [
+        "0 to 127",
+        "128 to 191",
+        "1 to 126",
+        "192 to 223"
+      ],
+      "answer": 2,
+      "explanation": "Usable Class A IPv4 network addresses have a first octet from 1 to 126 (127 is loopback).",
+      "chapter": 5
+    },
+    {
+      "id": 77,
+      "q": "Which OSI layer is responsible for IP packet fragmentation?",
+      "options": [
+        "Transport layer",
+        "Network layer",
+        "Data Link layer",
+        "Physical layer"
+      ],
+      "answer": 1,
+      "explanation": "The Network layer fragments oversized IP packets to fit a link's maximum transmission unit.",
+      "chapter": 5
+    },
+    {
+      "id": 78,
+      "q": "If 120 calls/hour last 3 minutes each on average, what is the traffic intensity?",
+      "options": [
+        "2 Erlangs",
+        "4 Erlangs",
+        "6 Erlangs",
+        "12 Erlangs"
+      ],
+      "answer": 2,
+      "explanation": "Traffic intensity A = λh = 120 × (3/60) = 6 Erlangs.",
+      "chapter": 9
+    },
+    {
+      "id": 79,
+      "q": "A software module that bridges the OS and hardware peripherals is a:",
+      "options": [
+        "Linker",
+        "Assembler",
+        "Device driver",
+        "Loader"
+      ],
+      "answer": 2,
+      "explanation": "A device driver translates OS requests into hardware-specific commands for a peripheral.",
+      "chapter": 4
+    },
+    {
+      "id": 80,
+      "q": "Which memory stores pixel intensity values for a raster display?",
+      "options": [
+        "Frame buffer",
+        "Cache memory",
+        "ROM",
+        "Register file"
+      ],
+      "answer": 0,
+      "explanation": "The frame buffer holds the intensity and color data for every pixel on the screen.",
+      "chapter": 8
+    },
+    {
+      "id": 81,
+      "q": "What does NUMA stand for in parallel computer architecture?",
+      "options": [
+        "Network Unified Memory Array",
+        "Non-Uniform Micro Architecture",
+        "Non-Uniform Memory Access",
+        "Next-Unit Memory Allocation"
+      ],
+      "answer": 2,
+      "explanation": "NUMA stands for Non-Uniform Memory Access, where local memory is faster to access than remote memory.",
+      "chapter": 4
+    },
+    {
+      "id": 82,
+      "q": "To find Thevenin resistance, independent voltage sources are replaced by:",
+      "options": [
+        "Open circuits",
+        "Resistors",
+        "Short circuits",
+        "Current sources"
+      ],
+      "answer": 2,
+      "explanation": "Setting an independent voltage source to zero means replacing it with a short circuit.",
+      "chapter": 1
+    },
+    {
+      "id": 83,
+      "q": "During startup, the operating system is loaded into RAM from:",
+      "options": [
+        "Cache memory",
+        "CPU registers",
+        "ROM BIOS",
+        "Secondary storage"
+      ],
+      "answer": 3,
+      "explanation": "The bootloader loads the OS kernel from secondary storage such as an HDD or SSD.",
+      "chapter": 7
+    },
+    {
+      "id": 84,
+      "q": "A Context-Free Grammar is formally defined as a 4-tuple:",
+      "options": [
+        "(V, T, P, S)",
+        "(Q, Σ, δ, q0)",
+        "(V, Σ, F, S)",
+        "(Q, Γ, δ, F)"
+      ],
+      "answer": 0,
+      "explanation": "A CFG consists of variables V, terminals T, production rules P, and start symbol S.",
+      "chapter": 8
+    },
+    {
+      "id": 85,
+      "q": "How are the structure and timing of a VHDL entity parameterized?",
+      "options": [
+        "Using SIGNALS",
+        "Using VARIABLES",
+        "Using PROCESSES",
+        "Using GENERICS"
+      ],
+      "answer": 3,
+      "explanation": "VHDL GENERICS pass static parameters like bit width and delay values into an entity.",
+      "chapter": 4
+    },
+    {
+      "id": 86,
+      "q": "Which widely used open-source tool captures and analyzes network packets?",
+      "options": [
+        "Wireshark",
+        "Putty",
+        "FileZilla",
+        "Apache"
+      ],
+      "answer": 0,
+      "explanation": "Wireshark is a popular packet analyzer used to inspect live network traffic.",
+      "chapter": 5
+    },
+    {
+      "id": 87,
+      "q": "In wound-wait deadlock prevention, an older transaction requesting a younger's lock will:",
+      "options": [
+        "Wait",
+        "Abort the younger",
+        "Abort itself",
+        "Ignore the lock"
+      ],
+      "answer": 1,
+      "explanation": "Wound-wait is preemptive: an older transaction forces a younger transaction to roll back.",
+      "chapter": 7
+    },
+    {
+      "id": 88,
+      "q": "What type of tape does a standard Turing machine use?",
+      "options": [
+        "Read-only finite tape",
+        "Infinite read-write tape",
+        "Write-only infinite tape",
+        "Stack-only memory"
+      ],
+      "answer": 1,
+      "explanation": "A Turing machine uses an unbounded tape that can be both read from and written to.",
+      "chapter": 8
+    },
+    {
+      "id": 89,
+      "q": "Which device demultiplexes the 8085 address and data bus?",
+      "options": [
+        "Latch",
+        "Encoder",
+        "Counter",
+        "Comparator"
+      ],
+      "answer": 0,
+      "explanation": "An external latch (like 74LS373) triggered by ALE separates the lower address bus from the data bus.",
+      "chapter": 2
+    },
+    {
+      "id": 90,
+      "q": "The main purpose of a master-slave flip-flop is to:",
+      "options": [
+        "Increase clock speed",
+        "Reduce gate count",
+        "Prevent race-around condition",
+        "Store two bits"
+      ],
+      "answer": 2,
+      "explanation": "Master-slave isolation prevents the output from toggling repeatedly during a single HIGH clock pulse.",
+      "chapter": 2
+    },
+    {
+      "id": 91,
+      "q": "What is the time complexity of enqueue in a queue?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n^2)"
+      ],
+      "answer": 2,
+      "explanation": "Enqueue inserts at the rear pointer directly in constant O(1) time.",
+      "chapter": 7
+    },
+    {
+      "id": 92,
+      "q": "A push-pull amplifier is a type of:",
+      "options": [
+        "Voltage amplifier",
+        "Power amplifier",
+        "Current buffer",
+        "Differential amplifier"
+      ],
+      "answer": 1,
+      "explanation": "Push-pull configurations are used as power amplifiers to deliver high power to a load efficiently.",
+      "chapter": 1
+    },
+    {
+      "id": 93,
+      "q": "Where is file cluster allocation information stored in the FAT file system?",
+      "options": [
+        "File Allocation Table",
+        "Inode table",
+        "Superblock",
+        "Master Boot Record"
+      ],
+      "answer": 0,
+      "explanation": "FAT tracks the chain of disk clusters belonging to each file in the File Allocation Table.",
+      "chapter": 7
+    },
+    {
+      "id": 94,
+      "q": "What are the two main compiler parsing strategies?",
+      "options": [
+        "Linear and binary parsing",
+        "Static and dynamic parsing",
+        "Top-down and bottom-up parsing",
+        "Forward and backward parsing"
+      ],
+      "answer": 2,
+      "explanation": "Compilers primarily use top-down (LL) and bottom-up (LR) parsing strategies.",
+      "chapter": 8
+    },
+    {
+      "id": 95,
+      "q": "In which TCP congestion control phase does the window grow exponentially?",
+      "options": [
+        "Congestion Avoidance",
+        "Slow Start",
+        "Fast Recovery",
+        "Time Wait"
+      ],
+      "answer": 1,
+      "explanation": "During Slow Start, the congestion window doubles every round-trip time until the threshold.",
+      "chapter": 5
+    },
+    {
+      "id": 96,
+      "q": "Which OS entity has its own memory, stack, and code?",
+      "options": [
+        "Thread",
+        "Interrupt",
+        "Semaphore",
+        "Process"
+      ],
+      "answer": 3,
+      "explanation": "Each process has an independent address space containing its own code, data, and stack.",
+      "chapter": 4
+    },
+    {
+      "id": 97,
+      "q": "Which of the following is a non-comparison-based sorting algorithm?",
+      "options": [
+        "Radix sort",
+        "Heap sort",
+        "Shell sort",
+        "Quick sort"
+      ],
+      "answer": 0,
+      "explanation": "Radix sort sorts keys digit by digit without directly comparing pairs of elements.",
+      "chapter": 7
+    },
+    {
+      "id": 98,
+      "q": "Hatching lines in a sectional view are normally drawn at what angle?",
+      "options": [
+        "45°",
+        "30°",
+        "60°",
+        "90°"
+      ],
+      "answer": 0,
+      "explanation": "Section (hatching) lines are standardly drawn as thin parallel lines at 45° to the main outline.",
+      "chapter": 10
+    },
+    {
+      "id": 99,
+      "q": "Which equipment aggregates multiple subscriber DSL lines at the central office?",
+      "options": [
+        "Media Gateway",
+        "DSLAM",
+        "HLR",
+        "Switchboard"
+      ],
+      "answer": 1,
+      "explanation": "A DSL Access Multiplexer (DSLAM) connects many customer DSL lines to the backbone.",
+      "chapter": 9
+    },
+    {
+      "id": 100,
+      "q": "Which data structure is based on the LIFO principle?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Linked list",
+        "Tree"
+      ],
+      "answer": 1,
+      "explanation": "A stack removes the most recently inserted element first (Last In, First Out).",
+      "chapter": 7
+    }
+  ]
+}

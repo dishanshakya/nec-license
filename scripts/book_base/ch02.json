@@ -1,0 +1,191 @@
+{
+  "id": 2,
+  "code": "AExE02",
+  "title": "Digital Logic and Microprocessor",
+  "shortTitle": "Digital Logic & Microprocessor",
+  "subtopics": [
+    {
+      "id": "2.1",
+      "code": "AExE0201",
+      "title": "Digital logic",
+      "summary": "Covers binary/BCD/Excess-3/Gray codes, TTL and CMOS logic families, universal gates, De Morgan's theorems, SOP/POS canonical forms, and K-map minimization.",
+      "concept": [
+        "Digital computers represent everything with two voltage levels — logic $0$ and logic $1$ — but different tasks benefit from specialized binary codes. Binary Coded Decimal (8421 BCD) encodes each decimal digit ($0$–$9$) separately in 4 bits, which makes driving decimal displays easy, though adding two BCD digits requires adding $6$ ($0110_2$) whenever a nibble exceeds $9$ to skip the six invalid states ($1010_2$–$1111_2$). Excess-3 adds $3$ to BCD so that flipping all bits directly produces the 9's complement (helpful in decimal subtraction). Gray code is arranged so that consecutive numbers differ by only a single bit, preventing momentary multi-bit transition glitches in mechanical shaft encoders and forming the axis ordering of Karnaugh maps.",
+        "Physical logic gates are built using transistor technologies called logic families, each trading speed against power and noise immunity. TTL uses bipolar transistors at $5\\text{ V}$ with moderate speed and fan-out ($\\approx 10$); CMOS uses complementary MOSFETs over $3$–$15\\text{ V}$ with the lowest static power and highest noise margin; ECL avoids transistor saturation to achieve the fastest switching speed at the cost of high power. Mathematically, NAND and NOR are called universal gates because De Morgan's theorems ($\\overline{A+B} = \\bar{A}\\cdot\\bar{B}$ and $\\overline{A\\cdot B} = \\bar{A} + \\bar{B}$) let you build NOT, AND, OR, and any complex logic circuit using just one type of gate.",
+        "To design an efficient digital circuit with the fewest gates, we first write its truth table in a standard form: Sum of Products (SOP) sums all minterms where the output is $1$, while Product of Sums (POS) multiplies all maxterms where the output is $0$. We then plot those $1$s (or $0$s) onto a Karnaugh map (K-map), where adjacent cells differ by only one variable (Gray order). Grouping adjacent $1$s into rectangular blocks of size $1, 2, 4, 8$ eliminates the variables that change within each group, giving a minimal Boolean expression — and any Don't-Care ($X$) states can be included whenever they help make a group larger."
+      ],
+      "workedExample": "Convert the 4-bit binary number $B = 1011_2$ to Gray code using $G_3 = B_3$ and $G_i = B_{i+1} \\oplus B_i$. Keep the MSB: $G_3 = 1$. Next, $G_2 = B_3 \\oplus B_2 = 1 \\oplus 0 = 1$, $G_1 = B_2 \\oplus B_1 = 0 \\oplus 1 = 1$, and $G_0 = B_1 \\oplus B_0 = 1 \\oplus 1 = 0$. Thus, $1011_2$ in binary equals $1110_{\\text{Gray}}$.",
+      "keyPoints": [
+        "8421 BCD represents each decimal digit ($0$–$9$) in 4 bits ($1010_2$–$1111_2$ are invalid). In BCD addition, add $6$ ($0110_2$) whenever a 4-bit sum exceeds $9$ or generates a carry.",
+        "Excess-3 ($\\text{BCD} + 3$) is an unweighted, self-complementing code — inverting all bits yields the 9's complement directly.",
+        "Gray code is a unit-distance (minimum-change) code where consecutive values differ by only $1$ bit, preventing glitch errors in rotary encoders and K-maps.",
+        "Logic families: TTL runs at $5\\text{ V}$ (fast, higher power, fan-out $\\approx 10$); CMOS runs over $3$–$15\\text{ V}$ (lowest static power, highest noise margin, highest fan-out); ECL is the fastest.",
+        "NAND and NOR are universal gates because any Boolean expression (NOT, AND, OR, XOR) can be implemented using only NANDs or only NORs.",
+        "SOP (Sum of Products) sums minterms ($m$, where output $= 1$); POS (Product of Sums) multiplies maxterms ($M$, where output $= 0$).",
+        "K-maps simplify Boolean functions by grouping adjacent $1$s (SOP) or $0$s (POS) in powers of $2$ ($1, 2, 4, 8$); Don't-Care ($X$) cells are used only to form larger groups."
+      ],
+      "formulas": [
+        "De Morgan's Laws: $\\overline{A + B} = \\bar{A}\\cdot\\bar{B}, \\quad \\overline{A \\cdot B} = \\bar{A} + \\bar{B}$",
+        "Binary $\\leftrightarrow$ Gray: $G_n = B_n,\\; G_i = B_{i+1} \\oplus B_i$  |  $B_n = G_n,\\; B_i = B_{i+1} \\oplus G_i$",
+        "TTL ($5\\text{ V}$) Levels: $V_{IH} \\ge 2.0\\text{ V},\\; V_{IL} \\le 0.8\\text{ V},\\; V_{OH} \\ge 2.4\\text{ V},\\; V_{OL} \\le 0.4\\text{ V}$ ($\\text{NM} = 0.4\\text{ V}$)"
+      ],
+      "examTips": [
+        "Fastest logic family = ECL; Lowest power & highest noise immunity = CMOS.",
+        "Minimum universal gates for XOR: $4$ NANDs or $5$ NORs (for XNOR: $5$ NANDs or $4$ NORs)."
+      ]
+    },
+    {
+      "id": "2.2",
+      "code": "AExE0202",
+      "title": "Combinational and arithmetic circuits",
+      "summary": "Covers memoryless building blocks (MUX, DEMUX, decoder, encoder), binary adders including Carry Look-Ahead, 1's/2's complement arithmetic, and signed overflow.",
+      "concept": [
+        "A combinational circuit has no memory: its outputs respond purely to the current combination of inputs. Several standard MSI building blocks handle data routing and selection inside every processor. A Multiplexer ($2^n:1$ MUX) acts like a digitally controlled rotary switch, using $n$ select lines to route one of $2^n$ data inputs to a single output — and because its inputs can be wired to $0$, $1$, or an extra variable, a $2^n:1$ MUX can implement any Boolean function of $n+1$ variables. A Demultiplexer ($1:2^n$ DEMUX) does the reverse, while an $n$-to-$2^n$ Decoder activates exactly one output line corresponding to its binary input (essential for selecting a specific RAM chip), and a Priority Encoder compresses multiple active request lines into the binary code of the highest-priority input.",
+        "Binary addition is built from simple gate blocks. A Half Adder adds two bits ($A, B$) using an XOR gate for the sum and an AND gate for the carry, while a Full Adder includes an incoming carry $C_{\\text{in}}$ (built from two Half Adders and an OR gate). Chaining $n$ Full Adders creates a Ripple-Carry Adder, which is simple but slow because each bit must wait for the carry to ripple from the previous stage. A Carry Look-Ahead (CLA) Adder breaks this bottleneck by computing two signals per bit in parallel — Generate ($G_i = A_i B_i$, meaning this stage creates a carry on its own) and Propagate ($P_i = A_i \\oplus B_i$, meaning it passes an incoming carry through) — allowing all carries to be calculated in constant gate delay.",
+        "To handle negative numbers and subtraction using the same adder hardware, CPUs use 2's complement representation (invert all bits and add $1$). Unlike 1's complement, 2's complement has only one representation of zero and needs no end-around carry, giving an $n$-bit signed range of $[-2^{n-1},\\; 2^{n-1} - 1]$. A crucial distinction in signed arithmetic is overflow: adding two numbers of opposite signs can never overflow, so signed overflow happens ONLY when two positives sum to a negative or two negatives sum to a positive — which hardware detects cleanly by checking whether the carry into the sign bit differs from the carry out of it ($C_{\\text{in}} \\oplus C_{\\text{out}} = 1$)."
+      ],
+      "workedExample": "Add $+70$ and $+80$ in 8-bit signed 2's complement (valid range $-128$ to $+127$). In binary, $+70 = 01000110_2$ and $+80 = 01010000_2$; adding them gives $10010110_2$. Notice that the carry into the MSB is $C_{\\text{in}} = 1$ while the carry out of the MSB is $C_{\\text{out}} = 0$, so $C_{\\text{in}} \\oplus C_{\\text{out}} = 1$ — signaling signed overflow because $+150$ exceeds $+127$ and wrapped around to $-106$.",
+      "keyPoints": [
+        "Combinational circuits have no memory — their outputs depend strictly on the present input values.",
+        "Multiplexer ($2^n:1$ MUX) selects one of $2^n$ inputs using $n$ select lines (parallel-to-serial / universal function generator); Demultiplexer ($1:2^n$ DEMUX) routes $1$ input to $2^n$ outputs.",
+        "Decoder ($n$-to-$2^n$) activates one unique output line per binary input (used in memory address decoding); Priority Encoder outputs the binary code of the highest-priority active input.",
+        "Half Adder adds $2$ bits ($1$ XOR $+ 1$ AND); Full Adder adds $3$ bits including $C_{\\text{in}}$ ($2$ Half Adders $+ 1$ OR gate).",
+        "Ripple-Carry Adder is slow due to sequential carry propagation; Carry Look-Ahead (CLA) Adder computes all carries in parallel using Generate ($G_i$) and Propagate ($P_i$) logic.",
+        "1's complement (invert bits) has two zeros ($+0$ and $-0$) and requires end-around carry; 2's complement ($\\text{1's complement} + 1$) has a unique zero and is standard in CPUs.",
+        "Signed 2's complement overflow occurs ONLY when adding two same-sign numbers produces an opposite-sign result (equivalently, $C_{\\text{in}} \\ne C_{\\text{out}}$ at the MSB)."
+      ],
+      "formulas": [
+        "Half Adder: $S = A \\oplus B, \\quad C = A \\cdot B$",
+        "Full Adder: $S = A \\oplus B \\oplus C_{\\text{in}}, \\quad C_{\\text{out}} = AB + C_{\\text{in}}(A \\oplus B)$",
+        "Carry Look-Ahead (CLA): $G_i = A_i B_i, \\quad P_i = A_i \\oplus B_i, \\quad C_{i+1} = G_i + P_i C_i$",
+        "$n$-bit 2's Complement Range: $[-2^{n-1},\\; 2^{n-1} - 1]$ (8-bit: $-128$ to $+127$)"
+      ],
+      "examTips": [
+        "A $2^n:1$ MUX can implement any Boolean function of $(n+1)$ variables (e.g., a $4:1$ MUX implements any $3$-variable function).",
+        "Unsigned overflow = carry out of MSB; Signed overflow = $C_{\\text{in}} \\oplus C_{\\text{out}}$ of MSB — never confuse them."
+      ]
+    },
+    {
+      "id": "2.3",
+      "code": "AExE0203",
+      "title": "Sequential logic circuit",
+      "summary": "Covers flip-flops (SR, D, JK, T), race-around mitigation, shift registers (SISO/SIPO/PISO/PIPO), and asynchronous vs synchronous MOD-$N$ counters.",
+      "concept": [
+        "Unlike combinational logic, sequential circuits have memory: their output depends on both current inputs and their stored past state. The basic 1-bit memory cell is a latch (which responds whenever the enable level is active) or a flip-flop (which updates only on a sharp rising or falling clock edge). The SR flip-flop sets ($Q = 1$) or resets ($Q = 0$) cleanly, except $S = R = 1$ is forbidden because it creates an ambiguous output. The JK flip-flop turns that forbidden state into a useful toggle ($Q^+ = \\bar{Q}$) when $J = K = 1$. From JK, we get the D flip-flop (stores/delays $1$ bit, $Q^+ = D$) and the T flip-flop (toggles when $T = 1$, dividing clock frequency by $2$).",
+        "In a level-triggered JK flip-flop with $J = K = 1$, if the clock stays HIGH longer than the gate propagation delay ($t_p > t_{pd}$), the output flips back and forth uncontrollably during a single pulse — a classic failure called the race-around condition. Engineers eliminate it using edge-triggered flip-flops or a Master-Slave JK flip-flop, where the Master samples inputs on the clock HIGH and the Slave updates the output only on the clock LOW, isolating input from output.",
+        "Chaining flip-flops together creates shift registers and counters. Shift registers move bits sideways on each clock tick to convert between serial and parallel data (SISO, SIPO, PISO, PIPO). Counters step through a fixed sequence of $N$ states (called a MOD-$N$ counter), dividing the input clock frequency by $N$. In an asynchronous (ripple) counter, each flip-flop's output clocks the next stage, which is simple to wire but slow because delays add up ($n\\,t_{pd}$). A synchronous counter clocks every flip-flop simultaneously for high-speed operation. Special shift-register counters like Ring (MOD-$n$) and Johnson/twisted-ring (MOD-$2n$) trade state count for glitch-free decoding."
+      ],
+      "workedExample": "Suppose we need a MOD-10 (decade) ripple counter driven by a $1\\text{ MHz}$ clock, using flip-flops with propagation delay $t_{pd} = 20\\text{ ns}$. First find the number of flip-flops $n$ such that $2^{n-1} < 10 \\le 2^n$, which gives $n = 4$ (since $8 < 10 \\le 16$). The output frequency of the MOD-10 counter is $f_{\\text{out}} = \\frac{1\\text{ MHz}}{10} = 100\\text{ kHz}$, and the maximum safe clock frequency for this 4-stage ripple counter is $f_{\\max} = \\frac{1}{n\\,t_{pd}} = \\frac{1}{4 \\times 20\\text{ ns}} = 12.5\\text{ MHz}$.",
+      "keyPoints": [
+        "Sequential circuits contain memory: outputs depend on both current inputs and previous states. Latches are level-triggered; Flip-Flops are edge-triggered.",
+        "SR Flip-Flop has an invalid/forbidden state at $S = 1, R = 1$; JK Flip-Flop eliminates it by toggling ($Q^+ = \\bar{Q}$) when $J = 1, K = 1$.",
+        "D Flip-Flop ($Q^+ = D$) stores/delays $1$ bit of data; T Flip-Flop ($Q^+ = T \\oplus Q$) toggles when $T = 1$ and acts as a divide-by-$2$ frequency divider.",
+        "Race-around condition happens in a level-triggered JK FF when $J = K = 1$ and clock pulse width $t_p > t_{pd}$ (uncontrolled toggling); solved by Master-Slave or edge-triggered JK FFs.",
+        "Shift registers ($n$-bit): SISO (serial delay, $n$ clocks to load), SIPO (serial-to-parallel), PISO (parallel-to-serial), PIPO (fastest, $1$ clock to load and read).",
+        "Asynchronous (Ripple) counters clock each FF from the prior FF's output (simple, cumulative delay $n\\,t_{pd}$); Synchronous counters share one clock (faster, fixed delay).",
+        "For $n$ flip-flops: a Ring counter has $\\text{MOD} = n$, a Johnson (twisted-ring) counter has $\\text{MOD} = 2n$, and a binary counter has $\\text{MOD} = 2^n$."
+      ],
+      "formulas": [
+        "Flip-Flop Next State: JK: $Q^+ = J\\bar{Q} + \\bar{K}Q$  |  SR: $Q^+ = S + \\bar{R}Q\\;(SR=0)$  |  D: $Q^+ = D$  |  T: $Q^+ = T \\oplus Q$",
+        "MOD-$N$ Counter: needs $n$ flip-flops where $2^{n-1} < N \\le 2^n$ (e.g., MOD-10 needs $n = 4$)",
+        "Counter Output Frequency: $f_{\\text{out}} = \\frac{f_{\\text{clk}}}{N}$",
+        "Max Clock Frequency: Ripple $f_{\\max} = \\frac{1}{n\\,t_{pd}}$  |  Synchronous $f_{\\max} = \\frac{1}{t_{pd} + t_{\\text{gate}}}$"
+      ],
+      "examTips": [
+        "Master-Slave JK flip-flop (or edge-triggering) is the standard NEC answer for eliminating the race-around condition.",
+        "For $n = 4$ flip-flops: Ring counter = MOD-$4$, Johnson counter = MOD-$8$, Binary counter = MOD-$16$."
+      ]
+    },
+    {
+      "id": "2.4",
+      "code": "AExE0204",
+      "title": "Microprocessor",
+      "summary": "Covers 8085 and 8086 internal architectures, CPU registers and flags, 8086 BIU/EU pipelining and Min/Max modes, and assembly addressing modes.",
+      "concept": [
+        "A microprocessor executes programs by repeating a simple Fetch–Decode–Execute loop. The Intel 8085 is a classic 8-bit CPU with an 8-bit data bus and a 16-bit address bus, allowing it to address $2^{16} = 64\\text{ KB}$ of memory. To save IC pins, the lower 8 address lines share pins with the 8 data lines (`AD0`–`AD7`), and an external latch controlled by the `ALE` (Address Latch Enable) pulse separates them at the start of every cycle. Inside the CPU, the Program Counter (PC) tracks the next instruction address, the Stack Pointer (SP) tracks the top of the LIFO stack in RAM, and 5 status flags ($S, Z, AC, P, CY$) record the result of every ALU operation so conditional jumps can make decisions.",
+        "The Intel 8086 upgraded this design to a 16-bit architecture with a 20-bit address bus ($2^{20} = 1\\text{ MB}$ of memory) and introduced two major ideas: pipelining and memory segmentation. Instead of waiting for one instruction to finish before fetching the next, the 8086 splits into a Bus Interface Unit (BIU) — which prefetches up to 6 bytes of upcoming instructions into a queue — and an Execution Unit (EU) that decodes and runs them simultaneously. Because internal registers are only 16 bits wide, the BIU creates a 20-bit physical address by shifting a 16-bit segment register left by 4 bits (multiplying by $16$, or $10\\text{H}$) and adding a 16-bit offset. The `MN/MX'` pin selects either Minimum mode (single-CPU) or Maximum mode (multiprocessor with an 8288 bus controller).",
+        "Assembly instructions specify where their operands live using addressing modes. Immediate addressing embeds a constant directly in the instruction (`MVI A, 05H`), Register addressing moves data between internal registers (`MOV A, B`), Direct addressing gives the exact memory address (`LDA 2000H`), Register Indirect uses the `HL` register pair as a memory pointer (`MOV A, M`), and Implied addressing operates on a fixed register without naming an operand (`CMA`, `STC`). Timing is measured in T-states (1 clock period each): an 8085 Opcode Fetch takes $4T$ (or $6T$), while a Memory Read or Write takes $3T$."
+      ],
+      "workedExample": "In an 8086 microprocessor, suppose the Code Segment register holds `CS = 2400H` and the Instruction Pointer holds `IP = 0125H`. To compute the 20-bit physical address of the next instruction, shift `CS` left by one hex digit (multiply by $10\\text{H} = 16$) and add `IP`: $\\text{PA} = (2400\\text{H} \\times 10\\text{H}) + 0125\\text{H} = 24000\\text{H} + 0125\\text{H} = 24125\\text{H}$.",
+      "keyPoints": [
+        "8085 is an 8-bit CPU (8-bit data bus, 16-bit address bus $\\to 64\\text{ KB}$ memory, multiplexed `AD0`–`AD7` demultiplexed by `ALE`, 5 flags: $S, Z, AC, P, CY$).",
+        "Core registers: Program Counter (PC) holds the next instruction address; Instruction Register (IR) holds the current opcode; Stack Pointer (SP) points to the top of the LIFO stack.",
+        "8086 is a 16-bit CPU (16-bit data bus, 20-bit address bus $\\to 1\\text{ MB}$ memory, 9 active flags: 6 status flags + 3 control flags $TF, IF, DF$).",
+        "8086 separates into BIU (Bus Interface Unit: fetches instructions into a 6-byte prefetch queue, forms 20-bit physical address) and EU (Execution Unit: decodes/executes) for pipelining.",
+        "8086 modes via `MN/MX'` pin: Minimum mode ($\\text{MN}/\\overline{\\text{MX}} = 1$) for single-CPU systems; Maximum mode ($\\text{MN}/\\overline{\\text{MX}} = 0$) for multiprocessor systems using an 8288 bus controller.",
+        "Key addressing modes: Immediate (`MVI A, 05H`), Register (`MOV A, B`), Direct (`LDA 2000H`), Register Indirect (`MOV A, M`), and Implied (`CMA`, `STC`).",
+        "Instruction cycle = Fetch + Execute; in 8085, $1$ T-state $= 1$ clock period (Opcode Fetch takes $4T$ or $6T$; Memory Read/Write takes $3T$)."
+      ],
+      "formulas": [
+        "Addressable Memory: $2^{\\text{address lines}}\\text{ bytes}$ — 8085: $2^{16} = 64\\text{ KB}$, 8086: $2^{20} = 1\\text{ MB}$",
+        "8086 Physical Address: $\\text{PA} = (\\text{Segment} \\times 10\\text{H}) + \\text{Offset} = 16 \\times \\text{Segment} + \\text{Offset}$",
+        "Flags: 8085 (5): $S, Z, AC, P, CY$  |  8086 Control Flags (3): $TF, IF, DF$"
+      ],
+      "examTips": [
+        "8086 physical address calculation ($\\text{Segment} \\times 16 + \\text{Offset}$) is one of the highest-yield NEC numericals.",
+        "In 8085, `PUSH` decrements `SP` by $2$ then writes; `POP` reads then increments `SP` by $2$ (stack grows downward)."
+      ]
+    },
+    {
+      "id": "2.5",
+      "code": "AExE0205",
+      "title": "Microprocessor system",
+      "summary": "Covers memory hierarchy (SRAM, DRAM, ROM, Flash), memory-mapped vs I/O-mapped interfacing, 8255 PPI, serial protocols (UART/RS-232, SPI, $\\text{I}^2\\text{C}$), and DMA.",
+      "concept": [
+        "A microprocessor alone is useless until it connects to memory and I/O devices. Because fast memory is expensive and cheap memory is slow, computers stack memory in a hierarchy: tiny ultra-fast CPU registers at the top, followed by SRAM cache (built from 6-transistor flip-flops that need no refresh), large DRAM main memory (built from 1 transistor + 1 capacitor, very dense, but leaks charge and must be refreshed periodically), and non-volatile Flash/SSD storage at the bottom. To talk to peripherals, the 8085 supports two schemes: Memory-mapped I/O treats a peripheral just like a 16-bit RAM address (so all memory instructions like `LDA`/`STA` work, at the cost of using up RAM addresses), whereas I/O-mapped I/O creates a separate 8-bit space of $256$ ports accessed only via `IN` and `OUT` with `IO/M' = 1`.",
+        "For parallel interfacing, the Intel 8255 Programmable Peripheral Interface (PPI) provides 24 I/O pins split into three 8-bit ports (A, B, and C). Writing a single control byte sets bit $D_7 = 1$ for I/O mode (Mode 0 basic I/O, Mode 1 strobed handshaking, or Mode 2 bidirectional bus on Port A) or $D_7 = 0$ for Bit Set/Reset (BSR) mode to toggle individual Port C pins. When wiring over longer distances or fewer pins, serial buses replace parallel cables: UART/RS-232 is asynchronous (no shared clock; uses start/stop bits and negative voltage logic where $-3\\text{ V}$ to $-15\\text{ V}$ is logic $1$), SPI is a fast 4-wire synchronous full-duplex bus (`MOSI`, `MISO`, `SCLK`, `SS`), and $\\text{I}^2\\text{C}$ is a 2-wire open-drain half-duplex bus (`SDA`, `SCL`) that addresses multiple chips over just two wires.",
+        "When transferring large blocks of data (such as reading a disk sector into RAM), having the CPU copy every single byte wastes thousands of cycles. Direct Memory Access (DMA) solves this by handing bus control to a dedicated DMA controller (like the 8257 or 8237). The DMA chip asserts `HOLD` to request the buses; the CPU finishes its current bus cycle, tri-states its address, data, and control lines, and replies with `HLDA`. The DMA controller then streams bytes directly between I/O and memory at full bus speed before releasing `HOLD`."
+      ],
+      "workedExample": "Configure an Intel 8255 PPI in I/O Mode 0 with Port A as output, Port B as input, and Port C (both upper and lower) as output. Set $D_7 = 1$ (I/O mode), $D_6 D_5 = 00$ (Group A Mode 0), $D_4 = 0$ (Port A output), $D_3 = 0$ (Port C upper output), $D_2 = 0$ (Group B Mode 0), $D_1 = 1$ (Port B input), and $D_0 = 0$ (Port C lower output). Combining bits $D_7\\text{–}D_0$ gives $10000010_2 = 82\\text{H}$ as the Control Word.",
+      "keyPoints": [
+        "Memory hierarchy balances speed and cost: Registers $>$ Cache (SRAM) $>$ Main Memory (DRAM) $>$ Secondary Storage (Flash/SSD/HDD).",
+        "SRAM uses 6-transistor flip-flops (fast, no refresh, expensive $\\to$ cache); DRAM uses $1\\text{T} + 1\\text{C}$ (dense, needs periodic refresh $\\to$ main RAM); Flash is block-erasable non-volatile EEPROM.",
+        "Memory-mapped I/O shares the 16-bit memory space (uses `LDA`/`STA`, all memory instructions work, reduces RAM space); I/O-mapped I/O uses a separate 8-bit space ($256$ ports, `IN`/`OUT`, `IO/M' = 1`).",
+        "Intel 8255 PPI has 24 programmable I/O pins (Ports A, B, C $= 8$ bits each) supporting Mode 0 (basic I/O), Mode 1 (strobed/handshaking), Mode 2 (bidirectional on Port A), and BSR mode for Port C.",
+        "UART/RS-232 is asynchronous serial (start/stop bits, point-to-point); RS-232 uses negative logic ($-3\\text{ V}$ to $-15\\text{ V} =$ logic $1$, $+3\\text{ V}$ to $+15\\text{ V} =$ logic $0$).",
+        "SPI is 4-wire synchronous full-duplex (`MOSI`, `MISO`, `SCLK`, `SS` — fastest); $\\text{I}^2\\text{C}$ is 2-wire open-drain half-duplex (`SDA`, `SCL` — supports multi-master/multi-slave addressing).",
+        "DMA (e.g., 8257/8237) transfers large data blocks directly between I/O and memory without CPU involvement using `HOLD` (request) and `HLDA` (acknowledge) signals."
+      ],
+      "formulas": [
+        "8085 Interfacing: Memory-Mapped $= 64\\text{ KB}$ (16-bit)  |  I/O-Mapped $= 256\\text{ ports}$ (8-bit)",
+        "RS-232 Voltage Levels: Logic '1' (Mark) $= -3\\text{ V to }-15\\text{ V}$  |  Logic '0' (Space) $= +3\\text{ V to }+15\\text{ V}$",
+        "Serial Buses: SPI $= 4\\text{ wires}$ (MOSI, MISO, SCLK, SS)  |  I$^2$C $= 2\\text{ wires}$ (SDA, SCL with pull-ups)",
+        "8255 Control Word: $D_7 = 1 \\implies \\text{I/O mode}$  |  $D_7 = 0 \\implies \\text{BSR mode (Port C)}$"
+      ],
+      "examTips": [
+        "RS-232 uses negative logic (negative voltage $=$ Logic $1$, positive voltage $=$ Logic $0$) — a classic NEC trick question.",
+        "During a DMA transfer, the CPU tri-states its address, data, and control buses after asserting `HLDA`."
+      ]
+    },
+    {
+      "id": "2.6",
+      "code": "AExE0206",
+      "title": "Interrupt operations",
+      "summary": "Covers hardware/software, maskable/non-maskable, and vectored/non-vectored interrupts, 8085 interrupt priorities and triggering, 8086 IVT, and ISR execution.",
+      "concept": [
+        "Instead of wasting CPU time constantly checking whether a keyboard key was pressed or a sensor is ready (polling), microprocessors use interrupts. An interrupt is an asynchronous signal that temporarily pauses the main program so the CPU can handle an urgent event. When an accepted interrupt arrives, the CPU finishes its current instruction, saves its return address (pushes `PC` onto the stack), jumps to a dedicated handler called the Interrupt Service Routine (ISR), and finally executes `RET` (or `IRET` in 8086) to pop `PC` and resume the main program seamlessly.",
+        "Interrupts are grouped along three clean dimensions. Hardware interrupts arrive on physical CPU pins (`TRAP`, `INTR`), while software interrupts are triggered by program instructions (`RST 0`–`7` in 8085; `INT n` in 8086). Maskable interrupts can be temporarily ignored via software (`DI`/`EI` and `SIM`), whereas non-maskable interrupts (`TRAP` in 8085, `NMI` in 8086) can never be disabled because they guard critical emergencies like power failure. Vectored interrupts automatically jump to a fixed built-in address, whereas non-vectored interrupts (`INTR`) require external hardware to place a `CALL` or `RST` opcode onto the data bus during `INTA'`.",
+        "In the 8085, five hardware interrupts follow a strict priority order from highest to lowest: `TRAP` $>$ `RST 7.5` $>$ `RST 6.5` $>$ `RST 5.5` $>$ `INTR`. Their triggering rules differ too: `TRAP` is both edge- and level-triggered (preventing false noise triggers), `RST 7.5` is positive edge-triggered, and the remaining three are high level-triggered. The 8086 expands this to $256$ interrupts (`INT 00H`–`FFH`) managed by a $1\\text{ KB}$ Interrupt Vector Table (IVT) stored at the bottom of memory (`00000H`–`003FFH`), where each interrupt type $n$ occupies 4 bytes starting at address $4n$ (2 bytes for `IP` and 2 bytes for `CS`)."
+      ],
+      "workedExample": "Find the vector address for `RST 6.5` in the 8085 and the IVT memory address for `INT 21H` in the 8086. For 8085 `RST 6.5`, multiply by $8$: $6.5 \\times 8 = 52_{10} = 34\\text{H}$, so its vector address is `0034H`. For 8086 `INT 21H`, multiply the interrupt type by $4$: $21\\text{H} \\times 4 = 84\\text{H}$, so its 4-byte IVT entry (`IP` and `CS`) lives at `00084H`–`00087H`.",
+      "keyPoints": [
+        "When an interrupt occurs, the CPU finishes the current instruction, pushes `PC` onto the stack, jumps to the Interrupt Service Routine (ISR), and returns via `RET` (or `IRET` in 8086).",
+        "Hardware interrupts come from external CPU pins (`TRAP`, `INTR`); Software interrupts are invoked by program instructions (`RST 0`–`7` in 8085; `INT n` in 8086).",
+        "Maskable interrupts can be disabled/enabled by software (`DI`/`EI` and `SIM` in 8085); Non-maskable interrupts (`TRAP` in 8085, `NMI` in 8086) cannot be ignored and handle emergencies like power failure.",
+        "Vectored interrupts jump automatically to a fixed memory address; Non-vectored interrupts (`INTR` in 8085) require external hardware to supply the opcode/address during `INTA'`.",
+        "8085 hardware interrupt priority (highest to lowest): `TRAP` $>$ `RST 7.5` $>$ `RST 6.5` $>$ `RST 5.5` $>$ `INTR`.",
+        "8085 triggering modes: `TRAP` is BOTH edge- and level-triggered; `RST 7.5` is positive edge-triggered; `RST 6.5`, `RST 5.5`, and `INTR` are high level-triggered.",
+        "8086 supports $256$ interrupts (`INT 00H`–`FFH`) via a $1\\text{ KB}$ Interrupt Vector Table (IVT) at `00000H`–`003FFH` ($4$ bytes per entry: 2-byte `IP` + 2-byte `CS`)."
+      ],
+      "formulas": [
+        "8085 Hardware Vector ($\\text{RST}\\times 8$): $\\text{TRAP}(4.5)=\\text{0024H},\\; \\text{RST5.5}=\\text{002CH},\\; \\text{RST6.5}=\\text{0034H},\\; \\text{RST7.5}=\\text{003CH}$",
+        "8085 Software $\\text{RST } n$ Vector: $n \\times 8\\text{ (Hex)}$ ($\\text{RST 0}=\\text{0000H} \\dots \\text{RST 7}=\\text{0038H}$)",
+        "8086 IVT Address: $\\text{INT } n \\to n \\times 4$ (Total IVT $= 256 \\times 4 = 1024\\text{ B} = 1\\text{ KB}$)"
+      ],
+      "examTips": [
+        "Fast vector calculation: multiply the 8085 `RST` number by $8$ and convert to Hex (e.g., $7.5 \\times 8 = 60 = \\text{003CH}$; `TRAP` $4.5 \\times 8 = 36 = \\text{0024H}$).",
+        "`TRAP` is the ONLY non-maskable interrupt in 8085 and is BOTH edge- and level-triggered."
+      ]
+    }
+  ]
+}

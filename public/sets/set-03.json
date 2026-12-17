@@ -1,0 +1,1307 @@
+{
+  "id": "set-03",
+  "title": "Practice Set 3",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "Which traversal of a Binary Search Tree gives elements in sorted order?",
+      "options": [
+        "Preorder",
+        "Postorder",
+        "Level order",
+        "Inorder"
+      ],
+      "answer": 3,
+      "explanation": "Inorder traversal visits left subtree, root, then right subtree, producing sorted keys.",
+      "chapter": 7
+    },
+    {
+      "id": 2,
+      "q": "Which 8085 interrupt is non-maskable?",
+      "options": [
+        "RST 7.5",
+        "RST 6.5",
+        "INTR",
+        "TRAP"
+      ],
+      "answer": 3,
+      "explanation": "TRAP is the only non-maskable interrupt in the 8085 microprocessor.",
+      "chapter": 2
+    },
+    {
+      "id": 3,
+      "q": "What is the Fourier transform of a unit impulse δ(t)?",
+      "options": [
+        "2π",
+        "1 / (jω)",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "A unit impulse contains all frequencies equally, so its Fourier transform is 1.",
+      "chapter": 6
+    },
+    {
+      "id": 4,
+      "q": "In a pure capacitive AC circuit, the current:",
+      "options": [
+        "Lags voltage by 90°",
+        "Is in phase with voltage",
+        "Leads voltage by 90°",
+        "Leads voltage by 180°"
+      ],
+      "answer": 2,
+      "explanation": "In a pure capacitor, current reaches its peak before voltage, leading the voltage by 90°.",
+      "chapter": 1
+    },
+    {
+      "id": 5,
+      "q": "What is the minimum number of female members required in the NEC Council?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "The 2079 Amendment mandates at least 4 female members (3 from GoN provincial nominees and 1 from Council).",
+      "chapter": 10
+    },
+    {
+      "id": 6,
+      "q": "How is the book value of an asset calculated at any given year?",
+      "options": [
+        "Initial cost minus accumulated depreciation",
+        "Initial cost plus salvage value",
+        "Market value minus scrap value",
+        "Salvage value minus annual depreciation"
+      ],
+      "answer": 0,
+      "explanation": "Book value equals the original purchase cost minus total depreciation charged up to that year.",
+      "chapter": 10
+    },
+    {
+      "id": 7,
+      "q": "What does a const member function guarantee in C++?",
+      "options": [
+        "Does not modify object state",
+        "Takes no parameters",
+        "Returns a constant",
+        "Cannot be overloaded"
+      ],
+      "answer": 0,
+      "explanation": "A const member function cannot alter any non-mutable data members of the calling object.",
+      "chapter": 3
+    },
+    {
+      "id": 8,
+      "q": "First-generation (1G) cellular systems used which multiple access technique?",
+      "options": [
+        "TDMA",
+        "CDMA",
+        "OFDMA",
+        "Analog FDMA"
+      ],
+      "answer": 3,
+      "explanation": "1G cellular networks were analog systems that used Frequency Division Multiple Access.",
+      "chapter": 9
+    },
+    {
+      "id": 9,
+      "q": "A pipeline hazard caused by two instructions needing the same hardware is:",
+      "options": [
+        "Data hazard",
+        "Structural hazard",
+        "Control hazard",
+        "Branch hazard"
+      ],
+      "answer": 1,
+      "explanation": "Structural hazards occur when hardware resources cannot support all overlapped instructions simultaneously.",
+      "chapter": 4
+    },
+    {
+      "id": 10,
+      "q": "Kirchhoff's Voltage Law (KVL) is based on conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Current",
+        "Flux"
+      ],
+      "answer": 0,
+      "explanation": "KVL states that net voltage around a closed loop is zero, which reflects conservation of energy.",
+      "chapter": 1
+    },
+    {
+      "id": 11,
+      "q": "Which quantity remains constant throughout a series circuit?",
+      "options": [
+        "Voltage",
+        "Power",
+        "Resistance",
+        "Current"
+      ],
+      "answer": 3,
+      "explanation": "In a series circuit, there is only one path for charge flow, so current is the same everywhere.",
+      "chapter": 1
+    },
+    {
+      "id": 12,
+      "q": "How many address lines are needed to address 64 KB of memory?",
+      "options": [
+        "12 lines",
+        "14 lines",
+        "16 lines",
+        "32 lines"
+      ],
+      "answer": 2,
+      "explanation": "Since 64 KB equals 2^16 bytes, 16 address lines are required.",
+      "chapter": 4
+    },
+    {
+      "id": 13,
+      "q": "Peak Inverse Voltage (PIV) of each diode in a bridge rectifier is:",
+      "options": [
+        "Vm",
+        "2 Vm",
+        "Vm / 2",
+        "√2 Vm"
+      ],
+      "answer": 0,
+      "explanation": "Each diode in a bridge rectifier experiences a maximum reverse voltage equal to the peak input voltage Vm.",
+      "chapter": 1
+    },
+    {
+      "id": 14,
+      "q": "What does the MESI protocol maintain in multiprocessor systems?",
+      "options": [
+        "Virtual memory paging",
+        "Cache coherence",
+        "Disk striping",
+        "Bus arbitration"
+      ],
+      "answer": 1,
+      "explanation": "MESI (Modified, Exclusive, Shared, Invalid) keeps private processor caches consistent with shared memory.",
+      "chapter": 4
+    },
+    {
+      "id": 15,
+      "q": "What is the typical geographic scope of a LAN?",
+      "options": [
+        "Up to 10 meters",
+        "Up to 100 km",
+        "Up to 1 km",
+        "Global coverage"
+      ],
+      "answer": 2,
+      "explanation": "A Local Area Network (LAN) typically covers a building or campus up to about 1 km.",
+      "chapter": 5
+    },
+    {
+      "id": 16,
+      "q": "Rayleigh fading models a wireless channel with:",
+      "options": [
+        "Strong line-of-sight path",
+        "Zero multipath components",
+        "Fixed wired medium",
+        "No line-of-sight path"
+      ],
+      "answer": 3,
+      "explanation": "Rayleigh fading occurs when only scattered multipath signals arrive with no LOS path.",
+      "chapter": 9
+    },
+    {
+      "id": 17,
+      "q": "The input impedance of an ideal operational amplifier is:",
+      "options": [
+        "Zero",
+        "1 kΩ",
+        "100 kΩ",
+        "Infinite"
+      ],
+      "answer": 3,
+      "explanation": "An ideal op-amp draws zero input current, which corresponds to infinite input impedance.",
+      "chapter": 1
+    },
+    {
+      "id": 18,
+      "q": "Which protocol maps a known MAC address to an IP address?",
+      "options": [
+        "ARP",
+        "RARP",
+        "ICMP",
+        "IGMP"
+      ],
+      "answer": 1,
+      "explanation": "Reverse Address Resolution Protocol (RARP) finds an IP address from a known MAC address.",
+      "chapter": 5
+    },
+    {
+      "id": 19,
+      "q": "Which of the following C++ operators CANNOT be overloaded?",
+      "options": [
+        "+",
+        "==",
+        "::",
+        "[]"
+      ],
+      "answer": 2,
+      "explanation": "The scope resolution operator (::) cannot be overloaded in C++.",
+      "chapter": 3
+    },
+    {
+      "id": 20,
+      "q": "Asynchronous serial communication frames each byte using:",
+      "options": [
+        "Start and stop bits",
+        "Shared clock line",
+        "Sync characters only",
+        "Parity bits only"
+      ],
+      "answer": 0,
+      "explanation": "Asynchronous serial transmission uses start and stop bits to synchronize the receiver for each character.",
+      "chapter": 2
+    },
+    {
+      "id": 21,
+      "q": "Minimum antenna spacing typically needed for space diversity is:",
+      "options": [
+        "Half wavelength (λ/2)",
+        "One-tenth wavelength (λ/10)",
+        "Ten wavelengths (10λ)",
+        "Zero spacing"
+      ],
+      "answer": 0,
+      "explanation": "Spacing antennas by at least half a wavelength gives uncorrelated fading paths.",
+      "chapter": 9
+    },
+    {
+      "id": 22,
+      "q": "Output of an op-amp integrator for a square wave input is:",
+      "options": [
+        "Sine wave",
+        "Sawtooth wave",
+        "Pulse wave",
+        "Triangular wave"
+      ],
+      "answer": 3,
+      "explanation": "Integrating a constant positive or negative voltage produces a linear ramp, forming a triangular wave.",
+      "chapter": 1
+    },
+    {
+      "id": 23,
+      "q": "The diagonal matrix diag(1, 0.5, 0.7) represents:",
+      "options": [
+        "Translation along Y and Z",
+        "Scaling along Y and Z axes",
+        "Rotation about X-axis",
+        "Shearing along X-axis"
+      ],
+      "answer": 1,
+      "explanation": "Diagonal entries represent scaling factors (sx=1, sy=0.5, sz=0.7), scaling along the Y and Z axes.",
+      "chapter": 8
+    },
+    {
+      "id": 24,
+      "q": "How many switches are required for an 8x8 crossbar network?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "64"
+      ],
+      "answer": 3,
+      "explanation": "An N x N crossbar interconnection network requires N^2 switches, so 8 x 8 = 64.",
+      "chapter": 4
+    },
+    {
+      "id": 25,
+      "q": "A grammar is ambiguous if some string has more than one:",
+      "options": [
+        "Terminal symbol",
+        "Start symbol",
+        "Production rule",
+        "Parse tree"
+      ],
+      "answer": 3,
+      "explanation": "Ambiguity occurs when a single string can be generated by two or more distinct parse trees.",
+      "chapter": 8
+    },
+    {
+      "id": 26,
+      "q": "Superposition theorem cannot be used directly to find:",
+      "options": [
+        "Branch current",
+        "Node voltage",
+        "Loop current",
+        "Power"
+      ],
+      "answer": 3,
+      "explanation": "Power is proportional to the square of voltage or current, so it is a non-linear quantity.",
+      "chapter": 1
+    },
+    {
+      "id": 27,
+      "q": "What is the SWR when reflection coefficient magnitude |Γ| = 0.8?",
+      "options": [
+        "1.8",
+        "5",
+        "9",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "SWR = (1 + |Γ|) / (1 - |Γ|) = 1.8 / 0.2 = 9.",
+      "chapter": 6
+    },
+    {
+      "id": 28,
+      "q": "What does strlen(\"Nepal\") return in C?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "strlen() counts the characters before the null terminator, which is 5 for \"Nepal\".",
+      "chapter": 3
+    },
+    {
+      "id": 29,
+      "q": "A transistor behaves approximately as a linear device:",
+      "options": [
+        "In deep saturation region",
+        "Around Q-point with small signal",
+        "In cut-off region",
+        "With large input signals"
+      ],
+      "answer": 1,
+      "explanation": "For small signal variations around the Q-point, the transistor characteristics are nearly linear.",
+      "chapter": 1
+    },
+    {
+      "id": 30,
+      "q": "In perspective projection, non-parallel-to-view-plane lines converge at a:",
+      "options": [
+        "Vanishing point",
+        "Principal axis",
+        "Origin",
+        "Viewport center"
+      ],
+      "answer": 0,
+      "explanation": "Perspective projection makes parallel lines appear to meet at a vanishing point for realistic depth.",
+      "chapter": 8
+    },
+    {
+      "id": 31,
+      "q": "Which are the three phases of circuit switching?",
+      "options": [
+        "Encode, modulate, decode",
+        "Route, forward, drop",
+        "Setup, transfer, teardown",
+        "Request, buffer, flush"
+      ],
+      "answer": 2,
+      "explanation": "Circuit switching requires circuit setup, data transfer, and circuit teardown.",
+      "chapter": 9
+    },
+    {
+      "id": 32,
+      "q": "What is the legal status of NEC under Section 4 of the NEC Act?",
+      "options": [
+        "Autonomous corporate body",
+        "Private limited company",
+        "Ministry department",
+        "Non-governmental club"
+      ],
+      "answer": 0,
+      "explanation": "Section 4 establishes NEC as an autonomous corporate body with perpetual succession.",
+      "chapter": 10
+    },
+    {
+      "id": 33,
+      "q": "One Erlang represents one circuit occupied continuously for:",
+      "options": [
+        "One second",
+        "One minute",
+        "One day",
+        "One hour"
+      ],
+      "answer": 3,
+      "explanation": "One Erlang equals one full circuit-hour of traffic within a one-hour period.",
+      "chapter": 9
+    },
+    {
+      "id": 34,
+      "q": "Which header file is required for setw() and setprecision() in C++?",
+      "options": [
+        "<iomanip>",
+        "<iostream>",
+        "<fstream>",
+        "<string>"
+      ],
+      "answer": 0,
+      "explanation": "Parameterized stream manipulators like setw() and setprecision() are defined in <iomanip>.",
+      "chapter": 3
+    },
+    {
+      "id": 35,
+      "q": "Under NEC Act 2055 (Revised 2079), engineering academic institutions shall be ___ in the Council.",
+      "options": [
+        "Registered",
+        "Licensed",
+        "Recognized",
+        "Affiliated"
+      ],
+      "answer": 2,
+      "explanation": "The NEC Act requires all engineering academic institutions in Nepal to be recognized by the Council.",
+      "chapter": 10
+    },
+    {
+      "id": 36,
+      "q": "What is the value of the postfix expression 6 2 3 + *?",
+      "options": [
+        "15",
+        "20",
+        "30",
+        "36"
+      ],
+      "answer": 2,
+      "explanation": "Adding 2 and 3 gives 5, and multiplying 6 by 5 gives 30.",
+      "chapter": 7
+    },
+    {
+      "id": 37,
+      "q": "A 3 kHz channel with SNR = 7 has maximum capacity:",
+      "options": [
+        "6 kbps",
+        "21 kbps",
+        "9 kbps",
+        "3 kbps"
+      ],
+      "answer": 2,
+      "explanation": "C = 3000 × log2(1 + 7) = 3000 × 3 = 9 kbps.",
+      "chapter": 6
+    },
+    {
+      "id": 38,
+      "q": "Form factor of an AC waveform is the ratio of:",
+      "options": [
+        "Peak to RMS value",
+        "Average to RMS value",
+        "RMS to average value",
+        "Peak to average value"
+      ],
+      "answer": 2,
+      "explanation": "Form factor is defined as the RMS value divided by the average value over a half-cycle.",
+      "chapter": 1
+    },
+    {
+      "id": 39,
+      "q": "For a given regular language, the minimal DFA is:",
+      "options": [
+        "Always having one final state",
+        "Unique up to state renaming",
+        "Non-deterministic",
+        "Never unique"
+      ],
+      "answer": 1,
+      "explanation": "By the Myhill-Nerode theorem, every regular language has a unique minimal DFA up to isomorphism.",
+      "chapter": 8
+    },
+    {
+      "id": 40,
+      "q": "Statements written inside a VHDL PROCESS block execute:",
+      "options": [
+        "Sequentially",
+        "Concurrently",
+        "Randomly",
+        "In reverse order"
+      ],
+      "answer": 0,
+      "explanation": "Inside a VHDL PROCESS block, statements are evaluated sequentially from top to bottom.",
+      "chapter": 4
+    },
+    {
+      "id": 41,
+      "q": "Which IEEE standard specifies Token Bus?",
+      "options": [
+        "IEEE 802.3",
+        "IEEE 802.4",
+        "IEEE 802.5",
+        "IEEE 802.11"
+      ],
+      "answer": 1,
+      "explanation": "IEEE 802.4 defines the Token Bus LAN standard.",
+      "chapter": 5
+    },
+    {
+      "id": 42,
+      "q": "A sectional view in engineering drawing is primarily used to:",
+      "options": [
+        "Show external dimensions",
+        "Draw isometric shapes",
+        "Show internal features",
+        "Reduce drawing scale"
+      ],
+      "answer": 2,
+      "explanation": "A sectional view cuts through an object to clearly reveal hidden internal features.",
+      "chapter": 10
+    },
+    {
+      "id": 43,
+      "q": "A basic SR flip-flop is classified as a:",
+      "options": [
+        "Bistable multivibrator",
+        "Monostable multivibrator",
+        "Astable multivibrator",
+        "Voltage regulator"
+      ],
+      "answer": 0,
+      "explanation": "An SR flip-flop has two stable output states (0 and 1), making it a bistable multivibrator.",
+      "chapter": 2
+    },
+    {
+      "id": 44,
+      "q": "In the 8085 microprocessor, the accumulator is an:",
+      "options": [
+        "8-bit register",
+        "16-bit register",
+        "4-bit register",
+        "32-bit register"
+      ],
+      "answer": 0,
+      "explanation": "The 8085 accumulator (register A) is an 8-bit register used for arithmetic and logic operations.",
+      "chapter": 2
+    },
+    {
+      "id": 45,
+      "q": "A process waiting for an I/O event to complete is in which state?",
+      "options": [
+        "Waiting",
+        "Ready",
+        "Running",
+        "New"
+      ],
+      "answer": 0,
+      "explanation": "A process blocked on I/O or an event stays in the Waiting (Blocked) state.",
+      "chapter": 7
+    },
+    {
+      "id": 46,
+      "q": "At which OSI layer does a packet-filtering firewall mainly operate?",
+      "options": [
+        "Network layer",
+        "Physical layer",
+        "Data Link layer",
+        "Presentation layer"
+      ],
+      "answer": 0,
+      "explanation": "A packet-filtering firewall inspects IP headers and filters packets mainly at the Network layer.",
+      "chapter": 5
+    },
+    {
+      "id": 47,
+      "q": "Which 8085 pins handle DMA request and acknowledge?",
+      "options": [
+        "INTR and INTA",
+        "SID and SOD",
+        "ALE and READY",
+        "HOLD and HLDA"
+      ],
+      "answer": 3,
+      "explanation": "A DMA controller asserts HOLD to request the bus, and the 8085 replies with HLDA when it releases the bus.",
+      "chapter": 2
+    },
+    {
+      "id": 48,
+      "q": "Who casts the deciding vote in case of a tie in an NEC Council meeting?",
+      "options": [
+        "Registrar",
+        "NEA President",
+        "Senior-most member",
+        "Chairperson"
+      ],
+      "answer": 3,
+      "explanation": "The Chairperson exercises a casting vote to break a tie in NEC Council decisions.",
+      "chapter": 10
+    },
+    {
+      "id": 49,
+      "q": "What are the minimum and maximum shareholders in a Private Limited company in Nepal?",
+      "options": [
+        "2 and 50",
+        "1 and 101",
+        "7 and 101",
+        "1 and 50"
+      ],
+      "answer": 1,
+      "explanation": "Under Nepal's Companies Act, a Private Limited company can have 1 to 101 shareholders.",
+      "chapter": 10
+    },
+    {
+      "id": 50,
+      "q": "What is the cardinality of the set {0^4}?",
+      "options": [
+        "0",
+        "4",
+        "16",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "The set {0^4} contains only a single string, 0000, so its cardinality is 1.",
+      "chapter": 8
+    },
+    {
+      "id": 51,
+      "q": "Which 8085 instruction enables maskable interrupts?",
+      "options": [
+        "DI",
+        "EI",
+        "RIM",
+        "HLT"
+      ],
+      "answer": 1,
+      "explanation": "The EI (Enable Interrupt) instruction sets the interrupt enable flip-flop to allow maskable interrupts.",
+      "chapter": 2
+    },
+    {
+      "id": 52,
+      "q": "What is the size of the 8086 instruction queue?",
+      "options": [
+        "4 bytes",
+        "6 bytes",
+        "8 bytes",
+        "16 bytes"
+      ],
+      "answer": 1,
+      "explanation": "The 8086 BIU prefetches up to 6 bytes of instructions into its FIFO queue to speed up execution.",
+      "chapter": 2
+    },
+    {
+      "id": 53,
+      "q": "What is the fixed header size of a UDP datagram?",
+      "options": [
+        "20 bytes",
+        "16 bytes",
+        "40 bytes",
+        "8 bytes"
+      ],
+      "answer": 3,
+      "explanation": "A UDP header is always 8 bytes: source port, destination port, length, and checksum.",
+      "chapter": 5
+    },
+    {
+      "id": 54,
+      "q": "Automatic destruction of local objects during exception propagation is called:",
+      "options": [
+        "Garbage collection",
+        "Memory leaking",
+        "Stack unwinding",
+        "Dynamic binding"
+      ],
+      "answer": 2,
+      "explanation": "Stack unwinding calls destructors for local objects as execution exits try blocks searching for a handler.",
+      "chapter": 3
+    },
+    {
+      "id": 55,
+      "q": "The Pumping Lemma for regular languages proves a language is:",
+      "options": [
+        "Regular",
+        "Finite",
+        "Decidable",
+        "Not regular"
+      ],
+      "answer": 3,
+      "explanation": "The Pumping Lemma is used by contradiction to prove that a language is not regular.",
+      "chapter": 8
+    },
+    {
+      "id": 56,
+      "q": "A balanced delta of three 3 Ω resistors gives star resistance per branch of:",
+      "options": [
+        "9 Ω",
+        "3 Ω",
+        "1 Ω",
+        "1.5 Ω"
+      ],
+      "answer": 2,
+      "explanation": "For a balanced delta-to-star conversion, each star resistance is R_delta / 3 = 3 / 3 = 1 Ω.",
+      "chapter": 1
+    },
+    {
+      "id": 57,
+      "q": "Which protocol provides transport-layer encryption for HTTPS?",
+      "options": [
+        "IPsec",
+        "PGP",
+        "TLS",
+        "SNMP"
+      ],
+      "answer": 2,
+      "explanation": "Transport Layer Security (TLS) encrypts HTTP traffic to provide HTTPS.",
+      "chapter": 5
+    },
+    {
+      "id": 58,
+      "q": "Don't care conditions in a K-map are used to:",
+      "options": [
+        "Increase gate count",
+        "Simplify Boolean expressions",
+        "Remove clock skew",
+        "Detect parity errors"
+      ],
+      "answer": 1,
+      "explanation": "Don't care entries can be treated as 1 or 0 to form larger K-map groups and simplify logic.",
+      "chapter": 2
+    },
+    {
+      "id": 59,
+      "q": "An ideal current source has internal resistance equal to:",
+      "options": [
+        "Infinite",
+        "Zero",
+        "1 Ω",
+        "Very small"
+      ],
+      "answer": 0,
+      "explanation": "An ideal current source has infinite parallel internal resistance so it delivers constant current.",
+      "chapter": 1
+    },
+    {
+      "id": 60,
+      "q": "If an NFA has n states, the equivalent DFA has at most:",
+      "options": [
+        "n states",
+        "n^2 states",
+        "2n states",
+        "2^n states"
+      ],
+      "answer": 3,
+      "explanation": "Subset construction can produce up to 2^n states for an n-state NFA.",
+      "chapter": 8
+    },
+    {
+      "id": 61,
+      "q": "Pre-emphasis in FM transmitters is used to boost:",
+      "options": [
+        "DC components",
+        "Carrier amplitude",
+        "High-frequency signals",
+        "Low-frequency signals"
+      ],
+      "answer": 2,
+      "explanation": "Pre-emphasis boosts high audio frequencies before transmission to improve output SNR.",
+      "chapter": 6
+    },
+    {
+      "id": 62,
+      "q": "If 1 cm on a drawing represents 1 meter, what is the RF?",
+      "options": [
+        "1 : 100",
+        "1 : 10",
+        "1 : 1000",
+        "100 : 1"
+      ],
+      "answer": 0,
+      "explanation": "Since 1 meter equals 100 cm, the Representative Fraction is 1 cm / 100 cm = 1 : 100.",
+      "chapter": 10
+    },
+    {
+      "id": 63,
+      "q": "Interleaving is used to obtain which type of diversity?",
+      "options": [
+        "Space diversity",
+        "Time diversity",
+        "Frequency diversity",
+        "Polarization diversity"
+      ],
+      "answer": 1,
+      "explanation": "Interleaving spreads coded bits over time to achieve time diversity against burst errors.",
+      "chapter": 9
+    },
+    {
+      "id": 64,
+      "q": "Which SQL join returns all left table rows and matching right rows?",
+      "options": [
+        "INNER JOIN",
+        "RIGHT JOIN",
+        "CROSS JOIN",
+        "LEFT JOIN"
+      ],
+      "answer": 3,
+      "explanation": "LEFT JOIN keeps all rows from the left table, filling unmatched right columns with NULL.",
+      "chapter": 7
+    },
+    {
+      "id": 65,
+      "q": "Distance vector routing is based on which algorithm?",
+      "options": [
+        "Dijkstra algorithm",
+        "Bellman-Ford algorithm",
+        "Prim algorithm",
+        "Kruskal algorithm"
+      ],
+      "answer": 1,
+      "explanation": "Distance vector protocols like RIP compute shortest paths using the Bellman-Ford algorithm.",
+      "chapter": 5
+    },
+    {
+      "id": 66,
+      "q": "Which instruction saves the return address and jumps to a subroutine?",
+      "options": [
+        "JMP",
+        "RET",
+        "CALL",
+        "NOP"
+      ],
+      "answer": 2,
+      "explanation": "CALL pushes the current Program Counter onto the stack and transfers control to the subroutine.",
+      "chapter": 2
+    },
+    {
+      "id": 67,
+      "q": "Which protocol maps telephone numbers to IP addresses using DNS?",
+      "options": [
+        "ARP",
+        "DHCP",
+        "ENUM",
+        "MGCP"
+      ],
+      "answer": 2,
+      "explanation": "ENUM translates standard E.164 telephone numbers into IP addresses via DNS.",
+      "chapter": 9
+    },
+    {
+      "id": 68,
+      "q": "Which operator allocates memory on the heap and calls the constructor?",
+      "options": [
+        "new",
+        "malloc",
+        "calloc",
+        "alloc"
+      ],
+      "answer": 0,
+      "explanation": "In C++, the new operator allocates memory and automatically invokes the object's constructor.",
+      "chapter": 3
+    },
+    {
+      "id": 69,
+      "q": "What is the main function of Cisco Packet Tracer?",
+      "options": [
+        "Packet sniffing",
+        "Firewall filtering",
+        "DNS resolution",
+        "Network simulation and configuration"
+      ],
+      "answer": 3,
+      "explanation": "Cisco Packet Tracer is a tool for simulating networks and testing device configurations.",
+      "chapter": 5
+    },
+    {
+      "id": 70,
+      "q": "Which material has the largest energy band gap?",
+      "options": [
+        "Conductor",
+        "Semiconductor",
+        "Insulator",
+        "Superconductor"
+      ],
+      "answer": 2,
+      "explanation": "Insulators have a very wide forbidden energy band gap (typically > 5 eV), preventing electron flow.",
+      "chapter": 1
+    },
+    {
+      "id": 71,
+      "q": "Which of the following is NOT an error detection mechanism?",
+      "options": [
+        "CRC",
+        "Checksum",
+        "Parity check",
+        "Sliding Window"
+      ],
+      "answer": 3,
+      "explanation": "Sliding Window is a flow control protocol, whereas CRC, checksum, and parity detect errors.",
+      "chapter": 5
+    },
+    {
+      "id": 72,
+      "q": "What is the correct sequence of the four main project life cycle phases?",
+      "options": [
+        "Planning, initiation, execution, closure",
+        "Initiation, execution, planning, closure",
+        "Initiation, planning, execution, closure",
+        "Execution, planning, initiation, closure"
+      ],
+      "answer": 2,
+      "explanation": "A standard project progresses through initiation, planning, execution, and closure.",
+      "chapter": 10
+    },
+    {
+      "id": 73,
+      "q": "What is the standard term of office for NEC Council members and the Registrar?",
+      "options": [
+        "4 years",
+        "2 years",
+        "3 years",
+        "5 years"
+      ],
+      "answer": 0,
+      "explanation": "Under the NEC Act, both Council members and the Registrar serve a 4-year term.",
+      "chapter": 10
+    },
+    {
+      "id": 74,
+      "q": "Using repeatability (LCM), what is the study period for 6-year and 8-year projects?",
+      "options": [
+        "14 years",
+        "48 years",
+        "24 years",
+        "12 years"
+      ],
+      "answer": 2,
+      "explanation": "The least common multiple (LCM) of 6 years and 8 years is 24 years.",
+      "chapter": 10
+    },
+    {
+      "id": 75,
+      "q": "Which inter-AS path-vector routing protocol runs the Internet backbone?",
+      "options": [
+        "RIP",
+        "OSPF",
+        "BGP",
+        "EIGRP"
+      ],
+      "answer": 2,
+      "explanation": "Border Gateway Protocol (BGP) exchanges routing information between Autonomous Systems.",
+      "chapter": 5
+    },
+    {
+      "id": 76,
+      "q": "Which line code is self-clocking with a mid-bit transition?",
+      "options": [
+        "AMI",
+        "Unipolar NRZ",
+        "Manchester",
+        "Polar NRZ"
+      ],
+      "answer": 2,
+      "explanation": "Manchester encoding transitions in the middle of every bit, making clock recovery easy.",
+      "chapter": 6
+    },
+    {
+      "id": 77,
+      "q": "Maximum memory directly addressable by the 8085 microprocessor is:",
+      "options": [
+        "64 KB",
+        "32 KB",
+        "1 MB",
+        "16 KB"
+      ],
+      "answer": 0,
+      "explanation": "With a 16-bit address bus, 8085 can address 2^16 = 65,536 bytes, or 64 KB of memory.",
+      "chapter": 2
+    },
+    {
+      "id": 78,
+      "q": "If the IPv4 IHL field value is 5, the header length is:",
+      "options": [
+        "5 bytes",
+        "10 bytes",
+        "40 bytes",
+        "20 bytes"
+      ],
+      "answer": 3,
+      "explanation": "IHL counts 32-bit (4-byte) words, so 5 × 4 = 20 bytes.",
+      "chapter": 9
+    },
+    {
+      "id": 79,
+      "q": "What is the minimum size of an IPv4 header?",
+      "options": [
+        "8 bytes",
+        "16 bytes",
+        "20 bytes",
+        "40 bytes"
+      ],
+      "answer": 2,
+      "explanation": "An IPv4 header without options is always 20 bytes long.",
+      "chapter": 9
+    },
+    {
+      "id": 80,
+      "q": "Which digital filter is always guaranteed to be BIBO stable?",
+      "options": [
+        "IIR filter",
+        "Chebyshev filter",
+        "FIR filter",
+        "Butterworth filter"
+      ],
+      "answer": 2,
+      "explanation": "FIR filters are non-recursive with all poles at the origin, so they are always stable.",
+      "chapter": 6
+    },
+    {
+      "id": 81,
+      "q": "Which I/O scheme shares the same address space for memory and I/O?",
+      "options": [
+        "Memory-mapped I/O",
+        "Isolated I/O",
+        "Port-mapped I/O",
+        "Serial I/O"
+      ],
+      "answer": 0,
+      "explanation": "Memory-mapped I/O assigns I/O device registers to addresses within the regular memory address space.",
+      "chapter": 4
+    },
+    {
+      "id": 82,
+      "q": "Which internal mechanism implements runtime polymorphism in C++?",
+      "options": [
+        "vtable and vptr",
+        "Macro expansion",
+        "Inline substitution",
+        "Static linking"
+      ],
+      "answer": 0,
+      "explanation": "C++ uses a virtual table (vtable) and virtual pointer (vptr) to dispatch virtual function calls at runtime.",
+      "chapter": 3
+    },
+    {
+      "id": 83,
+      "q": "A PDA can accept a language by final state or by:",
+      "options": [
+        "Empty stack",
+        "Full stack",
+        "Halting state",
+        "Dead state"
+      ],
+      "answer": 0,
+      "explanation": "Acceptance by final state and acceptance by empty stack are equivalent for non-deterministic PDAs.",
+      "chapter": 8
+    },
+    {
+      "id": 84,
+      "q": "Relative motion between transmitter and receiver in wireless channels causes:",
+      "options": [
+        "Thermal noise",
+        "Quantization error",
+        "Doppler spread",
+        "Crosstalk"
+      ],
+      "answer": 2,
+      "explanation": "Motion shifts the carrier frequency, creating Doppler spread in the received signal.",
+      "chapter": 9
+    },
+    {
+      "id": 85,
+      "q": "Slope overload distortion occurs in which modulation technique?",
+      "options": [
+        "PSK",
+        "Delta modulation",
+        "Standard AM",
+        "PAM"
+      ],
+      "answer": 1,
+      "explanation": "Slope overload happens in delta modulation when the signal changes faster than step size allows.",
+      "chapter": 6
+    },
+    {
+      "id": 86,
+      "q": "According to De Morgan's law, (A · B)' equals:",
+      "options": [
+        "A' · B'",
+        "A + B",
+        "A' + B'",
+        "(A + B)'"
+      ],
+      "answer": 2,
+      "explanation": "De Morgan's first theorem states that the complement of a product equals the sum of the complements.",
+      "chapter": 2
+    },
+    {
+      "id": 87,
+      "q": "What is the vector address of RST 7.5 in 8085?",
+      "options": [
+        "0024H",
+        "0034H",
+        "003CH",
+        "002CH"
+      ],
+      "answer": 2,
+      "explanation": "The vector address of RST 7.5 is 7.5 × 8 = 60 in decimal, which equals 003CH.",
+      "chapter": 2
+    },
+    {
+      "id": 88,
+      "q": "Which display technology is self-emissive and needs no backlight?",
+      "options": [
+        "Twisted Nematic LCD",
+        "IPS LCD",
+        "OLED",
+        "Passive matrix LCD"
+      ],
+      "answer": 2,
+      "explanation": "OLED pixels emit their own light directly without requiring a separate backlight.",
+      "chapter": 8
+    },
+    {
+      "id": 89,
+      "q": "In VHDL, what describes the internal behavior or structure of a design?",
+      "options": [
+        "Entity",
+        "Architecture",
+        "Library",
+        "Generic"
+      ],
+      "answer": 1,
+      "explanation": "A VHDL architecture defines the internal logic, behavior, or structural connections of an entity.",
+      "chapter": 4
+    },
+    {
+      "id": 90,
+      "q": "In PERT, what is the formula for expected activity time (te)?",
+      "options": [
+        "(to + tm + tp) / 3",
+        "(to + 4tm + tp) / 6",
+        "(to + 2tm + tp) / 4",
+        "(tp - to) / 6"
+      ],
+      "answer": 1,
+      "explanation": "PERT calculates expected time as a weighted average: (optimistic + 4 × most likely + pessimistic) / 6.",
+      "chapter": 10
+    },
+    {
+      "id": 91,
+      "q": "Which law did Maxwell modify by adding displacement current?",
+      "options": [
+        "Ampere's circuital law",
+        "Gauss's law",
+        "Coulomb's law",
+        "Faraday's law"
+      ],
+      "answer": 0,
+      "explanation": "Maxwell added ∂D/∂t to Ampere's law to make it consistent with charge conservation.",
+      "chapter": 6
+    },
+    {
+      "id": 92,
+      "q": "Which operator accesses a structure member through a pointer in C?",
+      "options": [
+        "->",
+        ".",
+        "*",
+        "&"
+      ],
+      "answer": 0,
+      "explanation": "The arrow operator (->) dereferences a structure pointer to access its member.",
+      "chapter": 3
+    },
+    {
+      "id": 93,
+      "q": "What is the maximum channel efficiency of Slotted ALOHA?",
+      "options": [
+        "18.4%",
+        "25%",
+        "50%",
+        "36.8%"
+      ],
+      "answer": 3,
+      "explanation": "Slotted ALOHA doubles Pure ALOHA's efficiency to 1/e, which is about 36.8%.",
+      "chapter": 5
+    },
+    {
+      "id": 94,
+      "q": "In BCNF, for every non-trivial functional dependency X -> Y, X must be a:",
+      "options": [
+        "Foreign key",
+        "Prime attribute",
+        "Partial key",
+        "Superkey"
+      ],
+      "answer": 3,
+      "explanation": "BCNF requires the left-hand side of every non-trivial functional dependency to be a superkey.",
+      "chapter": 7
+    },
+    {
+      "id": 95,
+      "q": "When two concurrent transactions overwrite each other's updates, it causes a:",
+      "options": [
+        "Dirty read",
+        "Cascading rollback",
+        "Starvation",
+        "Lost update"
+      ],
+      "answer": 3,
+      "explanation": "A lost update happens when one transaction's committed write is overwritten by another.",
+      "chapter": 7
+    },
+    {
+      "id": 96,
+      "q": "Which of the following is an active circuit element?",
+      "options": [
+        "Resistor",
+        "Inductor",
+        "Voltage source",
+        "Capacitor"
+      ],
+      "answer": 2,
+      "explanation": "A voltage source can supply energy to a circuit, making it an active element.",
+      "chapter": 1
+    },
+    {
+      "id": 97,
+      "q": "In VHDL, a bus is represented as a:",
+      "options": [
+        "Signal",
+        "Variable",
+        "Generic",
+        "Constant"
+      ],
+      "answer": 0,
+      "explanation": "VHDL signals represent physical wires and multi-bit buses that connect hardware components.",
+      "chapter": 4
+    },
+    {
+      "id": 98,
+      "q": "Which automaton recognizes Context-Free Languages?",
+      "options": [
+        "Finite Automaton",
+        "Linear Bounded Automaton",
+        "Mealy Machine",
+        "Pushdown Automaton"
+      ],
+      "answer": 3,
+      "explanation": "Pushdown automata (PDAs) use a stack and recognize exactly the context-free languages.",
+      "chapter": 8
+    },
+    {
+      "id": 99,
+      "q": "Why should a polymorphic base class have a virtual destructor?",
+      "options": [
+        "Faster compilation",
+        "Proper derived object cleanup",
+        "Allow multiple constructors",
+        "Prevent overloading"
+      ],
+      "answer": 1,
+      "explanation": "A virtual destructor ensures the derived class destructor runs when deleting via a base pointer.",
+      "chapter": 3
+    },
+    {
+      "id": 100,
+      "q": "Random-scan displays are primarily suited for:",
+      "options": [
+        "Line-drawing applications",
+        "Photorealistic shading",
+        "Bitmap image editing",
+        "Video playback"
+      ],
+      "answer": 0,
+      "explanation": "Random-scan (vector) displays direct the beam only to lines being drawn, ideal for line drawings.",
+      "chapter": 8
+    }
+  ]
+}

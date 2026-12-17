@@ -1,0 +1,184 @@
+{
+  "id": 4,
+  "code": "ACtE04",
+  "title": "Computer Organization and Embedded System",
+  "shortTitle": "Comp. Org. & Embedded",
+  "subtopics": [
+    {
+      "id": "4.1",
+      "code": "ACtE0401",
+      "title": "Control and central processing units",
+      "summary": "Covers CPU control unit design, datapath components, instruction formats, addressing modes, RISC vs CISC philosophies, and instruction pipelining.",
+      "concept": [
+        "The Central Processing Unit (CPU) executes programs by repeatedly fetching, decoding, and executing instructions using two cooperating halves: the datapath and the Control Unit (CU). The datapath contains the ALU (which performs arithmetic/logic and updates status flags $Z, C, N, V$), the Address Generation Unit (AGU), and key registers like the Program Counter ($\\text{PC}$), Instruction Register ($\\text{IR}$), $\\text{MAR}$, and $\\text{MDR}$. The CU generates the timing and control signals that steer data through the datapath: a hardwired CU builds these signals directly from fast, fixed logic gates (favored in RISC), while a microprogrammed CU reads sequences of microinstructions from an internal Control Memory ROM—slower, but much easier to design and update for complex CISC instruction sets.",
+        "Instruction Set Architectures (ISAs) differ in how they specify operands and locate data in memory. Instructions may carry $3$, $2$, $1$ (accumulator-based), or $0$ (stack-based) explicit addresses, and addressing modes compute the Effective Address ($\\text{EA}$) in flexible ways—such as Immediate (constant embedded in the instruction), Direct ($\\text{EA} = A$), Indirect ($\\text{EA} = (A)$), Indexed ($\\text{EA} = A + \\text{Index}$), or PC-Relative ($\\text{EA} = \\text{PC} + \\text{offset}$) for branches. RISC processors streamline decoding with fixed-length instructions, many registers, and load/store-only memory access, whereas CISC processors pack multi-step operations into variable-length instructions.",
+        "To execute programs faster without drastically increasing clock frequency, modern CPUs use instruction pipelining—splitting execution into $k$ assembly-line stages (such as $\\text{IF}, \\text{ID}, \\text{EX}, \\text{MEM}, \\text{WB}$) so $k$ different instructions overlap in flight simultaneously. Pipelining does not shorten the time a single instruction takes from start to finish; instead, it boosts overall throughput toward $1$ instruction per clock cycle ($\\text{CPI} \\to 1$, ideal speedup $\\to k$). In real pipelines, speedup is reduced by hazards: structural hazards (two stages needing the same hardware), data hazards (an instruction needing a result not yet written, mitigated by forwarding or stalling), and control hazards (branches changing the $\\text{PC}$, mitigated by branch prediction)."
+      ],
+      "workedExample": "Consider a $k = 5$-stage pipeline with clock period $T_{\\text{clk}} = 2\\text{ ns}$ executing $N = 100$ instructions with no hazards. A non-pipelined CPU taking $5$ cycles per instruction requires $T_{\\text{non-pipe}} = k N T_{\\text{clk}} = 5 \\times 100 \\times 2\\text{ ns} = 1000\\text{ ns}$. The pipelined CPU finishes in $T_{\\text{pipe}} = (k + N - 1)T_{\\text{clk}} = (5 + 100 - 1) \\times 2\\text{ ns} = 208\\text{ ns}$, achieving a speedup of $S = 1000 / 208 \\approx 4.81$ (approaching $k = 5$ as $N \\to \\infty$).",
+      "keyPoints": [
+        "Hardwired CU uses fixed combinational/sequential logic—faster (favored in RISC) but rigid; Microprogrammed CU stores control words in Control Memory (ROM)—slower but flexible and easy to modify (CISC).",
+        "ALU executes arithmetic/logic operations and sets status flags ($Z, C, N, V$); AGU computes effective addresses; key registers include $\\text{PC}$, $\\text{IR}$, $\\text{MAR}$, $\\text{MDR}$, and $\\text{ACC}$.",
+        "Instruction formats by operand count: $3$-address (register-to-register), $2$-address, $1$-address (accumulator-based), and $0$-address (stack-based `PUSH`/`POP`).",
+        "Addressing modes: Immediate (operand in instruction), Direct ($\\text{EA} = A$), Indirect ($\\text{EA} = (A)$), Register, Register Indirect ($\\text{EA} = (R)$), Indexed ($\\text{EA} = A + \\text{Index}$), and Relative ($\\text{EA} = \\text{PC} + \\text{offset}$).",
+        "RISC uses fixed-length instructions, load/store memory access, many registers, and single-cycle execution; CISC uses variable-length instructions, memory-to-memory ops, and microprogrammed control.",
+        "Pipelining overlaps instruction stages ($\\text{IF}, \\text{ID}, \\text{EX}, \\text{MEM}, \\text{WB}$) to maximize throughput (ideal $\\text{CPI} = 1$, speedup $= k$ stages), without reducing single-instruction latency.",
+        "Pipeline hazards: Structural (resource conflict), Data (RAW, WAR, WAW—mitigated by forwarding/stalling), and Control (branches—mitigated by branch prediction and delayed branching)."
+      ],
+      "formulas": [
+        "$k$-Stage Pipeline Time ($N$ instructions): $T = (k + N - 1)\\,T_{\\text{clk}}$",
+        "Ideal Pipeline Speedup: $S = \\frac{kN}{k + N - 1} \\xrightarrow{N \\to \\infty} k$",
+        "CPU Execution Time: $T_{\\text{CPU}} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}} = \\frac{\\text{IC} \\times \\text{CPI}}{f_{\\text{clk}}}$"
+      ],
+      "examTips": [
+        "Pipelining improves instruction THROUGHPUT, not individual instruction execution latency (latch overhead slightly increases single-instruction time).",
+        "PC-relative addressing ($\\text{EA} = \\text{PC} + \\text{offset}$) is standard for branch targets and position-independent (relocatable) code."
+      ]
+    },
+    {
+      "id": "4.2",
+      "code": "ACtE0402",
+      "title": "Computer arithmetic and memory system",
+      "summary": "Covers signed binary arithmetic, IEEE 754 floating-point format, memory hierarchy, cache mapping and policies, and virtual memory with TLB.",
+      "concept": [
+        "Computers represent signed integers in $2$'s complement because it gives a single unique representation for $0$ and allows the same adder hardware to perform both addition and subtraction. An $n$-bit $2$'s complement number spans $[-2^{n-1},\\; 2^{n-1} - 1]$; overflow happens when adding two same-sign numbers produces a result of the opposite sign (equivalently, carry-in $\\ne$ carry-out at the MSB). For real numbers with huge dynamic range, IEEE 754 floating-point packs a sign bit $S$, a biased exponent $E$, and a normalized fraction $M$ with an implicit leading $1$, representing $(-1)^S \\times (1.M) \\times 2^{E - \\text{Bias}}$.",
+        "Because fast memory (SRAM) is expensive and large memory (DRAM/SSD) is slow, computers organize storage into a memory hierarchy: CPU Registers $\\to$ Cache (SRAM) $\\to$ Main Memory (DRAM) $\\to$ Disk/SSD. This hierarchy works because real programs exhibit locality of reference—temporal locality (data used now will likely be reused soon, such as loop variables) and spatial locality (nearby addresses will likely be accessed next, such as array elements). Cache memory exploits both by pulling whole blocks of nearby words close to the CPU.",
+        "Cache mapping determines where a main-memory block can sit: direct-mapped puts each block in exactly one line ($\\text{Block} \\bmod N$, fast hardware but prone to conflict misses), fully associative allows any line (fewest conflicts but expensive parallel comparators), and $k$-way set-associative splits the cache into sets for the best balance. On a cache write, write-through updates RAM immediately while write-back delays RAM updates until eviction using a dirty bit. Finally, virtual memory gives every process a large private virtual address space mapped to physical RAM via page tables; a small, fast hardware cache called the TLB speeds up this virtual-to-physical translation."
+      ],
+      "workedExample": "Suppose a CPU has an L1 cache access time of $T_{\\text{cache}} = 2\\text{ ns}$, a cache hit rate of $95\\%$ (so $\\text{MissRate} = 1 - 0.95 = 0.05$), and a main-memory miss penalty of $40\\text{ ns}$. Using the Average Memory Access Time formula, $\\text{AMAT} = T_{\\text{cache}} + \\text{MissRate} \\times \\text{MissPenalty} = 2 + 0.05 \\times 40 = 2 + 2 = 4\\text{ ns}$—ten times faster than accessing main memory directly.",
+      "keyPoints": [
+        "$2$'s complement is standard for signed integers (unique zero); overflow occurs when adding same-sign numbers produces the opposite sign (MSB carry-in $\\ne$ carry-out). Booth's algorithm multiplies signed $2$'s complement numbers.",
+        "IEEE 754 floating-point: Single ($32$-bit) $= 1$ sign $+ 8$ exponent (bias $127$) $+ 23$ mantissa; Double ($64$-bit) $= 1$ sign $+ 11$ exponent (bias $1023$) $+ 52$ mantissa, with an implicit leading $1$.",
+        "Memory hierarchy (Registers $\\to$ Cache SRAM $\\to$ Main DRAM $\\to$ Disk/SSD) leverages Temporal locality (recent items reused soon) and Spatial locality (nearby addresses accessed soon).",
+        "Cache mapping: Direct-mapped ($\\text{Line} = \\text{Block} \\bmod N$, fast, conflict misses), Fully associative (any line, costly comparators), and $k$-way Set-associative ($\\text{Set} = \\text{Block} \\bmod S$, best tradeoff).",
+        "Replacement policies for associative caches: LRU (best hit rate), FIFO (oldest evicted), and Random (simplest hardware); direct-mapped caches require no replacement policy.",
+        "Write policies: Write-through updates cache and RAM together (simple, high bus traffic); Write-back updates cache only and uses a dirty bit to write to RAM on eviction (faster, lower traffic).",
+        "Virtual memory translates virtual to physical addresses via page tables; the TLB (Translation Lookaside Buffer) is a fast associative cache of recent page table entries."
+      ],
+      "formulas": [
+        "IEEE 754 Floating Point: $(-1)^S \\times (1.M) \\times 2^{E - \\text{Bias}}$ ($\\text{Bias} = 127\\text{ single},\\; 1023\\text{ double}$)",
+        "Average Memory Access Time: $\\text{AMAT} = T_{\\text{cache}} + \\text{MissRate} \\times \\text{MissPenalty}$",
+        "2's Complement Range ($n$-bit): $[-2^{n-1},\\; 2^{n-1} - 1]$",
+        "Cache Address Split: $\\text{Address Bits} = \\text{Tag} + \\text{Index} + \\text{Block Offset}$"
+      ],
+      "examTips": [
+        "Direct-mapped is $1$-way set-associative; fully associative is $N$-way set-associative ($1$ set).",
+        "Cache uses SRAM (fast, $6\\text{T}$ cell, no refresh); Main RAM uses DRAM ($1\\text{T}1\\text{C}$, high density, requires periodic refresh)."
+      ]
+    },
+    {
+      "id": "4.3",
+      "code": "ACtE0403",
+      "title": "Input-Output organization and multiprocessor",
+      "summary": "Covers I/O transfer modes (programmed, interrupt, DMA), Flynn's parallel taxonomy, SMP vs NUMA, interconnection networks, and cache coherence.",
+      "concept": [
+        "Peripherals like disks, keyboards, and sensors run orders of magnitude slower than the CPU, so I/O organization focuses on moving data without wasting CPU cycles. In Programmed I/O (polling), the CPU sits in a busy-wait loop repeatedly checking a status flag—simple, but wasteful. Interrupt-driven I/O lets the CPU do useful work until the device asserts an IRQ line, prompting the CPU to pause, run an Interrupt Service Routine (ISR), and resume. For high-speed bulk transfers (like disk or video streams), Direct Memory Access (DMA) hands bus control to a dedicated DMA controller that moves blocks directly between I/O and RAM—either all at once (burst mode) or one word at a time (cycle stealing)—leaving the CPU free except for initial setup and a final completion interrupt.",
+        "To scale performance beyond a single core, parallel computers are classified by Flynn's taxonomy according to how many instruction and data streams run simultaneously: SISD (classic single-core CPU), SIMD (one instruction applied across many data elements at once, as in GPUs and vector units), MISD (rare fault-tolerant redundancy), and MIMD (independent cores executing different instructions on different data, as in modern multicore CPUs and server clusters).",
+        "In shared-memory MIMD systems, Symmetric Multiprocessing (SMP/UMA) connects all processors to one shared RAM with equal access latency, which is easy to program but bottlenecks on the shared bus as core count grows. NUMA (Non-Uniform Memory Access) solves scalability by attaching fast local RAM to each processor node while still allowing slower remote access across an interconnection network (ranging from shared buses to $N^2$-switch crossbars or multistage Omega networks). Because each core keeps its own private cache, cache coherence protocols like MESI (Modified, Exclusive, Shared, Invalid) snoop bus traffic to ensure no core ever reads a stale copy of shared data."
+      ],
+      "workedExample": "Suppose you need to connect $N = 8$ processors to $N = 8$ memory modules. A non-blocking Crossbar switch requires $N^2 = 8^2 = 64$ crosspoint switches, which grows quadratically and becomes expensive at large $N$. In contrast, a multistage Omega network uses $\\log_2 N = 3$ stages with $N/2 = 4$ switches ($2 \\times 2$) per stage, requiring only $(N/2)\\log_2 N = 4 \\times 3 = 12$ switches—a huge hardware saving at the cost of occasional blocking.",
+      "keyPoints": [
+        "Programmed I/O (Polling) makes the CPU continuously check device status flags in a busy-wait loop—simple hardware but wastes CPU time.",
+        "Interrupt-driven I/O lets peripherals signal the CPU via IRQ only when ready; the CPU saves context, executes the ISR (vectored or daisy-chain priority), and resumes.",
+        "DMA (Direct Memory Access) transfers bulk data directly between I/O and RAM without CPU involvement during transfer; Burst mode holds the bus for the whole block, while Cycle Stealing transfers one word per stolen cycle.",
+        "Flynn's Taxonomy: SISD (uniprocessor), SIMD (vector/GPU data parallelism), MISD (rare/fault-tolerant redundancy), and MIMD (multicore CPUs and clusters).",
+        "SMP/UMA (Uniform Memory Access) gives all processors equal latency to shared RAM over a common bus (limited scalability); NUMA (Non-Uniform Memory Access) has faster local RAM than remote RAM (scales better).",
+        "Interconnection networks: Shared Bus (low cost, bottleneck), Crossbar Switch (non-blocking, $N^2$ switches), Multistage/Omega ($O(N \\log N)$ switches), and Mesh/Hypercube.",
+        "Cache coherence keeps shared data consistent across processor caches using snooping protocols (e.g., MESI: Modified, Exclusive, Shared, Invalid) or directory-based protocols."
+      ],
+      "formulas": [
+        "Crossbar Switch Count ($N \\times N$): $N^2\\text{ switches}$",
+        "MESI Coherence States: $\\text{M (Modified)},\\; \\text{E (Exclusive)},\\; \\text{S (Shared)},\\; \\text{I (Invalid)}$"
+      ],
+      "examTips": [
+        "In DMA, the CPU is only needed for initial setup (start address, word count, direction) and the completion interrupt—never per-word transfer.",
+        "GPUs and vector processors are classic SIMD examples; standard multicore processors are MIMD (SMP)."
+      ]
+    },
+    {
+      "id": "4.4",
+      "code": "ACtE0404",
+      "title": "Hardware-Software design issues on embedded system",
+      "summary": "Covers embedded system constraints, non-volatile firmware memory, HW-SW co-design tradeoffs, processor architectures (GPP/ASIP/FSMD), and development toolchains.",
+      "concept": [
+        "An embedded system is a dedicated computer built inside a larger product—like a washing machine, smart meter, or automotive ABS controller—to perform one specific job reliably under tight constraints of power, physical size, cost, and real-time deadlines. Because it must boot immediately when power is switched on without a hard drive, its program (firmware) lives in non-volatile memory: Mask ROM is burned at the factory for ultra-cheap mass production, EEPROM allows byte-level updates, and Flash memory dominates modern microcontrollers by offering fast, block-erasable in-system reprogramming.",
+        "A central engineering challenge is Hardware-Software (HW-SW) co-design: deciding which parts of an algorithm should run as software on a processor and which should be built as custom digital hardware. Software on a General-Purpose Processor (GPP) is cheap to develop (low Non-Recurring Engineering, or NRE, cost) and easy to patch later, but slower and more power-hungry. Custom single-purpose hardware (modeled as a Finite State Machine with Datapath, or FSMD, and fabricated as an ASIC) is blazingly fast and energy-efficient with low per-unit cost, but has huge upfront NRE cost and zero flexibility. ASIPs—such as DSPs and microcontrollers—sit in the middle by tuning the instruction set to a specific application domain.",
+        "Because embedded targets often lack keyboards, displays, or enough RAM to run a compiler themselves, engineers write and build code on a host PC using a cross-compiler that outputs machine code for the target CPU (for example, compiling on an x86 laptop for an ARM Cortex-M chip). Designs are verified step by step from behavioral simulation down through RTL, gate, and transistor levels, and once on silicon, hardware interfaces like JTAG (IEEE 1149.1) allow engineers to inspect pins via boundary scan and step through live firmware with on-chip debugging."
+      ],
+      "workedExample": "Compare an FPGA solution with $C_{\\text{NRE}} = 5{,}000\\text{ USD}$ and $C_{\\text{unit}} = 20\\text{ USD}$ against an ASIC with $C_{\\text{NRE}} = 100{,}000\\text{ USD}$ and $C_{\\text{unit}} = 1\\text{ USD}$. Setting total costs equal via $C_{\\text{total}} = C_{\\text{NRE}} + C_{\\text{unit}} \\times V$ gives $5{,}000 + 20V = 100{,}000 + 1V$, so $19V = 95{,}000$ and the break-even volume is $V = 5{,}000$ units. Below $5{,}000$ units the FPGA is cheaper; above $5{,}000$ units the ASIC wins.",
+      "keyPoints": [
+        "Embedded systems are application-specific, reactive systems constrained by real-time deadlines, low power, tight memory/area, unit cost, and high reliability.",
+        "Firmware is stored in non-volatile memory: Mask ROM (cheapest at mass scale, fixed), EPROM/EEPROM (byte-erasable), and Flash (block-erasable, dominant in modern MCUs for in-system updates).",
+        "HW-SW Co-design partitions tasks concurrently: hardware offers high speed and energy efficiency (high NRE, low flexibility); software offers flexibility and low NRE (slower, higher power).",
+        "Processor spectrum: GPP (General-Purpose Processor—flexible, low NRE), ASIP (Application-Specific Instruction-set Processor, e.g., DSP/MCU—balanced), and Custom Single-Purpose Processor (ASIC—fastest, lowest power).",
+        "FSMD (Finite State Machine with Datapath) models custom single-purpose hardware by combining a control FSM with a datapath (registers, ALUs, muxes).",
+        "Toolchains & debug: Cross-compilers build target binaries on a host PC; JTAG (IEEE 1149.1) enables boundary-scan testing and on-chip debugging; simulation refines from behavioral $\\to$ RTL $\\to$ gate $\\to$ transistor level."
+      ],
+      "formulas": [
+        "Total Production Cost: $C_{\\text{total}} = C_{\\text{NRE}} + C_{\\text{unit}} \\times V$",
+        "JTAG Standard: IEEE 1149.1 (Boundary Scan & On-Chip Debug)"
+      ],
+      "examTips": [
+        "High NRE $+$ low unit cost $=$ ASIC/custom HW (best for massive volume); Low NRE $+$ higher unit cost $=$ FPGA or GPP software (best for prototypes/low volume).",
+        "A cross-compiler runs on a host architecture (e.g., x86 PC) to generate executable code for a different target (e.g., ARM Cortex-M)."
+      ]
+    },
+    {
+      "id": "4.5",
+      "code": "ACtE0405",
+      "title": "Real-Time operating and control system",
+      "summary": "Covers RTOS determinism, processes vs threads, RMS and EDF scheduling, synchronization primitives, device drivers, and open/closed-loop control systems.",
+      "concept": [
+        "A Real-Time Operating System (RTOS) is not necessarily the fastest OS in average throughput; its defining promise is determinism—guaranteeing that critical tasks finish within strict, predictable time bounds. In a Hard RTOS (such as a car airbag or pacemaker), missing a single deadline is a total system failure, whereas in a Soft RTOS (like video streaming), occasional missed deadlines merely reduce quality. To switch between concurrent tasks with minimal delay, RTOSes rely heavily on lightweight threads (which share code and heap memory but keep private stacks and registers) rather than heavyweight processes with isolated address spaces, and use device drivers to cleanly abstract hardware registers.",
+        "Scheduling periodic real-time tasks—each with execution time $C_i$ and period $T_i$—commonly uses either Rate Monotonic Scheduling (RMS) or Earliest Deadline First (EDF). RMS assigns fixed priorities where shorter periods always get higher priority; it is simple and predictable, guaranteed schedulable whenever total CPU utilization $U \\le n(2^{1/n} - 1)$ (converging to $\\ln 2 \\approx 69.3\\%$). EDF dynamically gives highest priority to whichever task has the nearest upcoming deadline, allowing up to $100\\%$ CPU utilization. When tasks share resources via a mutex (which enforces ownership) or semaphore (a signaling counter), priority inversion can occur if a medium-priority task preempts a low-priority task holding a lock needed by a high-priority task; Priority Inheritance fixes this by temporarily boosting the lock holder's priority.",
+        "Embedded RTOSes frequently run physical control loops that interact with the outside world through sensors (converting physical quantities like temperature or pressure into electrical signals) and actuators (converting electrical commands into physical motion via motors or valves). An open-loop controller applies a preset command without measuring the output (simple, like a timer-based toaster, but blind to disturbances). A closed-loop (feedback) controller continuously measures the output $y(t)$, compares it to the desired reference $r(t)$ to compute the error $e(t) = r(t) - y(t)$, and adjusts the actuator until the error disappears."
+      ],
+      "workedExample": "Check whether $n = 2$ periodic tasks—Task 1 with $C_1 = 1\\text{ ms}, T_1 = 4\\text{ ms}$ and Task 2 with $C_2 = 5\\text{ ms}, T_2 = 10\\text{ ms}$—are schedulable under RMS and EDF. Total CPU utilization is $U = \\frac{1}{4} + \\frac{5}{10} = 0.25 + 0.50 = 0.75$ ($75\\%$). For $n = 2$, the RMS bound is $2(2^{1/2} - 1) \\approx 0.828$ ($82.8\\%$). Since $0.75 \\le 0.828$ and $0.75 \\le 1.0$, the task set is guaranteed schedulable under both RMS (with Task 1 given higher priority because $T_1 < T_2$) and EDF.",
+      "keyPoints": [
+        "Hard RTOS (airbag, pacemaker): missing a deadline causes catastrophic failure; Soft RTOS (media streaming): missed deadlines degrade quality without failure. RTOS prioritizes determinism over average throughput.",
+        "Process vs Thread: processes have isolated address spaces (heavier context switch); threads share code/heap/files within a process but have private stacks and registers (faster switching).",
+        "Real-time scheduling: RMS (Rate Monotonic) assigns static priorities inversely to period (shorter period $=$ higher priority); EDF (Earliest Deadline First) uses dynamic priorities and achieves up to $100\\%$ CPU utilization.",
+        "Priority inversion happens when a high-priority task waits on a resource held by a low-priority task preempted by a medium-priority task; resolved by Priority Inheritance or Priority Ceiling protocols.",
+        "Synchronization & I/O: Mutex has strict ownership (only the locking task unlocks) for mutual exclusion; Semaphore is a signaling counter without ownership; Device drivers abstract hardware registers for the OS.",
+        "Open-loop control has no feedback (simple, sensitive to disturbances, e.g., toaster); Closed-loop control uses feedback to minimize error $e(t) = r(t) - y(t)$ (accurate, robust, e.g., thermostat).",
+        "Sensors convert physical quantities (temperature, pressure, light) into electrical signals (input); Actuators convert electrical control signals into physical action (motors, valves, relays—output)."
+      ],
+      "formulas": [
+        "RMS Schedulability Bound: $U = \\sum_{i=1}^{n} \\frac{C_i}{T_i} \\le n\\!\\left(2^{1/n} - 1\\right) \\xrightarrow{n\\to\\infty} \\ln 2 \\approx 0.693$",
+        "EDF Schedulability Bound: $U = \\sum_{i=1}^{n} \\frac{C_i}{T_i} \\le 1.0\\;(100\\%)$",
+        "Closed-Loop Transfer Function: $T(s) = \\frac{G(s)}{1 + G(s)H(s)}, \\quad e(t) = r(t) - y(t)$"
+      ],
+      "examTips": [
+        "RTOS does NOT mean 'fastest OS'—it means deterministic, bounded response time within guaranteed deadlines.",
+        "Remember RMS utilization bounds: $82.8\\%$ for $n = 2$ tasks, converging to $\\ln 2 = 69.3\\%$ as $n \\to \\infty$; EDF always allows up to $100\\%$."
+      ]
+    },
+    {
+      "id": "4.6",
+      "code": "ACtE0406",
+      "title": "Hardware description language and IC technology",
+      "summary": "Covers VHDL structure, signals vs variables, combinational/sequential/pipelined modeling, IC integration scales (SSI to VLSI), and FPGA vs ASIC.",
+      "concept": [
+        "Unlike software languages that run line by line on a CPU, a Hardware Description Language (HDL) like VHDL describes physical digital circuits where thousands of logic gates operate in parallel. VHDL cleanly separates a circuit's outside interface from its internal logic: the `entity` declares the input/output ports (`in`, `out`, `inout`, `buffer`) and compile-time `generic` parameters (like bus width), while the `architecture` describes how the circuit actually works using behavioral, dataflow, or structural styles. Statements written directly inside an `architecture` execute concurrently to model parallel wires and gates, whereas statements inside a `process` execute sequentially whenever a signal in its sensitivity list changes.",
+        "The most important semantic distinction in VHDL is between signals (`<=`) and variables (`:=`). Signals represent physical wires declared in the architecture; when you assign a signal inside a process, the new value does not take effect immediately—it is scheduled and updated only when the process suspends (after a delta cycle), which naturally models flip-flops sampling inputs simultaneously on a clock edge (`rising_edge(clk)`). Variables exist only inside a process or subprogram and update instantaneously like software variables. By inserting register stages between combinational blocks in a clocked process, designers build pipelined VHDL hardware that achieves a much higher maximum clock frequency.",
+        "Once verified, HDL designs are synthesized onto silicon integrated circuits classified historically by gate density: SSI ($< 10$ gates, basic logic chips), MSI ($10\\text{–}100$ gates, adders/muxes/counters), LSI ($100\\text{–}10{,}000$ gates, early microprocessors), and VLSI ($> 10{,}000$ gates, modern SoCs). Today, engineers target either an FPGA—a reconfigurable chip made of Look-Up Tables (LUTs), flip-flops, and programmable routing offering low NRE and rapid prototyping—or an ASIC, which hardwires the exact circuit into custom silicon for maximum speed, minimum power, and lowest unit cost at high production volumes."
+      ],
+      "workedExample": "Suppose inside a clocked VHDL `process(clk)` on `rising_edge(clk)`, signals `a` and `b` currently hold $1$ and $2$. Executing `a <= b; b <= a;` schedules both updates for the end of the process using their old values, cleanly swapping them so `a` becomes $2$ and `b` becomes $1$ (synthesizing two flip-flops). If instead `v1` and `v2` were variables initialized to $1$ and $2$, executing `v1 := v2; v2 := v1;` updates `v1` immediately to $2$, so `v2` also becomes $2$ and the original value $1$ is lost.",
+      "keyPoints": [
+        "VHDL separates interface from implementation: `entity` declares ports (`in`, `out`, `inout`, `buffer`) and `generic` parameters (compile-time constants like bus width); `architecture` defines internal behavior (behavioral, dataflow, structural).",
+        "Signals (`<=`) represent physical wires, are declared in `architecture`, and update at the end of a process/delta cycle; Variables (`:=`) exist only inside processes/subprograms and update immediately.",
+        "Statements outside a `process` execute concurrently (modeling parallel hardware); statements inside a `process` execute sequentially whenever a signal in its sensitivity list changes.",
+        "VHDL styles: Combinational logic uses concurrent statements or a process sensitive to all inputs; Sequential logic uses `rising_edge(clk)` inside a clocked process; Pipelined VHDL adds register stages to raise max clock frequency.",
+        "IC integration scales by gate count: SSI ($< 10$ gates, basic logic gates), MSI ($10\\text{–}100$ gates, mux/adder/counter), LSI ($100\\text{–}10{,}000$ gates, early $8$-bit CPUs), and VLSI ($> 10{,}000$ gates, modern SoCs).",
+        "FPGA (LUTs $+$ flip-flops $+$ programmable interconnect) offers reconfigurability, fast time-to-market, and low NRE at higher unit cost/power; ASIC offers highest speed, lowest power, and lowest unit cost at high volume with high NRE."
+      ],
+      "formulas": [
+        "VHDL Assignments: Signal `sig <= expr;` (deferred)  |  Variable `var := expr;` (immediate)",
+        "IC Integration Scale: $\\text{SSI }(<10) < \\text{MSI }(10\\text{–}100) < \\text{LSI }(100\\text{–}10\\text{k}) < \\text{VLSI }(>10\\text{k gates})$"
+      ],
+      "examTips": [
+        "Missing an `else` branch (or leaving an output unassigned) in a combinational VHDL `process` infers an unintended latch—a classic NEC exam trap.",
+        "VHDL is case-insensitive (`CLK` and `clk` are identical), whereas Verilog is case-sensitive."
+      ]
+    }
+  ]
+}

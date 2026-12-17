@@ -1,0 +1,192 @@
+{
+  "id": 1,
+  "code": "AExE01",
+  "title": "Concept of Basic Electrical and Electronics Engineering",
+  "shortTitle": "Basic Electrical & Electronics",
+  "subtopics": [
+    {
+      "id": "1.1",
+      "code": "AExE0101",
+      "title": "Basic concept",
+      "summary": "Covers fundamental DC circuit laws (Ohm's law, KVL, KCL), series-parallel and star-delta reductions, and basic classification of electrical circuit elements.",
+      "concept": [
+        "Every electrical circuit starts with three basic quantities: voltage ($V$), which is the electrical push that moves charges; current ($I$), which is the rate of charge flow; and resistance ($R$), which opposes that flow. Ohm's law ($V = IR$) connects them for simple linear conductors held at constant temperature, meaning if you double the voltage across a resistor, the current doubles too. Because real circuits rarely have just one resistor, we group components into series chains (where the same current passes through every element and voltages add up) or parallel branches (where every branch shares the same voltage and currents split).",
+        "To analyze any circuit — no matter how tangled — we rely on Kirchhoff's two conservation laws. Kirchhoff's Current Law (KCL) says that the total current entering any junction (node) must equal the total current leaving it, simply because electric charge cannot pile up or vanish at a wire joint. Kirchhoff's Voltage Law (KVL) says that if you walk around any closed loop and add up all voltage rises and drops, the sum is always zero, because energy is conserved. When resistors are arranged in a bridge that is neither purely series nor purely parallel, a Star-Delta ($Y$–$\\Delta$) transformation converts a three-terminal triangle into an equivalent three-terminal star (or vice versa) without changing how the rest of the circuit sees those terminals.",
+        "Engineers also classify circuit components by how they behave so we know which analysis tools are legal to use. Active elements like batteries, generators, transistors, and op-amps can inject net energy into a circuit, whereas passive elements like resistors ($R$), inductors ($L$), and capacitors ($C$) only absorb or temporarily store energy. Similarly, linear elements obey proportionality and superposition (their $V$–$I$ graph is a straight line through the origin), and bilateral elements behave identically regardless of which way current flows through them. Diodes and transistors break both rules: they are non-linear and unilateral, which is why Ohm's law does not apply to them."
+      ],
+      "workedExample": "Suppose a $12\\text{ V}$ DC source feeds a $2\\,\\Omega$ resistor in series with a parallel pair of $6\\,\\Omega$ and $3\\,\\Omega$ resistors. First combine the parallel pair: $R_p = \\frac{6 \\times 3}{6 + 3} = 2\\,\\Omega$, giving total resistance $R_{\\text{tot}} = 2 + 2 = 4\\,\\Omega$ and source current $I = \\frac{12}{4} = 3\\text{ A}$. Using the current divider rule, the current through the $6\\,\\Omega$ branch is $I_{6\\Omega} = 3 \\times \\frac{3}{6 + 3} = 1\\text{ A}$, and the voltage across the parallel pair is $V_p = 1 \\times 6 = 6\\text{ V}$ (leaving $6\\text{ V}$ across the series $2\\,\\Omega$ resistor, satisfying KVL: $6 + 6 = 12\\text{ V}$).",
+      "keyPoints": [
+        "Ohm's law ($V = IR$) holds only for linear ohmic conductors at constant temperature; it fails for diodes, transistors, and thermistors.",
+        "Series circuits carry identical current through all elements (voltages divide); parallel circuits share identical voltage across all branches (currents divide).",
+        "KCL ($\\sum I = 0$ at a node) follows conservation of charge; KVL ($\\sum V = 0$ around a closed loop) follows conservation of energy.",
+        "Active elements supply electrical energy (voltage/current sources, transistors, op-amps); passive elements absorb or store energy ($R$, $L$, $C$).",
+        "Linear elements obey superposition and homogeneity ($R$, $L$, $C$); non-linear elements do not (diode, BJT, saturable core).",
+        "Bilateral elements have identical $V$–$I$ behavior in both current directions ($R$, $L$, $C$); unilateral elements conduct differently by direction (diode, SCR).",
+        "Star-Delta transformation simplifies bridge networks: for equal resistances, Delta resistance is 3 times Star resistance ($R_\\Delta = 3 R_Y$)."
+      ],
+      "formulas": [
+        "Ohm's Law & Power: $V = I R, \\quad P = V I = I^2 R = \\frac{V^2}{R}$",
+        "Voltage & Current Divider: $V_1 = V \\frac{R_1}{R_1 + R_2}, \\quad I_1 = I \\frac{R_2}{R_1 + R_2}$",
+        "Delta to Star ($\\Delta \\to Y$): $R_a = \\frac{R_{ab} R_{ca}}{R_{ab} + R_{bc} + R_{ca}}$",
+        "Star to Delta ($Y \\to \\Delta$): $R_{ab} = R_a + R_b + \\frac{R_a R_b}{R_c}, \\quad R_\\Delta = 3 R_Y\\text{ (equal }R\\text{)}$"
+      ],
+      "examTips": [
+        "KCL = Conservation of Charge; KVL = Conservation of Energy — one of the most frequently repeated NEC MCQs.",
+        "An ideal voltage source has zero internal resistance ($R_s = 0$); an ideal current source has infinite internal resistance ($R_s = \\infty$)."
+      ]
+    },
+    {
+      "id": "1.2",
+      "code": "AExE0102",
+      "title": "Network theorems",
+      "summary": "Covers DC/AC circuit simplification theorems (Superposition, Thevenin, Norton, Maximum Power Transfer), RL/RC/RLC resonance, and AC power triangle.",
+      "concept": [
+        "When a linear circuit has multiple sources or a complicated network feeding a single load, solving simultaneous KVL/KCL equations becomes tedious. Network theorems let you simplify the problem cleanly. The Superposition theorem lets you analyze a multi-source linear circuit one independent source at a time — turning off all other voltage sources (short-circuiting them) and current sources (open-circuiting them) — and then adding the individual branch voltages or currents. Thevenin's and Norton's theorems go even further: they collapse an entire linear network behind two load terminals into either a single voltage source $V_{\\text{th}}$ in series with $R_{\\text{th}}$, or its exact dual, a current source $I_N = V_{\\text{th}}/R_{\\text{th}}$ in parallel with $R_N = R_{\\text{th}}$.",
+        "Once a network is reduced to its Thevenin equivalent, it becomes obvious how to extract the most power into a load. If the load resistance $R_L$ is too small, the voltage across it drops near zero; if $R_L$ is too large, the current drops near zero. Maximum Power Transfer occurs right in the middle at $R_L = R_{\\text{th}}$ (or $Z_L = Z_{\\text{th}}^*$ in AC circuits so reactive parts cancel). Notice the trade-off: at $R_L = R_{\\text{th}}$, exactly half the generated power is wasted as heat inside $R_{\\text{th}}$, so efficiency is $\\eta = 50\\%$. That is why communication receivers match impedances for maximum signal power, whereas power grids keep source impedance tiny for high efficiency.",
+        "In AC circuits containing inductors ($L$) and capacitors ($C$), inductive reactance ($X_L = 2\\pi f L$) rises with frequency while capacitive reactance ($X_C = \\frac{1}{2\\pi f C}$) falls. At one special resonant frequency $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$, the two reactances are equal and cancel each other out, making the circuit look purely resistive with unity power factor ($\\cos\\phi = 1$). A series RLC circuit hits minimum impedance ($Z = R$) and maximum current at resonance (acting as an acceptor), whereas a parallel RLC tank hits maximum impedance and minimum line current (acting as a rejector). In general AC loads, total apparent power $S$ combines real power $P$ (which does useful work) and reactive power $Q$ (which sloshes back and forth in $L$ and $C$) as a right triangle: $S^2 = P^2 + Q^2$."
+      ],
+      "workedExample": "A linear DC network has an open-circuit voltage $V_{\\text{th}} = 20\\text{ V}$ and Thevenin resistance $R_{\\text{th}} = 5\\,\\Omega$. To deliver maximum power to a load, choose $R_L = R_{\\text{th}} = 5\\,\\Omega$. The load current is $I = \\frac{20}{5 + 5} = 2\\text{ A}$, and the maximum power delivered to the load is $P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}} = \\frac{20^2}{4 \\times 5} = 20\\text{ W}$ (while the source also dissipates $20\\text{ W}$ in $R_{\\text{th}}$, confirming $\\eta = 50\\%$).",
+      "keyPoints": [
+        "Superposition theorem applies only to linear bilateral networks for voltage and current — never directly for power because $P = I^2 R$ is non-linear.",
+        "To find $R_{\\text{th}}$ or $R_N$, deactivate independent sources by short-circuiting voltage sources and open-circuiting current sources (keep dependent sources active).",
+        "Thevenin ($V_{\\text{th}}$ in series with $R_{\\text{th}}$) and Norton ($I_N$ in parallel with $R_N$) are exact duals with $I_N = V_{\\text{th}} / R_{\\text{th}}$ and $R_N = R_{\\text{th}}$.",
+        "Maximum Power Transfer: DC requires $R_L = R_{\\text{th}}$ ($\\eta = 50\\%$); AC requires complex conjugate matching $Z_L = Z_{\\text{th}}^*$ ($R_L = R_{\\text{th}}$ and $X_L = -X_{\\text{th}}$).",
+        "Series RLC resonance (acceptor circuit): $X_L = X_C$, impedance is minimum ($Z = R$), current is maximum, power factor is unity ($\\cos\\phi = 1$), and $Q$ magnifies voltage.",
+        "Parallel RLC resonance (rejector/tank circuit): impedance is maximum ($Z = \\frac{L}{CR}$), line current is minimum, power factor is unity, and $Q$ magnifies current.",
+        "AC Power Triangle: Active power $P$ (W) does real work, Reactive power $Q$ (VAR) oscillates in $L$ and $C$, and Apparent power $S$ (VA) is their vector sum."
+      ],
+      "formulas": [
+        "Max Power Transfer (DC): $P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}}$ at $R_L = R_{\\text{th}}$ ($\\eta = 50\\%$)",
+        "Resonant Frequency: $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$",
+        "Series RLC Quality Factor: $Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}} = \\frac{f_0}{\\text{BW}}$",
+        "AC Power Triangle: $S = VI\\text{ (VA)}, \\quad P = VI\\cos\\phi\\text{ (W)}, \\quad Q = VI\\sin\\phi\\text{ (VAR)}, \\quad S^2 = P^2 + Q^2$"
+      ],
+      "examTips": [
+        "Efficiency at maximum power transfer is always $\\eta = 50\\%$ (not $100\\%$) — a classic NEC exam trap.",
+        "Series resonance = Acceptor (min $Z$, max $I$); Parallel resonance = Rejector (max $Z$, min $I$)."
+      ]
+    },
+    {
+      "id": "1.3",
+      "code": "AExE0103",
+      "title": "Alternating current fundamentals",
+      "summary": "Covers sinusoidal AC generation, waveform metrics (RMS, average, form and peak factors), Nepal's $50\\text{ Hz}$ grid standards, and balanced 3-phase Star/Delta systems.",
+      "concept": [
+        "Alternating current (AC) is generated whenever a coil of wire spins inside a uniform magnetic field. By Faraday's law, the induced EMF changes smoothly as a sine wave, $e(t) = E_m \\sin(\\omega t)$, reversing direction twice every full rotation. The electrical frequency $f = \\frac{PN}{120}$ depends on the number of magnetic poles $P$ and rotor speed $N$ (in RPM). Because an AC voltage rises and falls continuously, engineers need a single number to describe its strength. We use the Root Mean Square (RMS) value, which is the equivalent DC value that produces the exact same heating effect in a resistor; for a pure sine wave, $V_{\\text{rms}} = V_m / \\sqrt{2} \\approx 0.707\\,V_m$.",
+        "Since a symmetric sine wave spends equal time positive and negative, its average over a full cycle is zero, so we define its average value over a half cycle ($V_{\\text{avg}} = \\frac{2V_m}{\\pi} \\approx 0.637\\,V_m$). Two dimensionless ratios describe a waveform's shape: the Form Factor ($\\text{FF} = V_{\\text{rms}}/V_{\\text{avg}} = 1.11$ for a sine wave) tells us how flat or peaked the wave is, while the Peak Factor or Crest Factor ($\\text{PF} = V_m/V_{\\text{rms}} = 1.414$) tells us the maximum insulation stress a cable or device must withstand. In Nepal's $50\\text{ Hz}$ national grid, a household wall socket is rated at $230\\text{ V}$ RMS, which means the actual voltage swings up to $\\pm 325\\text{ V}$ peak every $20\\text{ ms}$.",
+        "For bulk power generation and distribution, three-phase AC is far more efficient than single-phase because it uses less copper and delivers smooth, constant power to industrial motors. Three-phase windings are spaced $120^\\circ$ apart and connected in either Star ($Y$) or Delta ($\\Delta$). In a balanced Star system, each line wire connects directly to one phase winding, so line current equals phase current ($I_L = I_{\\text{ph}}$), while the voltage between any two lines is the vector difference of two $120^\\circ$-shifted phase voltages, giving $V_L = \\sqrt{3}\\,V_{\\text{ph}}$ (for example, $230\\text{ V} \\times \\sqrt{3} \\approx 400\\text{ V}$). In a Delta system, the exact opposite happens: each winding sits directly across two lines ($V_L = V_{\\text{ph}}$), and line currents combine vectorially to give $I_L = \\sqrt{3}\\,I_{\\text{ph}}$."
+      ],
+      "workedExample": "A balanced 3-phase Star-connected load is supplied from Nepal's $400\\text{ V}$ (line-to-line), $50\\text{ Hz}$ grid and draws a line current of $I_L = 10\\text{ A}$ at a power factor of $\\cos\\phi = 0.8$ lagging. The phase voltage across each leg is $V_{\\text{ph}} = \\frac{V_L}{\\sqrt{3}} = \\frac{400}{1.732} \\approx 231\\text{ V}$, and the phase current is $I_{\\text{ph}} = I_L = 10\\text{ A}$. The total active power consumed is $P = \\sqrt{3}\\,V_L I_L \\cos\\phi = 1.732 \\times 400 \\times 10 \\times 0.8 \\approx 5.54\\text{ kW}$.",
+      "keyPoints": [
+        "Sinusoidal AC is generated by rotating a coil in a uniform magnetic field ($e = E_m \\sin(\\omega t)$), with frequency $f = \\frac{PN}{120}$.",
+        "Standard Nepal grid supply: $50\\text{ Hz}$ frequency, $230\\text{ V}$ RMS single-phase (phase-to-neutral), and $400\\text{ V}$ RMS three-phase (line-to-line).",
+        "RMS (effective) value produces the same heating effect as an equivalent DC current; AC ammeters and voltmeters always display RMS values.",
+        "Average value of a pure sine wave over a full cycle is zero, so it is always defined over a half cycle ($V_{\\text{avg}} = 0.637\\,V_m$).",
+        "Balanced 3-phase Star ($Y$) connection: line current equals phase current ($I_L = I_{\\text{ph}}$), while line voltage leads phase voltage by $30^\\circ$ ($V_L = \\sqrt{3}\\,V_{\\text{ph}}$).",
+        "Balanced 3-phase Delta ($\\Delta$) connection: line voltage equals phase voltage ($V_L = V_{\\text{ph}}$), while line current lags phase current by $30^\\circ$ ($I_L = \\sqrt{3}\\,I_{\\text{ph}}$)."
+      ],
+      "formulas": [
+        "Sine Wave: $V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m, \\quad V_{\\text{avg}} = \\frac{2 V_m}{\\pi} \\approx 0.637\\,V_m$",
+        "Form & Peak Factors: $\\text{FF} = \\frac{V_{\\text{rms}}}{V_{\\text{avg}}} = 1.11, \\quad \\text{PF} = \\frac{V_m}{V_{\\text{rms}}} = \\sqrt{2} \\approx 1.414$",
+        "3-Phase Relations: Star ($Y$): $V_L = \\sqrt{3}\\,V_{\\text{ph}},\\ I_L = I_{\\text{ph}}$  |  Delta ($\\Delta$): $V_L = V_{\\text{ph}},\\ I_L = \\sqrt{3}\\,I_{\\text{ph}}$",
+        "3-Phase Power ($Y$ or $\\Delta$): $P = \\sqrt{3}\\,V_L I_L \\cos\\phi = 3 V_{\\text{ph}} I_{\\text{ph}} \\cos\\phi$"
+      ],
+      "examTips": [
+        "Memorize Form Factor ($\\text{FF} = 1.11$) and Peak Factor ($\\text{PF} = 1.414$) for a sine wave; for a square wave, both are $1.0$.",
+        "Nepal's $230\\text{ V}$ domestic RMS supply has a peak voltage of $230 \\times \\sqrt{2} \\approx 325\\text{ V}$ — do not confuse RMS with peak."
+      ]
+    },
+    {
+      "id": "1.4",
+      "code": "AExE0104",
+      "title": "Semiconductor devices",
+      "summary": "Covers PN-junction and Zener diodes, rectifier circuits, BJT configurations and Q-point biasing, MOSFET operating regions, and low-power CMOS logic.",
+      "concept": [
+        "A PN-junction diode is formed by joining P-type (hole-rich) and N-type (electron-rich) semiconductors, creating a thin charge-free depletion region at the boundary. Forward-biasing the diode above its knee voltage ($\\approx 0.7\\text{ V}$ for Silicon, $\\approx 0.3\\text{ V}$ for Germanium) collapses this barrier so current flows easily, while reverse-biasing widens the barrier and blocks current. This one-way valve behavior allows rectifiers to convert AC into pulsating DC: a bridge rectifier uses four diodes to flip both half-cycles positive, doubling efficiency ($81.2\\%$) and halving the peak inverse voltage ($\\text{PIV} = V_m$) compared to a center-tapped full-wave rectifier. A Zener diode is heavily doped to operate safely in reverse breakdown, holding a rock-steady voltage across a load as a shunt regulator.",
+        "A Bipolar Junction Transistor (BJT) uses a tiny base current $I_B$ to control a much larger collector current $I_C = \\beta I_B$. To amplify an AC signal cleanly without clipping the top or bottom, we first use a DC biasing network (most reliably a voltage-divider bias) to park the transistor at a stable quiescent operating point (Q-point) in the active region (base-emitter forward-biased, collector-base reverse-biased). Depending on which terminal is common to input and output, a BJT gives different traits: Common Emitter (CE) provides high voltage and current gain with a $180^\\circ$ phase inversion; Common Collector (CC, or emitter follower) provides unity voltage gain with high input and low output resistance for impedance buffering; Common Base (CB) offers wide high-frequency bandwidth.",
+        "Unlike a current-controlled BJT, a MOSFET is voltage-controlled: the electric field from its insulated gate draws almost zero DC input current ($R_{\\text{in}} \\approx \\infty$) and creates a conducting channel once $V_{GS}$ exceeds the threshold voltage $V_T$. At small drain-source voltages ($V_{DS} < V_{GS} - V_T$), the MOSFET acts like a voltage-controlled resistor (ohmic/triode region); at larger $V_{DS} \\ge V_{GS} - V_T$, the channel pinches off and drain current saturates at $I_D = \\frac{1}{2}k_n(V_{GS} - V_T)^2$, making it ideal for linear amplification. Pairing an nMOS and a pMOS transistor forms CMOS logic, where one transistor is always OFF in steady state — giving near-zero static power consumption, with power burned only during switching ($P_{\\text{dyn}} = C_L V_{DD}^2 f$)."
+      ],
+      "workedExample": "An NPN Silicon BJT with $\\beta = 100$ is biased in the active region with a base current $I_B = 20\\,\\mu\\text{A}$ and a collector resistor $R_C = 2\\text{ k}\\Omega$ connected to $V_{CC} = 10\\text{ V}$. The collector current is $I_C = \\beta I_B = 100 \\times 20\\,\\mu\\text{A} = 2\\text{ mA}$, and the emitter current is $I_E = I_C + I_B = 2.02\\text{ mA}$. Assuming the emitter is grounded, the collector-emitter voltage at the Q-point is $V_{CE} = V_{CC} - I_C R_C = 10 - (2\\text{ mA})(2\\text{ k}\\Omega) = 6\\text{ V}$, placing the Q-point safely in the active region.",
+      "keyPoints": [
+        "Diode forward knee voltage is $\\approx 0.7\\text{ V}$ for Silicon (Si) and $\\approx 0.3\\text{ V}$ for Germanium (Ge); reverse saturation current roughly doubles for every $10^\\circ\\text{C}$ temperature rise.",
+        "Zener diode is heavily doped and operates in reverse breakdown as a shunt voltage regulator (Zener breakdown $< 5\\text{ V}$; Avalanche breakdown $> 5\\text{ V}$).",
+        "Rectifiers: Half-wave ($\\eta = 40.6\\%$, ripple $f$, $\\text{PIV} = V_m$), Center-tapped full-wave ($\\eta = 81.2\\%$, ripple $2f$, $\\text{PIV} = 2V_m$), Bridge full-wave ($\\eta = 81.2\\%$, ripple $2f$, $\\text{PIV} = V_m$).",
+        "BJT modes: CE gives high voltage/current gain with $180^\\circ$ phase shift; CB gives low $R_{\\text{in}}$ and wide bandwidth; CC (emitter follower) gives $A_v \\approx 1$, high $R_{\\text{in}}$, and low $R_{\\text{out}}$ for impedance matching.",
+        "DC biasing fixes the Q-point in the active region (BE forward, CB reverse) for linear amplification; voltage-divider bias offers the best thermal stability.",
+        "Small-signal analysis uses linear hybrid-$\\pi$ or $h$-parameter models around the Q-point; large-signal analysis uses load lines to check voltage swing and clipping.",
+        "MOSFET is voltage-controlled with very high $R_{\\text{in}}$: Ohmic/triode region ($V_{DS} < V_{GS} - V_T$) acts as a voltage-controlled resistor; Saturation region ($V_{DS} \\ge V_{GS} - V_T$) acts as an amplifier. CMOS pairs nMOS and pMOS for near-zero static power."
+      ],
+      "formulas": [
+        "BJT Currents: $I_E = I_B + I_C, \\quad I_C = \\beta I_B, \\quad \\alpha = \\frac{\\beta}{\\beta + 1}$",
+        "Rectifier Ripple Factor ($\\gamma$): Half-Wave $= 1.21$  |  Full-Wave $= 0.482$",
+        "MOSFET Saturation Current: $I_D = \\frac{1}{2} k_n (V_{GS} - V_T)^2$",
+        "CMOS Dynamic Power: $P_{\\text{dyn}} = C_L V_{DD}^2 f$"
+      ],
+      "examTips": [
+        "Bridge rectifier $\\text{PIV} = V_m$, whereas center-tapped full-wave $\\text{PIV} = 2V_m$ — a very common NEC comparison trap.",
+        "Do not confuse MOSFET saturation (linear amplifier) with BJT saturation (fully ON switch with both junctions forward-biased)."
+      ]
+    },
+    {
+      "id": "1.5",
+      "code": "AExE0105",
+      "title": "Signal generator",
+      "summary": "Covers feedback oscillator theory (Barkhausen criterion), RC/LC/Crystal sinusoidal oscillators, and waveform-shaping multivibrators including Schmitt triggers.",
+      "concept": [
+        "An electronic oscillator is a circuit that creates a continuous AC waveform using only a DC power supply — with no external AC input signal at all. It works by taking a tiny portion of an amplifier's output and feeding it back in phase (positive or regenerative feedback) so that random thermal noise at one chosen frequency reinforces itself until a steady oscillation builds up. For oscillations to sustain without dying out or saturating into a distorted square wave, the circuit must satisfy the Barkhausen criterion: the loop gain magnitude must equal unity ($|A\\beta| = 1$) and the total phase shift around the loop must be $0^\\circ$ or $360^\\circ$ (in practice, $|A\\beta|$ is set slightly above $1$ at startup and automatically settles to $1$).",
+        "Different frequency bands call for different feedback networks. For audio and low frequencies (below $1\\text{ MHz}$), inductors would be too bulky, so we use RC oscillators: an RC phase-shift oscillator cascades three RC stages ($60^\\circ$ each, totaling $180^\\circ$ to match an inverting amplifier) and needs $|A| \\ge 29$, while a Wien bridge uses a lead-lag network ($0^\\circ$ shift) with a non-inverting amplifier needing only $|A| \\ge 3$. For radio frequencies (above $1\\text{ MHz}$), LC tank oscillators dominate — Hartley splits the inductance ($L_1, L_2$) and Colpitts splits the capacitance ($C_1, C_2$). When rock-solid frequency accuracy is required (like in microcontroller clocks and radios), a quartz crystal oscillator exploits the piezoelectric effect to achieve an enormous quality factor ($Q = 10^4$ to $10^6$).",
+        "Not all signal generators produce sine waves; digital systems need crisp pulses and square waves, which are generated by multivibrators. An astable multivibrator has no stable state and continuously flips between HIGH and LOW like a free-running clock. A monostable multivibrator has one stable state: an input trigger kicks it into a temporary state for a fixed pulse width before it snaps back (a one-shot timer). A Schmitt trigger uses positive feedback to create two different switching thresholds — an Upper Trigger Point (UTP) and a Lower Trigger Point (LTP). This gap, called hysteresis, prevents noisy or slowly varying signals from causing rapid false switching at the output."
+      ],
+      "workedExample": "Design a Wien bridge oscillator to generate a $1\\text{ kHz}$ sine wave using $C = 10\\text{ nF}$ capacitors. From $f = \\frac{1}{2\\pi R C}$, we solve for the resistor: $R = \\frac{1}{2\\pi f C} = \\frac{1}{2\\pi (1000)(10 \\times 10^{-9})} \\approx 15.9\\text{ k}\\Omega$. To meet the Barkhausen condition $|A| \\ge 3$ with a non-inverting op-amp ($A = 1 + \\frac{R_f}{R_1}$), choose $R_f = 2 R_1$ (for example, $R_1 = 10\\text{ k}\\Omega$ and $R_f = 20\\text{ k}\\Omega$).",
+      "keyPoints": [
+        "Oscillators convert DC power into sustained AC waveforms without an external AC input by using positive (regenerative) feedback.",
+        "Barkhausen criterion for sustained oscillation: loop gain magnitude $|A\\beta| = 1$ and total loop phase shift $= 0^\\circ$ or $360^\\circ$ ($|A\\beta| > 1$ at startup to build from noise).",
+        "RC oscillators (audio/low frequency, $< 1\\text{ MHz}$): RC phase-shift uses 3 RC sections ($60^\\circ$ each, requires $|A| \\ge 29$); Wien bridge uses a lead-lag network ($0^\\circ$ shift, requires $|A| \\ge 3$).",
+        "LC oscillators (RF/high frequency, $> 1\\text{ MHz}$): Hartley uses a tapped inductor ($2L, 1C$); Colpitts uses a tapped capacitor ($2C, 1L$).",
+        "Crystal oscillator uses the piezoelectric effect of quartz to achieve an ultra-high $Q$ factor ($10^4$ to $10^6$) and unmatched frequency stability.",
+        "Multivibrators: Astable has no stable state (free-running square-wave clock); Monostable has 1 stable state (one-shot timer/pulse); Schmitt trigger uses positive feedback (hysteresis) to turn noisy or sine waves into clean square waves."
+      ],
+      "formulas": [
+        "Barkhausen Criterion: $|A\\beta| = 1 \\quad \\text{and} \\quad \\angle(A\\beta) = 0^\\circ \\text{ or } 360^\\circ$",
+        "RC Phase-Shift Oscillator: $f = \\frac{1}{2\\pi R C \\sqrt{6}} \\quad (|A| \\ge 29)$",
+        "Wien Bridge Oscillator: $f = \\frac{1}{2\\pi R C} \\quad (|A| \\ge 3)$",
+        "LC Oscillators: Hartley $f = \\frac{1}{2\\pi\\sqrt{(L_1 + L_2)C}}$  |  Colpitts $f = \\frac{1}{2\\pi\\sqrt{L\\,\\frac{C_1 C_2}{C_1 + C_2}}}$"
+      ],
+      "examTips": [
+        "Fast memory hook: Hartley has Henrys (2 inductors, $L_1, L_2$); Colpitts has Capacitors (2 capacitors, $C_1, C_2$).",
+        "Hysteresis (two thresholds: $\\text{UTP}$ and $\\text{LTP}$) is what gives a Schmitt trigger superior noise immunity."
+      ]
+    },
+    {
+      "id": "1.6",
+      "code": "AExE0106",
+      "title": "Amplifiers",
+      "summary": "Covers Class A/B/AB/C power output stages, push-pull and crossover distortion, RF tuned amplifiers, and ideal/practical operational amplifier parameters and circuits.",
+      "concept": [
+        "Power amplifiers sit at the output stage of audio and RF systems, where efficiency matters as much as linearity. They are classified by the conduction angle — how much of the $360^\\circ$ input cycle the transistor stays ON. Class A conducts for the full $360^\\circ$, giving the cleanest audio fidelity but wasting huge standby heat (maximum efficiency $\\eta = 25\\%$ RC-coupled or $50\\%$ transformer-coupled). Class B biases two complementary transistors in a push-pull pair so each conducts for $180^\\circ$ (one half-cycle), lifting efficiency to $78.5\\%$, but it creates crossover distortion near $0\\text{ V}$ because neither transistor turns on until the input exceeds $\\pm 0.7\\text{ V}$. Class AB solves this neatly by adding biasing diodes to pass a tiny idle current, while Class C conducts for less than $180^\\circ$ ($> 85\\%$ efficiency) and relies on a parallel LC tank circuit (tuned amplifier) to restore a clean RF sine wave.",
+        "Operational amplifiers (op-amps) are high-gain differential integrated circuits that form the workhorse of analog signal processing. An ideal op-amp has infinite open-loop gain ($A_{OL} = \\infty$), infinite input resistance ($R_{\\text{in}} = \\infty$, so zero current enters its input pins), zero output resistance ($R_{\\text{out}} = 0$), infinite bandwidth, and infinite Common-Mode Rejection Ratio (CMRR) so it amplifies only the difference between its two inputs while ignoring common noise. In real chips like the 741, finite parameters matter — especially Slew Rate ($\\text{SR}$), which caps how fast the output voltage can change; if $2\\pi f V_{\\text{peak}} > \\text{SR}$, a sine wave gets clipped into a triangle.",
+        "Because open-loop gain is huge and unstable, we almost always wrap an op-amp in negative feedback (connecting output back to the inverting pin). Negative feedback forces the two input terminals to stay at virtually the same voltage ($V_+ = V_-$, known as a virtual short). This simple rule makes circuit analysis effortless: the closed-loop gain depends strictly on external resistor ratios (like $A_v = -R_f/R_{\\text{in}}$ for inverting and $A_v = 1 + R_f/R_{\\text{in}}$ for non-inverting), while bandwidth widens proportionally. Swapping one resistor for a capacitor turns the op-amp into an analog calculus block: a capacitor in the feedback path builds an integrator (low-pass filter), while a capacitor at the input builds a differentiator (high-pass filter)."
+      ],
+      "workedExample": "An op-amp has a slew rate of $\\text{SR} = 0.5\\text{ V}/\\mu\\text{s} = 5 \\times 10^5\\text{ V/s}$ and outputs a sine wave with peak amplitude $V_{\\text{peak}} = 5\\text{ V}$. To find the maximum undistorted frequency, use $\\text{SR} = 2\\pi f_{\\max} V_{\\text{peak}}$: $f_{\\max} = \\frac{5 \\times 10^5}{2\\pi \\times 5} \\approx 15.9\\text{ kHz}$. Above $15.9\\text{ kHz}$, the output cannot rise fast enough and distorts into a triangular waveform.",
+      "keyPoints": [
+        "Power amplifier classes: Class A ($360^\\circ$ conduction, max $\\eta = 25\\%$ RC / $50\\%$ transformer, lowest distortion), Class B ($180^\\circ$, max $\\eta = 78.5\\%$), Class AB ($180^\\circ$–$360^\\circ$), Class C ($< 180^\\circ$, $\\eta > 85\\%$, RF only).",
+        "Class B push-pull uses two complementary transistors (one per half-cycle) and cancels even harmonics, but suffers from crossover distortion near $0\\text{ V}$ due to the $0.7\\text{ V}$ $V_{BE}$ dead zone.",
+        "Class AB eliminates crossover distortion by slightly forward-biasing both transistors (using biasing diodes) so a small quiescent current flows.",
+        "Tuned amplifiers replace the collector resistor with a parallel LC tank circuit to selectively amplify a narrow RF frequency band.",
+        "Ideal op-amp parameters: open-loop gain $A_{OL} = \\infty$, $R_{\\text{in}} = \\infty$, $R_{\\text{out}} = 0$, bandwidth $= \\infty$, $\\text{CMRR} = \\infty$, slew rate $= \\infty$, and zero input offset voltage.",
+        "Negative feedback in op-amps creates a virtual short ($V_+ = V_-$), stabilizes closed-loop gain, widens bandwidth (constant Gain-Bandwidth Product), and reduces distortion.",
+        "Op-amp Integrator ($C$ in feedback, $R$ at input) behaves as a low-pass filter; Differentiator ($R$ in feedback, $C$ at input) behaves as a high-pass filter and amplifies high-frequency noise."
+      ],
+      "formulas": [
+        "Op-Amp Gain: Inverting $A_v = -\\frac{R_f}{R_{\\text{in}}}$  |  Non-Inverting $A_v = 1 + \\frac{R_f}{R_{\\text{in}}}$",
+        "CMRR: $\\text{CMRR} = \\frac{A_d}{A_{cm}}, \\quad \\text{CMRR}_{\\text{dB}} = 20\\log_{10}\\!\\left(\\frac{A_d}{A_{cm}}\\right)$",
+        "Slew Rate: $\\text{SR} = \\left.\\frac{dV_{\\text{out}}}{dt}\\right|_{\\max} = 2\\pi f_{\\max} V_{\\text{peak}} \\;\\; (\\text{V}/\\mu\\text{s})$",
+        "Op-Amp Calculus: Integrator $V_{\\text{out}} = -\\frac{1}{RC}\\int V_{\\text{in}}\\,dt$  |  Differentiator $V_{\\text{out}} = -RC\\frac{dV_{\\text{in}}}{dt}$"
+      ],
+      "examTips": [
+        "Class A ($25\\%$ / $50\\%$) and Class B ($78.5\\%$) efficiencies plus Class AB fixing crossover distortion are top NEC questions.",
+        "A high-frequency sine wave at an op-amp output distorts into a triangular wave when $2\\pi f V_{\\text{peak}}$ exceeds the Slew Rate ($\\text{SR}$)."
+      ]
+    }
+  ]
+}

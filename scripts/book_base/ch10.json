@@ -1,0 +1,190 @@
+{
+  "id": 10,
+  "code": "AALL10",
+  "title": "Project Planning, Design and Implementation",
+  "shortTitle": "Project Mgmt & NEC Act",
+  "subtopics": [
+    {
+      "id": "10.1",
+      "code": "AALL1001",
+      "title": "Engineering drawings and its concepts",
+      "summary": "Covers ISO paper standards, pencil grades, drawing scales, line conventions, orthographic and isometric projections, and sectional views.",
+      "concept": [
+        "Engineering drawing is the universal visual language engineers use to describe exact geometry without ambiguity. Standard ISO A-series paper sheets are designed with a clever $1 : \\sqrt{2}$ aspect ratio starting from A0, which has an exact area of $1\\text{ m}^2$ ($841 \\times 1189\\text{ mm}$). Because of this $\\sqrt{2}$ ratio, folding any sheet in half along its longer side produces the next smaller size (A1, A2, A3, A4) with the exact same proportions—so drawings can be scaled up or down without distortion. To keep drawings clear and readable, engineers use standardized pencil grades (hard `H` pencils for light construction and dimension lines, soft `B` pencils for dark visible outlines, and `HB` for general lettering) alongside standard line types: continuous thick lines for visible edges, continuous thin lines for dimensions and hatching, dashed lines for hidden edges, and thin chain lines for centerlines.",
+        "Because real engineering structures are either huge (like bridges) or tiny (like microchips), drawings rely on a Representative Fraction ($\\text{RF} = \\frac{\\text{Drawing Length}}{\\text{Actual Length}}$): $\\text{RF} < 1$ is a reducing scale, $\\text{RF} = 1$ is full scale, and $\\text{RF} > 1$ is an enlarging scale. To represent a $3\\text{D}$ object accurately on $2\\text{D}$ paper, engineers use orthographic projection—projecting parallel rays perpendicular to principal planes to create Front, Top, and Side views. Under the First-Angle projection system (used in ISO standards and Nepal), the object sits between the observer and the projection plane, placing the Top view BELOW the Front view; under Third-Angle projection (used in the US), the plane sits between the observer and object, placing the Top view ABOVE the Front view.",
+        "When an object has slanted faces that do not appear in true shape in the primary orthographic views, an auxiliary view is projected parallel to the inclined face (note that auxiliary views are supplementary, not primary views). To reveal hidden internal features clearly, engineers use sectional views, imagining a cutting plane slicing through the object and marking the cut solid material with thin $45^\\circ$ hatching lines. Finally, when a quick $3\\text{D}$ pictorial overview is needed, isometric projection draws the three principal axes $120^\\circ$ apart and foreshortens all edges equally to $\\sqrt{2/3} \\approx 81.6\\%$ of their true length."
+      ],
+      "workedExample": "A $40\\text{ m}$ long building wall is drawn as $20\\text{ cm}$ on a plan. Converting $40\\text{ m}$ to $4000\\text{ cm}$, the Representative Fraction is $\\text{RF} = \\frac{20}{4000} = \\frac{1}{200}$ (a reducing scale since $\\text{RF} < 1$). If a $100\\text{ mm}$ edge of a machine block is drawn in true isometric projection, its projected length is $100 \\times \\sqrt{\\frac{2}{3}} \\approx 81.6\\text{ mm}$ along axes spaced $120^\\circ$ apart.",
+      "keyPoints": [
+        "ISO A-series sheets maintain a $1 : \\sqrt{2}$ aspect ratio so halving any sheet produces the next smaller size; A0 has an area of exactly $1\\text{ m}^2$.",
+        "Standard ISO sheet sizes ($\\text{mm}$): $\\text{A0} = 841 \\times 1189$, $\\text{A1} = 594 \\times 841$, $\\text{A2} = 420 \\times 594$, $\\text{A3} = 297 \\times 420$, and $\\text{A4} = 210 \\times 297$.",
+        "Pencil grades: H (Hard, lighter/thinner lines for construction and dimensioning, $2\\text{H}$–$9\\text{H}$) vs B (Black/Soft, darker/thicker lines for outlines and sketching, $2\\text{B}$–$9\\text{B}$); HB is medium.",
+        "Representative Fraction ($\\text{RF}$) $= \\text{Drawing length} / \\text{Actual length}$; $\\text{RF} < 1$ is reducing scale, $\\text{RF} = 1$ is full scale, and $\\text{RF} > 1$ is enlarging scale.",
+        "Standard lines: Continuous thick (visible outlines), Continuous thin (dimensions, leaders, hatching), Dashed (hidden edges), and Chain thin (centerlines/axes).",
+        "Orthographic projection: $1\\text{st}$-angle (ISO/Nepal standard; top view BELOW front view) vs $3\\text{rd}$-angle (US standard; top view ABOVE front view). Auxiliary views show true shape of inclined faces and are NOT primary views.",
+        "Isometric projection places axes $120^\\circ$ apart with lengths foreshortened to $81.6\\%$ ($\\sqrt{2/3}$); sectional views reveal interiors using $45^\\circ$ hatching lines; a cylinder projects as a rectangle in front/side views."
+      ],
+      "formulas": [
+        "ISO A-Series Aspect Ratio: $1 : \\sqrt{2} \\approx 1 : 1.414$",
+        "Representative Fraction: $\\text{RF} = \\frac{\\text{Length on Drawing}}{\\text{Actual Length}}$",
+        "Isometric Scale: $\\sqrt{\\frac{2}{3}} \\approx 0.816$ ($81.6\\%$ of true length; axes at $120^\\circ$)"
+      ],
+      "examTips": [
+        "Memorize $\\text{A4} = 210 \\times 297\\text{ mm}$ and double the shorter side step-by-step to get $\\text{A3}$ ($297 \\times 420$) up to $\\text{A0}$ ($841 \\times 1189$).",
+        "Common NEC traps: Auxiliary view is NOT a primary view; front/side orthographic view of a cylinder is a rectangle."
+      ]
+    },
+    {
+      "id": "10.2",
+      "code": "AALL1002",
+      "title": "Engineering Economics",
+      "summary": "Covers time value of money, project appraisal metrics (NPV, IRR, B/C, payback, ARR), unequal-life comparison, depreciation methods, asset values, and Nepal VAT.",
+      "concept": [
+        "Engineering economics helps engineers decide whether a technical project is financially worth building. Its core principle is the Time Value of Money (TVM): a rupee received today is worth more than a rupee received years from now because money today can be invested to earn compound interest ($F = P(1+i)^n$). Cash flows over a project's life may be uniform annual amounts, an arithmetic gradient (changing by a constant amount $G$ each year), or a geometric gradient (growing by a constant percentage $g$). To compare projects fairly, discounted appraisal methods bring all future cash flows back to the present: a project is financially viable if its Net Present Value $\\text{NPV} > 0$, its Internal Rate of Return $\\text{IRR} \\ge \\text{MARR}$ (Minimum Attractive Rate of Return), or its Benefit-Cost Ratio $\\text{B/C} > 1$.",
+        "By contrast, simpler non-discounted criteria like Simple Payback Period (years needed to recover the initial cost) and Accounting Rate of Return (ARR) completely ignore the Time Value of Money, which can make them misleading for long-term investments. When comparing two competing machines or designs that have different lifespans—say a $6\\text{-year}$ pump versus an $8\\text{-year}$ pump—you cannot directly compare their raw NPVs because they cover different time horizons. Instead, you must equalize their study periods using the Least Common Multiple (LCM) repeatability method (here, $24\\text{ years}$) or compare their Annual Worth (AW).",
+        "Physical equipment loses value over time due to wear, tear, and obsolescence, which accounting captures through depreciation. Straight-Line depreciation spreads the loss evenly each year ($D = (P - S)/N$), while accelerated methods like Declining Balance and Sum-of-Years'-Digits (SOYD) charge larger depreciation in earlier years, and Sinking Fund assumes an interest-bearing reserve builds up to replace the asset. At any year, an asset's Book Value equals its initial cost minus accumulated depreciation, which differs from its Salvage Value (estimated end-of-life resale value) and its Market Value (what a buyer actually pays on the open market). In Nepal, engineers must also account for the standard $13\\%$ Value Added Tax (VAT) on taxable goods and engineering services."
+      ],
+      "workedExample": "A machine costs $P = \\text{Rs. } 100{,}000$, lasts $N = 5\\text{ years}$ with salvage value $S = \\text{Rs. } 10{,}000$, and earns net cash flows of $\\text{Rs. } 30{,}000/\\text{yr}$ at $i = 10\\%$. Its Straight-Line depreciation is $D = \\frac{100{,}000 - 10{,}000}{5} = \\text{Rs. } 18{,}000/\\text{yr}$, giving a Book Value after $2\\text{ years}$ of $100{,}000 - 2(18{,}000) = \\text{Rs. } 64{,}000$. Using the present-worth factor $\\frac{1 - (1.10)^{-5}}{0.10} \\approx 3.791$, the present value of inflows is $30{,}000 \\times 3.791 = \\text{Rs. } 113{,}730$, so $\\text{NPV} = 113{,}730 - 100{,}000 = +\\text{Rs. } 13{,}730 > 0$ and the project is accepted.",
+      "keyPoints": [
+        "Time Value of Money (TVM) reflects that money today is worth more than the same amount later; cash flows include uniform series, arithmetic gradient (constant change $G$), and geometric gradient (constant $\\%$ growth $g$).",
+        "Discounted criteria: Accept a project if $\\text{NPV} > 0$, $\\text{IRR} \\ge \\text{MARR}$ (Minimum Attractive Rate of Return), or Benefit-Cost Ratio ($\\text{B/C}$) $> 1$.",
+        "Non-discounted criteria: Simple Payback Period measures cost recovery time; Accounting Rate of Return (ARR) completely ignores Time Value of Money.",
+        "Comparing alternatives with unequal lives requires the LCM (Repeatability) method (e.g., $6\\text{-year}$ and $8\\text{-year}$ assets $\\to 24\\text{-year}$ study period) or Annual Worth (AW) comparison.",
+        "Depreciation methods: Straight-Line (constant annual charge), Declining Balance (fixed $\\%$ of book value, accelerated), SOYD (accelerated fractional weights), and Sinking Fund (assumes interest-bearing fund).",
+        "Asset values: $\\text{Book Value} = \\text{Initial Cost} - \\text{Accumulated Depreciation}$; Salvage Value = estimated end-of-life resale value; Market Value = actual open-market selling price.",
+        "In Nepal, the standard Value Added Tax (VAT) rate on taxable goods and engineering services is $13\\%$."
+      ],
+      "formulas": [
+        "Compound Interest: $F = P(1 + i)^n$",
+        "Net Present Value: $\\text{NPV} = \\sum_{t=1}^{n} \\frac{CF_t}{(1 + i)^t} - C_0 \\quad (\\text{Accept if NPV} > 0)$",
+        "Straight-Line Depreciation: $D = \\frac{P - S}{N}$",
+        "SOYD Depreciation (year $t$): $D_t = \\frac{N - t + 1}{N(N+1)/2}\\,(P - S)$"
+      ],
+      "examTips": [
+        "ARR and Simple Payback ignore Time Value of Money—a very frequent NEC exam question.",
+        "For unequal lives (e.g., $6\\text{ yrs}$ and $8\\text{ yrs}$), always use $\\text{LCM}$ ($24\\text{ yrs}$) for NPV comparison."
+      ]
+    },
+    {
+      "id": "10.3",
+      "code": "AALL1003",
+      "title": "Project planning and scheduling",
+      "summary": "Covers project life cycle, WBS, Gantt charts, CPM and PERT network scheduling, crashing, resource optimization, and Earned Value Management (EVM).",
+      "concept": [
+        "Every structured engineering project moves through five life-cycle phases: Initiation, Planning, Execution, Monitoring & Controlling, and Closure. During planning, managers break the total scope into manageable work packages using a Work Breakdown Structure (WBS). While a Gantt chart plots those tasks cleanly as horizontal bars on a calendar, it struggles to show complex inter-task dependencies. That is why engineers turn to network scheduling methods like CPM and PERT.",
+        "The Critical Path Method (CPM) is activity-oriented and deterministic—each task has a single known duration. By computing Earliest Start/Finish ($\\text{ES}, \\text{EF}$) on a forward pass and Latest Start/Finish ($\\text{LS}, \\text{LF}$) on a backward pass, we find each task's Total Float ($\\text{TF} = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}$). The Critical Path is the LONGEST duration path through the network and has zero float ($\\text{TF} = 0$), meaning any delay on a critical task delays the entire project. If a deadline must be shortened, managers apply crashing: adding extra resources to the critical-path activity with the lowest cost slope (cheapest crash cost per day saved). When task durations are uncertain—such as in R&D projects—PERT (Program Evaluation and Review Technique) is used instead. PERT is event-oriented and probabilistic, combining three time estimates (optimistic $t_o$, most likely $t_m$, and pessimistic $t_p$) under a Beta distribution to compute expected duration $t_e = \\frac{t_o + 4t_m + t_p}{6}$.",
+        "Once a schedule is built, managers balance manpower and equipment using two distinct techniques: Resource Smoothing shifts non-critical activities within their available float to flatten demand spikes without changing the project deadline, whereas Resource Levelling enforces strict resource limits even if it pushes back the completion date. During execution, Earned Value Management (EVM) tracks health quantitatively by comparing Planned Value ($\\text{PV}$), Earned Value ($\\text{EV}$), and Actual Cost ($\\text{AC}$). A Schedule Performance Index $\\text{SPI} = \\text{EV}/\\text{PV} < 1$ signals the project is behind schedule, while a Cost Performance Index $\\text{CPI} = \\text{EV}/\\text{AC} < 1$ warns it is over budget."
+      ],
+      "workedExample": "Suppose a PERT activity has $t_o = 4\\text{ days}$, $t_m = 7\\text{ days}$, and $t_p = 16\\text{ days}$. Its expected duration is $t_e = \\frac{4 + 4(7) + 16}{6} = \\frac{48}{6} = 8\\text{ days}$ with standard deviation $\\sigma = \\frac{16 - 4}{6} = 2\\text{ days}$. If this activity has $\\text{ES} = 5$, $\\text{EF} = 13$, and $\\text{LF} = 16$, its Total Float is $\\text{TF} = \\text{LF} - \\text{EF} = 16 - 13 = 3\\text{ days}$, so it is non-critical and can slip by up to $3\\text{ days}$ without delaying the project.",
+      "keyPoints": [
+        "Project Life Cycle progresses through Initiation, Planning, Execution, Monitoring & Controlling, and Closure.",
+        "Work Breakdown Structure (WBS) decomposes project scope hierarchically into work packages; Gantt charts display timelines clearly but fail to show complex task dependencies.",
+        "CPM (Critical Path Method) is activity-oriented and deterministic; the Critical Path is the longest path through the network with zero total float ($\\text{slack} = 0$).",
+        "Crashing shortens project duration by adding resources to critical-path activities with the minimum cost slope (crash cost per unit time saved).",
+        "PERT is event-oriented and probabilistic, using three time estimates (optimistic $t_o$, most likely $t_m$, pessimistic $t_p$) modeled by a Beta distribution.",
+        "Resource Smoothing shifts non-critical tasks within available float without extending the deadline; Resource Levelling enforces resource limits even if it delays project completion.",
+        "Earned Value Management (EVM): $\\text{SPI} = \\text{EV}/\\text{PV}$ ($< 1$ behind schedule), $\\text{CPI} = \\text{EV}/\\text{AC}$ ($< 1$ over budget), and $\\text{Cost Overrun} = \\text{AC} - \\text{PC}$ (Actual Cost minus Planned Cost)."
+      ],
+      "formulas": [
+        "PERT Estimates: $t_e = \\frac{t_o + 4t_m + t_p}{6}, \\quad \\sigma = \\frac{t_p - t_o}{6}$",
+        "Total Float: $\\text{TF} = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}$ ($= 0$ on Critical Path)",
+        "Earned Value Indices: $\\text{SPI} = \\frac{\\text{EV}}{\\text{PV}}, \\quad \\text{CPI} = \\frac{\\text{EV}}{\\text{AC}}$ ($> 1$ favorable)",
+        "Crashing Cost Slope: $\\text{Slope} = \\frac{C_{\\text{crash}} - C_{\\text{normal}}}{T_{\\text{normal}} - T_{\\text{crash}}}$"
+      ],
+      "examTips": [
+        "Critical Path is the LONGEST duration path (not shortest) and has ZERO float ($\\text{TF} = 0$).",
+        "Smoothing keeps the deadline fixed (uses float); Levelling keeps resource limits fixed (may delay completion)."
+      ]
+    },
+    {
+      "id": "10.4",
+      "code": "AALL1004",
+      "title": "Project management",
+      "summary": "Covers MIS, risk analysis, construction insurance (CAR), project financing (capital structure, PPP/BOT), tendering, bonds, contracts, and dispute resolution.",
+      "concept": [
+        "Executing large engineering projects requires structured information, risk control, and sound financing. A Management Information System (MIS) collects field progress, cost, and inventory data and turns it into timely reports so managers can spot problems early. Risk management first uses qualitative (soft) risk analysis—such as probability-impact matrices—to rank threats quickly, and then applies quantitative risk analysis (Monte Carlo simulation, decision trees, or sensitivity analysis) to estimate financial or schedule exposure numerically. On construction sites, physical losses to works and third-party injury liabilities are transferred to an insurer via CAR (Contractor's All Risks) insurance.",
+        "To fund capital-intensive projects, organizations design a capital structure that balances Debt (loans that are cheaper and tax-deductible, but require fixed repayments) with Equity (owner funds that carry no fixed repayment burden, but dilute ownership control). For major public infrastructure like highways or hydropower plants, governments frequently use PPP/BOT (Public-Private Partnership / Build-Operate-Transfer) models, where a private consortium finances, builds, and operates the facility to recover its investment before transferring ownership back to the public.",
+        "Procurement selects contractors through tendering: Open/Competitive Bidding invites all eligible bidders for maximum transparency, Selective/Limited Tendering restricts invitations to pre-qualified firms, and Negotiated/Direct Contracting is reserved for specialized or emergency works. Financial securities protect the owner at two stages: a Bid Bond ($2\\text{–}3\\%$) ensures the winning bidder actually signs the contract, while a Performance Bond ($5\\text{–}10\\%$, commonly $5\\%$) guarantees faithful completion of the works. Contracts allocate cost risk differently—Lump-Sum puts risk on the contractor, Unit-Rate/BOQ pays per measured quantity, and Cost-Plus shifts risk to the owner. If delays occur, Liquidated Damages (LD, typically $0.05\\%$ of contract value per day up to $10\\%$) compensate the owner as a pre-agreed estimate of loss, and contractual disputes are usually settled out of court through Arbitration."
+      ],
+      "workedExample": "Consider a construction contract valued at $\\text{Rs. } 50\\text{ million}$. During tendering, a bidder submits a $2\\%$ Bid Bond of $0.02 \\times 50\\text{ million} = \\text{Rs. } 1.0\\text{ million}$, and upon award provides a $5\\%$ Performance Bond of $\\text{Rs. } 2.5\\text{ million}$. If the contractor finishes $20\\text{ days}$ late under a $0.05\\%/\\text{day}$ Liquidated Damages clause, the deduction is $20 \\times 0.05\\% \\times 50\\text{ million} = 1\\% \\times 50\\text{ million} = \\text{Rs. } 500{,}000$ (well within the $10\\%$ cap).",
+      "keyPoints": [
+        "MIS (Management Information System) collects and structures project data to provide timely reports supporting managerial planning and control.",
+        "Qualitative (soft) risk analysis prioritizes risks using subjective probability-impact matrices; Quantitative risk analysis uses numerical modeling (Monte Carlo, decision trees, sensitivity analysis).",
+        "CAR stands for Contractor's All Risks insurance, protecting against physical damage to contract works and third-party liability during construction.",
+        "Capital structure planning balances Debt (cheaper, tax-deductible, fixed obligation) and Equity (no fixed repayment, dilutes control); PPP/BOT (Build-Operate-Transfer) engages private capital to build, operate, and later transfer public assets.",
+        "Tender types: Open/Competitive Bidding (widest competition), Selective/Limited (pre-qualified firms), and Negotiated/Direct (specialized or emergency works).",
+        "Bid Bond (typically $2\\text{–}3\\%$) guarantees the winning bidder signs the contract; Performance Bond (typically $5\\text{–}10\\%$) guarantees faithful completion of the works.",
+        "Contracts include Lump-Sum (fixed price, contractor bears risk), Unit-Rate/BOQ (paid per measured unit), and Cost-Plus (owner bears risk). Disputes use Arbitration (out-of-court); Liquidated Damages (LD) are pre-agreed daily delay compensations."
+      ],
+      "formulas": [
+        "Contract Securities: Bid Bond $= 2\\text{–}3\\%$  |  Performance Bond $= 5\\%$ of contract price",
+        "Liquidated Damages (LD): $0.05\\%$ of contract value per day of delay ($\\max 10\\%$)"
+      ],
+      "examTips": [
+        "CAR = Contractor's All Risks insurance; Bid Bond applies BEFORE contract award, Performance Bond applies AFTER award.",
+        "Liquidated Damages are a pre-agreed genuine estimate of delay loss, not an arbitrary penalty."
+      ]
+    },
+    {
+      "id": "10.5",
+      "code": "AALL1005",
+      "title": "Engineering professional practice",
+      "summary": "Covers environmental assessments (IEE/EIA), sustainable development, societal evolution, engineering ethics, Nepal Company Act, OHS/PPE, and NEA.",
+      "concept": [
+        "Engineering decisions directly affect communities and ecosystems, so modern practice is anchored in sustainability and ethics. Human societies evolved from Hunting-Gathering to Pastoral (herding) and Agricultural (settled farming with food surplus) stages, and later into Industrial and Information societies—increasing our technical power alongside our environmental footprint. Sustainable development guides engineers to meet present needs without compromising future generations' ability to meet theirs by balancing economic, social, and environmental pillars. Before major projects begin in Nepal, environmental laws require either an IEE (Initial Environmental Examination) for moderate-impact projects or a full EIA (Environmental Impact Assessment) for large projects with major environmental and social consequences.",
+        "At the personal and workplace level, engineering ethics places public safety, health, and welfare above employer or client interests, demanding honesty, technical competence, and avoidance of conflicts of interest. On project sites, Occupational Health and Safety (OHS) protects workers using a strict hierarchy of controls from most effective to least effective: Elimination (physically removing the hazard), Substitution (replacing it with something safer), Engineering controls (isolating people from the hazard), Administrative controls (changing work procedures), and finally PPE (Personal Protective Equipment)—meaning helmets, gloves, and masks are always the last line of defense, never the first.",
+        "Engineers in Nepal also operate within formal business and professional institutions. Under the Nepal Companies Act 2063 (as amended), a Private Limited company can have $1$ to $101$ shareholders (raised from the earlier limit of $50$) and cannot sell shares to the general public, whereas a Public Limited company requires at least $7$ shareholders with no upper limit. Professionally, the Nepal Engineers' Association (NEA)—established in $2024\\text{ BS}$ ($1968\\text{ AD}$) and governed by a $25\\text{-member}$ Executive Committee—serves as an independent, non-profit professional society advocating for engineers' welfare and technical growth, distinct from the statutory regulator NEC."
+      ],
+      "workedExample": "",
+      "keyPoints": [
+        "Environmental assessment: IEE (Initial Environmental Examination) applies to moderate-impact projects; EIA (Environmental Impact Assessment) is required for large projects with major environmental/social impacts.",
+        "Sustainable development meets present needs without compromising future generations' ability to meet theirs, integrating economic, social, and environmental pillars.",
+        "Human societies evolved from Hunting-Gathering to Pastoral (herding) and Agricultural (settled farming with food surplus) societies, followed by Industrial and Information societies.",
+        "Engineering ethics places public safety, health, and welfare above employer or client interests, requiring competence, honesty, and freedom from conflicts of interest.",
+        "Nepal Companies Act 2063 (amended): Private Limited company has $1$ to $101$ shareholders (no public share offering); Public Limited company requires $\\ge 7$ shareholders with no upper limit.",
+        "Occupational Health and Safety (OHS) follows the hierarchy of controls: $\\text{Elimination} > \\text{Substitution} > \\text{Engineering} > \\text{Administrative} > \\text{PPE}$ (Personal Protective Equipment is the last line of defense).",
+        "Nepal Engineers' Association (NEA) is an independent non-profit professional society established in $2024\\text{ BS}$ ($1968\\text{ AD}$), governed by a $25\\text{-member}$ Executive Committee."
+      ],
+      "formulas": [
+        "Nepal Companies Act: Private Ltd $= 1\\text{–}101$ shareholders  |  Public Ltd $\\ge 7$ (no upper limit)",
+        "NEA: Established $2024\\text{ BS (1968 AD)}$; Executive Committee $= 25\\text{ members}$",
+        "OHS Hierarchy: $\\text{Elimination} \\to \\text{Substitution} \\to \\text{Engineering} \\to \\text{Administrative} \\to \\text{PPE}$"
+      ],
+      "examTips": [
+        "Do not confuse NEA (professional association, est. $2024\\text{ BS} / 1968\\text{ AD}$) with NEC (statutory regulator, est. $2055\\text{ BS} / 1999\\text{ AD}$).",
+        "Private Ltd shareholder cap in Nepal was amended from $50$ to $101$; PPE is always the LAST resort in OHS."
+      ]
+    },
+    {
+      "id": "10.6",
+      "code": "AALL1006",
+      "title": "Engineering Regulatory Body — NEC Act 2055 (First Amendment, 2079)",
+      "summary": "Summarizes the statutory provisions of the Nepal Engineering Council (NEC) Act 2055 as amended by the First Amendment 2079, including composition, licensing, discipline, and penalties.",
+      "concept": [
+        "The Nepal Engineering Council (NEC) is the statutory regulatory body established under the NEC Act $2055\\text{ BS}$ ($1999\\text{ AD}$), which took effect on $2056\\text{-}06\\text{-}01$, and was updated by the First Amendment $2079\\text{ BS}$, effective $2079\\text{-}06\\text{-}04$. Its core mandate is to regulate the engineering profession in Nepal by registering qualified engineers, conducting licensing exams, enforcing professional ethics, and accrediting engineering colleges. Legally, NEC is an autonomous corporate body with perpetual succession (Sec 4), headquartered in Kathmandu Valley with authority to open provincial branches (Sec 3), and it liaises with the Government of Nepal through the Ministry of Physical Infrastructure and Transport (Sec 36).",
+        "The Council's leadership serves a $4\\text{-year}$ term: the Chairperson (appointed by GoN, $\\ge 15\\text{ years}$ experience), Vice-Chairperson (appointed by GoN, $\\ge 10\\text{ years}$ experience), and Registrar (appointed by GoN through open competition under the 2079 Amendment, $\\ge 10\\text{ years}$ experience, $4\\text{-year}$ term). Its broader membership includes $7$ provincial members appointed by GoN ($\\ge 7\\text{ years}$ experience, at least $3$ women), $2$ Council-nominated members ($\\ge 7\\text{ years}$ experience, at least $1$ woman—bringing total minimum women representation to $4$), $5$ NEA-elected members, the NEA President, an IOE representative, a campus chief, and a university representative. A person is disqualified if they are a non-Nepali citizen, hold foreign permanent residency (PR), are insolvent, or were sentenced to $\\ge 3\\text{ years}$ imprisonment, and missing $3$ consecutive meetings automatically terminates membership. For governance, the Council must meet at least $4$ times a year with a $> 50\\%$ quorum, and the Chairperson exercises a casting vote in a tie.",
+        "Under the amended licensing and academic rules, NEC must conduct the engineering license examination at least $2$ times per year (Sec 14), and educational institutions must obtain prior NEC recognition BEFORE running engineering degree programs (Sec 21A). For professional discipline, removing an engineer's name from the register requires a $\\frac{2}{3}$ majority vote of the Council (Sec 18) after granting the engineer a fair opportunity to defend themselves (Sec 19), with eligibility for re-registration after at least $1\\text{ year}$ (Sec 20). Anyone dissatisfied with a Council decision may appeal to the High Court within $35\\text{ days}$ (Sec 30A). Under Section 30 penalties, practicing engineering without registration carries a fine of up to $\\text{Rs. } 10{,}000$, or up to $3\\text{ months}$ imprisonment, or both, while other violations of the Act carry a fine of up to $\\text{Rs. } 25{,}000$. Finally, NEC must submit its annual report by the end of Ashoj each year (Sec 37A), and if the Government ever dissolves the Council, a new Council must be formed within $3\\text{ months}$ (Sec 31)."
+      ],
+      "workedExample": "",
+      "keyPoints": [
+        "NEC was established under NEC Act $2055$ ($1999\\text{ AD}$), effective $2056\\text{-}06\\text{-}01$; First Amendment $2079$ took effect on $2079\\text{-}06\\text{-}04$. It is an autonomous corporate body (Sec 4) with main office in Kathmandu Valley and provincial branches (Sec 3).",
+        "Key officials ($4\\text{-yr}$ term): Chairperson (GoN, $\\ge 15\\text{ yrs}$ exp), Vice-Chair (GoN, $\\ge 10\\text{ yrs}$ exp), and Registrar (GoN via open competition, $\\ge 10\\text{ yrs}$ exp, $4\\text{-yr}$ term).",
+        "Council composition includes $7$ provincial members (GoN, $\\ge 7\\text{ yrs}$ exp, $\\ge 3$ women), $2$ Council-nominated ($\\ge 7\\text{ yrs}$ exp, $\\ge 1$ woman; total min women $= 4$), $5$ NEA-elected members, NEA President, IOE rep, a campus chief, and a university rep.",
+        "Disqualification: non-Nepali citizen, foreign PR holder, insolvent, or sentenced to $\\ge 3\\text{ yrs}$ imprisonment; missing $3$ consecutive meetings terminates membership.",
+        "Governance: Council meets $\\ge 4$ times/year with $> 50\\%$ quorum, and the Chairperson holds a casting vote in a tie.",
+        "Licensing & accreditation: License exam must be held $\\ge 2$ times/year (Sec 14); institutions must obtain NEC recognition BEFORE teaching engineering courses (Sec 21A).",
+        "Discipline & oversight: Register removal needs $\\frac{2}{3}$ majority (Sec 18) with right to defend (Sec 19) and re-registration after $\\ge 1\\text{ yr}$ (Sec 20). Appeals go to High Court within $35\\text{ days}$ (Sec 30A); liaison is Physical Infrastructure Ministry (Sec 36); annual report due by Ashoj (Sec 37A); new Council within $3\\text{ months}$ if dissolved (Sec 31)."
+      ],
+      "formulas": [
+        "NEC Act Dates: Act $2055\\text{ BS (1999 AD)}$, effective $2056\\text{-}06\\text{-}01$; 1st Amendment effective $2079\\text{-}06\\text{-}04$",
+        "Experience & Term: Chair $\\ge 15\\text{ yrs}$, Vice-Chair/Registrar $\\ge 10\\text{ yrs}$, Provincial/Nominated $\\ge 7\\text{ yrs}$; Term $= 4\\text{ yrs}$; Min Women $= 4$",
+        "Penalties (Sec 30): Unregistered practice $\\le \\text{Rs. }10{,}000$ or $3\\text{ mo}$ jail (or both); Other violations $\\le \\text{Rs. }25{,}000$",
+        "Statutory Limits: Meetings $\\ge 4/\\text{yr}$, Quorum $> 50\\%$, Exam $\\ge 2/\\text{yr}$, Removal $= \\frac{2}{3}\\text{ majority}$, Re-register $\\ge 1\\text{ yr}$, Appeal $= 35\\text{ days}$ (High Court), New Council $= 3\\text{ mo}$"
+      ],
+      "examTips": [
+        "2079 Amendment highlights: Registrar is appointed via open competition ($4\\text{-yr}$ term, $\\ge 10\\text{ yrs}$ exp), minimum women $= 4$, and appeals go to the High Court within $35\\text{ days}$.",
+        "Sec 30 penalty trap: practicing without a license = up to $\\text{Rs. } 10{,}000$ and/or $3\\text{ months}$ jail; OTHER violations = up to $\\text{Rs. } 25{,}000$ fine."
+      ]
+    }
+  ]
+}

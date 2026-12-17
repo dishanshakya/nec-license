@@ -1,0 +1,191 @@
+{
+  "id": 7,
+  "code": "AEiE07",
+  "title": "Data Structures, Database and Operating System",
+  "shortTitle": "DSA, DBMS & OS",
+  "subtopics": [
+    {
+      "id": "7.1",
+      "code": "AEiE0701",
+      "title": "Data structure and algorithm",
+      "summary": "Covers linear abstract data types (Stack, Queue, Arrays, Linked Lists) and hierarchical tree structures (Binary Trees, BST, AVL) with their core operations and time complexities.",
+      "concept": [
+        "A data structure is a way of organizing data in memory so that we can access, insert, and modify it efficiently. Linear structures arrange elements in a sequence. An Array stores elements in contiguous memory locations, which lets the CPU compute any element's address directly in $O(1)$ time, but inserting or deleting in the middle requires shifting elements in $O(n)$ time. A Linked List solves that shifting problem by connecting nodes with pointers, giving $O(1)$ insertion or deletion once you have a pointer to the position, at the cost of extra memory for pointers and $O(n)$ sequential search.",
+        "Stacks and Queues are restricted linear Abstract Data Types (ADTs) that enforce strict ordering rules. A Stack follows Last-In-First-Out (LIFO), meaning both `push` and `pop` happen at one end called the top; this naturally matches function call frames, recursion, undo history, and converting or evaluating postfix and prefix expressions without needing parentheses. A Queue follows First-In-First-Out (FIFO), inserting at the `rear` and removing from the `front`, making it ideal for scheduling and Breadth-First Search. In an array-based queue, freed slots at the front go to waste unless we wrap indices around using modulo arithmetic in a Circular Queue.",
+        "When data has a natural hierarchy or needs fast dynamic searching, we use trees. A Binary Search Tree (BST) orders every node so that all keys in its left subtree are smaller and all keys in its right subtree are larger, allowing search, insertion, and deletion in $O(\\log n)$ average time. However, if sorted keys are inserted one after another, a BST collapses into a skewed chain with $O(n)$ worst-case time. An AVL Tree fixes this automatically by tracking each node's Balance Factor $\\text{BF} = h(\\text{Left}) - h(\\text{Right})$ and performing single (LL, RR) or double (LR, RL) rotations whenever $|\\text{BF}| > 1$, guaranteeing $O(\\log n)$ worst-case height."
+      ],
+      "workedExample": "Suppose we insert the keys $30$, $20$, and $10$ into an empty AVL tree. Node $10$ becomes the left child of $20$, and $20$ is the left child of $30$, so their heights are $h(10) = 0$, $h(20) = 1$, and $h(30) = 2$ (using $-1$ for an empty subtree). Computing Balance Factors gives $\\text{BF}(10) = 0$, $\\text{BF}(20) = 0 - (-1) = +1$, and $\\text{BF}(30) = 1 - (-1) = +2$, which violates the AVL rule because it is an LL (Left-Left) imbalance. Performing a single right rotation at node $30$ makes $20$ the new root with $10$ on its left and $30$ on its right, restoring $\\text{BF} = 0$ at every node.",
+      "keyPoints": [
+        "Stack is a LIFO (Last-In-First-Out) ADT used for recursion, call frames, undo operations, and infix/postfix/prefix expression conversion and evaluation.",
+        "Queue is a FIFO (First-In-First-Out) ADT used in scheduling and BFS; a Circular Queue reuses freed front slots and leaves one slot empty to separate full from empty.",
+        "Array offers $O(1)$ random index access but $O(n)$ insertion/deletion; Linked List offers $O(1)$ insert/delete at a known pointer but $O(n)$ sequential search and extra pointer overhead.",
+        "Postfix (Reverse Polish) and Prefix (Polish) expressions need no parentheses; postfix evaluation uses an operand stack, while infix-to-postfix conversion uses an operator stack.",
+        "Binary tree traversals: Inorder (Left-Root-Right), Preorder (Root-Left-Right), and Postorder (Left-Right-Root); Inorder traversal of a BST always produces sorted output.",
+        "Binary Search Tree (BST) satisfies $\\text{left} < \\text{root} < \\text{right}$; search, insert, and delete take $O(\\log n)$ on average but degrade to $O(n)$ in a skewed worst-case tree.",
+        "AVL Tree is a height-balanced BST where every node's Balance Factor is in $\\{-1, 0, +1\\}$, guaranteeing $O(\\log n)$ worst-case time via LL, RR, LR, and RL rotations."
+      ],
+      "formulas": [
+        "Circular Queue: Full when $(\\text{rear} + 1) \\bmod N = \\text{front}$; Empty when $\\text{front} = -1$",
+        "Binary Tree Max Nodes: Height $h \\implies 2^{h+1} - 1$; Level $\\ell \\implies 2^\\ell$",
+        "AVL Balance Factor: $\\text{BF} = h(\\text{Left}) - h(\\text{Right}) \\in \\{-1, 0, +1\\}$",
+        "Tree Complexity: BST Avg $O(\\log n)$, Worst $O(n)$  |  AVL Worst $O(\\log n)$"
+      ],
+      "examTips": [
+        "Inorder traversal of a BST always gives ascending sorted order; Preorder gives prefix and Postorder gives postfix for an expression tree.",
+        "Trap: A circular queue of array size $N$ using $(\\text{rear} + 1) \\bmod N = \\text{front}$ can store at most $N - 1$ elements."
+      ]
+    },
+    {
+      "id": "7.2",
+      "code": "AEiE0702",
+      "title": "Sorting, searching, and graphs",
+      "summary": "Compares internal and external sorting algorithms, binary heap properties, searching techniques (linear, binary, hashing), and core graph traversal, shortest-path, and MST algorithms.",
+      "concept": [
+        "Sorting arranges records in a specific order so that searching and merging become dramatically faster. Internal sorting keeps all data inside RAM, while External sorting handles datasets larger than RAM by sorting disk chunks and combining them with External Merge Sort. Simple $O(n^2)$ algorithms like Insertion Sort work well on small or nearly sorted arrays (achieving $O(n)$ best case), whereas divide-and-conquer methods like Merge Sort and Quick Sort hit the comparison-based lower bound of $\\Omega(n \\log n)$. When keys are fixed-width integers or strings, non-comparison algorithms like Radix Sort bypass the comparison bound by grouping digits in $O(d(n + k))$ time.",
+        "A Binary Heap is a complete binary tree stored compactly in an array with zero pointer overhead: in a Min-Heap, every parent is $\\le$ its children so the minimum element always sits at index $0$, enabling $O(n \\log n)$ in-place Heap Sort and $O(\\log n)$ priority queue operations. For searching, Linear Search checks elements one by one in $O(n)$ time on any list, Binary Search halves a sorted array each step in $O(\\log_2 n)$ time, and Hashing maps keys directly to bucket indices via a hash function for $O(1)$ average lookup (handling collisions through chaining or open addressing).",
+        "Graphs model networks of vertices $V$ connected by edges $E$. Breadth-First Search (BFS) explores level by level using a Queue and finds the shortest path in unweighted graphs, while Depth-First Search (DFS) dives deep using a Stack or recursion to detect cycles and compute topological orderings—both running in $O(V + E)$ with adjacency lists. For weighted graphs, Dijkstra's algorithm greedily expands the closest unvisited vertex to find single-source shortest paths when all edge weights are non-negative, while Prim's and Kruskal's algorithms connect all $V$ vertices with exactly $V - 1$ edges of minimum total weight to form a Minimum Spanning Tree (MST)."
+      ],
+      "workedExample": "Consider a $0$-indexed Min-Heap stored in the array $[5, 12, 8, 20, 15, 10]$ and find the parent and children of the element at index $i = 1$ (value $12$). Using the $0$-indexed heap formulas, its parent is at $\\lfloor (1 - 1)/2 \\rfloor = 0$ (value $5$), its left child is at $2(1) + 1 = 3$ (value $20$), and its right child is at $2(1) + 2 = 4$ (value $15$). Since $5 \\le 12 \\le 20$ and $12 \\le 15$, the Min-Heap property holds at node $12$.",
+      "keyPoints": [
+        "Internal sorting runs completely in RAM (Quick, Merge, Heap, Insertion); External sorting handles data larger than RAM using disk (External Merge Sort).",
+        "Simple $O(n^2)$ sorts: Insertion Sort is stable, in-place, and $O(n)$ best-case on nearly sorted data; Selection Sort is always $O(n^2)$, unstable, and minimizes swaps.",
+        "Efficient $O(n \\log n)$ sorts: Merge Sort (always $O(n \\log n)$, stable, $O(n)$ extra space), Heap Sort (always $O(n \\log n)$, unstable, in-place), Quick Sort (average $O(n \\log n)$, worst $O(n^2)$, in-place, unstable).",
+        "Radix Sort is a non-comparison, stable sort running in $O(d(n + k))$ where $d$ is the number of digits and $k$ is the base/radix.",
+        "Min-Heap is a complete binary tree where every $\\text{parent} \\le \\text{children}$ (minimum element at root), commonly stored in an array without pointers.",
+        "Searching: Linear Search $O(n)$ works on unsorted data; Binary Search $O(\\log_2 n)$ requires sorted data; Hashing gives $O(1)$ average lookup ($O(n)$ worst-case on collisions).",
+        "Graph algorithms: BFS uses a Queue (shortest path in unweighted graphs); DFS uses a Stack/recursion (cycle detection, topological sort); Dijkstra finds single-source shortest paths (non-negative weights); Prim's and Kruskal's find a Minimum Spanning Tree (MST)."
+      ],
+      "formulas": [
+        "Sorting Bounds: Comparison lower bound $= \\Omega(n\\log n)$  |  Radix Sort $= O(d(n + k))$",
+        "Searching: Linear $O(n)$  |  Binary $O(\\log_2 n)$  |  Hashing Avg $O(1)$",
+        "0-Indexed Binary Heap: $\\text{Parent} = \\lfloor (i-1)/2 \\rfloor,\\; \\text{Left} = 2i + 1,\\; \\text{Right} = 2i + 2$",
+        "Graph Basics: MST edges $|E| = V - 1$  |  BFS/DFS (adj list) $= O(V + E)$"
+      ],
+      "examTips": [
+        "Stability memory hook: Merge, Insertion, Bubble, and Radix are stable; Quick, Heap, and Selection are unstable.",
+        "Trap: Dijkstra fails on negative edge weights (use Bellman-Ford); Kruskal's sorts edges (better for sparse graphs) while Prim's grows a tree from a vertex (better for dense graphs)."
+      ]
+    },
+    {
+      "id": "7.3",
+      "code": "AEiE0703",
+      "title": "Data modeling",
+      "summary": "Covers three-level DBMS architecture, data independence, ER modeling, relational keys, normalization (1NF to BCNF), SQL DDL/DML commands, views, and query optimization.",
+      "concept": [
+        "A Database Management System (DBMS) separates how data is stored on disk from how applications view it using the three-level ANSI-SPARC architecture: the Internal level describes physical files and indexes, the Conceptual level defines the logical tables and relationships for the whole database, and the External level provides tailored user views. This layering creates Data Independence—changing disk storage without rewriting table designs is Physical Data Independence, while changing table designs without breaking user views is Logical Data Independence. Before writing tables, designers sketch an Entity-Relationship (ER) diagram capturing strong entities, weak entities, attributes, and cardinalities ($1:1$, $1:N$, $M:N$).",
+        "In the relational model, keys uniquely identify rows (tuples) and link tables together: a Super Key is any set of attributes that uniquely identifies a tuple, a Candidate Key is a minimal Super Key, the Primary Key is the chosen Candidate Key (`NOT NULL` and unique), and a Foreign Key enforces referential integrity across related tables. Poorly designed tables repeat data and suffer from insertion, update, and deletion anomalies. Normalization systematically decomposes tables using Functional Dependencies ($X \\to Y$): 1NF enforces atomic values, 2NF removes partial dependencies on a composite key, 3NF removes transitive dependencies of non-prime attributes, and BCNF requires every determinant $X$ of a non-trivial dependency to be a super key.",
+        "SQL interacts with this relational model through two main command groups: DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) defines or modifies the database schema, while DML (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) reads and modifies the current data instance. Views act as saved virtual tables that hide sensitive columns and simplify complex joins. When a SQL query arrives, the Query Optimizer evaluates equivalent relational algebra execution plans—choosing join orders and index scans—to pick the plan with the lowest estimated I/O and CPU cost."
+      ],
+      "workedExample": "Consider a relation $R(A, B, C)$ with functional dependencies $AB \\to C$ and $C \\to B$. The candidate keys are $AB$ and $AC$, so every attribute ($A$, $B$, $C$) is a prime attribute. For $AB \\to C$, $AB$ is a super key; for $C \\to B$, $C$ is NOT a super key, but $B$ is a prime attribute. Therefore, $R$ satisfies 3NF (since the right-hand side $B$ is prime) but violates BCNF (since determinant $C$ is not a super key).",
+      "keyPoints": [
+        "Three-level ANSI-SPARC abstraction: External (user views), Conceptual (logical DB structure), and Internal (physical storage layout).",
+        "Physical data independence lets internal storage change without altering the conceptual schema; Logical data independence lets the conceptual schema change without altering external views (harder to achieve).",
+        "Schema is the logical blueprint/design of the database (rarely changes); Instance is the actual snapshot of data stored at a given moment.",
+        "ER Model: Strong entity has its own primary key (single rectangle); Weak entity depends on an owner entity (double rectangle/diamond) and uses a partial key (dashed underline). Cardinalities: $1:1$, $1:N$, $M:N$.",
+        "Keys: Super key uniquely identifies a tuple; Candidate key is a minimal super key; Primary key is the chosen candidate key (unique, `NOT NULL`); Foreign key enforces referential integrity across tables.",
+        "Normalization removes redundancy and anomalies: 1NF (atomic values), 2NF (no partial dependency), 3NF (no transitive dependency), BCNF (every determinant $X$ in a non-trivial FD $X \\to Y$ is a super key).",
+        "DDL defines structure (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`); DML manipulates data (`SELECT`, `INSERT`, `UPDATE`, `DELETE`). Views are virtual tables for security/abstraction; Query Optimizer picks the lowest-cost execution plan."
+      ],
+      "formulas": [
+        "Normalization Hierarchy: $\\text{1NF} \\supset \\text{2NF} \\supset \\text{3NF} \\supset \\text{BCNF}$",
+        "BCNF Condition: For every non-trivial FD $X \\to Y$, $X$ is a super key",
+        "3NF Condition: For every non-trivial FD $X \\to Y$, $X$ is a super key OR $Y$ is a prime attribute"
+      ],
+      "examTips": [
+        "`TRUNCATE` is DDL (deallocates pages, cannot use `WHERE`) whereas `DELETE` is DML (removes rows one-by-one, supports `WHERE` and rollback).",
+        "If a table has only a single-attribute candidate key, it is automatically in 2NF because no partial dependency can exist."
+      ]
+    },
+    {
+      "id": "7.4",
+      "code": "AEiE0704",
+      "title": "Transaction processing, concurrency control and crash recovery",
+      "summary": "Explains ACID properties, transaction lifecycle, concurrency anomalies, conflict serializability, Two-Phase Locking (2PL), deadlock handling, and log-based recovery with checkpoints.",
+      "concept": [
+        "A database transaction is a logical unit of work—such as transferring money between two bank accounts—that must either complete entirely or have no effect at all. To keep the database trustworthy even during crashes and simultaneous users, DBMSs enforce the ACID properties: Atomicity (all-or-nothing), Consistency (moving from one valid state to another), Isolation (concurrent transactions do not corrupt each other), and Durability (once committed, updates survive power loss). As it runs, a transaction moves from Active to Partially Committed and finally Committed, or enters Failed and Aborted if an error forces a rollback.",
+        "Running transactions concurrently boosts throughput, but interleaving reads and writes carelessly causes anomalies such as Dirty Reads (reading uncommitted data), Lost Updates, Unrepeatable Reads, and Phantom Reads. A schedule is safe if it is Conflict Serializable—meaning its outcome matches some serial order—which we test by building a precedence graph with edges $T_i \\to T_j$ for conflicting operations (R–W, W–R, or W–W on the same item); no cycle means conflict serializable. Two-Phase Locking (2PL) enforces serializability automatically by requiring every transaction to acquire all locks in a Growing phase before releasing any in a Shrinking phase, while Strict 2PL holds exclusive locks until commit/abort to stop cascading rollbacks.",
+        "Locking can create deadlocks when transactions wait on each other in a cycle. Systems either detect cycles in a Wait-For Graph and abort a victim, or prevent deadlocks using timestamps where older transactions have priority—Wait-Die lets older transactions wait and aborts younger ones, while Wound-Wait lets older transactions preempt (abort) younger ones. Finally, to recover from power failures or crashes, the DBMS uses Write-Ahead Logging (WAL), writing every change to a stable log before modifying disk pages; after a crash, it performs REDO on committed transactions and UNDO on uncommitted ones, using periodic Checkpoints to avoid scanning the entire log from the beginning."
+      ],
+      "workedExample": "Consider the schedule $S: R_1(X),\\; W_2(X),\\; W_1(X)$ on data item $X$. First, $R_1(X)$ precedes $W_2(X)$ (an R–W conflict on $X$), which adds a directed edge $T_1 \\to T_2$ in the precedence graph. Next, $W_2(X)$ precedes $W_1(X)$ (a W–W conflict on $X$), which adds the reverse edge $T_2 \\to T_1$. Because the precedence graph contains a cycle $T_1 \\to T_2 \\to T_1$, schedule $S$ is NOT conflict serializable.",
+      "keyPoints": [
+        "ACID properties: Atomicity (all-or-nothing), Consistency (preserves DB invariants), Isolation (concurrent execution matches serial), and Durability (committed writes survive crashes).",
+        "Transaction states: $\\text{Active} \\to \\text{Partially Committed} \\to \\text{Committed}$; or $\\text{Active/Partially Committed} \\to \\text{Failed} \\to \\text{Aborted}$ (rolled back).",
+        "Concurrency anomalies: Dirty Read (W–R: reading uncommitted data), Lost Update (W–W: overwriting another update), Unrepeatable Read (R–W), and Phantom Read.",
+        "Conflict Serializability: A schedule is conflict serializable iff its precedence (serialization) graph is acyclic; two operations conflict if they belong to different transactions ($T_i \\ne T_j$) on the same item with at least one Write.",
+        "Two-Phase Locking (2PL) has a Growing phase (acquire locks only) and Shrinking phase (release locks only); it guarantees conflict serializability, while Strict 2PL holds exclusive locks until commit/abort to prevent cascading rollbacks.",
+        "Deadlock handling: Detection uses a Wait-For Graph (cycle means deadlock); Prevention uses timestamps — Wait-Die (non-preemptive: older waits, younger dies) and Wound-Wait (preemptive: older aborts younger, younger waits).",
+        "Log-based recovery uses Write-Ahead Logging (WAL): Deferred update needs only REDO; Immediate update needs both UNDO (uncommitted) and REDO (committed). Checkpoints flush dirty pages to limit recovery scan time."
+      ],
+      "formulas": [
+        "Conflicting Operations ($T_i \\ne T_j$ on same $X$): R–W, W–R, W–W (R–R never conflicts)",
+        "Wait-Die Rule ($\\text{TS}(T_i) < \\text{TS}(T_j)$): Older waits, younger aborts (dies)",
+        "WAL Rule: Flush log record to stable storage BEFORE writing dirty page to disk"
+      ],
+      "examTips": [
+        "Acyclic precedence graph $=$ conflict serializable; Cyclic wait-for graph $=$ deadlock present.",
+        "In both Wait-Die and Wound-Wait, the OLDER transaction has priority (Wait-Die: older waits; Wound-Wait: older wounds/preempts younger)."
+      ]
+    },
+    {
+      "id": "7.5",
+      "code": "AEiE0705",
+      "title": "Operating System and process management",
+      "summary": "Covers OS classifications, process states and PCB, threads and multithreading models, CPU scheduling algorithms, process synchronization primitives, and deadlock conditions and avoidance.",
+      "concept": [
+        "An Operating System (OS) acts as a resource manager between hardware and user programs, evolving from Batch systems (no user interaction) to Multiprogramming (keeping the CPU busy), Time-Sharing (giving interactive users rapid turns), and Real-Time OSs (RTOS) where Hard RTOS must never miss a deadline. A program in execution is a Process, represented inside the kernel by a Process Control Block (PCB) storing its PID, state, program counter, registers, and memory limits. Threads are lighter execution paths inside a process that share code, data, and open files while keeping private stacks and registers, making context switching much faster.",
+        "Because many processes compete for the CPU, the OS uses a CPU Scheduler to choose which Ready process runs next. First-Come First-Served (FCFS) is simple but suffers from the Convoy Effect when a long job blocks short ones; Shortest Job First (SJF) and its preemptive version SRTF achieve the minimum possible average waiting time but can starve long jobs; Priority scheduling solves urgency and prevents starvation with Aging; and Round Robin gives every process a fair time quantum $q$ for responsive time-sharing. We evaluate schedulers using Turnaround Time ($\\text{TAT} = \\text{CT} - \\text{AT}$) and Waiting Time ($\\text{WT} = \\text{TAT} - \\text{BT}$).",
+        "When cooperating processes or threads access shared data, race conditions occur unless their Critical Sections satisfy Mutual Exclusion, Progress, and Bounded Waiting, enforced with tools like Mutexes and Counting Semaphores (`wait(P)` and `signal(V)`). However, holding locks carelessly can lead to Deadlock—a permanent standstill that happens if and only if all four Coffman conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Breaking any single condition prevents deadlock, while Banker's Algorithm avoids it dynamically by granting a resource request only when the system remains in a Safe State."
+      ],
+      "workedExample": "Suppose three processes arrive at $\\text{AT} = 0$ with burst times $P_1: 6\\text{ ms}$, $P_2: 2\\text{ ms}$, and $P_3: 4\\text{ ms}$, scheduled using non-preemptive SJF. The execution order is $P_2 \\to P_3 \\to P_1$, giving completion times $\\text{CT}(P_2) = 2$, $\\text{CT}(P_3) = 6$, and $\\text{CT}(P_1) = 12$. Since $\\text{AT} = 0$, $\\text{TAT} = \\text{CT}$, and waiting times are $\\text{WT} = \\text{TAT} - \\text{BT}$: $P_2 = 0$, $P_3 = 2$, and $P_1 = 6$, yielding an average waiting time of $(0 + 2 + 6)/3 = 2.67\\text{ ms}$.",
+      "keyPoints": [
+        "OS types: Batch (no interaction), Multiprogramming (maximizes CPU utilization), Time-Sharing (fast response via time slices), and RTOS (Hard RTOS has strict deadlines; Soft RTOS tolerates rare misses).",
+        "Process Control Block (PCB) holds PID, process state, program counter, registers, scheduling info, and memory limits. Process states: New, Ready, Running, Waiting (Blocked), Terminated.",
+        "Threads are lightweight execution units sharing a process's code, data, and open files, while each thread keeps its own PC, registers, and stack. Models: Many-to-One, One-to-One, Many-to-Many.",
+        "CPU Scheduling: FCFS (non-preemptive, Convoy Effect), SJF/SRTF (optimal minimum average waiting time, risk of starvation), Priority (fix starvation with Aging), Round Robin (preemptive time quantum $q$, fair response).",
+        "Critical Section problem requires Mutual Exclusion, Progress, and Bounded Waiting. Mutex is a binary lock with ownership; Counting Semaphore controls multiple resource instances using atomic `wait(P)` and `signal(V)`.",
+        "Deadlock occurs only when all $4$ Coffman conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+        "Banker's Algorithm performs deadlock avoidance by simulating resource allocation and granting a request only if the resulting state is a Safe State."
+      ],
+      "formulas": [
+        "Turnaround Time: $\\text{TAT} = \\text{CT} - \\text{AT}$",
+        "Waiting & Response Time: $\\text{WT} = \\text{TAT} - \\text{BT}, \\quad \\text{RT} = t_{\\text{first CPU}} - \\text{AT}$",
+        "Banker's Need Matrix: $\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Allocation}[i][j]$"
+      ],
+      "examTips": [
+        "SJF (and preemptive SRTF) always minimizes average waiting time; Round Robin reduces to FCFS as time quantum $q$ becomes very large.",
+        "Trap: Eliminating ANY ONE of the four Coffman conditions prevents deadlock completely."
+      ]
+    },
+    {
+      "id": "7.6",
+      "code": "AEiE0706",
+      "title": "Memory management, file systems and system administration",
+      "summary": "Covers logical-to-physical address translation, fragmentation, paging and segmentation, virtual memory, page replacement anomalies, file allocation (FAT vs inode), disk scheduling, and system booting.",
+      "concept": [
+        "Every program generates Logical (virtual) addresses, which the Memory Management Unit (MMU) translates into Physical RAM addresses at runtime so processes stay isolated from one another. Contiguous allocation suffers from External Fragmentation—tiny scattered free gaps between processes that cannot fit a new job. Paging eliminates external fragmentation completely by splitting virtual memory into fixed-size Pages and RAM into equal-size Frames, leaving only minor Internal Fragmentation in a process's last page. To avoid doubling memory access time for page-table lookups, CPUs cache recent translations in a fast hardware Translation Lookaside Buffer (TLB). Segmentation instead divides memory into variable-size logical units like code, stack, and data.",
+        "Virtual Memory allows processes larger than physical RAM to run via Demand Paging: pages stay on disk until the CPU references them, triggering a Page Fault that loads the needed page into RAM. When RAM is full, a Page Replacement algorithm selects a victim frame—Optimal (OPT) gives the theoretical minimum faults, Least Recently Used (LRU) closely approximates it, while simple FIFO can suffer from Belady's Anomaly where adding more frames actually increases page faults. If too many processes compete for too few frames, the system spends most of its time swapping pages instead of executing instructions, a collapse known as Thrashing.",
+        "On secondary storage, file systems organize data blocks: FAT chains clusters through a central table (simple, but slow for random access), whereas Unix inodes store metadata alongside direct, single, double, and triple indirect block pointers for fast random access to huge files. Disk scheduling algorithms (FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK) reorder pending requests to minimize mechanical seek time. Finally, when a computer powers on, it follows a strict boot chain: firmware (BIOS/UEFI) runs POST, loads the Bootloader (MBR/GRUB), which loads the OS Kernel into RAM and starts the first user-space process (`init`/`systemd`)."
+      ],
+      "workedExample": "Suppose a paging system has a TLB lookup time of $t_{\\text{TLB}} = 20\\text{ ns}$, main memory access time of $t_{\\text{mem}} = 100\\text{ ns}$, and a TLB hit ratio of $h = 0.8$ ($80\\%$). On a hit, total access time is $20 + 100 = 120\\text{ ns}$; on a miss, we pay for the TLB plus two memory accesses (page table + data), giving $20 + 2(100) = 220\\text{ ns}$. The Effective Access Time is $\\text{EAT} = 0.8(120) + 0.2(220) = 96 + 44 = 140\\text{ ns}$.",
+      "keyPoints": [
+        "Logical (virtual) addresses are generated by the CPU and mapped to Physical RAM addresses at runtime by the Memory Management Unit (MMU).",
+        "External fragmentation leaves scattered small free holes (fixed by compaction or paging); Internal fragmentation wastes unused space inside allocated fixed-size blocks or pages.",
+        "Paging maps fixed-size Pages to equal-size Frames (no external fragmentation; TLB caches translations). Segmentation divides memory into variable-size logical units like code, stack, and data.",
+        "Virtual memory runs processes larger than RAM via Demand Paging (loading pages only on a page fault). Thrashing happens when excessive paging consumes more time than actual CPU execution.",
+        "Page replacement: Optimal (OPT) gives the theoretical minimum faults; LRU replaces the least recently used page (stack algorithm); FIFO can suffer from Belady's Anomaly (adding frames increases page faults).",
+        "File systems: FAT uses a linked cluster table (simple, slow random access); Unix inode stores metadata plus direct, single, double, and triple indirect block pointers (fast random access).",
+        "Disk scheduling cuts seek time: FCFS, SSTF (can starve), SCAN (elevator), C-SCAN (uniform wait), LOOK/C-LOOK. Boot sequence: $\\text{Power-On} \\to \\text{BIOS/UEFI POST} \\to \\text{Bootloader (MBR/GRUB)} \\to \\text{OS Kernel} \\to \\text{init/systemd}$."
+      ],
+      "formulas": [
+        "TLB Effective Access Time: $\\text{EAT} = h(t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h)(t_{\\text{TLB}} + 2t_{\\text{mem}})$",
+        "Demand Paging EAT: $\\text{EAT} = (1 - p)\\,t_{\\text{mem}} + p\\,t_{\\text{fault}}$ ($p =$ page fault rate)",
+        "Paging Split: $\\text{Page No.} = \\lfloor \\text{addr}/\\text{PageSize} \\rfloor, \\quad \\text{Offset} = \\text{addr} \\bmod \\text{PageSize}$",
+        "Page Table Entries: $\\text{PTEs} = \\frac{\\text{Virtual Address Space}}{\\text{Page Size}}$"
+      ],
+      "examTips": [
+        "Paging removes external fragmentation (causes only internal fragmentation in the last page); Segmentation removes internal fragmentation (causes external fragmentation).",
+        "Belady's Anomaly happens in FIFO (and Random) replacement, NEVER in LRU or Optimal (OPT)."
+      ]
+    }
+  ]
+}

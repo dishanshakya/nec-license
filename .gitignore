@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.local
+*.pdf
+scripts/chapters
+scripts/study
+scripts/study_enriched
+
+__pycache__/
+*.tsbuildinfo

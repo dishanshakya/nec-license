@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Default: Carbon (Blackish dark — neutral zinc/obsidian, zero blue cast) */
+:root,
+.theme-carbon {
+  --bg-canvas: #09090b;
+  --bg-surface: #111113;
+  --bg-subtle: #18181b;
+  --border-hairline: #27272a;
+  --ink-primary: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --accent-primary: #10b981;
+  --accent-signal: #22c55e;
+  --accent-warn: #f97316;
+  color-scheme: dark;
+}
+
+/* Pitch: Pure OLED Black with warm tungsten-amber accent */
+.theme-pitch {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-subtle: #141414;
+  --border-hairline: #262626;
+  --ink-primary: #fafafa;
+  --ink-muted: #a3a3a3;
+  --accent-primary: #d97706;
+  --accent-signal: #22c55e;
+  --accent-warn: #ef4444;
+  color-scheme: dark;
+}
+
+/* Paper: Clean warm neutral light */
+.theme-paper {
+  --bg-canvas: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f2;
+  --border-hairline: #e4e4e0;
+  --ink-primary: #18181b;
+  --ink-muted: #52525b;
+  --accent-primary: #047857;
+  --accent-signal: #0d9488;
+  --accent-warn: #c2410c;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.surface-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.drafting-rule {
+  background-image: linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* KaTeX typography polish */
+.katex {
+  font-size: 1.03em;
+  color: var(--ink-primary);
+}
+
+.katex-display {
+  margin: 0.35rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

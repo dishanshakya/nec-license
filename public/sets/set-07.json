@@ -1,0 +1,1307 @@
+{
+  "id": "set-07",
+  "title": "Practice Set 7",
+  "description": "100 mixed NEC AEiE exam-style MCQs",
+  "questions": [
+    {
+      "id": 1,
+      "q": "Can a derived class directly access private members of its base class?",
+      "options": [
+        "No",
+        "Yes always",
+        "Only in public inheritance",
+        "Only in protected inheritance"
+      ],
+      "answer": 0,
+      "explanation": "Private members of a base class are never directly accessible to derived classes.",
+      "chapter": 3
+    },
+    {
+      "id": 2,
+      "q": "Which data structure gives a PDA more power than a Finite Automaton?",
+      "options": [
+        "Queue",
+        "Hash table",
+        "Stack",
+        "Linked list"
+      ],
+      "answer": 2,
+      "explanation": "A PDA adds an unbounded LIFO stack to a finite automaton.",
+      "chapter": 8
+    },
+    {
+      "id": 3,
+      "q": "What is the primary reason for dividing data into small packets in packet switching?",
+      "options": [
+        "Eliminate headers",
+        "Reserve fixed circuits",
+        "Increase propagation speed",
+        "Efficient sharing of network resources"
+      ],
+      "answer": 3,
+      "explanation": "Small packets allow multiple users to share links efficiently through statistical multiplexing.",
+      "chapter": 9
+    },
+    {
+      "id": 4,
+      "q": "What is the SI unit of magnetic field intensity H?",
+      "options": [
+        "Weber",
+        "Tesla",
+        "Ampere per meter",
+        "Henry per meter"
+      ],
+      "answer": 2,
+      "explanation": "Magnetic field intensity H is measured in amperes per meter (A/m).",
+      "chapter": 6
+    },
+    {
+      "id": 5,
+      "q": "How does a simulator differ from an emulator?",
+      "options": [
+        "Simulator is purely software-based",
+        "Simulator requires target hardware",
+        "Emulator uses no hardware",
+        "Emulator cannot run real time"
+      ],
+      "answer": 0,
+      "explanation": "A simulator mimics target behavior purely in software, whereas an emulator uses hardware to replicate it.",
+      "chapter": 4
+    },
+    {
+      "id": 6,
+      "q": "Which protocol is responsible for reliable data transfer?",
+      "options": [
+        "UDP",
+        "IP",
+        "TCP",
+        "ICMP"
+      ],
+      "answer": 2,
+      "explanation": "Transmission Control Protocol (TCP) ensures reliable, ordered delivery using acknowledgments and retransmissions.",
+      "chapter": 5
+    },
+    {
+      "id": 7,
+      "q": "A union has char c (1B), int i (4B), and double d (8B). Its size is:",
+      "options": [
+        "1 byte",
+        "4 bytes",
+        "13 bytes",
+        "8 bytes"
+      ],
+      "answer": 3,
+      "explanation": "The size of a union equals the size of its largest member, which is 8 bytes.",
+      "chapter": 3
+    },
+    {
+      "id": 8,
+      "q": "Which of the following is NOT a valid printf format specifier?",
+      "options": [
+        "%d",
+        "%t",
+        "%x",
+        "%p"
+      ],
+      "answer": 1,
+      "explanation": "%t is not a valid printf format specifier, whereas %d, %x, and %p are valid.",
+      "chapter": 3
+    },
+    {
+      "id": 9,
+      "q": "Earliest Deadline First (EDF) is what type of scheduling algorithm?",
+      "options": [
+        "Static priority scheduling",
+        "Dynamic priority scheduling",
+        "Non-preemptive batch scheduling",
+        "Round-robin scheduling"
+      ],
+      "answer": 1,
+      "explanation": "EDF dynamically assigns highest priority to whichever ready task has the closest deadline.",
+      "chapter": 4
+    },
+    {
+      "id": 10,
+      "q": "The Fourier Transform converts a signal from:",
+      "options": [
+        "Time to frequency domain",
+        "s-plane to z-plane",
+        "Analog to digital form",
+        "Frequency to time domain"
+      ],
+      "answer": 0,
+      "explanation": "The Fourier Transform maps a time-domain signal into its frequency-domain spectrum.",
+      "chapter": 6
+    },
+    {
+      "id": 11,
+      "q": "How many direct links does each node have in a 4D hypercube?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "In an n-dimensional hypercube, every node connects directly to n neighbors.",
+      "chapter": 4
+    },
+    {
+      "id": 12,
+      "q": "What is the network address of 192.10.16.32/25?",
+      "options": [
+        "192.10.16.32",
+        "192.10.16.128",
+        "192.10.16.0",
+        "192.10.0.0"
+      ],
+      "answer": 2,
+      "explanation": "A /25 mask has subnet size 128, so 32 falls in the first subnet 192.10.16.0.",
+      "chapter": 5
+    },
+    {
+      "id": 13,
+      "q": "Which algorithm is used during TCP Congestion Avoidance?",
+      "options": [
+        "Dijkstra",
+        "Bellman-Ford",
+        "AIMD",
+        "CSMA/CD"
+      ],
+      "answer": 2,
+      "explanation": "TCP Congestion Avoidance uses Additive Increase Multiplicative Decrease (AIMD) to adjust sending rate.",
+      "chapter": 5
+    },
+    {
+      "id": 14,
+      "q": "How many cells are in a 4-variable K-map?",
+      "options": [
+        "8",
+        "12",
+        "32",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "An n-variable K-map has 2^n cells, so a 4-variable K-map has 2^4 = 16 cells.",
+      "chapter": 2
+    },
+    {
+      "id": 15,
+      "q": "Which pair of 2D transformations is generally NOT commutative?",
+      "options": [
+        "Translation and rotation",
+        "Two translations",
+        "Two rotations about the origin",
+        "Two uniform scalings"
+      ],
+      "answer": 0,
+      "explanation": "Translating then rotating produces a different result than rotating then translating.",
+      "chapter": 8
+    },
+    {
+      "id": 16,
+      "q": "Late (dynamic) binding in C++ is achieved using:",
+      "options": [
+        "Inline functions",
+        "Friend functions",
+        "Virtual functions",
+        "Static functions"
+      ],
+      "answer": 2,
+      "explanation": "Virtual functions resolve function calls at runtime based on the actual object type.",
+      "chapter": 3
+    },
+    {
+      "id": 17,
+      "q": "How many NOT gates are needed for a 2:1 multiplexer?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "A 2:1 multiplexer needs only 1 NOT gate to invert the single select line.",
+      "chapter": 2
+    },
+    {
+      "id": 18,
+      "q": "Which protocol is used specifically for file transfer?",
+      "options": [
+        "SMTP",
+        "SNMP",
+        "DNS",
+        "FTP"
+      ],
+      "answer": 3,
+      "explanation": "File Transfer Protocol (FTP) is designed specifically to upload and download files between hosts.",
+      "chapter": 5
+    },
+    {
+      "id": 19,
+      "q": "Absence from how many consecutive meetings without notice terminates NEC Council membership?",
+      "options": [
+        "2 meetings",
+        "3 meetings",
+        "4 meetings",
+        "5 meetings"
+      ],
+      "answer": 1,
+      "explanation": "Under Section 8, missing 3 consecutive meetings without prior notice terminates membership.",
+      "chapter": 10
+    },
+    {
+      "id": 20,
+      "q": "What is the first octet range of Class B IPv4 addresses?",
+      "options": [
+        "1 to 126",
+        "192 to 223",
+        "224 to 239",
+        "128 to 191"
+      ],
+      "answer": 3,
+      "explanation": "Class B IPv4 addresses have a first octet ranging from 128 to 191.",
+      "chapter": 5
+    },
+    {
+      "id": 21,
+      "q": "Which of the following is the IPv4 loopback address?",
+      "options": [
+        "0.0.0.0",
+        "255.255.255.255",
+        "192.168.0.1",
+        "127.0.0.1"
+      ],
+      "answer": 3,
+      "explanation": "127.0.0.1 is the standard IPv4 loopback address used to test local host networking.",
+      "chapter": 5
+    },
+    {
+      "id": 22,
+      "q": "When output depends on the execution order of concurrent processes, it is a:",
+      "options": [
+        "Deadlock",
+        "Thrashing",
+        "Starvation",
+        "Race condition"
+      ],
+      "answer": 3,
+      "explanation": "A race condition occurs when unsynchronized concurrent access makes results timing-dependent.",
+      "chapter": 7
+    },
+    {
+      "id": 23,
+      "q": "Which C++ operator CANNOT be overloaded?",
+      "options": [
+        "new",
+        "delete",
+        "->",
+        "sizeof"
+      ],
+      "answer": 3,
+      "explanation": "sizeof is evaluated at compile time and cannot be overloaded.",
+      "chapter": 3
+    },
+    {
+      "id": 24,
+      "q": "An entity set without sufficient attributes to form a primary key is a:",
+      "options": [
+        "Weak entity set",
+        "Strong entity set",
+        "Composite entity set",
+        "Derived entity set"
+      ],
+      "answer": 0,
+      "explanation": "A weak entity set lacks a full primary key and relies on an owner entity.",
+      "chapter": 7
+    },
+    {
+      "id": 25,
+      "q": "What is the hexadecimal equivalent of binary 11010110?",
+      "options": [
+        "D6",
+        "C6",
+        "B6",
+        "E6"
+      ],
+      "answer": 0,
+      "explanation": "Splitting into 4-bit nibbles gives 1101 (D) and 0110 (6), which is D6 in hexadecimal.",
+      "chapter": 2
+    },
+    {
+      "id": 26,
+      "q": "How is memory allocated for members of a union in C?",
+      "options": [
+        "Sum of all members",
+        "Fixed 8 bytes",
+        "Shared by all members",
+        "Dynamically on heap"
+      ],
+      "answer": 2,
+      "explanation": "All members of a union share the same memory location, sized to the largest member.",
+      "chapter": 3
+    },
+    {
+      "id": 27,
+      "q": "What does a semaphore with wait and signal operations represent?",
+      "options": [
+        "Synchronization mechanism",
+        "Memory allocator",
+        "Disk scheduler",
+        "Routing protocol"
+      ],
+      "answer": 0,
+      "explanation": "A semaphore is an integer-based synchronization tool controlling access to shared resources.",
+      "chapter": 7
+    },
+    {
+      "id": 28,
+      "q": "Superposition theorem applies only to:",
+      "options": [
+        "Non-linear circuits",
+        "Active circuits only",
+        "Linear circuits",
+        "Unilateral circuits"
+      ],
+      "answer": 2,
+      "explanation": "Superposition holds only when the circuit response is proportional to the input, which requires linearity.",
+      "chapter": 1
+    },
+    {
+      "id": 29,
+      "q": "Which small program initializes hardware and loads the OS at startup?",
+      "options": [
+        "Compiler",
+        "Assembler",
+        "Bootloader",
+        "Linker"
+      ],
+      "answer": 2,
+      "explanation": "The bootloader runs during startup to load the operating system kernel into memory.",
+      "chapter": 7
+    },
+    {
+      "id": 30,
+      "q": "The key property of a crystal oscillator is:",
+      "options": [
+        "Very high Q-factor and frequency stability",
+        "Wide frequency tuning range",
+        "Very high output power",
+        "Low cost and small voltage"
+      ],
+      "answer": 0,
+      "explanation": "Quartz crystals have a very high quality factor (Q), giving excellent frequency stability.",
+      "chapter": 1
+    },
+    {
+      "id": 31,
+      "q": "If the AM modulation index increases, total transmitted power:",
+      "options": [
+        "Remains constant",
+        "Becomes zero",
+        "Decreases",
+        "Increases"
+      ],
+      "answer": 3,
+      "explanation": "Total AM power is Pc(1 + m²/2), which increases as modulation index m increases.",
+      "chapter": 6
+    },
+    {
+      "id": 32,
+      "q": "A leftmost derivation always expands the leftmost:",
+      "options": [
+        "Terminal symbol",
+        "Start symbol",
+        "Epsilon symbol",
+        "Non-terminal symbol"
+      ],
+      "answer": 3,
+      "explanation": "In a leftmost derivation, the leftmost non-terminal is replaced at every step.",
+      "chapter": 8
+    },
+    {
+      "id": 33,
+      "q": "What is the length of an IPv4 address?",
+      "options": [
+        "16 bits",
+        "64 bits",
+        "32 bits",
+        "128 bits"
+      ],
+      "answer": 2,
+      "explanation": "An IPv4 address is 32 bits long, usually written as four decimal octets.",
+      "chapter": 5
+    },
+    {
+      "id": 34,
+      "q": "Which contract clause excuses parties for unforeseeable events like earthquakes or wars?",
+      "options": [
+        "Variation clause",
+        "Force majeure clause",
+        "Escalation clause",
+        "Retention clause"
+      ],
+      "answer": 1,
+      "explanation": "Force majeure covers extraordinary, uncontrollable events that prevent contractual performance.",
+      "chapter": 10
+    },
+    {
+      "id": 35,
+      "q": "Which of the following is NOT a cache write policy?",
+      "options": [
+        "Write-through",
+        "Write-back",
+        "Write-within",
+        "Write-allocate"
+      ],
+      "answer": 2,
+      "explanation": "Write-through, write-back, and write-allocate are valid cache write policies, while write-within is not.",
+      "chapter": 4
+    },
+    {
+      "id": 36,
+      "q": "How many flags are present in the 8085 flag register?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "The 8085 has 5 active flags: Sign (S), Zero (Z), Auxiliary Carry (AC), Parity (P), and Carry (CY).",
+      "chapter": 2
+    },
+    {
+      "id": 37,
+      "q": "In a one-address instruction format, the implied register is the:",
+      "options": [
+        "Accumulator",
+        "Program Counter",
+        "Stack Pointer",
+        "Index Register"
+      ],
+      "answer": 0,
+      "explanation": "One-address machines implicitly use the Accumulator (AC) as one source and the destination register.",
+      "chapter": 4
+    },
+    {
+      "id": 38,
+      "q": "Which operator frees an array allocated with new int[10]?",
+      "options": [
+        "delete",
+        "delete[]",
+        "free()",
+        "remove()"
+      ],
+      "answer": 1,
+      "explanation": "Arrays allocated with new[] must be deallocated using delete[] to avoid undefined behavior.",
+      "chapter": 3
+    },
+    {
+      "id": 39,
+      "q": "Which statement is true about a C++ friend function?",
+      "options": [
+        "It is a class member",
+        "It uses the this pointer",
+        "It cannot be overloaded",
+        "It can access private class members"
+      ],
+      "answer": 3,
+      "explanation": "A friend function is not a member of the class but is granted access to its private and protected members.",
+      "chapter": 3
+    },
+    {
+      "id": 40,
+      "q": "What is the vector address of TRAP in 8085?",
+      "options": [
+        "002CH",
+        "0024H",
+        "0034H",
+        "003CH"
+      ],
+      "answer": 1,
+      "explanation": "TRAP is RST 4.5, so its vector address is 4.5 × 8 = 36 in decimal, which equals 0024H.",
+      "chapter": 2
+    },
+    {
+      "id": 41,
+      "q": "Which design approach integrates hardware and software in embedded systems?",
+      "options": [
+        "Top-down synthesis",
+        "Gate-level modeling",
+        "Waterfall design",
+        "Hardware-software co-design"
+      ],
+      "answer": 3,
+      "explanation": "Hardware-software co-design develops hardware and software concurrently to meet system constraints.",
+      "chapter": 4
+    },
+    {
+      "id": 42,
+      "q": "In 2D reflection about the line y = x, a point (x, y) maps to:",
+      "options": [
+        "(-x, -y)",
+        "(x, -y)",
+        "(y, x)",
+        "(-x, y)"
+      ],
+      "answer": 2,
+      "explanation": "Reflecting a point across the diagonal line y = x swaps its x and y coordinates.",
+      "chapter": 8
+    },
+    {
+      "id": 43,
+      "q": "Which operator has the highest precedence in C?",
+      "options": [
+        "*",
+        "++",
+        "()",
+        "&&"
+      ],
+      "answer": 2,
+      "explanation": "Parentheses () have the highest precedence among all C operators.",
+      "chapter": 3
+    },
+    {
+      "id": 44,
+      "q": "The DTFT of a discrete-time signal is always periodic with period:",
+      "options": [
+        "2π",
+        "1",
+        "π",
+        "4π"
+      ],
+      "answer": 0,
+      "explanation": "Because e^(-jωn) repeats every 2π in ω, the DTFT spectrum is always 2π-periodic.",
+      "chapter": 6
+    },
+    {
+      "id": 45,
+      "q": "Which Data Link protocol is widely used on point-to-point serial links?",
+      "options": [
+        "ARP",
+        "PPP",
+        "ICMP",
+        "OSPF"
+      ],
+      "answer": 1,
+      "explanation": "Point-to-Point Protocol (PPP) provides framing and authentication over direct serial links.",
+      "chapter": 5
+    },
+    {
+      "id": 46,
+      "q": "Which addressing mode is NOT supported by IPv6?",
+      "options": [
+        "Unicast",
+        "Multicast",
+        "Anycast",
+        "Broadcast"
+      ],
+      "answer": 3,
+      "explanation": "IPv6 replaces broadcast with multicast and anycast addressing.",
+      "chapter": 5
+    },
+    {
+      "id": 47,
+      "q": "A circular queue of size N is full when:",
+      "options": [
+        "rear == front",
+        "(rear + 1) % N == front",
+        "rear == N - 1",
+        "(front + 1) % N == rear"
+      ],
+      "answer": 1,
+      "explanation": "In a circular queue, the queue is full when the next rear position equals front.",
+      "chapter": 7
+    },
+    {
+      "id": 48,
+      "q": "In a Mealy machine, the output depends on:",
+      "options": [
+        "Present state only",
+        "Present input only",
+        "Present state and present input",
+        "Previous state and input"
+      ],
+      "answer": 2,
+      "explanation": "A Mealy machine produces output based on both its current state and current input.",
+      "chapter": 8
+    },
+    {
+      "id": 49,
+      "q": "What does the principle of time value of money state?",
+      "options": [
+        "Money loses value equally",
+        "Future money is worth more",
+        "Interest rates stay fixed",
+        "Money now is worth more"
+      ],
+      "answer": 3,
+      "explanation": "A rupee today is worth more than a rupee in the future due to its earning capacity.",
+      "chapter": 10
+    },
+    {
+      "id": 50,
+      "q": "Which disk scheduling algorithm moves the head back and forth like an elevator?",
+      "options": [
+        "FCFS",
+        "SCAN",
+        "SSTF",
+        "C-LOOK"
+      ],
+      "answer": 1,
+      "explanation": "SCAN (elevator algorithm) sweeps across the disk in one direction, then reverses.",
+      "chapter": 7
+    },
+    {
+      "id": 51,
+      "q": "In a good conductor, skin depth is inversely proportional to:",
+      "options": [
+        "Frequency f",
+        "Wavelength λ",
+        "Square of frequency f²",
+        "Square root of frequency √f"
+      ],
+      "answer": 3,
+      "explanation": "Skin depth δ = 1 / √(πfμσ), so it varies inversely with √f.",
+      "chapter": 6
+    },
+    {
+      "id": 52,
+      "q": "Which I/O method is most efficient for transferring large data blocks?",
+      "options": [
+        "Programmed I/O",
+        "Polling",
+        "Interrupt-driven I/O",
+        "Direct Memory Access"
+      ],
+      "answer": 3,
+      "explanation": "DMA transfers large blocks directly between I/O devices and memory without continuous CPU intervention.",
+      "chapter": 4
+    },
+    {
+      "id": 53,
+      "q": "Which catch block handles any type of exception in C++?",
+      "options": [
+        "catch(...)",
+        "catch(all)",
+        "catch(void)",
+        "catch(*)"
+      ],
+      "answer": 0,
+      "explanation": "catch(...) uses an ellipsis to catch exceptions of any data type.",
+      "chapter": 3
+    },
+    {
+      "id": 54,
+      "q": "Which statement is true about a min-heap?",
+      "options": [
+        "Always a full binary tree",
+        "Root holds the maximum key",
+        "Complete binary tree with parent <= children",
+        "Inorder traversal gives sorted order"
+      ],
+      "answer": 2,
+      "explanation": "A min-heap is a complete binary tree where each parent is less than or equal to its children.",
+      "chapter": 7
+    },
+    {
+      "id": 55,
+      "q": "Excessive paging activity that severely degrades CPU utilization is called:",
+      "options": [
+        "Fragmentation",
+        "Thrashing",
+        "Spooling",
+        "Compaction"
+      ],
+      "answer": 1,
+      "explanation": "Thrashing happens when a system spends more time swapping pages than executing processes.",
+      "chapter": 7
+    },
+    {
+      "id": 56,
+      "q": "Which pointer type can hold the address of any data type in C?",
+      "options": [
+        "int *",
+        "char *",
+        "NULL",
+        "void *"
+      ],
+      "answer": 3,
+      "explanation": "A void pointer (void *) is a generic pointer that can store any object's address.",
+      "chapter": 3
+    },
+    {
+      "id": 57,
+      "q": "Which statement is true about a microprogrammed control unit?",
+      "options": [
+        "It uses only fixed gates",
+        "It uses microinstructions in control memory",
+        "It is faster than hardwired control",
+        "It cannot be modified easily"
+      ],
+      "answer": 1,
+      "explanation": "A microprogrammed control unit generates control signals by executing microinstructions stored in control memory.",
+      "chapter": 4
+    },
+    {
+      "id": 58,
+      "q": "How many copies of a static data member exist for a class?",
+      "options": [
+        "One per object",
+        "Two per class",
+        "None",
+        "One shared by all objects"
+      ],
+      "answer": 3,
+      "explanation": "A static data member belongs to the class itself, so only one copy is shared by all objects.",
+      "chapter": 3
+    },
+    {
+      "id": 59,
+      "q": "Which 8085 hardware interrupt is non-vectored?",
+      "options": [
+        "INTR",
+        "TRAP",
+        "RST 7.5",
+        "RST 6.5"
+      ],
+      "answer": 0,
+      "explanation": "INTR is non-vectored; the interrupting device must supply the restart or call address on the data bus.",
+      "chapter": 2
+    },
+    {
+      "id": 60,
+      "q": "Who nominates the Chairperson of the Nepal Engineering Council?",
+      "options": [
+        "Government of Nepal",
+        "Nepal Engineers' Association",
+        "Tribhuvan University",
+        "Supreme Court"
+      ],
+      "answer": 0,
+      "explanation": "The Government of Nepal nominates the Chairperson of the Nepal Engineering Council.",
+      "chapter": 10
+    },
+    {
+      "id": 61,
+      "q": "Which storage class retains a local variable's value between function calls?",
+      "options": [
+        "auto",
+        "static",
+        "register",
+        "extern"
+      ],
+      "answer": 1,
+      "explanation": "A static local variable is initialized once and preserves its value across multiple calls.",
+      "chapter": 3
+    },
+    {
+      "id": 62,
+      "q": "In a microcomputer, the control bus:",
+      "options": [
+        "Stores program code",
+        "Holds memory addresses",
+        "Transfers arithmetic results",
+        "Carries control signals"
+      ],
+      "answer": 3,
+      "explanation": "The control bus carries timing and control signals (like RD, WR, ALE) between CPU and peripherals.",
+      "chapter": 2
+    },
+    {
+      "id": 63,
+      "q": "What is the main advantage of vectored interrupts?",
+      "options": [
+        "No hardware needed",
+        "Lowest power usage",
+        "Faster service via ISR address",
+        "Works without stack"
+      ],
+      "answer": 2,
+      "explanation": "Vectored interrupts directly supply or map to the ISR address, eliminating the time spent polling devices.",
+      "chapter": 2
+    },
+    {
+      "id": 64,
+      "q": "Which of the following is a unilateral circuit element?",
+      "options": [
+        "Resistor",
+        "Inductor",
+        "Capacitor",
+        "PN junction diode"
+      ],
+      "answer": 3,
+      "explanation": "A PN junction diode conducts mainly in one direction, so its characteristics depend on current direction.",
+      "chapter": 1
+    },
+    {
+      "id": 65,
+      "q": "Two equal-length wires have area ratio 4:1; smaller wire is 40 Ω, larger is:",
+      "options": [
+        "160 Ω",
+        "10 Ω",
+        "20 Ω",
+        "80 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Resistance is inversely proportional to area, so 4 times the area gives 40 / 4 = 10 Ω.",
+      "chapter": 1
+    },
+    {
+      "id": 66,
+      "q": "What is the size of a 3D homogeneous transformation matrix?",
+      "options": [
+        "3 × 3",
+        "2 × 2",
+        "4 × 4",
+        "3 × 4"
+      ],
+      "answer": 2,
+      "explanation": "3D points use 4-element homogeneous vectors (x, y, z, 1), requiring 4×4 transformation matrices.",
+      "chapter": 8
+    },
+    {
+      "id": 67,
+      "q": "The RMS value of a sinusoidal voltage with peak Vm is:",
+      "options": [
+        "Vm / 2",
+        "Vm / √2",
+        "Vm / π",
+        "2 Vm / π"
+      ],
+      "answer": 1,
+      "explanation": "The RMS value of a sine wave is Vm / √2, which is approximately 0.707 Vm.",
+      "chapter": 1
+    },
+    {
+      "id": 68,
+      "q": "What is the purpose of a splitter or microfilter in ADSL?",
+      "options": [
+        "Amplify voice calls",
+        "Encrypt DSL data",
+        "Separate voice and data signals",
+        "Convert analog to optical"
+      ],
+      "answer": 2,
+      "explanation": "An ADSL splitter separates low-frequency voice from high-frequency data on the phone line.",
+      "chapter": 9
+    },
+    {
+      "id": 69,
+      "q": "Which OSI layer handles end-to-end error detection and reliable delivery?",
+      "options": [
+        "Data Link layer",
+        "Network layer",
+        "Transport layer",
+        "Session layer"
+      ],
+      "answer": 2,
+      "explanation": "The Transport layer provides end-to-end reliability, flow control, and error recovery.",
+      "chapter": 5
+    },
+    {
+      "id": 70,
+      "q": "Missing a deadline causes total system failure in a:",
+      "options": [
+        "Soft real-time system",
+        "Batch system",
+        "Hard real-time system",
+        "Time-sharing system"
+      ],
+      "answer": 2,
+      "explanation": "Hard real-time systems strictly require every task to finish before its deadline to avoid failure.",
+      "chapter": 4
+    },
+    {
+      "id": 71,
+      "q": "Which shift register provides the fastest data transfer?",
+      "options": [
+        "SISO",
+        "PIPO",
+        "SIPO",
+        "PISO"
+      ],
+      "answer": 1,
+      "explanation": "Parallel-In Parallel-Out (PIPO) loads and outputs all bits simultaneously in a single clock pulse.",
+      "chapter": 2
+    },
+    {
+      "id": 72,
+      "q": "Which signaling protocol reserves per-flow network resources in IntServ?",
+      "options": [
+        "RSVP",
+        "SIP",
+        "ICMP",
+        "ARP"
+      ],
+      "answer": 0,
+      "explanation": "Resource Reservation Protocol (RSVP) reserves end-to-end resources for IntServ flows.",
+      "chapter": 9
+    },
+    {
+      "id": 73,
+      "q": "Frequency-selective fading occurs when signal bandwidth is:",
+      "options": [
+        "Less than coherence bandwidth",
+        "Greater than coherence bandwidth",
+        "Equal to zero",
+        "Less than Doppler spread"
+      ],
+      "answer": 1,
+      "explanation": "When signal bandwidth exceeds coherence bandwidth, different frequency components fade differently.",
+      "chapter": 9
+    },
+    {
+      "id": 74,
+      "q": "Which stream function checks if the end of a file has been reached?",
+      "options": [
+        "bad()",
+        "fail()",
+        "eof()",
+        "good()"
+      ],
+      "answer": 2,
+      "explanation": "eof() returns true when the end-of-file flag is set on the stream.",
+      "chapter": 3
+    },
+    {
+      "id": 75,
+      "q": "In Symmetric Multiprocessing (SMP), all processors share:",
+      "options": [
+        "Separate operating systems",
+        "A single main memory",
+        "Only L1 cache",
+        "Dedicated disk drives"
+      ],
+      "answer": 1,
+      "explanation": "In SMP, identical processors share a single centralized main memory with uniform access time.",
+      "chapter": 4
+    },
+    {
+      "id": 76,
+      "q": "Which of the following is a private IPv4 address?",
+      "options": [
+        "172.32.10.1",
+        "192.168.10.5",
+        "11.0.0.1",
+        "192.169.1.1"
+      ],
+      "answer": 1,
+      "explanation": "192.168.0.0/16 is one of the RFC 1918 private IPv4 address ranges.",
+      "chapter": 5
+    },
+    {
+      "id": 77,
+      "q": "Which protocol monitors QoS and provides feedback for RTP sessions?",
+      "options": [
+        "SIP",
+        "RTCP",
+        "RSVP",
+        "ICMP"
+      ],
+      "answer": 1,
+      "explanation": "RTP Control Protocol (RTCP) sends periodic QoS reports on packet loss and jitter.",
+      "chapter": 9
+    },
+    {
+      "id": 78,
+      "q": "What minimum engineering experience is required for the Vice-Chairperson and Registrar of NEC?",
+      "options": [
+        "5 years",
+        "7 years",
+        "15 years",
+        "10 years"
+      ],
+      "answer": 3,
+      "explanation": "Both the Vice-Chairperson and Registrar of NEC require at least 10 years of experience.",
+      "chapter": 10
+    },
+    {
+      "id": 79,
+      "q": "Where must default arguments appear in a C++ function parameter list?",
+      "options": [
+        "Leftmost positions",
+        "Middle only",
+        "Anywhere",
+        "Rightmost positions"
+      ],
+      "answer": 3,
+      "explanation": "Default arguments in C++ must be supplied trailing from right to left without gaps.",
+      "chapter": 3
+    },
+    {
+      "id": 80,
+      "q": "Which paper series letter is used for standard engineering drawing sheets?",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "answer": 2,
+      "explanation": "The ISO A-series (A0 to A4) is the standard paper series for engineering drawings.",
+      "chapter": 10
+    },
+    {
+      "id": 81,
+      "q": "What is the purpose of project crashing in CPM?",
+      "options": [
+        "Shorten duration by adding resources",
+        "Extend project deadline",
+        "Reduce total project scope",
+        "Eliminate all float"
+      ],
+      "answer": 0,
+      "explanation": "Crashing adds extra resources at additional cost to compress the duration of critical activities.",
+      "chapter": 10
+    },
+    {
+      "id": 82,
+      "q": "Which IPv6 transition method encapsulates IPv6 packets inside IPv4 packets?",
+      "options": [
+        "Dual-stack",
+        "Tunneling",
+        "Subnetting",
+        "NAT"
+      ],
+      "answer": 1,
+      "explanation": "Tunneling carries IPv6 packets across an IPv4 network by wrapping them in IPv4 headers.",
+      "chapter": 5
+    },
+    {
+      "id": 83,
+      "q": "At the Brewster angle, a parallel-polarized EM wave experiences:",
+      "options": [
+        "Total internal reflection",
+        "Zero reflection",
+        "Phase reversal of 180°",
+        "Maximum reflection"
+      ],
+      "answer": 1,
+      "explanation": "At the Brewster angle, parallel-polarized waves are completely transmitted with zero reflection.",
+      "chapter": 6
+    },
+    {
+      "id": 84,
+      "q": "What is a major limitation of a Gantt (Bar) chart in complex projects?",
+      "options": [
+        "Weakly shows task dependencies",
+        "Cannot show task durations",
+        "Requires probabilistic data",
+        "Cannot track start dates"
+      ],
+      "answer": 0,
+      "explanation": "Simple Gantt charts do not clearly show interdependencies and critical paths between tasks.",
+      "chapter": 10
+    },
+    {
+      "id": 85,
+      "q": "Which C function writes a single character to a file?",
+      "options": [
+        "fgetc()",
+        "fputs()",
+        "fputc()",
+        "fgets()"
+      ],
+      "answer": 2,
+      "explanation": "fputc() writes one character at a time to the specified file stream.",
+      "chapter": 3
+    },
+    {
+      "id": 86,
+      "q": "Buying insurance to shift financial risk to a third party is called:",
+      "options": [
+        "Risk transfer",
+        "Risk avoidance",
+        "Risk acceptance",
+        "Risk mitigation"
+      ],
+      "answer": 0,
+      "explanation": "Risk transfer shifts the negative impact of a risk to another party such as an insurer.",
+      "chapter": 10
+    },
+    {
+      "id": 87,
+      "q": "In direct-mapped cache, each main memory block maps to:",
+      "options": [
+        "Any free cache line",
+        "The last cache line",
+        "A fixed cache line",
+        "Two specific cache lines"
+      ],
+      "answer": 2,
+      "explanation": "Direct mapping assigns each main memory block to exactly one fixed cache line using modulo indexing.",
+      "chapter": 4
+    },
+    {
+      "id": 88,
+      "q": "Maximum power transfer efficiency for a resistive DC network is:",
+      "options": [
+        "50%",
+        "25%",
+        "75%",
+        "100%"
+      ],
+      "answer": 0,
+      "explanation": "At maximum power transfer, half the total power is lost in the source resistance, giving 50% efficiency.",
+      "chapter": 1
+    },
+    {
+      "id": 89,
+      "q": "Context-Free Languages are NOT closed under:",
+      "options": [
+        "Intersection and complement",
+        "Union and concatenation",
+        "Kleene star and union",
+        "Reversal and concatenation"
+      ],
+      "answer": 0,
+      "explanation": "CFLs are closed under union, concatenation, and star, but not under intersection or complement.",
+      "chapter": 8
+    },
+    {
+      "id": 90,
+      "q": "A resistor with color bands Brown, Black, Red has resistance:",
+      "options": [
+        "100 Ω",
+        "1 kΩ",
+        "10 kΩ",
+        "120 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Brown (1), Black (0), and Red (×100) give 10 × 100 = 1000 Ω = 1 kΩ.",
+      "chapter": 1
+    },
+    {
+      "id": 91,
+      "q": "Which cable is used to connect two routers directly?",
+      "options": [
+        "Straight-through cable",
+        "Rollover cable",
+        "Crossover cable",
+        "Coaxial cable"
+      ],
+      "answer": 2,
+      "explanation": "A crossover cable connects like devices such as router-to-router or PC-to-PC.",
+      "chapter": 5
+    },
+    {
+      "id": 92,
+      "q": "What does the Address Generation Unit (AGU) compute?",
+      "options": [
+        "Instruction opcodes",
+        "ALU status flags",
+        "Effective memory addresses",
+        "Clock frequencies"
+      ],
+      "answer": 2,
+      "explanation": "The AGU calculates effective memory addresses in parallel with ALU execution.",
+      "chapter": 4
+    },
+    {
+      "id": 93,
+      "q": "Compared to LMS, the RLS adaptive algorithm provides:",
+      "options": [
+        "Lower complexity",
+        "Higher noise",
+        "Slower tracking",
+        "Faster convergence"
+      ],
+      "answer": 3,
+      "explanation": "Recursive Least Squares (RLS) converges much faster than LMS at higher computational cost.",
+      "chapter": 9
+    },
+    {
+      "id": 94,
+      "q": "Before jumping to an ISR, the CPU pushes which register onto stack?",
+      "options": [
+        "Accumulator",
+        "Instruction Register",
+        "Stack Pointer",
+        "Program Counter"
+      ],
+      "answer": 3,
+      "explanation": "The CPU automatically saves the Program Counter on the stack so it can resume after the ISR finishes.",
+      "chapter": 2
+    },
+    {
+      "id": 95,
+      "q": "Huffman coding assigns shorter codewords to symbols with:",
+      "options": [
+        "Higher probability",
+        "Zero probability",
+        "Lower probability",
+        "Equal probability"
+      ],
+      "answer": 0,
+      "explanation": "Huffman source coding minimizes average bit length by giving frequent symbols shorter codes.",
+      "chapter": 6
+    },
+    {
+      "id": 96,
+      "q": "Who appoints the Registrar of NEC through open competition?",
+      "options": [
+        "NEC Chairperson",
+        "Government of Nepal",
+        "NEA President",
+        "Public Service Commission"
+      ],
+      "answer": 1,
+      "explanation": "The Government of Nepal appoints the NEC Registrar through an open competition process.",
+      "chapter": 10
+    },
+    {
+      "id": 97,
+      "q": "What does EIA stand for in engineering project planning?",
+      "options": [
+        "Energy Investment Analysis",
+        "Economic Impact Audit",
+        "Environmental Impact Assessment",
+        "Engineering Inspection Act"
+      ],
+      "answer": 2,
+      "explanation": "Environmental Impact Assessment (EIA) evaluates likely environmental effects of major proposed projects.",
+      "chapter": 10
+    },
+    {
+      "id": 98,
+      "q": "The current flowing through a capacitor dielectric is called:",
+      "options": [
+        "Displacement current",
+        "Conduction current",
+        "Drift current",
+        "Eddy current"
+      ],
+      "answer": 0,
+      "explanation": "A time-varying electric field inside a capacitor dielectric produces displacement current.",
+      "chapter": 6
+    },
+    {
+      "id": 99,
+      "q": "In VHDL, which assignment operator is used for signals?",
+      "options": [
+        ":=",
+        "=",
+        "==",
+        "<="
+      ],
+      "answer": 3,
+      "explanation": "VHDL uses <= for signal assignments and := for variable assignments.",
+      "chapter": 4
+    },
+    {
+      "id": 100,
+      "q": "Enhancement NMOS drain current in saturation is given by:",
+      "options": [
+        "μn Cox (W/L) (VGS - VTH)",
+        "(1/2) μn Cox (W/L) (VGS - VTH)^2",
+        "(1/2) μn Cox (W/L) VDS^2",
+        "μn Cox (W/L) VGS VDS"
+      ],
+      "answer": 1,
+      "explanation": "In saturation, an enhancement NMOS follows the square-law equation Id = (1/2) μn Cox (W/L) (VGS - VTH)^2.",
+      "chapter": 1
+    }
+  ]
+}
