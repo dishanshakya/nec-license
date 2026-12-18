@@ -10,96 +10,105 @@
       "code": "AEiE0601",
       "title": "Electric field and Magnetic field",
       "summary": "Builds geometric intuition for vector calculus operators, electrostatic and magnetostatic fields ($\\mathbf{E}$, $\\mathbf{D}$, $\\mathbf{H}$, $\\mathbf{B}$), Gauss's law, electric potential, Lorentz force, field energy density, and material boundary conditions.",
-      "bigPicture": "Before we can understand how a radio wave leaps across space or how a capacitor stores charge, we need to see electric and magnetic fields as real, physical structures filling the space around charges and currents. Rather than thinking of forces acting mysteriously at a distance, Michael Faraday and James Clerk Maxwell taught us to imagine space itself as a taut elastic medium filled with field lines that push, pull, swirl, and store energy. Static charges act as sources and sinks of electric fields, while moving charges—currents—create looping magnetic fields. Understanding how these fields behave inside materials, how they bend across interfaces, and how they exert forces on charges gives us the foundation for all of electromagnetics.",
+      "bigPicture": "Static electric and magnetic fields obey four elegant vector laws that govern capacitors, inductors, shielding, and dielectric interfaces — setting the stage for Maxwell's leap to time-varying electromagnetic waves.",
       "sections": [
         {
-          "heading": "Geometric Intuition: Gradient, Divergence, and Curl",
+          "heading": "Electrostatics: Coulomb's law, Gauss's law and electric potential",
           "body": [
-            "Electromagnetics is written in the language of vector calculus, and three differential operators do almost all the heavy lifting: the **gradient** ($\\nabla V$), the **divergence** ($\\nabla \\cdot \\mathbf{F}$), and the **curl** ($\\nabla \\times \\mathbf{F}$). Instead of memorizing them as tables of partial derivatives, picture what each one measures physically at a point in space. The gradient of a scalar landscape—such as altitude on a hillside or electric potential $V$—is a vector pointing straight uphill in the direction of steepest ascent, with length equal to how steep the slope is.",
-            "The **divergence** measures how much a vector field spreads outward from a point, like water gushing out of a buried spring (positive divergence) or disappearing down a drain (negative divergence). If the same amount of flux enters a tiny volume as leaves it, the divergence is zero. The **curl**, by contrast, measures microscopic rotation or circulation: imagine placing a tiny, frictionless paddlewheel in a flowing field. If the field pushes harder on one side of the wheel than the other and makes it spin, the curl is nonzero, and its direction follows the right-hand rule along the spin axis."
-          ],
-          "analogy": "Think of a river surface. The height of the water is a scalar field whose negative gradient tells a leaf which way to slide downhill. An underwater fountain bubbling up has positive divergence, a drain has negative divergence, and a whirlpool behind a rock has strong curl."
-        },
-        {
-          "heading": "Electrostatic Fields: $\\mathbf{E}$, $\\mathbf{D}$, Gauss's Law, and Potential",
-          "body": [
-            "Stationary electric charges create an **electrostatic field** described by two closely linked vectors. The **electric field intensity** $\\mathbf{E}$ (in $\\text{V/m}$ or $\\text{N/C}$) tells you the physical force experienced per unit positive test charge placed at that point. However, when you place a dielectric material like glass or plastic in an electric field, its molecules polarize and partially cancel the field inside. To separate the effect of free charges from the material's response, we define the **electric flux density** $\\mathbf{D} = \\varepsilon \\mathbf{E}$ (in $\\text{C/m}^2$), where $\\varepsilon = \\varepsilon_0 \\varepsilon_r$ is the medium's permittivity, $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$ is free-space permittivity, and the **relative permittivity** $\\varepsilon_r = \\varepsilon / \\varepsilon_0$ is a pure dimensionless ratio.",
-            "**Gauss's Law** states that electric flux lines begin on positive free charges and end on negative free charges: in differential form, $\\nabla \\cdot \\mathbf{D} = \\rho_v$, where $\\rho_v$ is the free volume charge density. In integral form, the total electric flux leaving any closed Gaussian surface equals the total free charge enclosed inside it. Furthermore, static electric fields never form closed loops; they are **conservative**, meaning $\\nabla \\times \\mathbf{E} = 0$. Because the curl is zero, the work done moving a charge between two points depends only on the endpoints, allowing us to define a scalar **electric potential** $V$ such that $\\mathbf{E} = -\\nabla V$. The minus sign is deeply physical: electric field lines always point downhill from high voltage to low voltage."
+            "Stationary electric charges create an **electric field** $\\mathbf{E}$ (in $\\text{V/m}$ or $\\text{N/C}$) around them, defined as force per unit positive test charge. For a point charge $Q$ in a medium of permittivity $\\varepsilon = \\varepsilon_0 \\varepsilon_r$ ($\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$; $\\varepsilon_r$ is **dimensionless**), Coulomb's law gives $\\mathbf{E} = \\frac{Q}{4\\pi\\varepsilon r^2}\\hat{\\mathbf{a}}_r$. Defining the **electric flux density** $\\mathbf{D} = \\varepsilon\\mathbf{E}$ ($\\text{C/m}^2$) yields **Gauss's law** — electric flux leaving any closed surface equals the enclosed charge:",
+            "$$\\oint_S \\mathbf{D}\\cdot d\\mathbf{S} = Q_{\\text{enc}} \\iff \\nabla\\cdot\\mathbf{D} = \\rho_v \\tag{6.1}$$",
+            "Because the electrostatic field is conservative ($\\nabla\\times\\mathbf{E} = \\mathbf{0}$), we can define a scalar **electric potential** $V$ such that $\\mathbf{E} = -\\nabla V$ (field points downhill from high to low potential). Substituting into Gauss's law gives **Poisson's equation** $\\nabla^2 V = -\\rho_v/\\varepsilon$ (reducing to **Laplace's equation** $\\nabla^2 V = 0$ in charge-free space). A dielectric stores energy per unit volume $w_e = \\frac{1}{2}\\varepsilon E^2\\text{ J/m}^3$."
           ]
         },
         {
-          "heading": "Magnetostatic Fields and the Lorentz Force",
+          "heading": "Magnetostatics: Biot–Savart, Ampere's law and Lorentz force",
           "body": [
-            "While stationary charges produce electric fields, **moving charges** (steady electric currents) produce **magnetostatic fields**. Again we use a paired set of vectors: the **magnetic field intensity** $\\mathbf{H}$ (in $\\text{A/m}$), which is driven directly by free currents via Ampère's law, and the **magnetic flux density** $\\mathbf{B} = \\mu \\mathbf{H}$ (in $\\text{Tesla} = \\text{Wb/m}^2$), which accounts for the magnetic response of the medium through its permeability $\\mu = \\mu_0 \\mu_r$, where $\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$ and $\\mu_r$ is dimensionless. A profound difference separates magnetism from electricity: no isolated magnetic north or south pole (monopole) has ever been observed. Consequently, magnetic field lines never start or stop—they always form closed loops, expressed by **Gauss's law for magnetism**, $\\nabla \\cdot \\mathbf{B} = 0$.",
-            "When a charge $q$ moves with velocity $\\mathbf{v}$ through a region containing both fields, it feels the combined **Lorentz force**: $$\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$$ Look closely at the cross product $\\mathbf{v} \\times \\mathbf{B}$. Because a cross product is always perpendicular to both of its inputs, the magnetic force $q(\\mathbf{v} \\times \\mathbf{B})$ is always at $90^\\circ$ to the particle's velocity $\\mathbf{v}$. Since mechanical work is $dW = \\mathbf{F} \\cdot d\\mathbf{l} = \\mathbf{F} \\cdot \\mathbf{v}\\,dt$, a static magnetic field does **zero work** on a moving charge—it can bend a particle's trajectory into a circle or spiral, as in a cyclotron or cathode-ray tube, but it can never change the particle's speed or kinetic energy."
-          ],
-          "analogy": "In the Lorentz force, the electric field acts like a car's gas pedal and brakes—pushing along the direction of motion to change speed and kinetic energy—while the magnetic field acts purely like the steering wheel, constantly turning the direction of travel without ever changing the reading on the speedometer."
-        },
-        {
-          "heading": "Energy Stored in Electric and Magnetic Fields",
-          "body": [
-            "In circuit theory, we say a capacitor stores energy $\\frac{1}{2}CV^2$ and an inductor stores $\\frac{1}{2}LI^2$, as if the energy lived inside the copper plates or wire coils. Field theory reveals a deeper truth: the energy is actually stored in the empty space (or dielectric/magnetic core) where the fields exist. Every cubic meter of space permeated by an electric field stores **electrostatic energy density** $w_e = \\frac{1}{2}\\mathbf{D} \\cdot \\mathbf{E} = \\frac{1}{2}\\varepsilon E^2$ (in $\\text{J/m}^3$), and every cubic meter containing a magnetic field stores **magnetostatic energy density** $w_m = \\frac{1}{2}\\mathbf{B} \\cdot \\mathbf{H} = \\frac{1}{2}\\mu H^2$ (in $\\text{J/m}^3$).",
-            "Integrating $w_e$ over the volume between a parallel-plate capacitor's plates reproduces $\\frac{1}{2}CV^2$ exactly, and integrating $w_m$ inside a solenoid's core reproduces $\\frac{1}{2}LI^2$. This spatial picture becomes indispensable when fields detach from wires and travel as electromagnetic waves: a radio wave is literally a traveling packet of $w_e$ and $w_m$ carrying energy from a transmitter to a receiver."
+            "Moving charges (currents) create a **magnetic field** $\\mathbf{H}$ ($\\text{A/m}$) and magnetic flux density $\\mathbf{B} = \\mu\\mathbf{H}$ (in tesla $\\text{T} = \\text{Wb/m}^2$, where $\\mu = \\mu_0\\mu_r$, $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ H/m}$, and $\\mu_r$ is **dimensionless**). The **Biot–Savart law** computes $d\\mathbf{H} = \\frac{I\\,d\\mathbf{l}\\times\\hat{\\mathbf{a}}_R}{4\\pi R^2}$; for symmetric geometries (infinite wire, solenoid, coaxial cable), **Ampere's circuital law** is far simpler:",
+            "$$\\oint_C \\mathbf{H}\\cdot d\\mathbf{l} = I_{\\text{enc}} \\iff \\nabla\\times\\mathbf{H} = \\mathbf{J}, \\qquad \\nabla\\cdot\\mathbf{B} = 0 \\tag{6.2}$$",
+            "$\\nabla\\cdot\\mathbf{B} = 0$ expresses the experimental fact that **magnetic monopoles do not exist** — every magnetic field line forms a closed loop. A charge $q$ moving at velocity $\\mathbf{v}$ experiences the **Lorentz force**:",
+            "$$\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}) \\tag{6.3}$$",
+            "Because $\\mathbf{v}\\times\\mathbf{B}$ is always **perpendicular** to $\\mathbf{v}$, a pure magnetic field curves a particle's trajectory but performs **zero work** and never changes its kinetic energy! Magnetic energy density is $w_m = \\frac{1}{2}\\mu H^2\\text{ J/m}^3$."
           ]
         },
         {
-          "heading": "Boundary Conditions Across Material Interfaces",
+          "heading": "Boundary conditions between two media",
           "body": [
-            "Whenever an electric or magnetic field crosses from one material into another—say from air into a glass lens, or from an iron transformer core into an air gap—the field lines refract sharply. Yet they cannot behave arbitrarily; Maxwell's integral laws enforce four strict **boundary conditions** on the components parallel (**tangential**, subscript $t$) and perpendicular (**normal**, subscript $n$) to the interface.",
-            "Applying $\\oint \\mathbf{E} \\cdot d\\mathbf{l} = 0$ to a razor-thin rectangular loop straddling the boundary proves that **tangential $\\mathbf{E}$ is always continuous** ($E_{t1} = E_{t2}$). Similarly, applying $\\oint \\mathbf{B} \\cdot d\\mathbf{S} = 0$ to a flat pillbox straddling the boundary proves that **normal $\\mathbf{B}$ is always continuous** ($B_{n1} = B_{n2}$). Meanwhile, Gauss's law on the pillbox shows that normal $\\mathbf{D}$ jumps by any free surface charge density $\\rho_s$ ($D_{n1} - D_{n2} = \\rho_s$), so it is continuous ($D_{n1} = D_{n2}$) across a charge-free dielectric interface. Finally, Ampère's law on the thin loop shows that tangential $\\mathbf{H}$ jumps by any free surface current density $\\mathbf{K}$ ($H_{t1} - H_{t2} = K$), and is continuous when no surface current exists."
+            "Whenever an electric or magnetic field crosses an interface between Medium 1 $(\\varepsilon_1, \\mu_1)$ and Medium 2 $(\\varepsilon_2, \\mu_2)$, applying Maxwell's integral equations to an infinitesimal pillbox (for normal components) and an infinitesimal loop (for tangential components) gives the four universal **boundary conditions**:",
+            "$$E_{t1} = E_{t2}, \\qquad D_{n1} - D_{n2} = \\rho_s, \\qquad B_{n1} = B_{n2}, \\qquad H_{t1} - H_{t2} = K \\tag{6.4}$$",
+            "Memorize the invariant pair: **tangential $\\mathbf{E}$ and normal $\\mathbf{B}$ are ALWAYS continuous** across any boundary, even if free surface charge $\\rho_s$ or surface current $K$ sits on the interface. At a perfect conductor ($\\mathbf{E} = \\mathbf{0}$ inside), $\\mathbf{E}$ outside must strike the surface strictly perpendicularly ($E_t = 0$)."
           ],
           "table": {
-            "caption": "Electrostatic vs. Magnetostatic Field Quantities, Laws, and Boundary Conditions",
-            "headers": ["Property", "Electrostatic Field", "Magnetostatic Field"],
+            "caption": "Electrostatic vs Magnetostatic duality",
+            "headers": [
+              "Concept",
+              "Electric field",
+              "Magnetic field"
+            ],
             "rows": [
-              ["Field Intensity (Unit)", "$\\mathbf{E}$ ($\\text{V/m}$ or $\\text{N/C}$)", "$\\mathbf{H}$ ($\\text{A/m}$)"],
-              ["Flux Density (Unit)", "$\\mathbf{D} = \\varepsilon\\mathbf{E}$ ($\\text{C/m}^2$)", "$\\mathbf{B} = \\mu\\mathbf{H}$ ($\\text{T} = \\text{Wb/m}^2$)"],
-              ["Material Constant", "$\\varepsilon = \\varepsilon_0\\varepsilon_r$ ($\\varepsilon_r$ unitless)", "$\\mu = \\mu_0\\mu_r$ ($\\mu_r$ unitless)"],
-              ["Divergence Law", "$\\nabla \\cdot \\mathbf{D} = \\rho_v$ (Gauss's Law)", "$\\nabla \\cdot \\mathbf{B} = 0$ (No monopoles)"],
-              ["Static Curl Law", "$\\nabla \\times \\mathbf{E} = 0$ ($\\mathbf{E} = -\\nabla V$)", "$\\nabla \\times \\mathbf{H} = \\mathbf{J}$ (Ampère's Law)"],
-              ["Energy Density ($\\text{J/m}^3$)", "$w_e = \\frac{1}{2}\\varepsilon E^2$", "$w_m = \\frac{1}{2}\\mu H^2$"],
-              ["Always Continuous", "Tangential $\\mathbf{E}$: $E_{t1} = E_{t2}$", "Normal $\\mathbf{B}$: $B_{n1} = B_{n2}$"],
-              ["Discontinuous With Source", "Normal $\\mathbf{D}$: $D_{n1} - D_{n2} = \\rho_s$", "Tangential $\\mathbf{H}$: $H_{t1} - H_{t2} = K$"]
+              [
+                "Field & Flux density",
+                "$\\mathbf{E}$ (V/m), $\\mathbf{D} = \\varepsilon\\mathbf{E}$ (C/m$^2$)",
+                "$\\mathbf{H}$ (A/m), $\\mathbf{B} = \\mu\\mathbf{H}$ (T)"
+              ],
+              [
+                "Divergence",
+                "$\\nabla\\cdot\\mathbf{D} = \\rho_v$",
+                "$\\nabla\\cdot\\mathbf{B} = 0$ (no monopoles)"
+              ],
+              [
+                "Energy density",
+                "$w_e = \\frac{1}{2}\\varepsilon E^2$",
+                "$w_m = \\frac{1}{2}\\mu H^2$"
+              ],
+              [
+                "Always continuous",
+                "Tangential $E_t$",
+                "Normal $B_n$"
+              ]
             ]
           }
         }
       ],
       "workedExamples": [
         {
-          "title": "Electric Flux Density and Energy Density in a Dielectric Slab",
-          "problem": "A uniform dielectric slab with relative permittivity $\\varepsilon_r = 4$ is placed in a uniform electric field of magnitude $E = 200\\text{ V/m}$. Calculate the permittivity $\\varepsilon$, the electric flux density $D$, and the electrostatic energy density $w_e$ stored inside the slab.",
+          "title": "Magnetic field inside a long wire & solenoid",
+          "problem": "Find the magnetic field intensity $H$ at radial distance $r = 0.1\\text{ m}$ from an infinitely long straight wire carrying $I = 10\\text{ A}$.",
           "steps": [
-            "Compute the absolute permittivity of the slab using $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$: $$\\varepsilon = \\varepsilon_r \\varepsilon_0 = 4 \\times 8.854 \\times 10^{-12} = 3.5416 \\times 10^{-11}\\text{ F/m}$$",
-            "Find the electric flux density $D$ using the constitutive relation $D = \\varepsilon E$: $$D = (3.5416 \\times 10^{-11}) \\times 200 \\approx 7.08 \\times 10^{-9}\\text{ C/m}^2 = 7.08\\text{ nC/m}^2$$",
-            "Compute the electrostatic energy density stored per cubic meter using $w_e = \\frac{1}{2}\\varepsilon E^2$: $$w_e = \\frac{1}{2} (3.5416 \\times 10^{-11}) (200)^2 = 0.5 \\times 3.5416 \\times 10^{-11} \\times 40000 \\approx 7.08 \\times 10^{-7}\\text{ J/m}^3$$"
+            "By Ampere's law on a circular path of radius $r$: $H(2\\pi r) = I$.",
+            "$H = \\frac{I}{2\\pi r} = \\frac{10}{2\\pi(0.1)} = \\frac{50}{\\pi} \\approx 15.92\\text{ A/m}$."
           ],
-          "takeaway": "Notice that for the same electric field strength $E$, a dielectric with $\\varepsilon_r = 4$ stores four times as much electrostatic energy per cubic meter as free space—which is precisely why inserting a dielectric into a capacitor multiplies its capacitance by $\\varepsilon_r$."
+          "takeaway": "Infinite wire: $H = I/(2\\pi r)$; long solenoid: $H = nI$ ($n =$ turns/meter)."
         },
         {
-          "title": "Electric Field Refraction at a Charge-Free Dielectric Boundary",
-          "problem": "An electric field in air ($\\varepsilon_{r1} = 1$) strikes a charge-free glass interface ($\\varepsilon_{r2} = 4$) with tangential component $E_{t1} = 30\\text{ V/m}$ and normal component $E_{n1} = 40\\text{ V/m}$. Find the tangential and normal components $E_{t2}$ and $E_{n2}$ inside the glass.",
+          "title": "Work done by a magnetic field on a moving electron",
+          "problem": "An electron enters a uniform $0.5\\text{ T}$ magnetic field perpendicularly at $v = 2\\times 10^6\\text{ m/s}$. How much work does the magnetic field do after one semicircle?",
           "steps": [
-            "Apply the tangential $\\mathbf{E}$ boundary condition, which holds across any interface: $$E_{t2} = E_{t1} = 30\\text{ V/m}$$",
-            "Since the boundary is charge-free ($\\rho_s = 0$), the normal component of $\\mathbf{D}$ is continuous: $D_{n2} = D_{n1}$, which means $\\varepsilon_2 E_{n2} = \\varepsilon_1 E_{n1}$.",
-            "Solve for the normal electric field inside the glass: $$E_{n2} = \\frac{\\varepsilon_{r1}}{\\varepsilon_{r2}} E_{n1} = \\frac{1}{4} \\times 40 = 10\\text{ V/m}$$",
-            "Check the resulting magnitude inside the glass: $E_2 = \\sqrt{30^2 + 10^2} = \\sqrt{1000} \\approx 31.62\\text{ V/m}$, compared to $E_1 = \\sqrt{30^2 + 40^2} = 50\\text{ V/m}$ in air."
+            "Magnetic force $\\mathbf{F}_m = q(\\mathbf{v}\\times\\mathbf{B})$ is always orthogonal to velocity $\\mathbf{v}$ ($d\\mathbf{l} = \\mathbf{v}\\,dt$).",
+            "Work $W = \\int \\mathbf{F}_m \\cdot d\\mathbf{l} = 0\\text{ J}$ — the electron's speed stays unchanged."
           ],
-          "takeaway": "Entering a higher-permittivity dielectric suppresses the normal component of $\\mathbf{E}$ by the factor $\\varepsilon_{r1}/\\varepsilon_{r2}$ while leaving the tangential component untouched, bending the electric field lines away from the normal."
+          "takeaway": "A static magnetic field NEVER does work on a moving charge."
+        },
+        {
+          "title": "Electric boundary condition between two dielectrics",
+          "problem": "A charge-free interface ($\\rho_s = 0$) separates air ($\\varepsilon_{r1} = 1$) and glass ($\\varepsilon_{r2} = 4$). If $\\mathbf{E}_1 = 3\\hat{\\mathbf{a}}_x + 8\\hat{\\mathbf{a}}_z\\text{ V/m}$ (with $z$ normal to the interface), find $\\mathbf{E}_2$.",
+          "steps": [
+            "Tangential component is continuous: $E_{x2} = E_{x1} = 3\\text{ V/m}$.",
+            "Normal $\\mathbf{D}$ is continuous ($\\rho_s = 0$): $\\varepsilon_1 E_{z1} = \\varepsilon_2 E_{z2} \\implies E_{z2} = \\frac{1}{4}(8) = 2\\text{ V/m}$.",
+            "Hence $\\mathbf{E}_2 = 3\\hat{\\mathbf{a}}_x + 2\\hat{\\mathbf{a}}_z\\text{ V/m}$."
+          ],
+          "takeaway": "Keep tangential $E$ identical; scale normal $E$ inversely by $\u000barepsilon_r$."
         }
       ],
       "commonMistakes": [
-        "**Assigning units to $\\varepsilon_r$ or $\\mu_r$:** Students often confuse $\\varepsilon_0$ ($\\text{F/m}$) with $\\varepsilon_r$. Because $\\varepsilon_r = \\varepsilon/\\varepsilon_0$ and $\\mu_r = \\mu/\\mu_0$ are ratios of identical physical quantities, both are completely dimensionless (unitless).",
-        "**Assuming a magnetic field speeds up a charged particle:** Because $\\mathbf{F}_m = q(\\mathbf{v} \\times \\mathbf{B})$ is always perpendicular to $\\mathbf{v}$, a static magnetic field only changes a charge's direction, never its speed or kinetic energy—it does zero mechanical work.",
-        "**Mixing up tangential vs. normal boundary conditions:** Never guess which component is continuous. Remember the simple rule: fields linked to curl-free/conservative loops ($\\mathbf{E}$) have continuous tangential components, and fields linked to divergence-free flux ($\\mathbf{B}$) have continuous normal components—so **Tangential $\\mathbf{E}$** and **Normal $\\mathbf{B}$** are ALWAYS continuous."
+        "**Assigning units to $\\varepsilon_r$ or $\\mu_r$.** Relative permittivity and permeability are dimensionless ratios.",
+        "**Assuming $\\mathbf{E}$ normal component is continuous across dielectrics.** *Normal $\\mathbf{D}$* is continuous (when $\\rho_s = 0$), so $E_n$ jumps by $\\varepsilon_1/\\varepsilon_2$.",
+        "**Computing non-zero work for a magnetic force.** $\\mathbf{F}_m \\perp \\mathbf{v}$ always yields zero work."
       ],
       "keyPoints": [
-        "Electric field intensity $\\mathbf{E}$ ($\\text{V/m}$) and electric flux density $\\mathbf{D} = \\varepsilon\\mathbf{E}$ ($\\text{C/m}^2$); relative permittivity $\\varepsilon_r = \\varepsilon / \\varepsilon_0$ and relative permeability $\\mu_r = \\mu / \\mu_0$ are dimensionless (unitless).",
-        "Gauss's Law states total electric flux leaving a closed surface equals enclosed free charge ($\\nabla \\cdot \\mathbf{D} = \\rho_v$); static $\\mathbf{E}$ is conservative ($\\mathbf{E} = -\\nabla V$ and $\\nabla \\times \\mathbf{E} = 0$).",
-        "Magnetic field intensity $\\mathbf{H}$ ($\\text{A/m}$) and flux density $\\mathbf{B} = \\mu\\mathbf{H}$ ($\\text{Tesla} = \\text{Wb/m}^2$); Gauss's law for magnetism ($\\nabla \\cdot \\mathbf{B} = 0$) proves isolated magnetic monopoles do not exist.",
-        "Lorentz Force on a charge $q$ moving with velocity $\\mathbf{v}$ is $\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$; the magnetic force $q(\\mathbf{v} \\times \\mathbf{B})$ is perpendicular to $\\mathbf{v}$ and does zero work.",
-        "Energy density stored in fields: electrostatic $w_e = \\frac{1}{2}\\varepsilon E^2$ ($\\text{J/m}^3$); magnetostatic $w_m = \\frac{1}{2}\\mu H^2$ ($\\text{J/m}^3$).",
-        "Dielectric boundary conditions (charge-free): tangential $\\mathbf{E}$ is continuous ($E_{t1} = E_{t2}$) and normal $\\mathbf{D}$ is continuous ($D_{n1} = D_{n2}$); with surface charge $\\rho_s$, $D_{n1} - D_{n2} = \\rho_s$.",
-        "Magnetic boundary conditions: normal $\\mathbf{B}$ is always continuous ($B_{n1} = B_{n2}$) and tangential $\\mathbf{H}$ is continuous if no surface current ($H_{t1} - H_{t2} = K$)."
+        "$\\mathbf{D}=\\varepsilon\\mathbf{E}$, $\\mathbf{B}=\\mu\\mathbf{H}$; $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$, $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ H/m}$; $\\varepsilon_r, \\mu_r$ are unitless.",
+        "$\\nabla\\cdot\\mathbf{D}=\\rho_v$, $\\nabla\\cdot\\mathbf{B}=0$, $\\mathbf{E}=-\\nabla V$; $w_e=\\frac{1}{2}\\varepsilon E^2$, $w_m=\\frac{1}{2}\\mu H^2$.",
+        "Lorentz force $\\mathbf{F} = q(\\mathbf{E}+\\mathbf{v}\\times\\mathbf{B})$ — magnetic field does zero work.",
+        "Always continuous across boundaries: tangential $E_t$ and normal $B_n$."
       ],
       "formulas": [
         "Maxwell / Constitutive: $\\mathbf{D} = \\varepsilon\\mathbf{E}, \\quad \\mathbf{B} = \\mu\\mathbf{H}, \\quad \\mathbf{E} = -\\nabla V, \\quad \\nabla\\cdot\\mathbf{D} = \\rho_v, \\quad \\nabla\\cdot\\mathbf{B} = 0$",
@@ -119,94 +128,76 @@
       "code": "AEiE0602",
       "title": "Wave propagation and antenna",
       "summary": "Explains Maxwell's four equations, displacement current, TEM wave propagation and intrinsic impedance, skin depth, reflection/VSWR, Brewster angle, rectangular waveguides, and practical antennas.",
-      "bigPicture": "Static electric and magnetic fields live almost separate lives, tethered tightly to charges and currents. Everything changes the moment fields begin to vary with time. A changing magnetic field induces a curling electric field, and—thanks to Maxwell's stroke of genius—a changing electric field induces a curling magnetic field. Locked in this mutual embrace, the two fields detach from their source wires and leap across empty space at the speed of light. In this section, we trace how those waves travel through free space, how they reflect off boundaries and crowd onto the skin of conductors, how hollow metal waveguides steer microwaves, and how antennas act as bridges between circuits and open space.",
+      "bigPicture": "Maxwell's curl equations unite electricity and magnetism into light and radio waves, explaining how energy travels through free space at $3\\times 10^8\\text{ m/s}$, reflects off mismatched transmission lines, funnels through metallic waveguides, and radiates from antennas.",
       "sections": [
         {
-          "heading": "Maxwell's Four Equations and the Displacement Current Breakthrough",
+          "heading": "Maxwell's equations, displacement current and TEM plane waves",
           "body": [
-            "Before James Clerk Maxwell, engineers knew three laws: Gauss's law for electricity ($\\nabla \\cdot \\mathbf{D} = \\rho_v$), Gauss's law for magnetism ($\\nabla \\cdot \\mathbf{B} = 0$), and **Faraday's law of induction** ($\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$), which says a changing magnetic field creates a curling electric field. They also had Ampère's law ($\\nabla \\times \\mathbf{H} = \\mathbf{J}$), which worked fine for steady DC currents but broke down catastrophically for a charging capacitor: current flows in the wire, stops at the air gap between the plates, and yet a magnetic field still wraps around the gap.",
-            "Maxwell resolved this contradiction by adding the **displacement current density** $\\mathbf{J}_d = \\frac{\\partial \\mathbf{D}}{\\partial t}$ to Ampère's law, giving the complete **Ampère-Maxwell law**: $\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$. Even in a vacuum where conduction current $\\mathbf{J} = 0$, a time-varying electric field generates a magnetic field. Combining Faraday's law and the Ampère-Maxwell law produces the electromagnetic wave equation, predicting that ripples of $\\mathbf{E}$ and $\\mathbf{H}$ regenerate each other indefinitely and propagate without any medium at all."
+            "Static electricity and magnetism look separate, until fields vary in time. **Faraday's law** shows a time-varying $\\mathbf{B}$ induces a curling $\\mathbf{E}$, and Maxwell's stroke of genius was adding the **displacement current** $\\partial\\mathbf{D}/\\partial t$ to Ampere's law so a time-varying $\\mathbf{E}$ induces a curling $\\mathbf{H}$:",
+            "$$\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}, \\qquad \\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial\\mathbf{D}}{\\partial t} \\tag{6.5}$$",
+            "Together these two coupled equations sustain a self-propagating **Transverse Electromagnetic (TEM) wave** where $\\mathbf{E} \\perp \\mathbf{H} \\perp \\mathbf{k}$ and instantaneous power flow is given by the **Poynting vector** $\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$ ($\\text{W/m}^2$). In free space, wave speed and **intrinsic impedance** are:",
+            "$$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 3\\times 10^8\\text{ m/s}, \\qquad \\eta_0 = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} = 120\\pi \\approx 377\\;\\Omega \\tag{6.6}$$",
+            "In a lossless dielectric $(\\varepsilon_r, \\mu_r)$, speed slows to $v = c/\\sqrt{\\mu_r\\varepsilon_r}$ and $\\eta = \\eta_0\\sqrt{\\mu_r/\\varepsilon_r}$. In a good conductor ($\\sigma \\gg \\omega\\varepsilon$), waves attenuate exponentially over the **skin depth** $\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}}$ — which is why high-frequency currents hug the outer skin of copper wires."
           ],
-          "analogy": "Picture two leapfrogging partners crossing an empty field: a changing magnetic field springs an electric field into existence ahead of it, and that changing electric field immediately springs a new magnetic field ahead of itself, propelling the pair forward across empty space."
+          "diagram": "em_wave"
         },
         {
-          "heading": "Plane TEM Waves in Free Space and Intrinsic Impedance",
+          "heading": "Transmission lines, reflection, VSWR and Brewster angle",
           "body": [
-            "Far from a transmitting antenna, an electromagnetic wave looks locally like a uniform **Transverse Electromagnetic (TEM)** plane wave: the electric field $\\mathbf{E}$, the magnetic field $\\mathbf{H}$, and the direction of propagation $\\mathbf{k}$ are all mutually perpendicular (at $90^\\circ$ to one another), obeying the right-hand rule so that power flows in the direction of the **Poynting vector** $\\mathbf{S} = \\mathbf{E} \\times \\mathbf{H}$ (in $\\text{W/m}^2$). In free space, the wave speed falls straight out of the electric and magnetic constants: $$c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}} \\approx 3 \\times 10^8\\text{ m/s}$$",
-            "Just as voltage and current on a resistor obey Ohm's law $V/I = R$, the electric and magnetic fields of a traveling plane wave maintain a fixed ratio called the **intrinsic impedance** $\\eta = E/H = \\sqrt{\\mu / \\varepsilon}$ (measured in Ohms). In free space, $\\eta_0 = \\sqrt{\\mu_0 / \\varepsilon_0} = 120\\pi \\approx 377\\;\\Omega$. Inside a lossless dielectric of relative permittivity $\\varepsilon_r$ (with $\\mu_r = 1$), both the wave velocity and intrinsic impedance shrink by $\\sqrt{\\varepsilon_r}$: $v = c/\\sqrt{\\varepsilon_r}$ and $\\eta = \\eta_0/\\sqrt{\\varepsilon_r}$."
+            "When a wave on a transmission line of characteristic impedance $Z_0 = \\sqrt{L/C}$ (lossless) strikes a load $Z_L \\ne Z_0$, part of the wave reflects back, forming standing waves. The **reflection coefficient** $\\Gamma$ and **Voltage Standing Wave Ratio (VSWR)** measure the mismatch:",
+            "$$\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}, \\qquad \\text{VSWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|} \\ge 1 \\tag{6.7}$$",
+            "A matched load ($Z_L = Z_0$) gives $\\Gamma = 0$ and $\\text{VSWR} = 1$ (zero reflection, maximum power transfer); an open or short gives $|\\Gamma| = 1$ and $\\text{VSWR} = \\infty$. A **quarter-wave transformer** ($l = \\lambda/4$) of impedance $Z_q = \\sqrt{Z_0 Z_L}$ matches any real load $Z_L$ to $Z_0$. For obliquely incident waves between dielectrics, parallel-polarized waves suffer **zero reflection** at the **Brewster angle** $\\tan\\theta_B = \\sqrt{\\varepsilon_2/\\varepsilon_1}$."
           ]
         },
         {
-          "heading": "Skin Depth, Reflection, SWR, and the Brewster Angle",
+          "heading": "Waveguides and antennas",
           "body": [
-            "When an EM wave hits a good conductor (high conductivity $\\sigma$), the electric field drives eddy currents that rapidly dissipate the wave's energy as heat. As a result, the field amplitude decays exponentially into the metal, falling to $1/e$ (about $36.8\\%$) of its surface value over a characteristic distance called the **skin depth**: $$\\delta = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}$$ Notice that $\\delta \\propto 1/\\sqrt{f}$: at $50\\text{ Hz}$ power frequencies, skin depth in copper is about $9.3\\text{ mm}$, so current uses the whole wire; at $1\\text{ GHz}$ microwave frequencies, $\\delta$ shrinks to just $2\\;\\mu\\text{m}$, forcing RF currents to crowd into a microscopic layer on the outer surface (which is why microwave components are often hollow or silver-plated).",
-            "Whenever a wave traveling on a transmission line (impedance $Z_0$) or through a medium ($\\eta_1$) hits a mismatched load ($Z_L \\ne Z_0$) or second medium ($\\eta_2 \\ne \\eta_1$), part of the wave bounces back. The **reflection coefficient** $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$ measures the reflected-to-incident voltage ratio, and the fraction of reflected power is $|\\Gamma|^2$. The forward and backward waves interfere to form stationary peaks and valleys measured by the **Standing Wave Ratio**: $\\text{SWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$, which ranges from $1$ (perfect match, zero reflection) to $\\infty$ (total reflection from an open or short circuit). Interestingly, when a **parallel-polarized (TM)** wave strikes a dielectric boundary at a special oblique angle called the **Brewster angle** $\\theta_B = \\arctan\\!\\left(\\sqrt{\\varepsilon_2 / \\varepsilon_1}\\right)$, the reflected wave vanishes completely—the principle behind anti-glare polarized sunglasses."
-          ],
-          "analogy": "Imagine snapping a wave down a light jump rope tied to a heavy steel chain. Because the impedance jumps abruptly at the knot, most of the wave bounces back toward your hand, colliding with new waves to form stationary standing loops—exactly what a high SWR looks like on an antenna feedline."
-        },
-        {
-          "heading": "Rectangular Waveguides: Guiding Microwaves Through Hollow Pipes",
-          "body": [
-            "Above a few gigahertz, ordinary two-wire cables and coaxial lines suffer severe dielectric and skin-effect losses. Engineers therefore replace cables with **rectangular waveguides**—hollow metal pipes of inner width $a$ and height $b$ (with $a > b$). Because a hollow waveguide consists of only a single continuous conductor, it cannot support a static voltage difference between two separate conductors across its cross-section. Consequently, a hollow rectangular waveguide can **never propagate a TEM wave**.",
-            "Instead, waves bounce zig-zag down the pipe in discrete patterns called **Transverse Electric (TE)** modes (zero $E$ along the propagation axis) and **Transverse Magnetic (TM)** modes (zero $H$ along the axis). Each mode $\\text{TE}_{mn}$ or $\\text{TM}_{mn}$ acts like a sharp **high-pass filter**: signals below its **cutoff frequency** $f_c$ die out exponentially (evanescent) and cannot propagate. For a rectangular waveguide with $a > b$, the **dominant mode**—the one with the lowest cutoff frequency—is always $\\text{TE}_{10}$, whose cutoff wavelength is twice the broad wall width ($\\lambda_c = 2a$) and cutoff frequency is $f_c = \\frac{c}{2a}$. Engineers operate waveguides between the $\\text{TE}_{10}$ cutoff and the next higher cutoff so only a single clean mode travels down the pipe."
+            "At microwave frequencies, coax losses grow excessive, so hollow metallic **rectangular waveguides** (dimensions $a > b$) are used. Because a hollow single-conductor tube cannot support a static potential difference, it **NEVER supports TEM mode** — only **TE** (Transverse Electric, $E_z = 0$) and **TM** (Transverse Magnetic, $H_z = 0$) modes propagate above their **cutoff frequency**. The dominant (lowest cutoff) mode is always **$\\text{TE}_{10}$**:",
+            "$$f_{c,10} = \\frac{c}{2a}, \\qquad \\lambda_{c,10} = 2a \\tag{6.8}$$",
+            "An **antenna** converts guided waves into free-space EM radiation. Key figures of merit: **Directivity** $D$ (ratio of peak radiation intensity to isotropic average), **Gain** $G = \\eta_{\\text{rad}} D$, **Effective Aperture** $A_e = \\frac{\\lambda^2}{4\\pi} G$, and **Friis transmission equation** $P_r = P_t G_t G_r \\left(\\frac{\\lambda}{4\\pi R}\\right)^2$. Memorize the **half-wave dipole** ($\\ell = \\lambda/2$): radiation resistance $R_{\\text{rad}} = 73\\;\\Omega$, directivity $1.64$ ($2.15\\text{ dBi}$); a **quarter-wave monopole** over a ground plane has $R_{\\text{rad}} = 36.5\\;\\Omega$."
           ]
-        },
-        {
-          "heading": "Antennas: Bridging Circuits and Open Space",
-          "body": [
-            "An **antenna** is an impedance-matching transducer that converts guided currents on a transmission line into freely radiating electromagnetic waves (and vice versa, by reciprocity). To benchmark real antennas, engineers define an imaginary **isotropic radiator**—a theoretical point source radiating equally in all directions with unity gain ($0\\text{ dBi}$). Real antennas focus power into preferred directions, trading coverage in one direction for higher **gain** in another.",
-            "The workhorse reference antenna is the **half-wave dipole** ($L = \\lambda/2$), a center-fed wire whose standing current distribution produces a donut-shaped radiation pattern perpendicular to the wire, a **radiation resistance** of $R_{\\text{rad}} = 73\\;\\Omega$ (close to standard $75\\;\\Omega$ coax), and a gain of $2.15\\text{ dBi}$. When longer range or interference rejection is needed, adding a passive rear **reflector** and front **directors** turns a dipole into a directional **Yagi-Uda array** (familiar from rooftop TV antennas), while microwave backhaul and satellite links use **parabolic dish** reflectors to focus energy into razor-narrow, ultra-high-gain beams."
-          ],
-          "table": {
-            "caption": "Comparison of Common Antenna Types",
-            "headers": ["Antenna Type", "Typical Structure", "Gain / Pattern", "Key Parameter & Applications"],
-            "rows": [
-              ["Isotropic Radiator", "Theoretical point source", "$0\\text{ dBi}$; perfectly spherical", "Mathematical reference only (physically unrealizable)"],
-              ["Half-Wave Dipole", "Center-fed conductor, $L = \\lambda/2$", "$2.15\\text{ dBi}$; omnidirectional donut", "$R_{\\text{rad}} = 73\\;\\Omega$; FM/VHF radio, array element"],
-              ["Quarter-Wave Monopole", "$L = \\lambda/4$ over ground plane", "$5.15\\text{ dBi}$; hemispherical", "$R_{\\text{rad}} = 36.5\\;\\Omega$; AM towers, car & handheld whips"],
-              ["Yagi-Uda Array", "Driven dipole + reflector + directors", "$7\\text{–}15\\text{ dBi}$; directional end-fire", "VHF/UHF TV reception, point-to-point amateur radio"],
-              ["Parabolic Dish", "Feed horn at focus of parabolic dish", "$20\\text{–}50+\\text{ dBi}$; very narrow pencil beam", "Gain $\\propto (D/\\lambda)^2$; satellite, radar, microwave links"]
-            ]
-          }
         }
       ],
       "workedExamples": [
         {
-          "title": "Dominant Mode Cutoff in a Rectangular Waveguide",
-          "problem": "An air-filled rectangular waveguide has inner broad wall width $a = 2.5\\text{ cm}$ and narrow wall height $b = 1.0\\text{ cm}$. Determine the dominant mode, its cutoff wavelength $\\lambda_c$, its cutoff frequency $f_c$, and state whether $4\\text{ GHz}$ and $8\\text{ GHz}$ signals will propagate.",
+          "title": "Reflection coefficient and VSWR on a 50 Ω line",
+          "problem": "A $50\\;\\Omega$ coaxial line feeds a $150\\;\\Omega$ resistive antenna load. Find $\\Gamma$, VSWR, and the percentage of incident power reflected.",
           "steps": [
-            "Since $a > b$ ($2.5\\text{ cm} > 1.0\\text{ cm}$), the dominant mode (lowest cutoff frequency) is always $\\text{TE}_{10}$.",
-            "Compute the cutoff wavelength for $\\text{TE}_{10}$: $$\\lambda_c = 2a = 2 \\times 2.5\\text{ cm} = 5.0\\text{ cm} = 0.05\\text{ m}$$",
-            "Compute the cutoff frequency using $c = 3 \\times 10^8\\text{ m/s}$: $$f_c = \\frac{c}{2a} = \\frac{3 \\times 10^8}{0.05} = 6 \\times 10^9\\text{ Hz} = 6\\text{ GHz}$$",
-            "Compare the test frequencies against $f_c = 6\\text{ GHz}$: the $8\\text{ GHz}$ signal satisfies $f > f_c$ so it propagates cleanly, whereas the $4\\text{ GHz}$ signal has $f < f_c$ and is rapidly attenuated (evanescent)."
+            "$\\Gamma = \\frac{150 - 50}{150 + 50} = \\frac{100}{200} = 0.5$.",
+            "$\\text{VSWR} = \\frac{1 + 0.5}{1 - 0.5} = \\frac{1.5}{0.5} = 3$.",
+            "Reflected power fraction $= |\\Gamma|^2 = 0.25$ ($25\\%$ reflected, $75\\%$ delivered)."
           ],
-          "takeaway": "Notice that the narrow wall height $b$ never appeared in the $\\text{TE}_{10}$ cutoff calculation; $a$ sets the lowest operating frequency, while $b$ mainly affects power-handling capacity and the cutoff of higher modes like $\\text{TE}_{01}$."
+          "takeaway": "Reflected power scales as $|\\Gamma|^2$, NOT $|\\Gamma|$."
         },
         {
-          "title": "Reflection Coefficient, VSWR, and Reflected Power on a Feedline",
-          "problem": "A $50\\;\\Omega$ coaxial transmission line feeds an antenna whose input impedance at the operating frequency is $Z_L = 100\\;\\Omega$ (purely resistive). Calculate the voltage reflection coefficient $\\Gamma$, the standing wave ratio $\\text{SWR}$, and the percentage of incident power reflected back toward the transmitter.",
+          "title": "Rectangular waveguide dominant mode cutoff",
+          "problem": "An air-filled rectangular waveguide has inner dimensions $a = 3\\text{ cm}$, $b = 1.5\\text{ cm}$. Find the cutoff frequency of the dominant $\\text{TE}_{10}$ mode.",
           "steps": [
-            "Compute the voltage reflection coefficient $\\Gamma$: $$\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0} = \\frac{100 - 50}{100 + 50} = \\frac{50}{150} = \\frac{1}{3} \\approx 0.333$$",
-            "Compute the Standing Wave Ratio using $|\\Gamma| = 1/3$: $$\\text{SWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|} = \\frac{1 + 1/3}{1 - 1/3} = \\frac{4/3}{2/3} = 2.0$$",
-            "Calculate the fraction of incident power reflected: $$\\frac{P_{\\text{ref}}}{P_{\\text{inc}}} = |\\Gamma|^2 = \\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9} \\approx 11.1\\%$$",
-            "Thus $1 - |\\Gamma|^2 = 88.9\\%$ of the transmitter's power is actually delivered to the antenna."
+            "Since $a = 0.03\\text{ m} > b$, dominant mode is $\\text{TE}_{10}$ with $\\lambda_c = 2a = 0.06\\text{ m}$.",
+            "$f_{c,10} = \\frac{c}{2a} = \\frac{3\\times 10^8}{0.06} = 5\\text{ GHz}$."
           ],
-          "takeaway": "An $\\text{SWR}$ of $2:1$ is a classic engineering threshold—about $11\\%$ of power reflects back and nearly $89\\%$ gets radiated, which is why most commercial antenna datasheets specify usable bandwidth as the range where $\\text{SWR} \\le 2$."
+          "takeaway": "Signals below $5\\text{ GHz}$ are evanescent (exponentially attenuated) in this waveguide."
+        },
+        {
+          "title": "Skin depth scaling with frequency",
+          "problem": "Copper has a skin depth of $0.66\\text{ mm}$ at $10\\text{ kHz}$. What is its skin depth at $40\\text{ kHz}$?",
+          "steps": [
+            "$\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}} \\propto \\frac{1}{\\sqrt{f}}$.",
+            "Quadrupling $f$ ($4\\times$) reduces $\\delta$ by $\\sqrt{4} = 2\\times \\implies \\delta = 0.33\\text{ mm}$."
+          ],
+          "takeaway": "Doubling $f$ shrinks skin depth by $\\sqrt{2}$; quadrupling $f$ halves skin depth."
         }
       ],
       "commonMistakes": [
-        "**Thinking hollow waveguides can carry TEM waves:** A TEM wave requires at least two separate conductors (like coax or twin-lead) to establish a transverse static-like electric potential. A single-conductor hollow rectangular or circular waveguide NEVER supports TEM mode.",
-        "**Confusing $\\text{SWR} = 0$ with a perfect match:** Because $\\text{SWR} = (1 + |\\Gamma|)/(1 - |\\Gamma|)$ and $0 \\le |\\Gamma| \\le 1$, $\\text{SWR}$ can NEVER be less than $1$. A perfect match ($\\Gamma = 0$) gives $\\text{SWR} = 1$, not $0$.",
-        "**Thinking Brewster angle works for all polarizations:** Zero reflection at the Brewster angle occurs ONLY for **parallel (TM)** polarization in non-magnetic dielectrics; perpendicular (TE) polarization still reflects at $\\theta_B$."
+        "**Claiming a hollow rectangular waveguide supports TEM mode.** TEM requires at least two isolated conductors (coax, twin-lead, microstrip).",
+        "**Confusing $\\text{VSWR} = 0$ with a matched line.** Minimum possible VSWR is **$1$** (when $\\Gamma = 0$).",
+        "**Mixing up half-wave dipole ($73\\;\\Omega$) and quarter-wave monopole ($36.5\\;\\Omega$) radiation resistance.**"
       ],
       "keyPoints": [
-        "Maxwell added displacement current density $\\mathbf{J}_d = \\frac{\\partial \\mathbf{D}}{\\partial t}$ to Ampère's law ($\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$), proving time-varying electric fields create magnetic fields and enabling EM wave radiation.",
-        "Maxwell's $4$ equations: $\\nabla \\cdot \\mathbf{D} = \\rho_v$, $\\nabla \\cdot \\mathbf{B} = 0$, $\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$ (Faraday), and $\\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$ (Ampère-Maxwell).",
-        "In free space, EM waves are TEM ($\\mathbf{E}$, $\\mathbf{H}$, and propagation vector $\\mathbf{k}$ mutually perpendicular) with velocity $c = 3 \\times 10^8\\text{ m/s}$ and intrinsic impedance $\\eta_0 = 120\\pi \\approx 377\\;\\Omega$.",
-        "Skin depth $\\delta$ is the depth where field amplitude decays to $1/e$ ($36.8\\%$) in a conductor; higher frequency $f$ or conductivity $\\sigma$ gives smaller skin depth (current crowds near surface).",
-        "Reflection coefficient $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$ determines $\\text{SWR}$ ($1 \\le \\text{SWR} \\le \\infty$; $\\text{SWR} = 1$ means perfect match). Brewster angle gives zero reflection for parallel (TM) polarization.",
-        "Rectangular waveguide ($a > b$) supports TE and TM modes but CANNOT propagate TEM waves (needs $\\ge 2$ conductors); dominant mode is $\\text{TE}_{10}$ with lowest cutoff frequency $f_c = \\frac{c}{2a}$.",
-        "Antennas: Isotropic (ideal $0\\text{ dBi}$ point source), Half-wave dipole ($L = \\lambda/2$, $R_{\\text{rad}} = 73\\;\\Omega$, gain $2.15\\text{ dBi}$), Yagi-Uda (directional with reflector $+$ directors), Parabolic dish (very high gain, narrow beam)."
+        "Free space: $c = 3\\times 10^8\\text{ m/s}$, $\\eta_0 = 120\\pi \\approx 377\\;\\Omega$; Poynting $\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$.",
+        "Skin depth $\\delta = 1/\\sqrt{\\pi f\\mu\\sigma}$; Brewster angle $\\tan\\theta_B = \\sqrt{\\varepsilon_2/\\varepsilon_1}$.",
+        "$\\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, $\\text{VSWR} = (1+|\\Gamma|)/(1-|\\Gamma|)$; $\\lambda/4$ matcher $Z_q = \\sqrt{Z_0 Z_L}$.",
+        "Rectangular waveguide: NO TEM; dominant mode $\\text{TE}_{10}$ with $f_c = c/(2a)$. Half-wave dipole $R_{\\text{rad}} = 73\\;\\Omega$."
       ],
       "formulas": [
         "Maxwell's Curl Equations: $\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}, \\quad \\nabla \\times \\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$",
@@ -226,87 +217,110 @@
       "code": "AEiE0603",
       "title": "Communication System",
       "summary": "Covers analog and digital communication architectures, SNR and Noise Figure, distortionless transmission, Hilbert transform, AM variants (DSB-FC/SC/SSB/VSB), FM/PM with Carson's rule, and superheterodyne receivers.",
-      "bigPicture": "Human speech lives below $4\\text{ kHz}$, which corresponds to a radio wavelength of over $75\\text{ kilometers}$—making a practical half-wave antenna impossible and causing every transmitter in a city to drown out every other. Communication engineering solves both problems at once through modulation: riding a low-frequency message onto a high-frequency sinusoidal carrier so compact antennas can radiate it and dozens of stations can share the airwaves side by side. Along the way, engineers must fight thermal noise, preserve waveform shape across imperfect channels, and design receivers capable of plucking a microvolt signal out of a crowded radio spectrum.",
+      "bigPicture": "Analog communication translates baseband information onto RF carriers — trading bandwidth against power efficiency and noise immunity across AM, SSB, and FM — and recovers weak microvolt signals cleanly with the superheterodyne receiver.",
       "sections": [
         {
-          "heading": "Communication Architecture, Noise Figure, and Distortionless Channels",
+          "heading": "Why modulate? Analog AM, DSB-SC, SSB and VSB",
           "body": [
-            "Every communication system follows a universal pipeline: $\\text{Source} \\to \\text{Transmitter (Modulator)} \\to \\text{Noisy Channel} \\to \\text{Receiver (Demodulator)} \\to \\text{Destination}$. Digital systems insert **source coding** (compression) and **channel coding** (error protection) before modulation, gaining the superpower of **regeneration**—repeaters can clean up noisy pulses back into crisp $0$s and $1$s, whereas analog repeaters amplify accumulated noise right along with the signal. Signal quality is quantified by the **Signal-to-Noise Ratio**, $\\text{SNR} = S/N$ (or $10\\log_{10}(S/N)$ in $\\text{dB}$). Every real receiver adds internal electronic noise, measured by its **Noise Figure**: $$F = \\frac{\\text{SNR}_{\\text{in}}}{\\text{SNR}_{\\text{out}}} \\ge 1, \\qquad \\text{NF}_{\\text{dB}} = 10\\log_{10}(F) \\ge 0\\text{ dB}$$ An ideal noiseless amplifier leaves SNR untouched ($F = 1$, or $0\\text{ dB}$).",
-            "Even without noise, a channel can scramble a waveform if it amplifies or delays different frequencies unequally. For **distortionless transmission**, the output must simply be a scaled, time-delayed replica of the input: $y(t) = K\\,x(t - t_d)$. Taking the Fourier transform reveals two strict requirements across the signal's bandwidth: a **constant amplitude response** $|H(f)| = K$ and a **linear phase response** $\\theta(f) = -2\\pi f t_d$. A linear phase slope ensures constant **group delay** $\\tau_g = -\\frac{1}{2\\pi}\\frac{d\\theta}{df} = t_d$, meaning every harmonic arrives together in lockstep."
+            "Baseband voice ($300\\text{–}3400\\text{ Hz}$) cannot be radiated efficiently — a $\\lambda/4$ antenna at $3\\text{ kHz}$ would be $25\\text{ km}$ tall! **Modulation** shifts the message $m(t)$ onto a high-frequency carrier $A_c\\cos(2\\pi f_c t)$, shrinking antennas to centimetres and allowing many stations to share the spectrum via FDM.",
+            "In **Standard AM (DSB-FC)**, $s(t) = A_c[1 + m\\cos(\\omega_m t)]\\cos(\\omega_c t)$ where modulation index $m = A_m/A_c$. Bandwidth is $2 f_m$. For $m \\le 1$, a cheap **diode envelope detector** recovers $m(t)$; for $m > 1$ (**overmodulation**), envelope distortion ruins envelope detection. Total power and modulation efficiency (sideband power / total power) are:",
+            "$$P_t = P_c\\left(1 + \\frac{m^2}{2}\\right), \\qquad \\eta = \\frac{m^2}{2 + m^2} \\tag{6.9}$$",
+            "Even at $m = 1$ ($100\\%$ modulation), $P_t = 1.5 P_c$ and **two-thirds of power is wasted in the carrier** ($\\eta_{\\max} = 33.3\\%$). **DSB-SC** suppresses the carrier ($\\eta = 100\\%$, BW $= 2f_m$, needs synchronous/Costas receiver). **SSB** transmits only one sideband (BW $= f_m$, generated via filter or phase-shift **Hilbert transform** $H(f) = -j\\,\\text{sgn}(f)$). **VSB** keeps one sideband plus a vestige of the other (used in analog TV)."
           ],
-          "analogy": "Think of a marching band walking down a street: if the tubas (low frequencies) walk slower than the flutes (high frequencies), the song arrives as an unrecognizable smear. Linear phase ensures every instrument marches at the exact same speed so the melody arrives intact, just slightly later."
+          "diagram": "6.3"
         },
         {
-          "heading": "The Amplitude Modulation (AM) Family and the Hilbert Transform",
+          "heading": "Angle modulation: FM, PM and Carson's bandwidth rule",
           "body": [
-            "In **Amplitude Modulation**, the message $m(t)$ varies the envelope of a high-frequency carrier $A_c\\cos(2\\pi f_c t)$. Standard commercial **DSB-FC (Double-Sideband Full Carrier)** transmits $s(t) = A_c[1 + k_a m(t)]\\cos(2\\pi f_c t)$, occupying bandwidth $\\text{BW} = 2f_m$ (upper and lower sidebands around $f_c$). Its huge commercial advantage is receiver simplicity: as long as the modulation index satisfies $m \\le 1$, a cheap diode and RC **envelope detector** recovers $m(t)$ effortlessly (if $m > 1$, **overmodulation** causes phase reversals and ruins envelope detection). The price is terrible power efficiency: total power is $P_t = P_c(1 + m^2/2)$, so even at $100\\%$ modulation ($m = 1$), two-thirds of the power is wasted in the uninformative carrier, capping efficiency at $\\eta = \\frac{m^2}{2 + m^2} = 33.3\\%$.",
-            "To stop wasting power on the carrier, **DSB-SC (Suppressed Carrier)** multiplies $m(t)$ directly by $\\cos(2\\pi f_c t)$, achieving $100\\%$ sideband power efficiency at the cost of requiring a synchronized **coherent detector** at the receiver. Since the upper and lower sidebands carry mirror-image copies of the same message, **SSB (Single Sideband)** eliminates one sideband altogether, cutting bandwidth in half to just $\\text{BW} = f_m$. One elegant way to generate SSB without razor-sharp filters is the **phase-shift method** using a **Hilbert transform**—an all-pass filter $H(f) = -j\\,\\text{sgn}(f)$ that shifts all positive frequencies by $-90^\\circ$ and negative frequencies by $+90^\\circ$, allowing destructive cancellation of the unwanted sideband. Finally, **VSB (Vestigial Sideband)** keeps one full sideband plus a small vestige of the other to ease filter design for wideband signals with DC content, such as analog television."
-          ]
-        },
-        {
-          "heading": "Angle Modulation: FM, PM, and Carson's Rule",
-          "body": [
-            "**Frequency Modulation (FM)** and **Phase Modulation (PM)** take a fundamentally different approach: they hold the carrier amplitude strictly constant and encode the message inside the carrier's instantaneous phase or frequency. In PM, phase deviation is proportional to $m(t)$; in FM, instantaneous frequency deviation $\\Delta f(t) = k_f m(t)$ is proportional to $m(t)$ (meaning phase is proportional to the integral of $m(t)$). Because the transmitted envelope never changes, an FM receiver passes the incoming signal through a **hard limiter** that slices off amplitude-fluctuating noise spikes before demodulation—giving FM vastly superior noise immunity over AM.",
-            "Angle modulation is nonlinear, so even a single tone generates an infinite series of sidebands weighted by Bessel functions. When the modulation index $\\beta = \\Delta f / f_m$ is small ($\\beta < 1$), we have **Narrowband FM (NBFM)**, whose bandwidth is approximately $2f_m$ (like AM). Commercial broadcast FM uses **Wideband FM (WBFM)** with $\\beta > 1$, trading extra RF bandwidth for dramatic SNR improvement. The practical bandwidth containing about $98\\%$ of the FM signal power is given by **Carson's rule**: $$\\text{BW} = 2(\\Delta f + f_m) = 2f_m(\\beta + 1)$$"
-          ],
-          "analogy": "Imagine sending a message across a choppy pond. AM encodes information in the height of the waves—so random wind splashes corrupt the message directly. FM encodes information in the spacing between wave crests; even if splashes distort the wave heights, you can still measure the crest-to-crest timing cleanly."
-        },
-        {
-          "heading": "Superheterodyne Receivers and Pre-Emphasis / De-Emphasis",
-          "body": [
-            "Building a sharply selective bandpass filter that tunes smoothly from $88\\text{ MHz}$ to $108\\text{ MHz}$ without changing its bandwidth is nearly impossible. Edwin Armstrong solved this with the **superheterodyne receiver**: instead of filtering at the incoming radio frequency $f_s$, a **mixer** multiplies the incoming signal with a tunable **Local Oscillator (LO)** at $f_{\\text{LO}} = f_s + f_{\\text{IF}}$ to shift every desired station down to one fixed **Intermediate Frequency ($f_{\\text{IF}}$)**—typically $455\\text{ kHz}$ for AM broadcast and $10.7\\text{ MHz}$ for FM. All the heavy amplification and sharp selectivity happen at this single fixed $f_{\\text{IF}}$. The one catch is the **image frequency** $f_{\\text{im}} = f_s + 2f_{\\text{IF}}$, which also mixes down to $f_{\\text{IF}}$ and must be rejected by an RF preselector filter before the mixer.",
-            "In FM receivers, the demodulator differentiates phase to recover frequency, which inadvertently multiplies noise power by $f^2$—making high-frequency audio hiss much louder than low-frequency noise. Engineers outsmart this with **pre-emphasis** at the transmitter (a simple high-pass boost above $\\sim 2.1\\text{ kHz}$) paired with a matching **de-emphasis** low-pass filter at the receiver. The speech or music returns to its exact original tonal balance, while the high-frequency channel noise added in between is strongly attenuated."
+            "In **Frequency Modulation (FM)**, instantaneous frequency deviates linearly with $m(t)$: $f_i(t) = f_c + k_f m(t)$ with peak deviation $\\Delta f$ and modulation index $\\beta = \\Delta f / f_m$. Unlike AM, FM has **constant envelope** (allowing efficient non-linear Class C power amps and limiter noise suppression). **Narrowband FM** ($\\beta \\ll 1$) has BW $\\approx 2f_m$; **Wideband FM** ($\\beta > 1$) generates an infinite spectrum of Bessel sidebands whose $98\\%$-power bandwidth is given by **Carson's rule**:",
+            "$$\\text{BW}_{\\text{FM}} = 2(\\Delta f + f_m) = 2 f_m(\\beta + 1) \\tag{6.10}$$",
+            "FM trades wider bandwidth for superior **noise immunity** (especially at high baseband frequencies, where **pre-emphasis** at the transmitter and **de-emphasis** at the receiver flatten triangular FM noise)."
           ],
           "table": {
-            "caption": "Comparison of Analog Modulation Schemes",
-            "headers": ["Scheme", "Bandwidth", "Power Efficiency", "Demodulation", "Noise Immunity & Use"],
+            "caption": "AM vs DSB-SC vs SSB vs FM",
+            "headers": [
+              "Scheme",
+              "Bandwidth",
+              "Power efficiency",
+              "Demodulator"
+            ],
             "rows": [
-              ["DSB-FC (Standard AM)", "$2f_m$", "Low ($\\le 33.3\\%$ at $m=1$)", "Simple diode envelope detector", "Poor; commercial AM broadcast"],
-              ["DSB-SC", "$2f_m$", "High ($100\\%$ in sidebands)", "Coherent (synchronized LO)", "Moderate; stereo FM subcarriers"],
-              ["SSB", "$f_m$", "Highest (no carrier, 1 sideband)", "Coherent (very tight LO)", "Moderate; HF voice, ham radio"],
-              ["VSB", "$f_m + f_v$", "Moderate", "Coherent or envelope (with carrier)", "Moderate; analog TV video"],
-              ["NBFM ($\\beta < 1$)", "$\\approx 2f_m$", "Constant envelope", "Discriminator / PLL", "Comparable to AM; two-way mobile"],
-              ["WBFM ($\\beta > 1$)", "$2(\\Delta f + f_m)$", "Constant envelope", "Limiter + Discriminator / PLL", "Excellent; commercial FM ($88\\text{–}108\\text{ MHz}$)"]
+              [
+                "AM (DSB-FC)",
+                "$2 f_m$",
+                "$\\le 33.3\\%$ (carrier wastes $\\ge 67\\%$)",
+                "Simple envelope detector"
+              ],
+              [
+                "DSB-SC",
+                "$2 f_m$",
+                "100%",
+                "Coherent / Costas loop"
+              ],
+              [
+                "SSB-SC",
+                "$f_m$ (minimum)",
+                "100%",
+                "Coherent (Hilbert / filter)"
+              ],
+              [
+                "FM (Wideband)",
+                "$2(\\Delta f + f_m)$",
+                "Constant envelope (high SNR)",
+                "Limiter + discriminator / PLL"
+              ]
             ]
           }
+        },
+        {
+          "heading": "Superheterodyne receiver and noise figure",
+          "body": [
+            "Tuning high-Q RF filters across a wide band is impractical. Every radio/TV uses the **superheterodyne** architecture: an RF amp + mixer beats the incoming signal $f_s$ with a Local Oscillator $f_{\\text{LO}}$ to shift every station onto one **fixed Intermediate Frequency** $f_{\\text{IF}}$ (AM radio: $455\\text{ kHz}$; FM radio: $10.7\\text{ MHz}$), where sharp fixed IF filters give high selectivity. With high-side injection ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), an unwanted **image frequency** also mixes down to $f_{\\text{IF}}$ and must be rejected by the front-end RF filter:",
+            "$$f_{\\text{im}} = f_s + 2 f_{\\text{IF}} \\tag{6.11}$$",
+            "Every active receiver stage adds internal thermal noise, quantified by **Noise Figure** $F = \\text{SNR}_{\\text{in}}/\\text{SNR}_{\\text{out}} \\ge 1$ ($\\text{NF}_{\\text{dB}} = 10\\log_{10} F \\ge 0\\text{ dB}$). By **Friis's cascaded noise formula**, $F_{\\text{tot}} = F_1 + \\frac{F_2 - 1}{G_1} + \\frac{F_3 - 1}{G_1 G_2} + \\dots$, proving that the **first LNA stage** dominates the entire receiver's noise performance."
+          ]
         }
       ],
       "workedExamples": [
         {
-          "title": "AM (DSB-FC) Transmitted Power and Modulation Efficiency",
-          "problem": "An AM broadcast transmitter radiates a carrier power of $P_c = 10\\text{ kW}$. When modulated by a single sinusoidal tone with modulation index $m = 0.8$, calculate the total transmitted power $P_t$, the power carried in the sidebands, and the modulation efficiency $\\eta$.",
+          "title": "AM power and efficiency calculation",
+          "problem": "An AM transmitter has unmodulated carrier power $P_c = 10\\text{ kW}$ and is modulated to $m = 0.8$ ($80\\%$). Find total transmitted power $P_t$, total sideband power, and efficiency $\\eta$.",
           "steps": [
-            "Compute the total transmitted power using $P_t = P_c\\left(1 + \\frac{m^2}{2}\\right)$: $$P_t = 10\\left(1 + \\frac{0.8^2}{2}\\right) = 10(1 + 0.32) = 13.2\\text{ kW}$$",
-            "Find the total sideband power (the portion carrying actual information): $$P_{\\text{SB}} = P_t - P_c = 13.2 - 10 = 3.2\\text{ kW}$$ (split equally as $1.6\\text{ kW}$ in the upper sideband and $1.6\\text{ kW}$ in the lower sideband).",
-            "Calculate the modulation efficiency $\\eta = \\frac{P_{\\text{SB}}}{P_t} = \\frac{m^2}{2 + m^2}$: $$\\eta = \\frac{0.64}{2 + 0.64} = \\frac{0.64}{2.64} \\approx 0.2424 = 24.24\\%$$"
+            "$P_t = P_c(1 + m^2/2) = 10(1 + 0.64/2) = 10(1.32) = 13.2\\text{ kW}$.",
+            "Total sideband power $= P_t - P_c = 3.2\\text{ kW}$ ($1.6\\text{ kW}$ per sideband).",
+            "Efficiency $\\eta = \\frac{0.64}{2 + 0.64} = \\frac{0.64}{2.64} \\approx 24.24\\%$."
           ],
-          "takeaway": "Even at a hefty $80\\%$ modulation depth, over $75\\%$ of the transmitter's electrical bill goes into radiating the carrier alone—illustrating why AM broadcast is cheap for millions of receivers but power-hungry at the tower."
+          "takeaway": "At $m=1$, $P_t = 1.5 P_c$ and $\\eta = 33.3\\%$ — memorize both benchmark numbers."
         },
         {
-          "title": "FM Carson's Bandwidth and Superheterodyne Image Frequency",
-          "problem": "A commercial FM station broadcasting at $f_s = 98.1\\text{ MHz}$ uses a peak frequency deviation $\\Delta f = 75\\text{ kHz}$ for an audio signal with maximum frequency $f_m = 15\\text{ kHz}$. (a) Find the modulation index $\\beta$ and required transmission bandwidth using Carson's rule. (b) If a superheterodyne FM receiver uses $f_{\\text{IF}} = 10.7\\text{ MHz}$ with high-side injection ($f_{\\text{LO}} > f_s$), find the local oscillator frequency and the image frequency.",
+          "title": "Commercial FM bandwidth by Carson's rule",
+          "problem": "Commercial FM broadcast uses $\\Delta f = 75\\text{ kHz}$ and maximum audio frequency $f_m = 15\\text{ kHz}$. Find modulation index $\\beta$ and Carson bandwidth.",
           "steps": [
-            "Compute the FM modulation index $\\beta$: $$\\beta = \\frac{\\Delta f}{f_m} = \\frac{75\\text{ kHz}}{15\\text{ kHz}} = 5$$ Since $\\beta > 1$, this is Wideband FM.",
-            "Apply Carson's rule to estimate the transmission bandwidth: $$\\text{BW} = 2(\\Delta f + f_m) = 2(75 + 15) = 180\\text{ kHz}$$ (which fits neatly inside the standard $200\\text{ kHz}$ commercial FM channel spacing with $20\\text{ kHz}$ guard band).",
-            "For high-side injection in the superheterodyne receiver, the local oscillator tunes to: $$f_{\\text{LO}} = f_s + f_{\\text{IF}} = 98.1 + 10.7 = 108.8\\text{ MHz}$$",
-            "Calculate the image frequency $f_{\\text{im}}$ that lies symmetrically above $f_{\\text{LO}}$: $$f_{\\text{im}} = f_s + 2f_{\\text{IF}} = 98.1 + 2(10.7) = 119.5\\text{ MHz}$$"
+            "$\\beta = \\frac{\\Delta f}{f_m} = \\frac{75}{15} = 5$.",
+            "$\\text{BW} = 2(\\Delta f + f_m) = 2(75 + 15) = 180\\text{ kHz}$ (leaving $20\\text{ kHz}$ guard band in a $200\\text{ kHz}$ channel)."
           ],
-          "takeaway": "Choosing a relatively high IF ($10.7\\text{ MHz}$) pushes the image frequency $21.4\\text{ MHz}$ away from the desired station—straight out of the $88\\text{–}108\\text{ MHz}$ FM band—making it easy for the front-end RF filter to block."
+          "takeaway": "Carson's rule directly explains why FM stations are spaced every $200\\text{ kHz}$."
+        },
+        {
+          "title": "Superheterodyne image frequency",
+          "problem": "An AM superheterodyne receiver ($f_{\\text{IF}} = 455\\text{ kHz}$, high-side LO) is tuned to $f_s = 1000\\text{ kHz}$. Find $f_{\\text{LO}}$ and the image frequency $f_{\\text{im}}$.",
+          "steps": [
+            "$f_{\\text{LO}} = f_s + f_{\\text{IF}} = 1000 + 455 = 1455\\text{ kHz}$.",
+            "$f_{\\text{im}} = f_s + 2 f_{\\text{IF}} = 1000 + 910 = 1910\\text{ kHz}$."
+          ],
+          "takeaway": "Image is always separated from the desired station by $2 f_{\\text{IF}}$."
         }
       ],
       "commonMistakes": [
-        "**Thinking $100\\%$ AM modulation ($m = 1$) gives $100\\%$ power efficiency:** At $m = 1$, $P_t = 1.5\\,P_c$ and $P_{\\text{SB}} = 0.5\\,P_c$, so maximum DSB-FC efficiency is only $0.5/1.5 = 33.3\\%$, never $100\\%$.",
-        "**Confusing linear Noise Figure ($F = 1$) with decibel Noise Figure ($\\text{NF} = 0\\text{ dB}$):** An ideal noiseless block has $F = 1$ (linear ratio) and $10\\log_{10}(1) = 0\\text{ dB}$. A noise figure of $F = 0$ is physically impossible because $\\text{SNR}_{\\text{out}}$ cannot exceed $\\text{SNR}_{\\text{in}}$ in a passive/linear amplifier.",
-        "**Believing Carson's rule gives the exact theoretical FM bandwidth:** Theoretically, an FM signal has infinitely many Bessel sidebands; Carson's rule $2(\\Delta f + f_m)$ is a practical engineering approximation capturing roughly $98\\%$ of the signal's power."
+        "**Claiming AM efficiency can reach 50% at $m=1$.** Max DSB-FC efficiency is $1/(2+1) = 33.3\\%$.",
+        "**Forgetting the factor of 2 in Carson's rule** ($2(\\Delta f + f_m)$, not $\\Delta f + f_m$) or in **image frequency** ($f_s + 2f_{\\text{IF}}$).",
+        "**Thinking later stages dominate receiver noise.** By Friis's formula, the **first stage (LNA)** noise figure $F_1$ dominates."
       ],
       "keyPoints": [
-        "Communication chain: $\\text{Source} \\to (\\text{Source/Channel Encoder in digital}) \\to \\text{Modulator} \\to \\text{Noisy Channel} \\to \\text{Demodulator} \\to (\\text{Decoder}) \\to \\text{Destination}$; digital systems allow regeneration and higher noise immunity.",
-        "$\\text{SNR} = S/N$ (in $\\text{dB}$: $10\\log_{10}(S/N)$). Noise Figure $F = \\text{SNR}_{\\text{in}} / \\text{SNR}_{\\text{out}} \\ge 1$ (ideal noiseless device has $F = 1$ or $0\\text{ dB}$).",
-        "Distortionless transmission requires constant amplitude response $|H(f)| = K$ and linear phase response $\\theta(f) = -2\\pi f t_d$ (constant group delay) across the signal bandwidth.",
-        "Hilbert transform shifts positive frequencies by $-90^\\circ$ and negative frequencies by $+90^\\circ$ ($H(f) = -j\\,\\text{sgn}(f)$); used to generate SSB signals via the phase-shift method.",
-        "AM variants: DSB-FC ($\\text{BW} = 2f_m$, max efficiency $33.3\\%$ at $m = 1$, simple envelope detector), DSB-SC (no carrier, needs coherent detection), SSB ($\\text{BW} = f_m$, best power and bandwidth efficiency), VSB (analog TV).",
-        "FM/PM are constant-envelope nonlinear angle modulations; Narrowband FM ($\\beta < 1$) has $\\text{BW} \\approx 2f_m$, while Wideband FM ($\\beta > 1$) follows Carson's rule $\\text{BW} = 2(\\Delta f + f_m)$.",
-        "Superheterodyne receivers translate RF signals to a fixed $f_{\\text{IF}}$ ($455\\text{ kHz}$ AM, $10.7\\text{ MHz}$ FM) with image frequency $f_{\\text{im}} = f_s + 2f_{\\text{IF}}$; pre-emphasis (TX) and de-emphasis (RX) suppress high-frequency FM noise."
+        "AM: $P_t = P_c(1 + m^2/2)$, $\\eta = m^2/(2+m^2) \\le 33.3\\%$; $m > 1$ causes overmodulation distortion.",
+        "SSB uses minimum bandwidth ($f_m$) via Hilbert transform $H(f) = -j\\,\\text{sgn}(f)$.",
+        "FM Carson's rule: $\\text{BW} = 2(\\Delta f + f_m) = 2f_m(\\beta+1)$; pre-emphasis/de-emphasis boosts high-frequency SNR.",
+        "Superheterodyne: $f_{\\text{im}} = f_s + 2f_{\\text{IF}}$; Noise Figure $F = \\text{SNR}_{\\text{in}}/\\text{SNR}_{\\text{out}}$ (first stage dominates)."
       ],
       "formulas": [
         "AM (DSB-FC) Power & Efficiency: $P_t = P_c\\!\\left(1 + \\frac{m^2}{2}\\right), \\quad \\eta = \\frac{m^2}{2 + m^2}$",
@@ -325,89 +339,78 @@
       "code": "AEiE0604",
       "title": "Data communication and information theory",
       "summary": "Covers Nyquist sampling and aliasing, quantization and companding, PCM/DPCM/DM, entropy and Huffman/Hamming coding, Shannon-Hartley channel capacity, FDM/TDM, line codes, and ISI.",
-      "bigPicture": "In 1948, Claude Shannon published a single paper that founded the entire Information Age. Before Shannon, engineers assumed that noisy channels inevitably meant errors, and that analog voice could never be turned into discrete numbers without fatal loss. Shannon and Harry Nyquist proved two astonishing limits: first, any smooth bandlimited waveform can be captured losslessly by discrete snapshots taken just fast enough; second, even over a noisy channel, you can communicate with arbitrarily close to zero errors as long as your bit rate stays below a hard physical ceiling called channel capacity. This section unpacks how we digitize waveforms, compress information to its entropy limit, protect bits with error-correcting codes, and push pulses cleanly across shared physical links.",
+      "bigPicture": "Data communication and information theory reveal the fundamental laws of bits: Nyquist tells us how fast to sample, PCM quantifies quantization fidelity, Huffman coding squeezes out redundancy down to entropy $H(X)$, and Shannon's capacity formula sets the speed limit of any noisy channel.",
       "sections": [
         {
-          "heading": "Nyquist Sampling, Aliasing, Quantization, and Companding",
+          "heading": "Sampling, quantization, PCM and digital modulation",
           "body": [
-            "Converting a continuous analog signal into digital bits (as in **Pulse Code Modulation, PCM**) takes three steps: **sampling**, **quantization**, and **encoding**. Sampling snapshots the waveform every $T_s = 1/f_s$ seconds, which mathematically creates repeating copies of the signal's spectrum spaced every $f_s$ in frequency. The **Nyquist Sampling Theorem** states that as long as the sampling rate satisfies $f_s \\ge 2f_{\\max}$ (the **Nyquist rate**), those spectral copies stay separated and an ideal low-pass filter recovers the original waveform with zero error. If $f_s < 2f_{\\max}$, the copies overlap—a destructive illusion called **aliasing** where high frequencies masquerade as lower frequencies. Every practical ADC therefore places an **anti-aliasing low-pass filter** before the sampler to strip out frequencies above $f_s/2$.",
-            "Next, **quantization** rounds each continuous sample amplitude to the nearest of $L = 2^n$ discrete levels separated by step size $\\Delta$. This rounding is irreversible and injects **quantization error** bounded by $\\pm \\Delta/2$, with mean-square noise power $\\Delta^2/12$. For a full-scale sine wave, the resulting Signal-to-Quantization-Noise Ratio is $\\text{SQNR}_{\\text{dB}} \\approx 6.02\\,n + 1.76\\text{ dB}$—meaning **each extra bit adds roughly $6\\text{ dB}$ of dynamic range**. Because human speech spends most of its time at quiet amplitudes, uniform steps waste resolution on rare loud shouts. Telephone systems fix this with **non-uniform companding** ($\\mu$-law in North America/Japan, A-law in Europe/ITU), which compresses loud signals before uniform quantization so weak whispers get finer steps and higher SNR."
+            "Digital communication begins by converting an analog signal into bits via **PCM (Pulse Code Modulation)**: **Sampling** (discretize time), **Quantization** (discretize amplitude into $L = 2^n$ levels), and **Encoding** ($n$ bits/sample, giving bit rate $R_b = n f_s$). By the **Nyquist–Shannon sampling theorem**, exact reconstruction without **aliasing** requires:",
+            "$$f_s \\ge 2 f_{\\max} \\qquad (\\text{standard voice } f_{\\max} = 4\\text{ kHz} \\implies f_s = 8\\text{ kHz},\\; n=8 \\implies 64\\text{ kbps}) \\tag{6.12}$$",
+            "Uniform quantization of a full-scale sinusoid with $n$ bits produces a Signal-to-Quantization-Noise Ratio of:",
+            "$$\\text{SQNR}_{\\text{dB}} \\approx 6.02\\,n + 1.76\\text{ dB} \\tag{6.13}$$",
+            "Every extra bit adds **$\\approx 6\\text{ dB}$** of SQNR! Because speech has mostly low amplitudes, telecom uses **non-uniform companding** ($\\mu$-law in North America/Japan, A-law in Europe/Nepal) to give fine steps near zero. **DPCM** and **Delta Modulation (DM)** encode only sample *differences* (DM uses 1 bit/sample at high $f_s$, suffering *slope overload* if step $\\Delta$ is too small and *granular noise* if $\\Delta$ is too large)."
           ],
-          "analogy": "You have seen aliasing at the movies: a fast-spinning car wheel or wagon wheel filmed at $24$ frames per second suddenly appears to stand still or spin backward because the camera's sampling rate is too slow for the spoke frequency."
+          "diagram": "6.4"
         },
         {
-          "heading": "Waveform Coding: PCM, DPCM, and Delta Modulation",
+          "heading": "Baseband line coding, ISI and bandpass digital modulation",
           "body": [
-            "Standard **PCM** encodes each sample independently with $n$ bits, producing a bit rate $R_b = n f_s$ (for example, toll-quality telephony samples $4\\text{ kHz}$ voice at $f_s = 8\\text{ kHz}$ with $n = 8\\text{ bits}$, giving the famous $64\\text{ kbps}$ DS0 voice channel). However, adjacent audio samples are highly correlated—they rarely jump wildly from one microsecond to the next. **Differential PCM (DPCM)** exploits this redundancy by predicting the next sample from past samples and quantizing only the small prediction error, cutting the required bits per sample.",
-            "Pushing that idea to its extreme yields **Delta Modulation (DM)**—literally $1$-bit DPCM, where a staircase approximation steps up by $+\\Delta$ (sending a `1`) or down by $-\\Delta$ (sending a `0`) at a high oversampling rate. Because DM uses a single fixed step size $\\Delta$, it faces a classic tug-of-war: if $\\Delta$ is too small, the staircase cannot climb fast enough during steep signal slopes (**slope overload distortion**); if $\\Delta$ is too large, the staircase hunts noisily up and down around flat regions (**granular noise**)."
+            "Before bits hit a copper wire or radio wave, **line coding** maps `0`/`1` into voltage pulses: **Unipolar NRZ** (has DC component), **Polar NRZ/RZ**, **Manchester** (mid-bit transition gives built-in clock recovery at $2\\times$ bandwidth, used in 10 Mbps Ethernet), and **AMI (Bipolar)** (alternates $+V/-V$ for `1`s to eliminate DC). When bandlimited pulses smear into neighbouring symbol slots, **Inter-Symbol Interference (ISI)** occurs; **Raised Cosine** pulse shaping achieves zero ISI at the sampling instants with bandwidth:",
+            "$$\\text{BW} = \\frac{R_b}{2}(1 + \\alpha), \\qquad 0 \\le \\alpha \\le 1 \\tag{6.14}$$",
+            "For RF channels, **digital carrier modulation** shifts amplitude, frequency, or phase: **ASK**, **FSK**, **BPSK** (antipodal $\\pm 180^\\circ$, best BER among binary schemes), **QPSK** (2 bits/symbol, halves bandwidth), and **M-QAM** ($\\log_2 M$ bits/symbol, packing high spectral efficiency at higher SNR)."
           ]
         },
         {
-          "heading": "Information Theory: Entropy, Huffman Coding, and Hamming Error Control",
+          "heading": "Information theory: entropy, source coding and Shannon capacity",
           "body": [
-            "How much actual information does a message carry? Intuitively, learning something rare ('it snowed in Kathmandu in July') carries far more surprise than learning something certain ('the sun rose today'). Shannon defined the **self-information** of an event of probability $p_i$ as $I(x_i) = -\\log_2(p_i)$ bits, and the average information per symbol—the **source entropy**—as: $$H(X) = -\\sum_{i} p_i \\log_2(p_i)\\;\\text{ bits/symbol}$$ Entropy reaches its maximum $\\log_2(M)$ when all $M$ symbols are equally likely (maximum uncertainty) and drops to $0$ when one symbol is certain. Shannon's Source Coding Theorem proves that no lossless compressor can beat $H(X)$ bits/symbol on average. **Huffman coding** approaches this theoretical bound by building a binary tree from the bottom up—repeatedly merging the two rarest symbols—to assign short prefix-free codewords to frequent symbols and longer ones to rare symbols.",
-            "While source coding strips out redundancy, **channel coding** deliberately adds structured redundancy so the receiver can detect or correct errors caused by noise. The minimum number of bit positions where any two valid codewords differ is the **minimum Hamming distance** $d_{\\min}$. A code can detect up to $d_{\\min} - 1$ bit errors and correct up to $\\lfloor (d_{\\min} - 1)/2 \\rfloor$ bit errors. The classic **Hamming $(7,4)$ code** appends $3$ parity bits to $4$ data bits (achieving $d_{\\min} = 3$), allowing the receiver to compute a $3$-bit **syndrome** that pinpoints the exact location of any single-bit flip and automatically flips it back."
-          ],
-          "analogy": "Huffman coding works just like Samuel Morse's intuition when he designed Morse code: he visited a printer's type case to see which letters appeared most often, then gave the shortest code (a single dot) to `E` and long dot-dash sequences to rare letters like `Q` and `Z`.",
-          "code": {
-            "language": "pseudocode",
-            "caption": "Huffman Tree Construction Algorithm (Optimal Prefix-Free Coding)",
-            "snippet": "function BuildHuffmanTree(symbols, probabilities):\n    // Insert each symbol as a leaf node in a min-priority queue keyed by probability\n    Q = MinPriorityQueue()\n    for each (sym, p) in (symbols, probabilities):\n        Q.insert(Node(symbol=sym, prob=p, left=NULL, right=NULL))\n\n    // Repeatedly merge the two lowest-probability nodes\n    while Q.size() > 1:\n        n1 = Q.extractMin()             // rarest node -> assign branch '0'\n        n2 = Q.extractMin()             // second rarest -> assign branch '1'\n        parent = Node(symbol=NULL, prob=n1.prob + n2.prob, left=n1, right=n2)\n        Q.insert(parent)\n\n    return Q.extractMin()               // root of optimal prefix-free tree"
-          }
-        },
-        {
-          "heading": "Shannon-Hartley Capacity, Multiplexing, Line Codes, and ISI",
-          "body": [
-            "For an Additive White Gaussian Noise (AWGN) channel of bandwidth $B$ (in $\\text{Hz}$) and signal-to-noise power ratio $S/N$, the **Shannon-Hartley Theorem** sets the absolute speed limit for error-free transmission: $$C = B \\log_2\\!\\left(1 + \\frac{S}{N}\\right)\\;\\text{ bps}$$ Thermal noise in any resistor or receiver front end has power $N = kTB$, where $k = 1.38 \\times 10^{-23}\\text{ J/K}$ is Boltzmann's constant and $T$ is absolute temperature in Kelvin. Notice a crucial subtlety: you cannot achieve infinite capacity simply by widening $B \\to \\infty$, because thermal noise $N = kTB$ also grows linearly with $B$, capping capacity at the finite **Shannon limit** $C_\\infty = \\frac{S}{kT \\ln 2} \\approx 1.44\\frac{S}{kT}$.",
-            "To share one cable or radio band among many users, **FDM (Frequency Division Multiplexing)** assigns each user a separate frequency slot padded with **guard bands**, while **TDM (Time Division Multiplexing)** interleaves users' bits into repeating time slots tracked by **frame synchronization** bits. When launching binary bits onto a baseband wire, engineers choose a **line code** to control DC balance and clock recovery. Finally, passing sharp square pulses through a bandlimited channel smears each pulse's tails into neighboring bit slots—causing **Inter-Symbol Interference (ISI)**. Instead of rectangular pulses, modern systems use **Nyquist / Raised Cosine** pulse shaping (roll-off factor $0 \\le \\alpha \\le 1$), whose tails cross zero at every other sampling instant, eliminating ISI within bandwidth $\\text{BW} = \\frac{R_b}{2}(1 + \\alpha)$."
-          ],
-          "table": {
-            "caption": "Comparison of Common Baseband Line Codes",
-            "headers": ["Line Code", "Encoding Rule", "DC Component", "Self-Clocking", "Bandwidth & Trade-off"],
-            "rows": [
-              ["Polar NRZ", "`1` $\\to +V$, `0` $\\to -V$ for full bit", "Yes (long runs of `1`s/`0`s)", "Poor (loses sync on long runs)", "Minimum ($R_b/2$); simple, good noise margin"],
-              ["Bipolar AMI", "`0` $\\to 0\\text{ V}$, `1` alternates $+V, -V$", "Zero (strictly balanced)", "Poor on long runs of `0`s", "Low ($R_b/2$); detects single bipolar violations"],
-              ["Manchester", "`1` $\\to$ low-to-high, `0` $\\to$ high-to-low mid-bit", "Zero (balanced every bit)", "Excellent (transition every bit)", "Double ($R_b$); used in classic $10\\text{ Mbps}$ Ethernet"]
-            ]
-          }
+            "Claude Shannon quantified information mathematically. An event of probability $p_i$ carries **self-information** $I(x_i) = -\\log_2 p_i$ bits (rarer events carry more surprise). The average information per symbol of a discrete source $X$ is its **Entropy**:",
+            "$$H(X) = -\\sum_i p_i \\log_2 p_i \\;\\text{ bits/symbol} \\qquad (0 \\le H(X) \\le \\log_2 M) \\tag{6.14}$$",
+            "Entropy is maximized when all $M$ symbols are equiprobable ($p_i = 1/M$). **Source coding** (e.g., **Huffman coding**, an optimal prefix-free code assigning short codewords to frequent symbols) compresses average length $\\bar{L}$ down toward $H(X)$ with coding efficiency $\\eta = H(X)/\\bar{L}$.",
+            "Across a noisy AWGN channel of bandwidth $B$ (Hz) and thermal noise $N = kTB$ ($k = 1.38\\times 10^{-23}\\text{ J/K}$), the **Shannon–Hartley theorem** sets the absolute ceiling on error-free data rate (capacity $C$):",
+            "$$C = B\\log_2\\!\\left(1 + \\frac{S}{N}\\right)\\;\\text{bps} \\tag{6.15}$$",
+            "Crucially, letting $B \\to \\infty$ does *not* make $C \\to \\infty$ because $N = kTB$ grows with $B$; instead $C$ saturates at the **Shannon limit** $C_\\infty = 1.44\\,S/(kT)$ (requiring $E_b/N_0 \\ge -1.59\\text{ dB}$). **Channel coding** (linear block codes, cyclic codes, convolutional/Viterbi, LDPC, Turbo) adds structured redundancy to approach $C$: a code of minimum Hamming distance $d_{\\min}$ detects $d_{\\min}-1$ errors and corrects $\\lfloor (d_{\\min}-1)/2 \\rfloor$ errors."
+          ]
         }
       ],
       "workedExamples": [
         {
-          "title": "Shannon-Hartley Capacity of a Telephone Channel",
-          "problem": "A standard voice-grade telephone channel has bandwidth $B = 3\\text{ kHz}$ and a signal-to-noise ratio of $\\text{SNR} = 30\\text{ dB}$. Calculate its theoretical maximum error-free data rate (Shannon capacity $C$).",
+          "title": "PCM bit rate and SQNR",
+          "problem": "An audio signal bandlimited to $5\\text{ kHz}$ is sampled at $20\\%$ above the Nyquist rate and quantized into $256$ levels. Find $f_s$, bit rate $R_b$, and SQNR in dB.",
           "steps": [
-            "Convert the decibel $\\text{SNR}$ into a linear power ratio $S/N$ (never plug $\\text{dB}$ directly into the logarithm): $$\\frac{S}{N} = 10^{\\text{SNR}_{\\text{dB}}/10} = 10^{30/10} = 10^3 = 1000$$",
-            "Substitute $B = 3000\\text{ Hz}$ and $S/N = 1000$ into the Shannon-Hartley formula: $$C = B \\log_2\\!\\left(1 + \\frac{S}{N}\\right) = 3000 \\times \\log_2(1001)$$",
-            "Evaluate $\\log_2(1001) = \\frac{\\ln(1001)}{\\ln(2)} \\approx 9.9672$ (very close to $\\log_2(1024) = 10$): $$C \\approx 3000 \\times 9.9672 \\approx 29{,}902\\text{ bps} \\approx 29.9\\text{ kbps}$$"
+            "Nyquist rate $= 2 f_{\\max} = 10\\text{ kHz}$; $f_s = 1.2 \\times 10 = 12\\text{ kHz}$.",
+            "$L = 256 = 2^8 \\implies n = 8$ bits/sample → $R_b = n f_s = 8 \\times 12{,}000 = 96\\text{ kbps}$.",
+            "$\\text{SQNR}_{\\text{dB}} = 6.02(8) + 1.76 = 49.92\\text{ dB}$."
           ],
-          "takeaway": "This single calculation explains why 1990s dial-up modems topped out near $28.8\\text{–}33.6\\text{ kbps}$ over analog phone lines: they were bumping directly against Shannon's fundamental physical speed limit."
+          "takeaway": "Watch for 'above Nyquist' multipliers and $n = \\log_2 L$."
         },
         {
-          "title": "Source Entropy and Optimal Huffman Coding",
-          "problem": "A discrete memoryless source emits four symbols $A, B, C, D$ with probabilities $P(A) = 0.5$, $P(B) = 0.25$, $P(C) = 0.125$, and $P(D) = 0.125$. Find (a) the source entropy $H(X)$, (b) an optimal Huffman code for the symbols, and (c) the average codeword length $\\bar{L}$ and coding efficiency.",
+          "title": "Source entropy calculation",
+          "problem": "A source emits 4 symbols with probabilities $\\{1/2,\\; 1/4,\\; 1/8,\\; 1/8\\}$. Compute its entropy $H(X)$.",
           "steps": [
-            "Compute the source entropy $H(X) = -\\sum p_i \\log_2(p_i)$ using $\\log_2(0.5)=-1$, $\\log_2(0.25)=-2$, and $\\log_2(0.125)=-3$: $$H(X) = -(0.5(-1) + 0.25(-2) + 0.125(-3) + 0.125(-3)) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75\\text{ bits/symbol}$$",
-            "Build the Huffman tree by merging the two rarest symbols first: merge $C(0.125)$ and $D(0.125)$ into $CD(0.25)$; merge $B(0.25)$ and $CD(0.25)$ into $BCD(0.5)$; finally merge $A(0.5)$ and $BCD(0.5)$ into the root ($1.0$).",
-            "Assign `0` and `1` along branches to get prefix-free codewords: $A \\to$ `0` ($1$ bit), $B \\to$ `10` ($2$ bits), $C \\to$ `110` ($3$ bits), $D \\to$ `111` ($3$ bits).",
-            "Compute average length $\\bar{L} = \\sum p_i l_i$: $$\\bar{L} = 0.5(1) + 0.25(2) + 0.125(3) + 0.125(3) = 1.75\\text{ bits/symbol}$$ The coding efficiency is $\\eta = H(X)/\\bar{L} = 1.75/1.75 = 100\\%$."
+            "$H(X) = -\\left[\\frac{1}{2}\\log_2\\frac{1}{2} + \\frac{1}{4}\\log_2\\frac{1}{4} + 2\\cdot\\frac{1}{8}\\log_2\\frac{1}{8}\\right]$.",
+            "$H(X) = \\frac{1}{2}(1) + \\frac{1}{4}(2) + \\frac{2}{8}(3) = 0.5 + 0.5 + 0.75 = 1.75\\text{ bits/symbol}$."
           ],
-          "takeaway": "Whenever all symbol probabilities are negative powers of $2$ ($2^{-k}$), Huffman coding achieves exact $100\\%$ efficiency—saving $0.25$ bits per symbol compared to fixed $2$-bit binary coding without losing a single bit of information."
+          "takeaway": "Dyadic probabilities ($2^{-k}$) give exact Huffman code lengths $k$, achieving $100\\%$ coding efficiency!"
+        },
+        {
+          "title": "Shannon–Hartley channel capacity",
+          "problem": "A standard telephone line has bandwidth $B = 3.1\\text{ kHz}$ and $\\text{SNR} = 30\\text{ dB}$. Find the maximum error-free data rate $C$.",
+          "steps": [
+            "Convert SNR from dB to linear ratio: $30\\text{ dB} = 10^{30/10} = 1000$.",
+            "$C = 3100 \\log_2(1 + 1000) \\approx 3100 \\times 9.967 \\approx 30.9\\text{ kbps}$."
+          ],
+          "takeaway": "Always convert $\\text{SNR}_{\\text{dB}}$ to linear $S/N = 10^{\\text{dB}/10}$ before plugging into $\\log_2(1 + S/N)$!"
         }
       ],
       "commonMistakes": [
-        "**Plugging SNR in dB directly into the Shannon-Hartley formula:** Writing $C = B\\log_2(1 + 30)$ for a $30\\text{ dB}$ channel is a classic exam blunder. Always convert dB to a linear power ratio first ($S/N = 10^{\\text{dB}/10} = 1000$).",
-        "**Assuming infinite bandwidth gives infinite channel capacity:** Because thermal noise power $N = kTB$ increases proportionally with $B$, widening bandwidth indefinitely does NOT make $C \\to \\infty$; instead $C$ saturates at $1.44\\,S/(kT)$.",
-        "**Mixing up slope overload and granular noise in Delta Modulation:** Small step size $\\Delta$ causes **slope overload** (can't keep up with fast changes); large step size $\\Delta$ causes **granular noise** (staircase bounces around flat signals)."
+        "**Plugging $\\text{SNR}_{\\text{dB}}$ directly into $B\\log_2(1 + S/N)$.** Always convert dB to linear ratio $10^{\\text{dB}/10}$ first.",
+        "**Thinking infinite bandwidth yields infinite Shannon capacity.** Thermal noise $N = kTB$ rises with $B$, capping $C \\to 1.44\\,S/N_0$.",
+        "**Confusing Nyquist sampling rate ($2f_{\\max}$) with Nyquist signaling rate ($2B$ symbols/s).**"
       ],
       "keyPoints": [
-        "Nyquist Sampling Theorem: sampling rate must satisfy $f_s \\ge 2f_{\\max}$ to reconstruct a bandlimited signal without aliasing (spectral overlap); an anti-aliasing LPF precedes the sampler.",
-        "Uniform quantization has max error $\\pm \\Delta/2$, noise power $\\Delta^2 / 12$, and $\\text{SQNR} \\approx 6.02\\,n + 1.76\\text{ dB}$; non-uniform companding ($\\mu$-law in US/Japan, A-law in Europe/ITU) boosts SNR for weak signals.",
-        "Waveform coding: PCM samples, quantizes, and encodes ($R_b = n f_s$); DPCM encodes sample differences; DM is $1$-bit DPCM suffering from slope overload (step too small) and granular noise (step too big).",
-        "Information entropy $H(X) = -\\sum p_i \\log_2 p_i$ measures average information in bits/symbol (maximized when all symbols are equally likely); Huffman coding gives optimal variable-length prefix-free codes.",
-        "Shannon-Hartley Theorem sets the theoretical maximum error-free channel capacity $C = B\\log_2(1 + S/N)\\text{ bps}$; thermal noise power is $N = kTB$, limiting infinite-bandwidth capacity to $1.44\\,S/(kT)$.",
-        "Multiplexing: FDM separates users in frequency using guard bands; TDM separates users in time and requires frame synchronization bits.",
-        "Line codes: Polar NRZ, Bipolar AMI (zero DC), Manchester (self-clocking, zero DC, double bandwidth). ISI (Inter-Symbol Interference) is eliminated using Nyquist / Raised Cosine pulse shaping."
+        "Nyquist $f_s \\ge 2f_{\\max}$; PCM $\\text{SQNR}_{\\text{dB}} \\approx 6.02n + 1.76$ ($\\approx 6\\text{ dB}$/bit); Raised cosine $\\text{BW} = \\frac{R_b}{2}(1+\\alpha)$.",
+        "Entropy $H(X) = -\\sum p_i\\log_2 p_i \\le \\log_2 M$; Huffman is optimal prefix-free source coding.",
+        "Shannon–Hartley: $C = B\\log_2(1 + S/N)$ with $N = kTB$; infinite-BW limit $C_\\infty = 1.44 S/(kT)$."
       ],
       "formulas": [
         "Nyquist & PCM SQNR: $f_s \\ge 2 f_{\\max}, \\quad \\text{SQNR}_{\\text{dB}} \\approx 6.02\\,n + 1.76\\text{ dB}$",
@@ -426,86 +429,103 @@
       "code": "AEiE0605",
       "title": "Signal and system",
       "summary": "Develops intuition for energy vs. power signals, even/odd symmetry, LTI systems, impulse response and convolution, Fourier/Laplace transforms, $s$-plane stability, and Power Spectral Density.",
-      "bigPicture": "Whether you are analyzing an RLC circuit, a mechanical suspension, a wireless channel, or an audio equalizer, the exact same mathematical machinery governs them all: the theory of Linear Time-Invariant (LTI) systems. The magic of LTI theory is that you do not need to re-solve differential equations from scratch for every new input waveform. Instead, you hit the system once with an infinitesimally sharp kick—an impulse—record how it rings out, and from that single fingerprint you can predict its response to any signal in the universe. Moving into the frequency and complex $s$-domains turns even that calculation into simple algebra, letting engineers see resonances, bandwidth, and stability at a glance.",
+      "bigPicture": "Signals and Systems gives electrical and electronics engineers a universal language: represent any LTI system by its impulse response $h(t)$, turn convolution into multiplication via Fourier and Laplace transforms, and read stability straight off the pole locations.",
       "sections": [
         {
-          "heading": "Classifying Signals and Elementary Building Blocks",
+          "heading": "Signal classification, singularity functions and LTI systems",
           "body": [
-            "Every signal $x(t)$ carries information as a function of time, and sorting signals into **energy** vs. **power** classes tells us which analysis tools converge. An **energy signal** is localized in time—it starts and dies away fast enough that its total energy $E = \\int_{-\\infty}^{\\infty} |x(t)|^2\\,dt$ is finite ($0 < E < \\infty$), which forces its average power over all eternity to be $P = 0$ (examples: a finite rectangular pulse or decaying exponential $e^{-at}u(t)$ for $a > 0$). A **power signal**, by contrast, lasts forever with finite, non-zero average power ($0 < P < \\infty$) and infinite total energy (examples: a sine wave $\\cos(\\omega t)$ or unit step $u(t)$). Some unbounded signals, like a ramp $t\\,u(t)$, have both infinite energy and infinite average power and belong to neither class.",
-            "Any signal $x(t)$ can also be decomposed uniquely into a symmetric **even part** $x_e(t) = \\frac{x(t) + x(-t)}{2}$ (mirror image across $t = 0$) and an antisymmetric **odd part** $x_o(t) = \\frac{x(t) - x(-t)}{2}$. Four elementary building blocks appear everywhere in engineering: the **unit step** $u(t)$ ($1$ for $t > 0$, $0$ for $t < 0$); the **unit impulse** $\\delta(t) = \\frac{du(t)}{dt}$, an infinitely tall, infinitely narrow spike of unit area whose **sifting property** $\\int_{-\\infty}^{\\infty} x(t)\\,\\delta(t - t_0)\\,dt = x(t_0)$ plucks out a single value of $x(t)$; the **sinc function** $\\text{sinc}(t) = \\frac{\\sin(\\pi t)}{\\pi t}$ (the Fourier transform of a rectangular pulse); and the **signum function** $\\text{sgn}(t)$ ($+1$ for $t > 0$, $-1$ for $t < 0$)."
+            "Signals are classified by symmetry (any signal splits into even $x_e(t) = \\frac{x(t)+x(-t)}{2}$ and odd $x_o(t) = \\frac{x(t)-x(-t)}{2}$ parts), periodicity, and energy/power. An **energy signal** has finite total energy $0 < E = \\int |x(t)|^2 dt < \\infty$ and zero average power ($P = 0$, e.g., a pulse or decaying exponential). A **power signal** has finite average power $0 < P < \\infty$ and infinite energy (e.g., periodic sinusoids, DC). A signal **cannot** be both, and unbounded ramps like $t\\,u(t)$ are neither.",
+            "The **Dirac delta (unit impulse)** $\\delta(t)$ is defined by unit area $\\int_{-\\infty}^\\infty \\delta(t)\\,dt = 1$ and the **sifting property** $\\int_{-\\infty}^\\infty x(t)\\delta(t - t_0)\\,dt = x(t_0)$. Its integral is the unit step $u(t)$.",
+            "A system is **Linear** (superposition holds) and **Time-Invariant** (shifting input shifts output identically) — an **LTI system** — and is *completely* characterized by its **impulse response** $h(t)$. For any input $x(t)$, the output is the **convolution** $y(t) = (x * h)(t) = \\int_{-\\infty}^\\infty x(\\tau)h(t-\\tau)\\,d\\tau$. Two crucial LTI tests:",
+            "$$\\text{Causal} \\iff h(t) = 0 \\text{ for } t < 0, \\qquad \\text{BIBO Stable} \\iff \\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty \\tag{6.16}$$"
           ]
         },
         {
-          "heading": "LTI Systems, Impulse Response, and Convolution",
+          "heading": "Fourier Series, Fourier Transform, PSD and Laplace Transform",
           "body": [
-            "A system is **Linear** if scaling and adding inputs scales and adds the outputs (superposition), and **Time-Invariant** if delaying an input simply delays the output by the exact same amount without changing its shape. Together, these two properties unlock a remarkable shortcut: because any input $x(t)$ can be sliced into a sequence of weighted, shifted impulses, the output $y(t)$ is simply the weighted sum of shifted copies of the system's **impulse response** $h(t)$—the **convolution integral**: $$y(t) = x(t) * h(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\,h(t - \\tau)\\,d\\tau$$",
-            "Even better, two make-or-break physical properties can be read straight off $h(t)$ without ever testing another input. First, an LTI system is **causal** (it never reacts before an input arrives, depending only on present and past inputs) if and only if $h(t) = 0$ for all $t < 0$. Second, it is **BIBO stable** (every Bounded Input produces a Bounded Output) if and only if its impulse response is absolutely integrable: $\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$ (or absolutely summable $\\sum |h[n]| < \\infty$ in discrete time)."
-          ],
-          "analogy": "Imagine clapping your hands once inside an empty cathedral. The decaying echo you hear is the cathedral's impulse response $h(t)$. Because the room's acoustics are LTI, mathematically convolving a dry studio recording of a violin with that single clap lets you hear exactly how the violin would sound inside the cathedral."
-        },
-        {
-          "heading": "The Fourier Family: Duality Between Time and Frequency",
-          "body": [
-            "Evaluating convolution integrals by hand is tedious, and time-domain plots hide which frequencies a circuit passes or blocks. Joseph Fourier showed that virtually any signal can be built by summing sinusoids of different frequencies. Depending on whether time is continuous or discrete, and periodic or aperiodic, we choose one of four Fourier tools: the **Fourier Series (FS)** breaks continuous periodic signals into discrete harmonics; the **Fourier Transform (FT)** maps continuous aperiodic signals into continuous spectra $X(f)$; and the **Discrete-Time Fourier Transform (DTFT)** maps aperiodic discrete sequences $x[n]$ into continuous spectra $X(e^{j\\omega})$ that repeat every $2\\pi$ radians.",
-            "Look at the deep **duality** across all four transforms: **discreteness in one domain always forces periodicity in the other domain**. The ultimate payoff for LTI analysis is the **Convolution Theorem**: complicated convolution in the time domain transforms into effortless multiplication in the frequency domain, $Y(f) = X(f) \\cdot H(f)$, where $H(f) = \\mathcal{F}\\{h(t)\\}$ is the system's **frequency response**."
+            "Why do engineers transform signals into frequency? Because complex exponentials $e^{st}$ are **eigenfunctions of LTI systems** — complicated time-domain convolution becomes simple frequency-domain multiplication:",
+            "$$y(t) = x(t) * h(t) \\;\\longleftrightarrow\\; Y(f) = X(f)\\cdot H(f) \\tag{6.17}$$",
+            "Notice the crisp **time–frequency duality**: *periodic* in time (Fourier Series) $\\leftrightarrow$ *discrete* in frequency; *discrete* in time (DTFT) $\\leftrightarrow$ *periodic* in frequency (period $2\\pi$); *both discrete and periodic* $\\leftrightarrow$ DFT. By **Parseval's theorem**, energy/power is conserved across time and frequency. By the **Wiener–Khinchin theorem**, the **Power Spectral Density (PSD)** $S_x(f)$ is the Fourier transform of the autocorrelation function $R_x(\\tau)$."
           ],
           "table": {
-            "caption": "The Four Fourier Transforms and Time-Frequency Duality",
-            "headers": ["Transform", "Time Domain", "Frequency Domain", "Key Engineering Use"],
+            "caption": "The Four Fourier Transforms by Time/Frequency Structure",
+            "headers": [
+              "Transform",
+              "Time domain",
+              "Frequency domain"
+            ],
             "rows": [
-              ["Fourier Series (FS)", "Continuous & Periodic", "Discrete & Aperiodic", "Harmonic analysis of periodic waveforms (rectifiers, oscillators)"],
-              ["Fourier Transform (FT)", "Continuous & Aperiodic", "Continuous & Aperiodic", "Analog filters, modulation spectra, communication channels"],
-              ["DTFT", "Discrete & Aperiodic", "Continuous & Periodic ($2\\pi$)", "Theoretical analysis of digital filters and sampled signals"],
-              ["DFT / FFT", "Discrete & Periodic ($N$)", "Discrete & Periodic ($N$)", "Actual computer/DSP spectral analysis and fast convolution"]
+              [
+                "CTFS (Fourier Series)",
+                "Continuous, Periodic",
+                "Discrete, Aperiodic"
+              ],
+              [
+                "CTFT (Fourier Transform)",
+                "Continuous, Aperiodic",
+                "Continuous, Aperiodic"
+              ],
+              [
+                "DTFT",
+                "Discrete, Aperiodic",
+                "Continuous, Periodic ($2\\pi$)"
+              ],
+              [
+                "DFT / FFT",
+                "Discrete, Periodic ($N$)",
+                "Discrete, Periodic ($N$)"
+              ]
             ]
           }
         },
         {
-          "heading": "Laplace Transform, $s$-Plane Stability, and Power Spectral Density",
+          "heading": "Laplace transform, ROC and s-plane stability",
           "body": [
-            "The Fourier transform has one limitation: it only converges for well-behaved signals that die out (or have finite power); growing exponentials like $e^{+2t}u(t)$ blow up the integral. The **Laplace Transform** fixes this by multiplying the signal by a tunable damping factor $e^{-\\sigma t}$ before taking the Fourier transform, combining $\\sigma$ and $j\\omega$ into the complex frequency variable $s = \\sigma + j\\omega$: $X(s) = \\int x(t)e^{-st}\\,dt$. Setting $s = j\\omega$ recovers the Fourier transform right along the imaginary axis. For a causal continuous-time LTI system with rational transfer function $H(s) = Y(s)/X(s)$, the **poles** (roots of the denominator) govern natural modes $e^{p_k t}$: the system is **BIBO stable if and only if all poles lie strictly in the Left Half-Plane (LHP)**, i.e., $\\text{Re}(p_k) < 0$, so every natural mode decays to zero.",
-            "Finally, real-world communication signals like speech or thermal noise are random power signals whose ordinary Fourier transforms do not exist. To see how their average power is distributed across frequency, we first compute the **autocorrelation function** $R_x(\\tau) = E[x(t)x(t + \\tau)]$, which measures how closely a signal resembles a delayed copy of itself. The **Wiener-Khinchin Theorem** then states that the **Power Spectral Density (PSD)** $S_x(f)$ (in $\\text{W/Hz}$ or $\\text{V}^2/\\text{Hz}$) is simply the Fourier transform of the autocorrelation: $S_x(f) = \\mathcal{F}\\{R_x(\\tau)\\}$."
+            "The Fourier transform fails to converge for growing signals like $e^{2t}u(t)$ and ignores initial conditions. The **Laplace Transform** $X(s) = \\int x(t)e^{-st}\\,dt$ generalizes Fourier onto the full complex $s$-plane ($s = \\sigma + j\\Omega$) together with its **Region of Convergence (ROC)** — the strip of $\\sigma$ values where the integral converges.",
+            "Because ROCs cannot contain poles, a **causal** continuous LTI system has a right-sided ROC ($\\text{Re}(s) > \\sigma_{\\max}$). It is **BIBO stable** if and only if its ROC includes the $j\\Omega$ axis — equivalently, **all poles lie strictly in the Left Half-Plane** ($\\text{Re}(s) < 0$). Initial and final values follow from $\\lim_{t\\to 0^+} x(t) = \\lim_{s\\to\\infty} sX(s)$ and $\\lim_{t\\to\\infty} x(t) = \\lim_{s\\to 0} sX(s)$ (when all poles of $sX(s)$ are in LHP)."
           ],
-          "analogy": "Think of the Fourier transform as a glass prism splitting a steady beam of white light into its constituent colors along the $j\\omega$ axis. The Laplace transform upgrades that prism with an exponential dimmer knob ($\\sigma$), letting you safely inspect even flaring or unstable systems across the entire 2D $s$-plane."
+          "diagram": "s_to_z"
         }
       ],
       "workedExamples": [
         {
-          "title": "Causality, BIBO Stability, and Signal Energy of an LTI System",
-          "problem": "An LTI system has impulse response $h(t) = e^{-2t}u(t)$. Determine whether the system is causal and BIBO stable, find its Laplace transfer function $H(s)$ and pole location, and verify whether $h(t)$ is an energy signal.",
+          "title": "Impulse sifting integral",
+          "problem": "Evaluate $\\int_{-\\infty}^{\\infty} (t^2 + 3t + 1)\\,\\delta(t - 2)\\,dt$.",
           "steps": [
-            "Check causality: because the unit step $u(t) = 0$ for all $t < 0$, we have $h(t) = 0$ for $t < 0$. Therefore, the system is **causal**.",
-            "Check BIBO stability by testing absolute integrability: $$\\int_{-\\infty}^{\\infty} |h(t)|\\,dt = \\int_0^{\\infty} e^{-2t}\\,dt = \\left[-\\frac{1}{2}e^{-2t}\\right]_0^{\\infty} = 0 - \\left(-\\frac{1}{2}\\right) = \\frac{1}{2} < \\infty$$ Because the integral is finite, the system is **BIBO stable**.",
-            "Take the Laplace transform: $H(s) = \\frac{1}{s + 2}$ with $\\text{ROC}: \\text{Re}(s) > -2$. Its single pole at $s = -2$ lies strictly in the Left Half-Plane, confirming BIBO stability.",
-            "Compute the signal energy of $h(t)$: $$E = \\int_0^{\\infty} |e^{-2t}|^2\\,dt = \\int_0^{\\infty} e^{-4t}\\,dt = \\frac{1}{4}\\text{ J} < \\infty$$ Since $0 < E < \\infty$ (and $P = 0$), $h(t)$ is an **energy signal**."
+            "By the sifting property, substitute $t = 2$ into $x(t) = t^2 + 3t + 1$.",
+            "Result $= 2^2 + 3(2) + 1 = 4 + 6 + 1 = 11$."
           ],
-          "takeaway": "Time-domain absolute integrability ($\\int |h(t)|dt < \\infty$) and $s$-plane pole location (all poles strictly in the Left Half-Plane for causal systems) are two sides of the exact same stability coin."
+          "takeaway": "Always verify that the impulse location $t_0$ lies *inside* the integration limits; if outside, the integral is $0$."
         },
         {
-          "title": "Discrete-Time LTI Convolution Step by Step",
-          "problem": "A discrete-time LTI system has impulse response $h[n] = \\{1, -1\\}$ (for $n = 0, 1$) and receives input $x[n] = \\{1, 2, 3\\}$ (for $n = 0, 1, 2$). Compute the output sequence $y[n] = x[n] * h[n]$ and verify its length.",
+          "title": "BIBO stability and causality check",
+          "problem": "Check causality and BIBO stability for (a) $h_1(t) = e^{-2t}u(t)$ and (b) $h_2(t) = e^{2t}u(t)$.",
           "steps": [
-            "Check the expected output length: $x[n]$ has length $L = 3$ and $h[n]$ has length $M = 2$, so $y[n]$ will have length $L + M - 1 = 3 + 2 - 1 = 4$ (indices $n = 0, 1, 2, 3$).",
-            "Use the superposition view of convolution: $y[n] = \\sum_{k} x[k]\\,h[n - k] = 1\\cdot h[n] + 2\\cdot h[n-1] + 3\\cdot h[n-2]$.",
-            "Align and sum the shifted, scaled copies of $h[n] = \\{1, -1\\}$:\n- $1\\cdot h[n] = \\{1, -1, 0, 0\\}$\n- $2\\cdot h[n-1] = \\{0, 2, -2, 0\\}$\n- $3\\cdot h[n-2] = \\{0, 0, 3, -3\\}$",
-            "Add column by column to obtain: $$y[n] = \\{1,\\; -1+2,\\; -2+3,\\; -3\\} = \\{1, 1, 1, -3\\}$$"
+            "(a) $h_1(t) = 0$ for $t < 0$ → **causal**. $\\int_0^\\infty e^{-2t}\\,dt = \\frac{1}{2} < \\infty$ (pole at $s = -2$ in LHP) → **BIBO stable**.",
+            "(b) $h_2(t)$ is causal, but $\\int_0^\\infty e^{2t}\\,dt = \\infty$ (pole at $s = +2$ in RHP) → **unstable**."
           ],
-          "takeaway": "Thinking of convolution as summing scaled, shifted copies of the impulse response is faster, less error-prone, and far more intuitive than mechanically flipping and sliding graphs."
+          "takeaway": "For causal systems, check that every pole has $\\text{Re}(s) < 0$."
+        },
+        {
+          "title": "Energy vs power classification",
+          "problem": "Classify $x_1(t) = e^{-3t}u(t)$, $x_2(t) = 4\\cos(10t)$, and $x_3(t) = t\\,u(t)$.",
+          "steps": [
+            "$x_1(t)$: $E = \\int_0^\\infty e^{-6t}\\,dt = 1/6 < \\infty, P = 0$ → **Energy signal**.",
+            "$x_2(t)$: periodic, $P = A^2/2 = 4^2/2 = 8\\text{ W}, E = \\infty$ → **Power signal**.",
+            "$x_3(t)$: both $E = \\infty$ and $P = \\infty$ → **Neither**."
+          ],
+          "takeaway": "A sinusoid $A\\cos(\\omega t)$ always has average power $A^2/2$."
         }
       ],
       "commonMistakes": [
-        "**Thinking a signal can be both an energy signal and a power signal:** These two classes are mutually exclusive. If $E < \\infty$, dividing by $T \\to \\infty$ forces $P = 0$; if $P > 0$, integrating over all time forces $E = \\infty$. However, unbounded signals like $t\\,u(t)$ are *neither*.",
-        "**Forgetting that DTFT is periodic in frequency:** Because discrete-time sampling repeats the spectrum every $f_s$, the DTFT $X(e^{j\\omega})$ is ALWAYS periodic in $\\omega$ with period $2\\pi$ (not aperiodic like the continuous-time FT).",
-        "**Confusing poles on the $j\\omega$ axis with BIBO stability:** A causal system with a simple pole right on the imaginary axis (like an ideal integrator $H(s) = 1/s$) is **marginally stable**, NOT BIBO stable—a bounded step input makes its output ramp to infinity."
+        "**Saying a signal can be both energy and power.** Finite $E$ forces $P = 0$; finite non-zero $P$ forces $E = \\infty$.",
+        "**Applying the sifting property when $t_0$ lies outside the integral bounds.** If $t_0 \\notin [a, b]$, the integral is $0$.",
+        "**Confusing ROC of causal vs anti-causal Laplace transforms.** Causal = right-sided ROC ($\\text{Re}(s) > \\sigma_{\\max}$)."
       ],
       "keyPoints": [
-        "Energy signal has finite energy ($0 < E < \\infty$) and zero average power ($P = 0$, e.g., finite pulses, $e^{-at}u(t)$); Power signal has finite non-zero power ($0 < P < \\infty$) and infinite energy (e.g., periodic waves, $u(t)$).",
-        "Any signal splits into even and odd parts: $x_e(t) = \\frac{x(t) + x(-t)}{2}$ (symmetric) and $x_o(t) = \\frac{x(t) - x(-t)}{2}$ (antisymmetric).",
-        "LTI system causality requires $h(t) = 0$ for $t < 0$ (depends only on present/past inputs); BIBO stability requires impulse response to be absolutely integrable ($\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$) or summable.",
-        "LTI output is the convolution $y(t) = x(t) * h(t)$; convolution in the time domain corresponds to multiplication in the frequency domain: $Y(f) = X(f) \\cdot H(f)$.",
-        "Standard signals: unit step $u(t)$, unit impulse $\\delta(t) = \\frac{du(t)}{dt}$ (sifting property extracts $x(t_0)$), $\\text{sinc}(t) = \\frac{\\sin(\\pi t)}{\\pi t}$ (FT of rectangular pulse), signum $\\text{sgn}(t)$ ($+1$ for $t > 0$, $-1$ for $t < 0$).",
-        "Fourier Series represents periodic signals as discrete harmonics; Fourier Transform represents aperiodic signals as continuous spectra; DTFT maps discrete-time aperiodic $x[n]$ to a continuous, $2\\pi$-periodic spectrum $X(e^{j\\omega})$.",
-        "Power Spectral Density (PSD) $S_x(f)$ has units of $\\text{W/Hz}$ (or $\\text{V}^2/\\text{Hz}$) and equals the Fourier Transform of the autocorrelation function $R_x(\\tau)$ (Wiener-Khinchin theorem)."
+        "LTI output $y = x * h \\leftrightarrow Y(f) = X(f)H(f)$; causal $\\iff h(t)=0\\,(t<0)$; stable $\\iff \\int|h(t)|dt<\\infty$.",
+        "Sifting: $\\int x(t)\\delta(t-t_0)\\,dt = x(t_0)$; Wiener–Khinchin: $S_x(f) = \\mathcal{F}\\{R_x(\\tau)\\}$.",
+        "Duality: discrete in one domain $\\leftrightarrow$ periodic in the other; causal Laplace stability $\\iff$ all poles in LHP."
       ],
       "formulas": [
         "Causality & BIBO Stability: $h(t) = 0\\text{ for }t < 0, \\quad \\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$",
@@ -525,93 +545,103 @@
       "code": "AEiE0606",
       "title": "Digital Signal Processing",
       "summary": "Covers the Z-transform and $s$-plane to $z$-plane stability mapping, ROC rules, DFT/FFT complexity and circular convolution, IIR design (impulse invariance vs. bilinear), and FIR linear-phase window design.",
-      "bigPicture": "Digital Signal Processing (DSP) replaces bulky, temperature-drifting analog inductors and capacitors with clean arithmetic—multiplications, additions, and memory delays—running on microcontrollers, FPGAs, or smartphones. To design reliable digital filters and spectrum analyzers, we translate continuous-time Laplace intuition into the discrete $z$-plane, where the entire left half of the $s$-plane wraps neatly inside a circle of radius $1$. From there, the Fast Fourier Transform lets computers slice signals into thousands of frequency bins in milliseconds, while FIR and IIR filter architectures give engineers a clear choice between rock-solid linear-phase stability and razor-sharp recursive efficiency.",
+      "bigPicture": "DSP brings signal processing into software and silicon: the Z-transform tests discrete stability inside the unit circle, the FFT makes real-time spectral analysis possible in $O(N\\log N)$, and FIR/IIR filter design shapes spectra with surgical precision.",
       "sections": [
         {
-          "heading": "The Z-Transform and Mapping the $s$-Plane to the $z$-Plane",
+          "heading": "Z-transform, ROC and discrete-time stability",
           "body": [
-            "The **Z-transform** is the discrete-time counterpart of the Laplace transform, mapping a sequence $x[n]$ into a function of complex variable $z$ via: $$X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}$$ The geometric link between continuous and discrete time is $z = e^{sT} = e^{\\sigma T} e^{j\\Omega T}$, where $T$ is the sampling period. Look at what this exponential map does to the $s$-plane: the imaginary axis ($\\sigma = 0$) has magnitude $|z| = e^0 = 1$, so it wraps around the **unit circle** ($|z| = 1$) in the $z$-plane. Meanwhile, the entire Left Half-Plane ($\\sigma < 0$) has $|z| = e^{\\sigma T} < 1$, mapping straight into the **interior of the unit circle**.",
-            "Every Z-transform comes with a **Region of Convergence (ROC)**—the set of $z$ values where the infinite sum converges—which **never contains any poles**. Two golden ROC rules govern all discrete LTI systems: a **causal** system (right-sided $h[n]$) has an ROC extending outward from its outermost pole ($|z| > r_{\\max}$), while a **BIBO stable** system must have a converging DTFT, meaning its ROC **must include the unit circle** ($|z| = 1$). Combining both rules gives the fundamental stability law of DSP: a causal discrete-time LTI system is BIBO stable if and only if **all of its poles lie strictly inside the unit circle** ($|p_k| < 1$)."
-          ],
-          "analogy": "Imagine rolling the infinite vertical $j\\Omega$ strip of the $s$-plane around a circular running track of radius $1$: the stable left half-plane gets tucked safely inside the oval track, the unstable right half-plane lies outside the track, and walking around the track once corresponds to sweeping frequency from $0$ to $2\\pi$ (the sampling rate $f_s$)."
-        },
-        {
-          "heading": "DFT, Radix-2 FFT, and Circular vs. Linear Convolution",
-          "body": [
-            "A computer cannot evaluate the continuous frequency variable $\\omega$ of the DTFT, so it computes the $N$-point **Discrete Fourier Transform (DFT)**, which samples the DTFT at $N$ evenly spaced frequency bins $\\omega_k = \\frac{2\\pi k}{N}$: $$X[k] = \\sum_{n=0}^{N-1} x[n] W_N^{kn}, \\qquad W_N = e^{-j2\\pi/N}$$ Evaluating this sum directly for all $N$ bins requires $N^2$ complex multiplications—$O(N^2)$—which becomes painfully slow for large $N$. In 1965, Cooley and Tukey popularized the **Radix-2 Fast Fourier Transform (FFT)**, a divide-and-conquer algorithm that splits an $N$-point DFT (for $N = 2^m$) into even-indexed and odd-indexed half-size DFTs, exploiting the symmetry and periodicity of the twiddle factor $W_N$ to slash complexity to **$O(N\\log_2 N)$**.",
-            "Because the DFT treats any $N$-sample block as periodic, multiplying two $N$-point DFTs ($Y[k] = X[k]H[k]$) performs **circular convolution** in time, where the tail wraps around and corrupts the start of the output. To obtain true **linear convolution** of two sequences of lengths $L$ and $M$ using FFTs, we simply **zero-pad** both sequences to at least $N \\ge L + M - 1$ before taking their DFTs. Be careful about one subtle distinction: zero-padding in time interpolates extra points along the smooth DTFT curve (giving a prettier plot), but it does **not** improve true frequency resolution—only collecting a longer duration of actual data improves resolution."
-          ],
-          "code": {
-            "language": "pseudocode",
-            "caption": "Recursive Radix-2 Decimation-in-Time (DIT) FFT Butterfly",
-            "snippet": "function FFT(x, N):\n    if N == 1:\n        return x\n    // Divide into even and odd samples\n    E = FFT(x[0, 2, 4, ..., N-2], N/2)\n    O = FFT(x[1, 3, 5, ..., N-1], N/2)\n\n    // Combine using butterfly operations with twiddle factor W_N^k = exp(-j*2*pi*k/N)\n    for k = 0 to N/2 - 1:\n        t = exp(-j * 2 * pi * k / N) * O[k]\n        X[k]       = E[k] + t\n        X[k + N/2] = E[k] - t\n    return X"
-          }
-        },
-        {
-          "heading": "IIR Filter Design: Impulse Invariance vs. Bilinear Transformation",
-          "body": [
-            "**Infinite Impulse Response (IIR)** filters use feedback—their current output depends on past outputs as well as inputs—giving their transfer function $H(z)$ non-trivial **poles**. Just like analog Butterworth or Chebyshev filters, those poles let IIR filters achieve razor-sharp frequency cutoffs with very low filter order (few multiplications per sample). The trade-offs are that feedback can go unstable if poles drift outside $|z| = 1$ (e.g., due to coefficient quantization), and causal IIR filters cannot achieve exact linear phase.",
-            "Most IIR filters are designed by converting a classic analog prototype $H_a(s)$ into $H(z)$ using one of two methods. **Impulse Invariance** simply samples the analog impulse response $h[n] = T\\,h_a(nT)$, mapping poles via $z_k = e^{s_k T}$. While it preserves the time-domain impulse shape, sampling causes **aliasing**, making Impulse Invariance unsuitable for high-pass or band-stop filters. The **Bilinear Transformation** avoids aliasing completely by substituting $s = \\frac{2}{T}\\frac{1 - z^{-1}}{1 + z^{-1}}$, which compresses the entire infinite $j\\Omega$ axis smoothly onto the unit circle ($-\\pi$ to $+\\pi$). Its only side effect is nonlinear **frequency warping**, $\\Omega = \\frac{2}{T}\\tan\\!\\left(\\frac{\\omega}{2}\\right)$, which engineers cancel out easily by **pre-warping** the critical cutoff frequencies before designing the analog prototype."
+            "The **Z-transform** is the discrete-time counterpart of the Laplace transform, mapping a sequence $x[n]$ to the complex $z$-plane via $z = r e^{j\\omega}$:",
+            "$$X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]\\,z^{-n} \\tag{6.18}$$",
+            "Under $z = e^{sT}$, the Left Half $s$-plane maps **strictly inside the unit circle** ($|z| < 1$), and the $j\\Omega$ frequency axis wraps onto the **unit circle** ($|z| = 1$, where $X(e^{j\\omega})$ is the DTFT). Therefore, a **causal** discrete LTI system (whose ROC extends *outward* from its outermost pole, $|z| > r_{\\max}$) is **BIBO stable** if and only if **all poles lie strictly inside the unit circle** ($|p_k| < 1$, so the ROC includes $|z| = 1$)."
           ]
         },
         {
-          "heading": "FIR Filters: Guaranteed Stability, Linear Phase, and Windowing",
+          "heading": "DFT, Radix-2 FFT and linear vs circular convolution",
           "body": [
-            "**Finite Impulse Response (FIR)** filters are non-recursive: their output is a weighted sum of only current and past inputs, $y[n] = \\sum_{k=0}^{M-1} h[k]x[n-k]$. Because they have no feedback, all of their poles sit safely at the origin $z = 0$ (an **all-zero** filter), making FIR filters **ALWAYS BIBO stable**. Even better, whenever the impulse response $h[n]$ is symmetric ($h[n] = h[M-1-n]$) or antisymmetric, an FIR filter achieves **exact linear phase** (constant group delay across all frequencies), preventing waveform distortion in audio, radar, and data modems.",
-            "The simplest way to design an FIR filter is the **window method**: take the infinite-length ideal sinc impulse response $h_d[n]$ and truncate it to length $M$ by multiplying by a window $w[n]$. Abruptly chopping $h_d[n]$ with a **rectangular window** causes the **Gibbs phenomenon**—stubborn passband/stopband ripples of about $9\\%$ near the cutoff edge that never shrink even as $M$ grows. Multiplying instead by a tapered window such as **Hanning**, **Hamming**, or **Blackman** dramatically suppresses stopband sidelobes (reducing ripple), at the unavoidable price of a wider transition band."
+            "Computers evaluate the **Discrete Fourier Transform (DFT)** on $N$ samples: $X[k] = \\sum_{n=0}^{N-1} x[n]\\,W_N^{kn}$ where twiddle factor $W_N = e^{-j2\\pi/N}$. Direct evaluation takes $N^2$ complex multiplications — **$O(N^2)$**. The **Cooley–Tukey Radix-2 FFT** exploits symmetry and periodicity of $W_N$ via divide-and-conquer butterfly stages, slashing complexity to **$O(N\\log_2 N)$** ($\\frac{N}{2}\\log_2 N$ complex multiplications).",
+            "Multiplying two $N$-point DFTs computes **circular convolution** of length $N$. To obtain true **linear convolution** of sequences of lengths $L$ and $M$ (whose exact length is $L + M - 1$) using FFTs without time-domain aliasing, **zero-pad** both sequences to $N \\ge L + M - 1$."
+          ]
+        },
+        {
+          "heading": "Digital filters: FIR vs IIR and analog-to-digital design",
+          "body": [
+            "Digital filters fall into two families. **FIR (Finite Impulse Response)** filters are non-recursive ($y[n] = \\sum_{k=0}^{M} b_k x[n-k]$, all poles at $z = 0$): they are **always BIBO stable** and achieve **exact linear phase** (constant group delay, zero phase distortion) whenever coefficients are symmetric/antisymmetric, though they require higher filter order $M$ for sharp cutoffs. **IIR (Infinite Impulse Response)** filters use feedback ($y[n] = \\sum b_k x[n-k] - \\sum a_k y[n-k]$): they achieve sharp cutoffs with low order, but can become unstable if poles drift outside $|z|=1$ and cannot have exact linear phase.",
+            "Two classic methods convert analog prototypes $H_a(s)$ (Butterworth = maximally flat; Chebyshev = sharper roll-off with ripple) into digital IIR filters $H(z)$: **Impulse Invariance** samples $h_a(t)$ directly — simple, but suffers **aliasing**, making it unsuitable for high-pass or band-stop filters. The **Bilinear Transform** maps the entire $j\\Omega$ axis uniquely onto $|z|=1$ with **zero aliasing**, at the cost of nonlinear **frequency warping** (corrected by pre-warping critical frequencies):",
+            "$$s = \\frac{2}{T}\\frac{1 - z^{-1}}{1 + z^{-1}}, \\qquad \\Omega = \\frac{2}{T}\\tan\\!\\left(\\frac{\\omega}{2}\\right) \\tag{6.19}$$"
           ],
+          "diagram": "6.6",
           "table": {
-            "caption": "FIR vs. IIR Digital Filters — Engineering Trade-Offs",
-            "headers": ["Feature", "FIR Filter (Non-Recursive)", "IIR Filter (Recursive)"],
+            "caption": "FIR vs IIR digital filters",
+            "headers": [
+              "Property",
+              "FIR",
+              "IIR"
+            ],
             "rows": [
-              ["Feedback / Poles", "No feedback; all-zero (poles only at $z = 0$)", "Uses feedback; has non-trivial poles and zeros"],
-              ["BIBO Stability", "ALWAYS guaranteed stable", "Must verify all poles satisfy $|p_k| < 1$"],
-              ["Phase Response", "Exact linear phase easily achieved (symmetric $h[n]$)", "Nonlinear phase (cannot be exact linear phase if causal)"],
-              ["Filter Order / Cost", "Higher order needed for sharp cutoffs", "Much lower order for same sharp transition"],
-              ["Quantization Sensitivity", "Low sensitivity to finite word length", "High sensitivity; risk of limit cycles / instability"],
-              ["Typical Design Methods", "Windowing (Hamming/Blackman), Parks-McClellan", "Analog prototype + Bilinear Transform / Impulse Invariance"]
+              [
+                "Feedback / Poles",
+                "Non-recursive (poles only at $z=0$)",
+                "Recursive (feedback poles anywhere)"
+              ],
+              [
+                "BIBO Stability",
+                "**Always guaranteed**",
+                "Must verify all $|p_k| < 1$"
+              ],
+              [
+                "Exact linear phase?",
+                "**Yes** (symmetric coefficients)",
+                "No (nonlinear phase)"
+              ],
+              [
+                "Filter order for sharp cutoff",
+                "High (more MACs)",
+                "Low (efficient)"
+              ]
             ]
           }
         }
       ],
       "workedExamples": [
         {
-          "title": "Z-Transform Pole-Zero, ROC, and Stability Analysis",
-          "problem": "A causal discrete-time LTI system has transfer function $H(z) = \\frac{1}{(1 - 0.5z^{-1})(1 + 0.8z^{-1})}$. Find its poles, determine its Region of Convergence (ROC), check whether it is BIBO stable, and compute its DC gain.",
+          "title": "Z-transform stability check",
+          "problem": "Determine whether the causal system $H(z) = \\frac{1}{1 - 0.5 z^{-1} - 0.5 z^{-2}}$ is BIBO stable.",
           "steps": [
-            "Rewrite $H(z)$ in positive powers of $z$ by multiplying numerator and denominator by $z^2$: $$H(z) = \\frac{z^2}{(z - 0.5)(z + 0.8)}$$",
-            "Read off the poles (roots of the denominator): $p_1 = 0.5$ and $p_2 = -0.8$ (with a double zero at $z = 0$).",
-            "Determine the ROC: because the system is **causal**, the ROC lies outside the outermost pole, where $r_{\\max} = \\max(|0.5|, |-0.8|) = 0.8$. Thus $\\text{ROC}: |z| > 0.8$.",
-            "Check BIBO stability: both poles satisfy $|p_k| < 1$, and the ROC $|z| > 0.8$ contains the unit circle $|z| = 1$. Therefore, the system is **BIBO stable**.",
-            "Evaluate the DC gain at $\\omega = 0$, which corresponds to $z = e^{j0} = 1$: $$H(1) = \\frac{1}{(1 - 0.5)(1 + 0.8)} = \\frac{1}{0.5 \\times 1.8} = \\frac{1}{0.9} \\approx 1.111$$"
+            "Factor denominator: $1 - 0.5 z^{-1} - 0.5 z^{-2} = (1 - z^{-1})(1 + 0.5 z^{-1})$.",
+            "Poles are at $z = 1$ and $z = -0.5$.",
+            "Because the pole at $z = 1$ lies *on* the unit circle ($|p| = 1$, not strictly $< 1$), the system is **marginally stable / NOT BIBO stable**."
           ],
-          "takeaway": "Checking stability in the $z$-plane is instant once you factor the denominator: for a causal system, every pole inside the unit circle ($|p_k| < 1$) guarantees a decaying impulse response and BIBO stability."
+          "takeaway": "BIBO stability requires strictly $|p_k| < 1$ — a pole on $|z| = 1$ fails."
         },
         {
-          "title": "FFT Speedup and Zero-Padding for Linear Convolution",
-          "problem": "(a) Compare the approximate number of complex multiplications needed by a direct DFT versus a Radix-2 FFT for $N = 1024$ points. (b) If you want to perform linear convolution of an input block of length $L = 100$ with an FIR filter of length $M = 35$ using a Radix-2 FFT, what is the minimum power-of-2 FFT length $N$ required to avoid circular aliasing?",
+          "title": "FFT speedup over direct DFT",
+          "problem": "Compare complex multiplications for $N = 1024$ using direct DFT vs Radix-2 FFT.",
           "steps": [
-            "For $N = 1024 = 2^{10}$, direct DFT complexity scales as $N^2$: $$N^2 = 1024^2 = 1{,}048{,}576 \\approx 1.05 \\times 10^6\\text{ operations}$$",
-            "Radix-2 FFT complexity scales as $N\\log_2 N$ (and specifically $\\frac{N}{2}\\log_2 N$ complex multiplications): $$N\\log_2(1024) = 1024 \\times 10 = 10{,}240\\text{ operations}$$ That is a speedup factor of over **$100\\times$** (and over $200\\times$ in exact multiplications).",
-            "For linear convolution of sequences of lengths $L = 100$ and $M = 35$, the output has length: $$L + M - 1 = 100 + 35 - 1 = 134$$",
-            "To prevent circular wrap-around aliasing and still use a Radix-2 FFT, choose the smallest power of $2$ satisfying $N \\ge 134$: since $2^7 = 128 < 134$ and $2^8 = 256 \\ge 134$, we must zero-pad both sequences to **$N = 256$**."
+            "Direct DFT: $N^2 = 1024^2 = 1{,}048{,}576$ multiplications.",
+            "Radix-2 FFT: $\\frac{N}{2}\\log_2 N = 512 \\times 10 = 5{,}120$ multiplications — over **$200\\times$ faster**!"
           ],
-          "takeaway": "The $O(N\\log_2 N)$ FFT combined with zero-padding to $N \\ge L + M - 1$ makes fast frequency-domain convolution dramatically quicker than direct time-domain convolution for long FIR filters."
+          "takeaway": "Always recall $\\frac{N}{2}\\log_2 N$ complex multiplications for Radix-2 FFT."
+        },
+        {
+          "title": "Zero-padding for FFT linear convolution",
+          "problem": "You want to linearly convolve a length-50 signal with a length-21 FIR filter using a Radix-2 FFT. What minimum FFT size $N$ is required?",
+          "steps": [
+            "Linear convolution length $= L + M - 1 = 50 + 21 - 1 = 70$.",
+            "Next power of two $\\ge 70$ is **$N = 128$**."
+          ],
+          "takeaway": "Zero-pad both sequences to at least $L + M - 1$ (and next $2^k$ for Radix-2 FFT)."
         }
       ],
       "commonMistakes": [
-        "**Thinking zero-padding improves true frequency resolution:** Appending zeros to an $N$-point signal gives a denser, smoother-looking DFT plot by interpolating the DTFT, but it adds zero new information—true frequency resolution ($\\Delta f = f_s/N_{\\text{data}}$) depends strictly on the actual observation duration.",
-        "**Using Impulse Invariance for high-pass or band-stop IIR filters:** Because high-pass filters are not bandlimited, sampling their analog impulse response causes severe spectral aliasing. Always use the **Bilinear Transformation** for HPF and BSF designs.",
-        "**Assuming a causal IIR filter can have exact linear phase:** Exact linear phase requires a symmetric impulse response extending equally forward and backward around a center point, which is impossible for an infinite-duration causal impulse response ($h[n] = 0$ for $n < 0$). Only FIR filters achieve exact causal linear phase."
+        "**Using Impulse Invariance for High-Pass or Band-Stop IIR filters.** Aliasing corrupts them — use the **Bilinear Transform**.",
+        "**Forgetting to zero-pad to $L + M - 1$** when multiplying DFTs to perform linear convolution.",
+        "**Thinking a causal IIR filter can have exact linear phase.** Only symmetric/antisymmetric FIR filters achieve exact linear phase."
       ],
       "keyPoints": [
-        "Z-transform maps discrete $x[n]$ to $X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}$; its Region of Convergence (ROC) never contains any poles.",
-        "Causal LTI system has ROC outside the outermost pole ($|z| > r_{\\max}$); BIBO stable system has ROC containing the unit circle ($|z| = 1$). Thus, a causal $+$ stable system has ALL poles strictly inside the unit circle ($|p_k| < 1$).",
-        "$N$-point DFT computes $N$ discrete frequency bins in $O(N^2)$ operations; Radix-2 FFT (Cooley-Tukey) exploits symmetry/periodicity to cut complexity to $O(N\\log_2 N)$.",
-        "Zero-padding in time interpolates more points on the DTFT curve (smoother plot) without improving true frequency resolution; linear convolution of lengths $L$ and $M$ needs circular convolution with $N \\ge L + M - 1$.",
-        "IIR filters are recursive (have poles/feedback), achieve sharp cutoffs with low order, but have nonlinear phase and risk instability.",
-        "IIR design: Impulse Invariance preserves impulse shape but suffers from aliasing (poor for highpass/bandstop); Bilinear Transformation avoids aliasing but causes nonlinear frequency warping (compensated by pre-warping).",
-        "FIR filters are non-recursive (all-zero, poles only at $z = 0$), ALWAYS BIBO stable, and provide exact linear phase (symmetric/antisymmetric $h[n]$); windowing causes Gibbs phenomenon ($\\approx 9\\%$ ripple for rectangular window, reduced by Hamming/Hanning/Blackman at the cost of a wider transition band)."
+        "Causal discrete LTI is BIBO stable $\\iff$ all poles satisfy $|p_k| < 1$ (inside unit circle).",
+        "DFT $= O(N^2)$; Radix-2 FFT $= O(N\\log_2 N)$ ($\\frac{N}{2}\\log_2 N$ complex muls); zero-pad to $N \\ge L + M - 1$.",
+        "FIR: always stable, exact linear phase, high order; IIR: low order, feedback, check $|p_k| < 1$.",
+        "Impulse Invariance $\\to$ aliasing; Bilinear Transform $s = \\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}} \\to$ no aliasing, frequency warping $\\Omega = \\frac{2}{T}\\tan(\\omega/2)$."
       ],
       "formulas": [
         "Z-Transform & Causal + Stable Discrete LTI: $X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}, \\quad |p_k| < 1\\text{ (inside unit circle)}$",

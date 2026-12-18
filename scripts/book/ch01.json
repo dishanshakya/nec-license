@@ -920,7 +920,7 @@
             "$I_E = I_C + I_B = 2.02\\,\\text{mA}$.",
             "$V_{CE} = 10 - 2\\,\\text{mA}\\times2\\,\\text{k}\\Omega = 6\\,\\text{V}$ — comfortably active (above $0.2\\,\\text{V}$)."
           ],
-          "takeaway": "Check $V_{CE}>0.2\\,\text{V}$ to confirm the active region."
+          "takeaway": "Check $V_{CE}>0.2\\,\\text{V}$ to confirm the active region."
         },
         {
           "title": "MOSFET saturation current",

@@ -10,108 +10,73 @@
       "code": "AEiE0901",
       "title": "Telecommunication and wireless communication",
       "summary": "Covers transmission media, mobile generation evolution ($1\\text{G}$–$5\\text{G}$), radio propagation physics, small-scale fading models, cellular frequency reuse, capacity scaling, and handover mechanisms.",
-      "bigPicture": "At its core, telecommunication is the art of moving information across space despite the universe's insistence on weakening, distorting, and drowning your signal in noise. When we confine waves inside copper wires or glass fibers, the channel is polite and predictable; the moment we cut the cord and radiate into open air, buildings, hills, and moving vehicles turn the environment into a hall of mirrors. Wireless engineers conquered this chaos with two brilliant ideas: first, understanding how radio waves reflect, bend, and interfere so receivers can survive deep fades; and second, the cellular concept—slicing a city into small cells so the same scarce radio frequencies can be reused over and over again without callers stepping on each other.",
+      "bigPicture": "Cellular engineering multiplies limited radio spectrum across millions of subscribers by tiling space into frequency-reusing cells, taming multipath fading, and handing active calls smoothly across cell boundaries.",
       "sections": [
         {
-          "heading": "Guided vs. Unguided Media and the Evolution of Mobile Generations",
+          "heading": "Cellular concept, frequency reuse and co-channel interference",
           "body": [
-            "Every telecommunication link relies on either **guided media** or **unguided media**. Guided media—such as twisted-pair copper cables, coaxial cables, and optical fibers—physically confine electromagnetic energy along a solid path, shielding it from external interference and offering high, predictable bandwidth. Unguided media—radio waves, microwaves, and infrared—radiate freely through space via antennas. Wireless links grant mobility and reach rugged terrain like Nepal's mountain valleys where laying fiber to every doorstep is impractical, but they must share a strictly regulated, finite radio spectrum.",
-            "Mobile wireless networks evolved across five distinct generations as engineers squeezed ever more capacity out of that shared spectrum. **$1\\text{G}$** (1980s) carried analog voice using Frequency Division Multiple Access (FDMA), suffering from static, poor security, and low capacity. **$2\\text{G}$** (GSM, 1990s) digitized voice and introduced SMS using TDMA and CDMA, dramatically improving clarity and capacity. **$3\\text{G}$** (UMTS/WCDMA) brought true mobile broadband data via wideband code-division channels. **$4\\text{G}$** (LTE) abandoned legacy circuit-switched voice cores altogether in favor of an all-IP packet architecture powered by **OFDMA**. Today, **$5\\text{G}$** combines sub-$6\\text{ GHz}$ bands with **millimeter-wave (mmWave)** spectrum and **massive MIMO** antenna arrays to achieve multi-gigabit peak speeds, massive IoT device density, and ultra-low latency ($< 1\\text{ ms}$) for autonomous systems and remote surgery."
+            "Radio spectrum is scarce. Instead of blasting one giant high-power transmitter over an entire city, **cellular networks** carve coverage into hexagonal **cells** (macrocells $1\\text{–}30\\text{ km}$, microcells $0.1\\text{–}1\\text{ km}$, picocells/femtocells indoors) and **reuse the same frequencies** in cells separated by reuse distance $D$. Grouping $N$ cells into a **cluster** that uses the entire allocated spectrum once requires valid cluster sizes:",
+            "$$N = i^2 + ij + j^2 \\in \\{1, 3, 4, 7, 9, 12, \\dots\\}, \\qquad \\frac{D}{R} = \\sqrt{3N} \\tag{9.1}$$",
+            "Smaller $N$ increases network capacity, but pulls interfering co-channel cells closer. With $i_0 = 6$ first-tier co-channel interferers and path-loss exponent $n$ ($2$ in free space, $3\\text{–}4$ in urban areas), the **Signal-to-Interference Ratio (SIR)** is:",
+            "$$\\frac{S}{I} \\approx \\frac{(D/R)^n}{i_0} = \\frac{(\\sqrt{3N})^n}{i_0} \\tag{9.2}$$",
+            "Capacity can be boosted further by **cell splitting** (shrinking radius $R$) and **cell sectoring** ($120^\\circ$ directional antennas cut $i_0$ from $6$ down to $2$)."
           ],
-          "table": {
-            "caption": "Evolution of Mobile Cellular Generations (1G to 5G)",
-            "headers": ["Generation", "Representative Standard", "Multiple Access", "Core Architecture & Primary Capability"],
-            "rows": [
-              ["1G", "AMPS, NMT", "FDMA", "Analog circuit-switched voice only"],
-              ["2G", "GSM, IS-95", "TDMA / CDMA", "Digital voice, SMS, low-rate data (GPRS/EDGE)"],
-              ["3G", "UMTS / WCDMA, CDMA2000", "CDMA / WCDMA", "Mobile broadband data + voice, video calling"],
-              ["4G", "LTE / LTE-Advanced", "OFDMA (DL), SC-FDMA (UL)", "All-IP packet core (EPC), HD streaming, VoLTE"],
-              ["5G", "5G NR", "OFDMA + Massive MIMO", "mmWave & sub-6 GHz, $< 1\\text{ ms}$ latency, massive IoT"]
-            ]
-          }
+          "diagram": "9.1"
         },
         {
-          "heading": "Radio Propagation Physics and Small-Scale Fading",
+          "heading": "Radio propagation, path loss and fading (Rayleigh vs Rician)",
           "body": [
-            "Even in completely empty space, a radio wave spreads out spherically as it leaves a transmitter, causing its power density to fall as the inverse square of distance ($1/d^2$). This baseline attenuation is captured by the **Free-Space Path Loss (FSPL)**: $$\\text{FSPL} = \\left(\\frac{4\\pi d}{\\lambda}\\right)^2 = \\left(\\frac{4\\pi d f}{c}\\right)^2$$ Notice an important engineering surprise buried in that equation: higher carrier frequencies ($f$) suffer greater free-space path loss for a given antenna aperture, which is why $5\\text{G}$ millimeter-wave signals cover much shorter ranges than $900\\text{ MHz}$ GSM signals.",
-            "In real cities and hills, waves rarely travel in a single clean line. Instead, they interact with obstacles through three physical mechanisms: **reflection** occurs when waves bounce off smooth surfaces much larger than the wavelength ($\\lambda$), such as concrete walls or the ground; **diffraction** occurs when waves bend around sharp edges like building rooftops or mountain ridges, allowing reception in shadowed areas; and **scattering** occurs when waves strike rough surfaces or small objects comparable to or smaller than $\\lambda$, such as street signs, foliage, or lampposts, spraying energy in many directions.",
-            "Because these reflected, diffracted, and scattered waves travel paths of slightly different lengths, multiple copies of the same signal arrive at your phone with different phases. Sometimes they align and add constructively; move just half a wavelength ($\\lambda/2$, only about $8\\text{ cm}$ at $1.8\\text{ GHz}$) and they cancel destructively—a rapid fluctuation called **small-scale fading**. When there is **no direct line-of-sight (NLOS)** path and all arriving waves are random reflections, the received envelope follows a **Rayleigh distribution**. When a strong **line-of-sight (LOS)** path dominates over the scattered multipath echoes, the envelope follows a **Rician distribution**, parameterized by the Rice factor $K$ (the ratio of LOS power to scattered power). When the LOS path vanishes ($K = 0$), the Rician distribution gracefully reduces to Rayleigh."
-          ],
-          "analogy": "Imagine listening to a friend shout inside a tiled gymnasium. In an open field (free space), their voice simply grows quieter with distance. Inside the gym, echoes bounce off walls (reflection), bend around pillars (diffraction), and scatter off bleachers. Stand in one spot and the echoes reinforce; step a few inches sideways and they cancel into a muffled dead spot—that is small-scale multipath fading."
+            "In free space, received signal power falls as the square of distance and frequency (**Free-Space Path Loss**): $\\text{FSPL} = \\left(\\frac{4\\pi d}{\\lambda}\\right)^2 = \\left(\\frac{4\\pi d f}{c}\\right)^2$. In real urban environments, buildings cause **reflection, diffraction, and scattering**, producing **large-scale shadowing** (log-normal) and **small-scale multipath fading**.",
+            "When there is **no direct Line-of-Sight (NLOS)** path and many scattered waves interfere, the received envelope follows a **Rayleigh distribution** ('Rayleigh = No direct Ray'). When a strong direct **Line-of-Sight (LOS)** component dominates over scattered paths (Rician factor $K > 0$), it follows a **Rician distribution** ('Rician = Rich LOS')."
+          ]
         },
         {
-          "heading": "Cellular Geometry, Frequency Reuse, and Co-Channel Interference",
+          "heading": "Handover (Handoff) and wireless generations (2G → 5G)",
           "body": [
-            "Before cellular networks existed, a city had one high-power radio tower on a hilltop serving a few dozen simultaneous callers—once those channels were full, everyone else was locked out. The **cellular concept** solved this by replacing one giant tower with many low-power base stations, each covering a small hexagonal region called a **cell**. Because radio power decays rapidly with distance (typically as $d^{-n}$, where the path-loss exponent $n$ is $2$ in free space and $3\\text{–}4$ in urban areas), the exact same set of frequencies can be reused in another cell far enough away that the two signals do not noticeably interfere.",
-            "Engineers group $N$ neighboring cells—each given a distinct subset of the operator's total spectrum—into a **cluster**, and tile the entire city with repeating copies of that cluster. Because of hexagonal geometry, only specific cluster sizes are mathematically possible: $$N = i^2 + ij + j^2$$ where $i$ and $j$ are non-negative integers representing the steps along two $60^\\circ$-angled hexagonal axes to reach the nearest **co-channel cell** (the nearest cell reusing the same frequencies). Valid cluster sizes are therefore $N = 1, 3, 4, 7, 9, 12, \\dots$—never $2, 5, 6,$ or $8$. The center-to-center distance $D$ between nearest co-channel cells is locked to the cell radius $R$ by the **co-channel reuse ratio**: $$Q = \\frac{D}{R} = \\sqrt{3N}$$",
-            "This sets up the central trade-off of cellular design. Making $N$ smaller lets you pack more frequency channels into every cell, boosting network capacity, but it pulls co-channel cells closer together and worsens **co-channel interference (CCI)**. With $i_0$ equidistant first-tier co-channel interferers ($i_0 = 6$ for an omnidirectional hexagonal grid), the signal-to-interference ratio is approximately $S/I \\approx \\frac{(D/R)^n}{i_0} = \\frac{(\\sqrt{3N})^n}{i_0}$. Designers pick the smallest $N$ that still keeps $S/I$ above the receiver's minimum quality threshold (for instance, $N = 7$ was classic for $1\\text{G}$, while GSM could use $N = 3$ or $4$, and CDMA/LTE reuse $N = 1$ with interference management)."
-          ],
-          "analogy": "Frequency reuse is like seating diners in a crowded restaurant where only 7 conversation topics (frequencies) are allowed. If you seat two tables talking about the same topic right next to each other, they drown each other out. Separate them by a few tables (reuse distance $D$), and both tables can talk comfortably at once—letting the restaurant host far more people with the same 7 topics."
-        },
-        {
-          "heading": "Scaling Capacity: Cell Hierarchy, Splitting, and Sectoring",
-          "body": [
-            "Not every square kilometer of a country has the same subscriber density—rural highways need wide coverage, while downtown Kathmandu or a packed shopping mall needs massive capacity. Modern networks therefore deploy a multi-tiered **cell hierarchy**: **macrocells** ($1\\text{–}30\\text{ km}$ radius) blanket highways and suburbs from tall towers; **microcells** ($0.1\\text{–}1\\text{ km}$) mount on streetlights and rooftops to serve dense urban hotspots; **picocells** ($< 100\\text{ m}$) cover airports, stadiums, and office floors; and **femtocells** ($10\\text{–}50\\text{ m}$) are miniature plug-and-play base stations installed inside homes or small offices over a broadband internet link.",
-            "When an existing macrocell becomes congested, operators have two classic weapons to multiply capacity without buying new spectrum. **Cell splitting** subdivides a crowded cell into smaller cells of radius $R/2$ (with reduced transmit power). Because area scales with $R^2$, halving the radius fits four times as many cells into the same area, roughly quadrupling total system capacity while keeping $D/R$ (and thus $S/I$) unchanged. **Sectoring**, on the other hand, keeps the existing tower locations but replaces the omnidirectional $360^\\circ$ antenna with three $120^\\circ$ or six $60^\\circ$ directional antennas. Because each sector only listens in one slice of the compass, $120^\\circ$ sectoring cuts the number of first-tier co-channel interferers from $i_0 = 6$ down to $2$ (and $60^\\circ$ sectoring cuts it to $1$), dramatically improving $S/I$—at the slight cost of reduced trunking efficiency and more frequent handovers between sectors."
-          ],
-          "table": {
-            "caption": "Cellular Coverage Hierarchy and Typical Deployment Roles",
-            "headers": ["Cell Tier", "Typical Radius", "Transmit Power", "Primary Deployment Environment"],
-            "rows": [
-              ["Macrocell", "$1\\text{–}30\\text{ km}$", "$20\\text{–}40\\text{ W}$", "Rural areas, highways, wide-area suburban coverage"],
-              ["Microcell", "$0.1\\text{–}1\\text{ km}$", "$1\\text{–}5\\text{ W}$", "Dense urban streets, city centers, commercial hubs"],
-              ["Picocell", "$< 100\\text{ m}$", "$0.1\\text{–}1\\text{ W}$", "Indoor malls, airports, offices, university buildings"],
-              ["Femtocell", "$10\\text{–}50\\text{ m}$", "$10\\text{–}100\\text{ mW}$", "Homes and small offices backhauled via broadband"]
-            ]
-          }
-        },
-        {
-          "heading": "Mobility Management: Hard vs. Soft Handover",
-          "body": [
-            "A cellular network is useless for mobile callers if a call drops the moment you drive across a cell boundary. **Handover** (or handoff) is the automated process of transferring an active call or data session from one base station to another without interrupting the user. As your phone moves away from its serving tower, the received signal strength (RSS) drops below a handover threshold while a neighboring tower's signal rises. To prevent the phone from rapidly bouncing back and forth between two towers right on the border (the **ping-pong effect**), networks apply a **hysteresis margin** $\\Delta$: the new tower must be stronger than the old tower by at least $\\Delta\\text{ dB}$ before a handover triggers.",
-            "Depending on the radio access technology, handovers happen in two fundamentally different ways. **Hard handover**—used in **GSM** (TDMA/FDMA) and **LTE**—is **break-before-make**: the phone completely releases its connection to the old base station before tuning to the new frequency/channel of the target base station. Because neighboring GSM cells use different frequencies, a single radio transceiver cannot easily hold both at once; the brief gap lasts only milliseconds, though a failed handover drops the call. **Soft handover**—used in **CDMA and WCDMA ($3\\text{G}$)**—is **make-before-break**: because adjacent CDMA cells share the exact same carrier frequency ($N = 1$), the phone connects to the new base station while *simultaneously* maintaining its link to the old one, combining both signals until it is safely inside the new cell. Soft handover delivers smoother transitions and lower drop rates, though it consumes radio resources on two towers during the overlap."
+            "As a mobile user crosses a cell boundary, **handover** transfers the call seamlessly. **Hard handover** (*break-before-make*, used in GSM/LTE) drops the old link before connecting to the new one; **Soft handover** (*make-before-break*, used in CDMA/WCDMA) maintains simultaneous links to two base stations during transition. Mobile generations evolved from **2G GSM** (FDMA/TDMA, 200 kHz channels, GMSK) → **3G UMTS/WCDMA** (CDMA) → **4G LTE** (OFDMA downlink, SC-FDMA uplink, all-IP) → **5G NR** (mmWave, Massive MIMO, ultra-low latency)."
           ]
         }
       ],
       "workedExamples": [
         {
-          "title": "Cellular Cluster Size, Reuse Distance, and Co-Channel Interference",
-          "problem": "A cellular system uses shift parameters $i = 2$ and $j = 1$ with a cell radius of $R = 2\\text{ km}$ in an urban environment having path-loss exponent $n = 4$. (a) Find the cluster size $N$ and minimum co-channel reuse distance $D$. (b) Compute the approximate co-channel signal-to-interference ratio ($S/I$) in dB for an omnidirectional antenna ($i_0 = 6$) and compare it with $120^\\circ$ sectoring ($i_0 = 2$).",
+          "title": "Cellular reuse distance and SIR",
+          "problem": "A cellular system uses cluster size $N = 7$, cell radius $R = 2\\text{ km}$, path-loss exponent $n = 4$, and $i_0 = 6$ first-tier interferers. Find reuse distance $D$ and $S/I$ in dB.",
           "steps": [
-            "Calculate the cluster size using hexagonal shift geometry: $N = i^2 + ij + j^2 = 2^2 + (2)(1) + 1^2 = 4 + 2 + 1 = 7$ cells per cluster.",
-            "Find the co-channel reuse ratio: $\\frac{D}{R} = \\sqrt{3N} = \\sqrt{3 \\times 7} = \\sqrt{21} \\approx 4.583$.",
-            "Multiply by cell radius $R = 2\\text{ km}$ to get the reuse distance: $D = 4.583 \\times 2 \\approx 9.17\\text{ km}$. Any two base stations using the same frequency must be separated by at least $9.17\\text{ km}$.",
-            "Compute $S/I$ for an omnidirectional cell ($i_0 = 6, n = 4$): $\\frac{S}{I} \\approx \\frac{(D/R)^n}{i_0} = \\frac{(\\sqrt{21})^4}{6} = \\frac{21^2}{6} = \\frac{441}{6} = 73.5$. In decibels: $10\\log_{10}(73.5) \\approx 18.66\\text{ dB}$.",
-            "With $120^\\circ$ sectoring, the first-tier interferers drop from $i_0 = 6$ to $i_0 = 2$, tripling linear $S/I$: $\\frac{S}{I} = \\frac{441}{2} = 220.5$, or $10\\log_{10}(220.5) \\approx 23.43\\text{ dB}$—a gain of $10\\log_{10}(3) \\approx 4.77\\text{ dB}$."
+            "$D/R = \\sqrt{3N} = \\sqrt{21} \\approx 4.583 \\implies D = 4.583 \\times 2 \\approx 9.17\\text{ km}$.",
+            "$S/I = \\frac{(\\sqrt{21})^4}{6} = \\frac{21^2}{6} = \\frac{441}{6} = 73.5$.",
+            "In dB: $10\\log_{10}(73.5) \\approx 18.66\\text{ dB}$ (exceeds AMPS/GSM $18\\text{ dB}$ threshold!)."
           ],
-          "takeaway": "An $N = 7$ cluster gives roughly $18.7\\text{ dB}$ of co-channel protection with omnidirectional antennas (just above the classic $18\\text{ dB}$ AMPS requirement). Adding $120^\\circ$ sectoring boosts $S/I$ by nearly $4.8\\text{ dB}$ without changing cluster size, allowing operators to shrink $N$ further for higher capacity."
+          "takeaway": "Cluster $N = 7$ is the classic textbook design because $S/I \\approx 18.7\\text{ dB}$ at $n = 4$."
         },
         {
-          "title": "Free-Space Path Loss and Cell Splitting Capacity Gain",
-          "problem": "A GSM base station transmits at $f = 900\\text{ MHz}$ across a cell of radius $R = 2\\text{ km}$. (a) Calculate the Free-Space Path Loss (FSPL) at the cell edge in decibels. (b) If the operator splits this macrocell into smaller cells of radius $R' = 1\\text{ km}$ covering the same area with the same cluster size $N$, by what factor does the total channel capacity increase?",
+          "title": "Valid vs invalid cluster sizes",
+          "problem": "Which of $N = 5, 7, 10, 12$ are valid hexagonal cellular cluster sizes?",
           "steps": [
-            "Find the wavelength at $f = 900\\text{ MHz} = 9 \\times 10^8\\text{ Hz}$: $\\lambda = \\frac{c}{f} = \\frac{3 \\times 10^8}{9 \\times 10^8} = \\frac{1}{3}\\text{ m} \\approx 0.333\\text{ m}$.",
-            "Substitute $d = 2\\text{ km} = 2000\\text{ m}$ and $\\lambda = 1/3\\text{ m}$ into the FSPL formula: $\\text{FSPL} = \\left(\\frac{4\\pi d}{\\lambda}\\right)^2 = \\left(\\frac{4\\pi \\times 2000}{1/3}\\right)^2 = (24000\\pi)^2 \\approx (75{,}398)^2 \\approx 5.685 \\times 10^9$.",
-            "Convert FSPL to decibels: $\\text{FSPL}_{\\text{dB}} = 10\\log_{10}(5.685 \\times 10^9) \\approx 97.55\\text{ dB}$.",
-            "For cell splitting, the area of a hexagonal cell is proportional to $R^2$. Reducing radius from $R = 2\\text{ km}$ to $R' = 1\\text{ km}$ reduces each cell's area by $(R/R')^2 = (2/1)^2 = 4$.",
-            "Because $4$ smaller cells now fit in the same geographic footprint and each carries the full per-cell channel allocation (at lower transmit power), total system capacity increases by a factor of $4$."
+            "Check $N = i^2 + ij + j^2$ for non-negative integers $i, j$:",
+            "$7 = 2^2 + 2(1) + 1^2$ ✓; $12 = 2^2 + 2(2) + 2^2$ ✓.",
+            "$5$ and $10$ cannot be written in this form → **invalid**."
           ],
-          "takeaway": "Even over a modest $2\\text{ km}$ free-space link, nearly $98\\text{ dB}$ of signal power vanishes purely from spherical spreading! Meanwhile, cell splitting leverages the $R^2$ area law: halving cell radius quadruples capacity, though it requires four times as many base stations and more frequent handovers."
+          "takeaway": "Memorize the valid sequence: $1, 3, 4, 7, 9, 12, 13, 16, 19, 21$."
+        },
+        {
+          "title": "FSPL scaling with distance and frequency",
+          "problem": "If both the link distance $d$ and carrier frequency $f$ are doubled, by how many dB does Free-Space Path Loss increase?",
+          "steps": [
+            "$\\text{FSPL} \\propto (d\\cdot f)^2$. Doubling both multiplies $df$ by $4$, so FSPL increases by $4^2 = 16\\times$.",
+            "In dB: $10\\log_{10}(16) \\approx +12\\text{ dB}$ ($+6\\text{ dB}$ from doubling $d$, $+6\\text{ dB}$ from doubling $f$)."
+          ],
+          "takeaway": "Doubling either $d$ or $f$ alone adds $+6\\text{ dB}$ to FSPL."
         }
       ],
       "commonMistakes": [
-        "**Confusing Rayleigh and Rician Fading:** Students often mix up which model includes a line-of-sight path. Remember: **Rayleigh** has *no* direct ray (NLOS multipath only), whereas **Rician** has a *rich* dominant LOS component ($K > 0$) alongside scattered multipath waves.",
-        "**Assuming Any Integer Can Be a Cluster Size $N$:** A hexagonal grid cannot tile cleanly with $N = 5$ or $N = 6$ cells per cluster. Only integers satisfying $N = i^2 + ij + j^2$ ($1, 3, 4, 7, 9, 12, \\dots$) are valid cellular cluster sizes.",
-        "**Believing Higher Frequencies Travel Farther in Free Space:** Because $\\text{FSPL} \\propto f^2$ for fixed isotropic antennas, higher frequencies like $28\\text{ GHz}$ mmWave suffer far higher path loss and wall attenuation than $900\\text{ MHz}$ signals—they give wider bandwidth, not longer range."
+        "**Mixing up Rayleigh (NLOS, no direct ray) and Rician (strong direct LOS, $K>0$).**",
+        "**Claiming GSM/LTE use soft handover.** Hard handover = break-before-make (GSM/LTE); Soft = make-before-break (CDMA).",
+        "**Picking invalid cluster sizes like $N = 5$ or $N = 6$.** Must satisfy $N = i^2 + ij + j^2$."
       ],
       "keyPoints": [
-        "Cellular evolution: $1\\text{G}$ (analog voice, FDMA), $2\\text{G}$ (digital GSM, TDMA/CDMA, SMS), $3\\text{G}$ (UMTS/WCDMA, mobile data), $4\\text{G}$ (LTE, all-IP, OFDMA), and $5\\text{G}$ (mmWave, massive MIMO, $< 1\\text{ ms}$ latency).",
-        "Guided media (twisted pair, coaxial, optical fiber) confine signals physically; unguided media (radio, microwave, infrared) radiate through free space.",
-        "Radio propagation mechanisms: Reflection (surfaces much larger than $\\lambda$), Diffraction (bending around sharp edges), and Scattering (rough surfaces or objects smaller than $\\lambda$).",
-        "Capacity enhancement: Frequency reuse assigns identical channels to distant cells ($N = i^2 + ij + j^2$); cell splitting subdivides congested cells; sectoring ($120^\\circ$ or $60^\\circ$ directional antennas) lowers co-channel interference.",
-        "Cell hierarchy: Macrocell ($1\\text{–}30\\text{ km}$), Microcell ($0.1\\text{–}1\\text{ km}$, urban hotspots), Picocell ($< 100\\text{ m}$, indoor), and Femtocell ($10\\text{–}50\\text{ m}$, home/office).",
-        "Hard handover (break-before-make, used in GSM/LTE) releases the old link before connecting; Soft handover (make-before-break, used in CDMA/WCDMA) maintains simultaneous links during transition.",
-        "Small-scale fading: Rayleigh fading models NLOS multipath channels; Rician fading models multipath with a strong dominant LOS component (reduces to Rayleigh when $K = 0$)."
+        "Cluster size $N = i^2 + ij + j^2$ ($1,3,4,7,9,12,\\dots$); $D/R = \\sqrt{3N}$; $S/I \\approx (\\sqrt{3N})^n / i_0$.",
+        "$\\text{FSPL} = (4\\pi df/c)^2$; Rayleigh = NLOS; Rician = LOS ($K > 0$).",
+        "Hard handover = break-before-make (GSM/LTE); Soft handover = make-before-break (CDMA)."
       ],
       "formulas": [
         "Free-Space Path Loss: $\\text{FSPL} = \\left(\\frac{4\\pi d}{\\lambda}\\right)^2 = \\left(\\frac{4\\pi d f}{c}\\right)^2$",
@@ -130,109 +95,100 @@
       "code": "AEiE0902",
       "title": "Equalization and diversity techniques",
       "summary": "Explains how equalizers and RAKE receivers combat multipath Inter-Symbol Interference (ISI) and how diversity, MIMO, and combining techniques rescue wireless signals from deep fading.",
-      "bigPicture": "Multipath propagation attacks a wireless receiver in two distinct ways, and you need two completely different tools to survive both. First, delayed echoes smear each transmitted symbol into the next one, turning crisp digital bits into an unreadable blur called Inter-Symbol Interference (ISI). Second, destructive interference can wipe out the signal's amplitude altogether in a deep fade, leaving the receiver staring at pure noise. **Equalization** is the surgical tool that untangles time-smeared echoes to cancel ISI, while **diversity** is the insurance policy that delivers multiple independent copies of the signal—across antennas, frequencies, or time—so that even when one path dives into a deep fade, another path rescues the message.",
+      "bigPicture": "Wireless channels twist and fade signals unpredictably: equalizers (ZF, MMSE, DFE) untangle inter-symbol interference, while diversity combiners (MRC > EGC > SC) and OFDM turn multipath from a liability into rock-solid reliability.",
       "sections": [
         {
-          "heading": "Multipath Delay Spread, Coherence Bandwidth, and ISI",
+          "heading": "Multipath delay spread, coherence bandwidth and equalization",
           "body": [
-            "When a base station transmits a crisp digital pulse of duration $T_s$, the direct wave arrives first, followed microseconds later by echoes bounced off buildings and hills. The spread of arrival times of these echoes is quantified by the **RMS delay spread ($\\sigma_\\tau$)**. If the symbol duration $T_s$ is much larger than $\\sigma_\\tau$, all echoes land neatly inside the same symbol window—this is **flat fading**, where the entire signal fades uniformly without smearing neighboring symbols. However, as we push data rates higher, $T_s$ shrinks. Once $T_s$ becomes comparable to or shorter than $\\sigma_\\tau$, the echoes of symbol $k$ spill straight into symbol $k+1$, creating **Inter-Symbol Interference (ISI)**.",
-            "Looking at the exact same phenomenon in the frequency domain gives us the **coherence bandwidth ($B_c$)**, the range of frequencies over which the channel behaves roughly uniformly: $$B_c \\approx \\frac{1}{5\\,\\sigma_\\tau}$$ (for $50\\%$ frequency correlation; a stricter $90\\%$ correlation uses $B_c \\approx \\frac{1}{50\\,\\sigma_\\tau}$). If the transmitted signal's bandwidth $B_s$ exceeds $B_c$, different frequency components of the same signal experience completely different fades and phase shifts—this is **frequency-selective fading**, the frequency-domain twin of ISI. Any wideband system operating with $B_s > B_c$ must deploy an equalizer (or switch to multicarrier OFDM) to undo the channel's distortion."
-          ],
-          "analogy": "Imagine speaking slowly in a reverberant cathedral: each word's echo dies out before you speak the next word (flat fading, $T_s \\gg \\sigma_\\tau$), so listeners understand you clearly. Now speak rapidly: the echo of each syllable crashes directly on top of the next syllable (frequency-selective fading / ISI, $T_s < \\sigma_\\tau$), turning speech into mush unless the listener's brain actively filters out the room's echo."
-        },
-        {
-          "heading": "Linear Equalizers: Zero-Forcing (ZF) vs. MMSE",
-          "body": [
-            "An **equalizer** is a digital filter placed at the receiver whose job is to undo the distortion introduced by the channel transfer function $H_c(f)$. The most intuitive approach is the **Zero-Forcing (ZF) equalizer**, which simply sets its frequency response to the exact mathematical inverse of the channel: $$H_{\\text{ZF}}(f) = \\frac{1}{H_c(f)}$$ Multiply the distorted signal by $1/H_c(f)$, and the channel vanishes ($H_c(f) \\cdot H_{\\text{ZF}}(f) = 1$), forcing ISI strictly to zero at every sampling instant.",
-            "There is, however, a nasty catch. Real multipath channels often have **deep spectral nulls**—frequencies where $|H_c(f)|$ plunges close to zero because echoes canceled out. When a ZF equalizer tries to invert a tiny number ($1/0.01 = 100$), it cranks up the gain by $100\\times$ at that exact frequency—amplifying the receiver's additive white Gaussian noise (AWGN) by $10{,}000\\times$ in power! To escape this **noise enhancement** trap, engineers use the **Minimum Mean Square Error (MMSE) equalizer**: $$H_{\\text{MMSE}}(f) = \\frac{H_c^*(f)}{|H_c(f)|^2 + N_0/E_s}$$ When SNR is high ($N_0/E_s \\to 0$), MMSE behaves just like ZF; when $|H_c(f)|$ drops into a spectral null, the $N_0/E_s$ term in the denominator prevents the gain from blowing up, trading a tiny amount of residual ISI for dramatically lower total error."
+            "When multipath echoes arrive spread over an **RMS delay spread $\\sigma_\\tau$**, the channel's **Coherence Bandwidth** is $B_c \\approx \\frac{1}{5\\sigma_\\tau}$. If signal bandwidth $B_s > B_c$ (equivalently symbol period $T_s < \\sigma_\\tau$), different frequencies fade independently (**frequency-selective fading**), smearing symbols into **Inter-Symbol Interference (ISI)**.",
+            "**Equalizers** undo channel distortion $H_c(f)$ at the receiver. A **Zero-Forcing (ZF)** linear equalizer simply inverts the channel ($H_{\\text{ZF}}(f) = 1/H_c(f)$) — completely eliminating ISI, but catastrophically **amplifying noise** wherever $|H_c(f)|$ has a deep spectral null! An **MMSE (Minimum Mean Square Error)** equalizer trades tiny residual ISI to curb noise blow-up:",
+            "$$H_{\\text{ZF}}(f) = \\frac{1}{H_c(f)}, \\qquad H_{\\text{MMSE}}(f) = \\frac{H_c^*(f)}{|H_c(f)|^2 + N_0/E_s} \\tag{9.3}$$",
+            "A **Decision Feedback Equalizer (DFE)** cancels post-cursor ISI using past hard decisions *without* noise amplification. Adaptive equalizers track time-varying mobile channels using **LMS** ($O(N)$ complexity, slow convergence) or **RLS** ($O(N^2)$ complexity, fast convergence)."
           ]
         },
         {
-          "heading": "Non-Linear Equalizers, Adaptive Algorithms, and RAKE Receivers",
+          "heading": "Diversity techniques and combining (SC, EGC, MRC)",
           "body": [
-            "When a channel has severe spectral nulls, even MMSE struggles because any linear filter amplifies noise when boosting weak frequencies. **Non-linear equalizers** break this limit. A **Decision Feedback Equalizer (DFE)** splits the job into two filters: a feedforward filter handles pre-cursor ISI, and once the detector makes a crisp decision on a symbol ($+1$ or $-1$), a feedback filter multiplies that *noise-free* decided symbol by the known channel echoes and subtracts out the trailing (post-cursor) ISI without amplifying noise at all. The ultimate non-linear receiver is **Maximum Likelihood Sequence Estimation (MLSE)**, implemented efficiently via the **Viterbi algorithm** (used in GSM); instead of equalizing symbol by symbol, it evaluates the entire sequence of received samples against all possible transmitted paths to find the most probable sequence—achieving optimal performance at the cost of complexity that grows exponentially with channel memory.",
-            "Because mobile users walk and drive, the wireless channel changes every few milliseconds, so equalizer tap weights $\\mathbf{w}$ must continuously adapt using a known training sequence followed by decision-directed tracking. Two classic adaptive algorithms dominate: **Least Mean Squares (LMS)** nudges the filter weights down the instantaneous error gradient with minimal $O(N)$ computation per symbol, making it simple and cheap, though it converges slowly when the channel is badly distorted. **Recursive Least Squares (RLS)** maintains an inverse correlation matrix to converge dramatically faster—often in a few dozen symbols—at the expense of $O(N^2)$ complexity. In wideband CDMA ($3\\text{G}$) systems, multipath is turned from an enemy into an ally using a **RAKE receiver**: multiple parallel correlators (called *fingers*) lock onto distinct delayed multipath echoes, align their timings, and combine them coherently—effectively turning multipath into time diversity."
+            "Equalization fights ISI; **diversity** fights deep fades by sending the same information over $M$ *independently fading* paths so the odds all $M$ fade simultaneously plummet exponentially ($p^M$). Diversity domains include **Space** (multiple antennas separated by $\\ge \\lambda/2$, MIMO), **Frequency** (different carriers separated by $> B_c$), **Time** (coding + **interleaving** spreads burst errors across time!), **Polarization**, and **Angle**.",
+            "At the receiver, three linear combiners merge the $M$ diversity branches, strictly ranked in SNR performance as **$\\text{MRC} > \\text{EGC} > \\text{SC}$**: **Selection Combining (SC)** picks only the strongest branch; **Equal Gain Combining (EGC)** co-phases all branches and sums them equally; **Maximal Ratio Combining (MRC)** co-phases and weights each branch by its amplitude/SNR, achieving the exact sum of branch SNRs:",
+            "$$\\text{SNR}_{\\text{MRC}} = \\sum_{i=1}^{M} \\text{SNR}_i \\tag{9.4}$$"
           ],
-          "code": {
-            "language": "pseudocode",
-            "caption": "LMS Adaptive Equalizer Weight Update Loop (O(N) Complexity)",
-            "snippet": "// Given input sample vector x[n], desired training symbol d[n], step size mu\ny = dot_product(w, x)        // Equalizer filter output\ne = d[n] - y                 // Instantaneous error signal\nfor i = 0 to N - 1:\n    w[i] = w[i] + mu * e * x[i]  // Gradient descent weight update"
-          },
           "table": {
-            "caption": "Comparison of Wireless Equalization Techniques",
-            "headers": ["Equalizer Type", "Category", "Noise Enhancement", "Complexity & Key Trade-off"],
+            "caption": "Diversity combining schemes compared",
+            "headers": [
+              "Combiner",
+              "Weighting",
+              "Output SNR",
+              "Complexity"
+            ],
             "rows": [
-              ["Zero-Forcing (ZF)", "Linear", "High at spectral nulls", "Low; forces ISI to zero but amplifies noise"],
-              ["MMSE", "Linear", "Controlled / Moderate", "Low; minimizes combined ISI + noise variance"],
-              ["DFE", "Non-linear", "Low (feedback is noise-free)", "Moderate; cancels post-cursor ISI, risks error propagation"],
-              ["MLSE (Viterbi)", "Non-linear", "None (optimal detector)", "High (exponential in channel memory); used in GSM"],
-              ["LMS vs. RLS", "Adaptive updates", "Depends on filter structure", "LMS: $O(N)$, slow; RLS: $O(N^2)$, fast convergence"]
+              [
+                "**SC** (Selection)",
+                "Pick max branch only",
+                "$\\max_i(\\text{SNR}_i)$",
+                "Lowest (1 RF chain)"
+              ],
+              [
+                "**EGC** (Equal Gain)",
+                "Co-phase, unit weight",
+                "Between SC and MRC",
+                "Medium"
+              ],
+              [
+                "**MRC** (Maximal Ratio)",
+                "Co-phase + weight $\\propto a_i$",
+                "**$\\sum_{i=1}^M \\text{SNR}_i$ (optimal)**",
+                "Highest (needs CSI)"
+              ]
             ]
           }
         },
         {
-          "heading": "Diversity Dimensions, Interleaving, and MIMO",
+          "heading": "RAKE receiver and OFDM",
           "body": [
-            "Equalizers cannot manufacture signal power out of thin air—if a single receive antenna lands in a $30\\text{ dB}$ deep Rayleigh fade, the signal is buried beneath thermal noise. **Diversity** solves this by supplying the receiver with $M$ statistically **independent** fading copies of the same signal. If the probability of a single path being in a deep fade is $p = 0.01$ ($1\\%$), the probability that *all* $M = 3$ independent paths fade simultaneously plummets to $p^3 = 10^{-6}$—a ten-thousandfold jump in reliability!",
-            "Engineers create independent branches across four physical domains: **Space (antenna) diversity** mounts antennas at least $\\lambda/2$ apart (at a mobile handset; often $10\\lambda$ at high base-station towers) so multipath waves decorrelate; **Frequency diversity** transmits on carriers separated by more than the coherence bandwidth ($\\Delta f > B_c$); **Time diversity** repeats or spreads bits across intervals longer than the channel's **coherence time ($T_c$)**; and **Polarization diversity** uses orthogonal horizontal and vertical antennas in the exact same physical spot. A brilliantly practical form of time diversity is **interleaving**: before transmitting, the transmitter scrambles bit order across time, so when a deep fade wipes out a burst of consecutive bits in the air, the receiver's de-interleaver spreads those damaged bits far apart across multiple codewords—letting Forward Error Correction (FEC) repair them easily. Modern **$4\\text{G}$/$5\\text{G}$ and Wi-Fi** extend space diversity to both ends of the link via **MIMO (Multiple-Input Multiple-Output)**, using multiple transmit and receive antennas either to boost reliability (**spatial diversity**, e.g., Alamouti space-time coding) or to transmit parallel data streams simultaneously (**spatial multiplexing**)."
-          ],
-          "analogy": "Diversity is like sending an urgent courier message across a city during monsoon season. Sending one motorcycle risks getting stuck in a flooded street (a deep fade). Sending three couriers along completely separate routes (space diversity), or at different hours (time diversity), makes it virtually certain that at least one arrives dry and on time."
-        },
-        {
-          "heading": "Diversity Combining Techniques: SC, EGC, and MRC",
-          "body": [
-            "Once a receiver has collected $M$ independent diversity branches, how should it merge them? The simplest method is **Selection Combining (SC)**: the receiver monitors the SNR of all $M$ branches and simply switches to the single strongest branch, discarding the rest ($\\text{SNR}_{\\text{SC}} = \\max_i \\text{SNR}_i$). SC requires only one demodulator chain and no phase alignment, making it cheap, but it throws away useful energy sitting on the other $M-1$ branches.",
-            "To harvest energy from *every* branch, the receiver must first **co-phase** all branches (so their signals add constructively rather than canceling). **Equal Gain Combining (EGC)** aligns the phases and adds all branches with equal unit weight ($w_i = 1$), requiring no amplitude/SNR estimation while substantially outperforming SC. The theoretical optimum is **Maximal Ratio Combining (MRC)**: after co-phasing, MRC weights each branch in proportion to its signal amplitude divided by noise power ($w_i \\propto a_i / N_i$), giving loud, clean branches a strong vote and noisy, faded branches a tiny vote. The resulting output SNR is the exact linear sum of all branch SNRs: $$\\text{SNR}_{\\text{MRC}} = \\sum_{i=1}^{M} \\text{SNR}_i$$ Across all fading channels, the SNR performance hierarchy is strictly $\\text{MRC} > \\text{EGC} > \\text{SC}$, with MRC requiring the most complex channel estimation hardware."
-          ],
-          "table": {
-            "caption": "Comparison of Receive Diversity Combining Schemes",
-            "headers": ["Combining Method", "Phase Alignment", "Amplitude/SNR Weighting", "Output SNR & Complexity"],
-            "rows": [
-              ["Selection Combining (SC)", "Not required", "Picks strongest branch only", "$\\max(\\text{SNR}_i)$; lowest complexity"],
-              ["Equal Gain Combining (EGC)", "Required (co-phasing)", "Equal weights ($w_i = 1$)", "Higher than SC, within $\\sim 1\\text{ dB}$ of MRC; moderate complexity"],
-              ["Maximal Ratio Combining (MRC)", "Required (co-phasing)", "Weighted by branch SNR", "$\\sum_{i=1}^M \\text{SNR}_i$ (optimal); highest complexity"]
-            ]
-          }
+            "Wideband CDMA turns multipath from foe into friend with a **RAKE receiver**: parallel correlator 'fingers' lock onto distinct delayed multipath echoes and merge them via MRC (**path diversity**). Modern 4G/5G/Wi-Fi bypasses complex time-domain equalizers altogether using **OFDM** — splitting a wideband frequency-selective channel into hundreds of narrow flat-fading orthogonal subcarriers separated by a **Cyclic Prefix** ($T_{\\text{CP}} > \\tau_{\\max}$), reducing equalization to one complex division per subcarrier."
+          ]
         }
       ],
       "workedExamples": [
         {
-          "title": "Diversity Combining Gain (SC vs. EGC vs. MRC) and Coherence Bandwidth",
-          "problem": "A $3$-branch diversity receiver experiences instantaneous linear branch SNRs of $\\text{SNR}_1 = 4$, $\\text{SNR}_2 = 6$, and $\\text{SNR}_3 = 10$ (assuming equal noise power on each branch). (a) Compute the output SNR (linear and in dB) for SC, EGC, and MRC. (b) If the channel has an RMS delay spread of $\\sigma_\\tau = 1\\ \\mu\\text{s}$, find its coherence bandwidth $B_c$ and state whether a $500\\text{ kHz}$ signal needs an equalizer.",
+          "title": "Coherence bandwidth and fading type",
+          "problem": "An urban wireless channel has RMS delay spread $\\sigma_\\tau = 1\\text{ }\\mu\\text{s}$. Estimate its coherence bandwidth $B_c$ and classify fading for (a) a $30\\text{ kHz}$ voice signal and (b) a $2\\text{ MHz}$ wideband signal.",
           "steps": [
-            "Selection Combining (SC) picks the strongest single branch: $\\text{SNR}_{\\text{SC}} = \\max(4, 6, 10) = 10$, which is $10\\log_{10}(10) = 10.0\\text{ dB}$.",
-            "Maximal Ratio Combining (MRC) sums all branch SNRs linearly: $\\text{SNR}_{\\text{MRC}} = 4 + 6 + 10 = 20$, which is $10\\log_{10}(20) \\approx 13.01\\text{ dB}$—a full $3\\text{ dB}$ (double the power) gain over SC.",
-            "For Equal Gain Combining (EGC) with equal branch noise powers, $\\text{SNR}_{\\text{EGC}} = \\frac{1}{M}\\left(\\sum_{i=1}^{M} \\sqrt{\\text{SNR}_i}\\right)^2 = \\frac{1}{3}(\\sqrt{4} + \\sqrt{6} + \\sqrt{10})^2 = \\frac{1}{3}(2 + 2.449 + 3.162)^2 = \\frac{(7.611)^2}{3} \\approx 19.31$, or $10\\log_{10}(19.31) \\approx 12.86\\text{ dB}$. Notice the strict ranking: $\\text{MRC} (20) > \\text{EGC} (19.31) > \\text{SC} (10)$.",
-            "Compute the coherence bandwidth for $\\sigma_\\tau = 1\\ \\mu\\text{s} = 10^{-6}\\text{ s}$: $B_c \\approx \\frac{1}{5\\,\\sigma_\\tau} = \\frac{1}{5 \\times 10^{-6}} = 200\\text{ kHz}$.",
-            "Because the signal bandwidth ($500\\text{ kHz}$) exceeds $B_c$ ($200\\text{ kHz}$), the channel is frequency-selective and will cause ISI—so an equalizer (or OFDM) is required."
+            "$B_c \\approx \\frac{1}{5\\sigma_\\tau} = \\frac{1}{5 \\times 10^{-6}} = 200\\text{ kHz}$.",
+            "(a) $30\\text{ kHz} < 200\\text{ kHz}$ → **Flat fading** (no ISI).",
+            "(b) $2\\text{ MHz} > 200\\text{ kHz}$ → **Frequency-selective fading** (requires equalizer or OFDM)."
           ],
-          "takeaway": "Even when one branch is noticeably stronger than the others, MRC extracts a full $3\\text{ dB}$ bonus over SC by coherently harvesting energy from the weaker branches, and EGC gets remarkably close without needing amplitude weighting."
+          "takeaway": "Flat fading if $B_s < B_c$; frequency-selective fading if $B_s > B_c$."
         },
         {
-          "title": "Space Diversity Antenna Spacing and Fading Classification",
-          "problem": "A $1800\\text{ MHz}$ mobile receiver uses two antennas for spatial diversity in an urban environment where the RMS delay spread is $\\sigma_\\tau = 0.5\\ \\mu\\text{s}$. (a) What is the minimum antenna separation required at the handset to achieve uncorrelated fading? (b) Will a $200\\text{ kHz}$ GSM carrier experience flat fading or frequency-selective fading on this channel?",
+          "title": "MRC vs SC output SNR",
+          "problem": "A 3-branch diversity receiver measures branch linear SNRs of $4$, $6$, and $10$. Compare output SNR under SC vs MRC.",
           "steps": [
-            "Compute the carrier wavelength at $f = 1800\\text{ MHz} = 1.8 \\times 10^9\\text{ Hz}$: $\\lambda = \\frac{c}{f} = \\frac{3 \\times 10^8}{1.8 \\times 10^9} = 0.1667\\text{ m} = 16.67\\text{ cm}$.",
-            "For spatial diversity at a mobile unit surrounded by local scatterers, antennas must be separated by at least $\\lambda/2$: $d_{\\min} = \\frac{16.67\\text{ cm}}{2} \\approx 8.33\\text{ cm}$.",
-            "Calculate the channel's coherence bandwidth using $\\sigma_\\tau = 0.5\\ \\mu\\text{s} = 0.5 \\times 10^{-6}\\text{ s}$: $B_c \\approx \\frac{1}{5\\,\\sigma_\\tau} = \\frac{1}{5 \\times 0.5 \\times 10^{-6}} = 400\\text{ kHz}$.",
-            "Compare the signal bandwidth ($B_s = 200\\text{ kHz}$) against $B_c = 400\\text{ kHz}$: since $B_s < B_c$, all frequency components of the $200\\text{ kHz}$ carrier fade together, so the channel exhibits **flat fading** (minimal ISI)."
+            "Selection Combining (SC): $\\max(4, 6, 10) = 10$ ($10\\text{ dB}$).",
+            "Maximal Ratio Combining (MRC): $4 + 6 + 10 = 20$ ($13.01\\text{ dB}$ — double the SNR of SC!)."
           ],
-          "takeaway": "At $1.8\\text{ GHz}$, half a wavelength is just $8.3\\text{ cm}$—compact enough to fit two diversity antennas inside a smartphone chassis. Checking $B_s$ against $B_c$ immediately tells you whether multipath will cause ISI."
+          "takeaway": "MRC sums linear SNRs (never sum dB values directly!)."
+        },
+        {
+          "title": "Zero-Forcing vs MMSE at a spectral null",
+          "problem": "Why does MMSE outperform Zero-Forcing when a channel has $|H_c(f_0)| \\approx 0$?",
+          "steps": [
+            "At $|H_c(f_0)| \\to 0$, $H_{\\text{ZF}}(f_0) = 1/H_c(f_0) \\to \\infty$, amplifying receiver thermal noise massively.",
+            "In $H_{\\text{MMSE}} = H_c^*/(|H_c|^2 + N_0/E_s)$, the noise term $N_0/E_s$ keeps the denominator strictly positive, preventing noise explosion."
+          ],
+          "takeaway": "ZF kills ISI at all costs; MMSE balances ISI against noise enhancement."
         }
       ],
       "commonMistakes": [
-        "**Thinking Zero-Forcing Is Always Better Because It Eliminates ISI:** While ZF drives ISI strictly to zero, it blindly inverts spectral nulls ($1/H_c(f)$), blowing up receiver noise. In real noisy channels, MMSE and DFE consistently achieve lower bit error rates.",
-        "**Confusing Interleaving with Space or Frequency Diversity:** Interleaving reorders bits across time so burst errors from a fade are spread across multiple FEC codewords; it is a classic form of **time diversity**, not frequency or space diversity.",
-        "**Adding dB Values Directly in MRC:** The MRC formula $\\text{SNR}_{\\text{MRC}} = \\sum \\text{SNR}_i$ applies to **linear** SNR ratios, never decibels! Adding $10\\text{ dB} + 10\\text{ dB}$ does not give $20\\text{ dB}$—it gives $10 + 10 = 20$ linear, which is $13\\text{ dB}$."
+        "**Adding dB values directly in MRC.** Convert each branch SNR from dB to linear, sum them, then convert back to dB.",
+        "**Confusing LMS ($O(N)$, slow) and RLS ($O(N^2)$, fast) adaptive equalizers.**",
+        "**Forgetting that interleaving provides TIME diversity** against burst fades."
       ],
       "keyPoints": [
-        "Multipath RMS delay spread ($\\sigma_\\tau$) causes Inter-Symbol Interference (ISI) when symbol duration $T_s < \\sigma_\\tau$ (equivalently, signal bandwidth $B_s > B_c$).",
-        "Linear equalizers: Zero-Forcing ($H_{\\text{ZF}}(f) = 1/H_c(f)$) removes ISI completely but amplifies noise at spectral nulls; MMSE balances ISI cancellation against noise amplification.",
-        "Non-linear equalizers: Decision Feedback Equalizer (DFE) subtracts post-cursor ISI using past decisions with minimal noise enhancement; MLSE (Viterbi algorithm) is optimal but computationally heavy.",
-        "Adaptive equalizers: LMS is simple with $O(N)$ complexity and slower convergence; RLS converges much faster at $O(N^2)$ complexity. RAKE receivers combine resolvable CDMA multipath fingers.",
-        "Diversity provides independent replicas across Space (antennas $\\ge \\lambda/2$ apart), Frequency ($\\Delta f > B_c$), Time ($\\Delta t > T_c$), or Polarization (orthogonal H/V); MIMO extends spatial diversity and multiplexing.",
-        "Interleaving scrambles bit/symbol order to break up burst errors across FEC codewords, serving as practical time diversity.",
-        "Combining performance ranking is strictly $\\text{MRC} > \\text{EGC} > \\text{SC}$, with MRC summing linear branch SNRs: $\\text{SNR}_{\\text{MRC}} = \\sum_{i=1}^M \\text{SNR}_i$."
+        "$B_c \\approx 1/(5\\sigma_\\tau)$; $B_s > B_c \\implies$ frequency-selective fading (ISI).",
+        "ZF $= 1/H_c(f)$ (amplifies noise at nulls); MMSE $= H_c^*/(|H_c|^2 + N_0/E_s)$; DFE cancels post-cursor ISI.",
+        "Diversity ranking: $\\text{MRC} > \\text{EGC} > \\text{SC}$; $\\text{SNR}_{\\text{MRC}} = \\sum \\text{SNR}_i$; Interleaving = time diversity."
       ],
       "formulas": [
         "Zero-Forcing Equalizer: $H_{\\text{ZF}}(f) = \\frac{1}{H_c(f)}$",
@@ -251,109 +207,94 @@
       "code": "AEiE0903",
       "title": "Switching systems and Traffic engineering",
       "summary": "Covers space-division and time-division telecom switches (TSI, T-S-T), signaling architectures (CAS vs. CCS/SS7), GSM core nodes, Erlang traffic metrics, and Erlang-B vs. Erlang-C blocking models.",
-      "bigPicture": "If a city has $100{,}000$ telephone subscribers, running a direct copper wire between every possible pair would require nearly five billion wires—an impossible tangle of copper. A **telephone exchange (switch)** solves this by bringing every subscriber into a central hub and dynamically stitching temporary paths only while two people are actually talking. Yet even inside the exchange, we never build enough trunks for all $100{,}000$ people to call simultaneously—because statistically, they never do. **Traffic engineering**, invented by Danish mathematician A. K. Erlang, gives telecom engineers the exact mathematical tools to size exchanges and trunks so that calls almost never get blocked during the busiest hour of the day without wasting millions on idle hardware.",
+      "bigPicture": "Telecom switching and traffic theory let exchanges serve hundreds of thousands of subscribers over a fraction of the trunks — using T-S-T digital matrices and Erlang's queueing formulas to guarantee low blocking during peak busy hours.",
       "sections": [
         {
-          "heading": "Space-Division Switching: From Crosspoint Matrices to Multi-Stage Fabrics",
+          "heading": "Digital switching matrices: Space, Time and T-S-T exchanges",
           "body": [
-            "The earliest electronic exchanges used **space-division switching**, where each active call occupied a dedicated physical wire path through a grid of electronic switches called a **crosspoint matrix**. Connecting $N$ inlets to $N$ outlets in a single-stage non-blocking matrix requires $N^2$ crosspoints. For $N = 10$ lines, $100$ crosspoints is trivial; for an exchange serving $N = 10{,}000$ subscribers, $N^2 = 100{,}000{,}000$ crosspoints—absurdly expensive, especially since at most $N$ of those crosspoints can ever be closed at once!",
-            "Engineers slashed hardware cost using **multi-stage switching networks** (such as three-stage **Clos networks**), which break one giant matrix into small input, intermediate, and output switch stages linked by shared internal junctors. Because only a fraction of subscribers are on a call at any moment, sharing intermediate paths reduces crosspoints by orders of magnitude. The trade-off is **internal blocking**: if all intermediate paths between an input block and output block are busy, a call can be blocked even though the destination phone is idle. Charles Clos proved in 1953 that a symmetrical 3-stage switch with $n$-line input/output blocks becomes **strictly non-blocking** whenever the number of center-stage switches satisfies $k \\ge 2n - 1$."
+            "A telephone exchange connects any of $N$ incoming lines to any of $N$ outgoing lines. A single-stage $N\\times N$ crossbar requires $N^2$ crosspoints — infeasible for $N = 100{,}000$. **Multi-stage switching** slashes crosspoints while keeping blocking near zero (Clos theorem).",
+            "Modern digital PCM exchanges combine two primitives: a **Space (S) switch** routes samples between different physical highways within the *same* time slot, while a **Time (T) switch (Time-Slot Interchange, TSI)** writes incoming TDM samples into RAM and reads them out in a different time slot. Cascading them yields **T-S-T** or **S-T-S** networks; **T-S-T** dominates modern exchanges because RAM-based T-stages are far cheaper, denser, and easier to scale than crossbar S-stages."
           ],
-          "analogy": "A single-stage crosspoint switch is like building a private direct highway from every house in Kathmandu to every other house. A multi-stage switch is a real road network: local neighborhood streets merge onto shared ring roads (intermediate stages) and branch back out to destinations—far cheaper to build, with occasional congestion only during rush hour."
+          "diagram": "tst_switch"
         },
         {
-          "heading": "Time-Division Switching (TSI) and Hybrid T-S-T Fabrics",
+          "heading": "Teletraffic engineering: Erlangs, CCS and Grade of Service",
           "body": [
-            "Once telephone networks digitized voice into $64\\text{ kbps}$ PCM streams and bundled $24$ (T1) or $30$ (E1) calls onto a single wire using TDM frames, engineers realized they didn't need physical crosspoints at all—they could switch calls *in time* using memory! A **Time Slot Interchange (TSI)** switch writes each incoming PCM time slot sequentially into a **speech RAM buffer** and then reads those memory locations out in a different order dictated by a **control memory**. If Caller A arrives in time slot $3$ and wants to talk to Caller B on time slot $17$, the control memory simply reads address $3$ when outgoing slot $17$ arrives.",
-            "A single TSI is limited by RAM access speed: if a frame lasts $125\\ \\mu\\text{s}$ ($8000\\text{ frames/s}$) and each slot requires one write and one read, RAM speed caps the maximum number of channels a single TSI can serve. To build massive digital exchanges handling tens of thousands of trunks, engineers combine time (T) and space (S) stages into **hybrid switching fabrics**—most famously **T-S-T (Time-Space-Time)** and **S-T-S (Space-Time-Space)**. In a T-S-T switch, incoming T-stages shift calls to a free internal time slot, a time-multiplexed space switch routes them across highways during that slot, and outgoing T-stages place them in the destination's time slot. T-S-T is far more widely deployed than S-T-S because modern digital RAM (T-stages) is cheaper and scales better than high-speed space gates."
-          ],
-          "code": {
-            "language": "pseudocode",
-            "caption": "Time Slot Interchange (TSI) Sequential-Write / Random-Read Operation",
-            "snippet": "// Frame contains M time slots (every 125 microseconds)\n// Phase 1: Write incoming TDM slots sequentially into Speech RAM\nfor slot = 0 to M - 1:\n    SpeechRAM[slot] = IncomingTDM[slot]\n\n// Phase 2: Read out in permuted order using Control Memory\nfor out_slot = 0 to M - 1:\n    src_slot = ControlMem[out_slot]     // e.g., ControlMem[17] = 3\n    OutgoingTDM[out_slot] = SpeechRAM[src_slot]"
-          }
+            "Networks cannot afford a dedicated trunk for every subscriber simultaneously — they rely on statistical sharing. **Traffic Intensity ($A$)**, measured in dimensionless **Erlangs** (1 Erlang = one circuit occupied continuously for 1 hour = **36 CCS**, where $1\\text{ CCS} = 100$ call-seconds/hr), equals call arrival rate $\\lambda$ times mean holding time $h$ (in matching time units!):",
+            "$$A = \\lambda \\cdot h \\;\\text{ Erlangs}, \\qquad 1\\text{ Erlang} = 36\\text{ CCS}, \\qquad \\text{GoS} = \\frac{\\text{Blocked Calls}}{\\text{Total Offered Calls}} \\tag{9.5}$$",
+            "Busy-Hour Call Attempts (BHCA) and **Grade of Service (GoS)** (blocking probability, typically $0.01$ or $1\\%$ in PSTN) size the number of trunks $C$."
+          ]
         },
         {
-          "heading": "Signaling Architectures (CAS vs. CCS/SS7) and GSM Core Entities",
+          "heading": "Erlang-B (Lost Calls Cleared) vs Erlang-C (Lost Calls Delayed)",
           "body": [
-            "Switching voice paths is only half the story; exchanges must also exchange control messages—dialed digits, ringback tones, busy signals, and billing triggers—known as **signaling**. Older networks used **Channel Associated Signaling (CAS)**, which sent control tones or 'robbed bits' directly inside the voice channel itself. CAS was slow, consumed voice bandwidth, could not transmit signaling while a call was active without interrupting speech, and was vulnerable to fraud (phone phreakers mimicking in-band tones). Modern telecom networks replaced CAS with **Common Channel Signaling (CCS)**—standardized globally as **SS7 (Signaling System No. 7)**—which strips all control messages off the voice trunks and routes them across a dedicated, high-speed, out-of-band packet network. CCS slashes call setup time from seconds to milliseconds and enables advanced features like Caller ID, toll-free lookup, and mobile roaming.",
-            "In **GSM cellular core networks**, SS7 signaling coordinates three vital nodes that keep mobile users reachable anywhere on Earth. The **MSC (Mobile Switching Center)** is the brain and voice switch of a region, setting up calls, managing handovers, and connecting to the PSTN. The **HLR (Home Location Register)** is the master permanent database storing every home subscriber's profile, phone number, services, and current general location. Whenever a user roams into a new MSC's territory, that MSC's **VLR (Visitor Location Register)** temporarily downloads a copy of the subscriber's profile from their HLR so local calls can be switched instantly without querying the home network on every ring."
+            "For Poisson call arrivals and exponential holding times across $C$ trunks carrying offered traffic $A$ Erlangs, two landmark formulas govern system dimensioning:",
+            "**Erlang-B (Blocked Calls Cleared — no waiting queue):** if all $C$ trunks are busy, a new call is immediately dropped/blocked (PSTN trunks, cellular voice channels):",
+            "$$B(C, A) = \\frac{A^C / C!}{\\sum_{k=0}^{C} A^k / k!} \\tag{9.6}$$",
+            "**Erlang-C (Blocked Calls Delayed — infinite queue):** if all $C$ agents are busy, callers wait in a queue (call centers, customer support desks), requiring utilization $\\rho = A/C < 1$ for queue stability. **Carried traffic** is $A_c = A(1 - B)$."
           ],
           "table": {
-            "caption": "Channel Associated Signaling (CAS) vs. Common Channel Signaling (CCS / SS7)",
-            "headers": ["Feature", "Channel Associated Signaling (CAS)", "Common Channel Signaling (CCS / SS7)"],
+            "caption": "Erlang-B vs Erlang-C traffic models",
+            "headers": [
+              "Model",
+              "When all $C$ servers busy",
+              "Typical application"
+            ],
             "rows": [
-              ["Signaling Path", "In-band / robbed-bit inside voice channel", "Dedicated out-of-band packet signaling network"],
-              ["Call Setup Speed", "Slow (several seconds)", "Very fast (fractions of a second)"],
-              ["Mid-Call Signaling", "Disrupts or unavailable during speech", "Fully supported anytime without disturbing voice"],
-              ["Services & Security", "Limited features; vulnerable to tone spoofing", "Supports Caller ID, roaming, SMS, IN; highly secure"]
-            ]
-          }
-        },
-        {
-          "heading": "Teletraffic Engineering: Busy Hour, Erlangs, and Grade of Service",
-          "body": [
-            "Telecom demand fluctuates wildly across a $24\\text{-hour}$ day—quiet at 3 AM, surging at 10 AM when offices open or on Dashain morning when families call home. Engineers never design for the daily average (which would crash every morning) nor for the absurd worst case where every citizen calls at once. Instead, they dimension links for the **Busy Hour**: the continuous $60\\text{-minute}$ window with the highest average traffic intensity.",
-            "Offered **traffic intensity ($A$)** is measured in dimensionless **Erlangs** and defined as the product of the average call arrival rate ($\\lambda$) and the mean call holding time ($h$): $$A = \\lambda \\cdot h$$ Physically, **$1\\text{ Erlang}$** represents a single circuit kept continuously busy for $1\\text{ full hour}$ (for example, $1$ call lasting $60\\text{ minutes}$, or $20$ calls lasting $3\\text{ minutes}$ each). In North American telecom practice, traffic is also expressed in **CCS (Centum Call Seconds, or hundred call-seconds per hour)**; since $1\\text{ hour} = 3600\\text{ seconds} = 36 \\times 100\\text{ s}$, we have the exact conversion **$1\\text{ Erlang} = 36\\text{ CCS}$**. Network quality during the busy hour is measured by **Grade of Service (GoS)**—the fraction of offered calls that are blocked or delayed: $$\\text{GoS} = \\frac{\\text{Blocked Calls}}{\\text{Total Offered Calls}}$$ Note the counterintuitive phrasing: a *smaller* GoS (e.g., $0.01$ or $1\\%$ blocking) represents *better* service than a larger GoS ($0.05$ or $5\\%$)."
-          ],
-          "analogy": "Think of a bank with $C$ teller windows during the busiest hour of the day. If $30$ customers arrive per hour ($\\lambda$) and each takes $6\\text{ minutes}$ ($0.1\\text{ hr}$) at the counter ($h$), the offered workload is $A = 30 \\times 0.1 = 3\\text{ Erlangs}$—meaning on average $3$ tellers are constantly busy. You still need *more* than $3$ tellers to handle random surges without turning customers away!"
-        },
-        {
-          "heading": "Congestion Models: Erlang-B vs. Erlang-C",
-          "body": [
-            "Once you know the offered traffic $A$ (in Erlangs) and the number of available trunks/channels $C$, how do you predict the blocking probability? It depends on what happens to a caller when all $C$ trunks are full. In a **Lost Calls Cleared (LCC)** system—such as cellular radio channels or inter-exchange PSTN trunks—a caller who finds all circuits busy immediately hears a fast-busy tone and is dropped (no waiting queue). This behavior is governed by the **Erlang-B formula**: $$B(C, A) = \\frac{\\frac{A^C}{C!}}{\\sum_{k=0}^{C} \\frac{A^k}{k!}}$$ Because blocked calls leave immediately, carried traffic is $A_c = A(1 - B)$.",
-            "In contrast, a **Lost Calls Delayed (LCD)** system—such as a customer-support call center or helpdesk—places excess callers into a waiting queue with hold music until an agent becomes free. This is governed by the **Erlang-C formula**: $$C(C, A) = \\frac{\\frac{A^C}{C!} \\cdot \\frac{C}{C - A}}{\\sum_{k=0}^{C-1} \\frac{A^k}{k!} + \\frac{A^C}{C!} \\cdot \\frac{C}{C - A}}$$ Notice the denominator term $(C - A)$: an Erlang-C queue is only stable when $A < C$ (average traffic strictly below total capacity); otherwise the waiting line grows to infinity. For the same $A$ and $C$, Erlang-C always predicts a higher probability of congestion than Erlang-B because queued callers stay in the system and keep circuits busy."
-          ],
-          "table": {
-            "caption": "Erlang-B vs. Erlang-C Teletraffic Models",
-            "headers": ["Property", "Erlang-B (Lost Calls Cleared)", "Erlang-C (Lost Calls Delayed)"],
-            "rows": [
-              ["When All $C$ Trunks Are Busy", "Blocked call is dropped immediately", "Call waits in a queue until a trunk is free"],
-              ["Queue Buffer", "None (zero waiting)", "Infinite queue assumed"],
-              ["Stability Condition", "Works for any $A > 0$", "Requires $A < C$ (else queue explodes)"],
-              ["Typical Applications", "PSTN trunks, cellular radio channels", "Call centers, customer support queues"]
+              [
+                "**Erlang-B**",
+                "Call is **Blocked / Dropped** (no queue)",
+                "PSTN trunks, cellular channels"
+              ],
+              [
+                "**Erlang-C**",
+                "Call is **Queued / Delayed** (waits)",
+                "Call centers, help desks ($A < C$)"
+              ]
             ]
           }
         }
       ],
       "workedExamples": [
         {
-          "title": "Busy-Hour Traffic Intensity, CCS Conversion, and Grade of Service",
-          "problem": "During the busy hour, a local telephone exchange receives $\\lambda = 120\\text{ calls/hour}$ with a mean holding time of $h = 3\\text{ minutes}$. Out of these $120$ calls, $3$ calls fail to find a free outgoing trunk and are blocked. Find (a) the offered traffic intensity in Erlangs and CCS, (b) the Grade of Service (GoS), and (c) the carried traffic in Erlangs.",
+          "title": "Traffic intensity in Erlangs and CCS",
+          "problem": "During the busy hour, an exchange receives $\\lambda = 300$ calls/hour with an average holding time of $h = 3$ minutes. Find offered traffic $A$ in Erlangs and CCS.",
           "steps": [
-            "Convert the mean holding time $h$ into hours so it matches the arrival rate $\\lambda$ (calls/hour): $h = \\frac{3\\text{ min}}{60\\text{ min/hr}} = 0.05\\text{ hours}$.",
-            "Compute offered traffic intensity: $A = \\lambda \\cdot h = 120 \\times 0.05 = 6\\text{ Erlangs}$.",
-            "Convert Erlangs to CCS using $1\\text{ Erlang} = 36\\text{ CCS}$: $A_{\\text{CCS}} = 6 \\times 36 = 216\\text{ CCS}$.",
-            "Compute Grade of Service: $\\text{GoS} = \\frac{\\text{Blocked Calls}}{\\text{Total Offered Calls}} = \\frac{3}{120} = 0.025$ (or $2.5\\%$).",
-            "Compute carried traffic (traffic actually served by the trunks): $A_c = A(1 - \\text{GoS}) = 6(1 - 0.025) = 5.85\\text{ Erlangs}$."
+            "Convert holding time to hours: $h = 3 / 60 = 0.05\\text{ hours}$.",
+            "$A = \\lambda \\cdot h = 300 \\times 0.05 = 15\\text{ Erlangs}$.",
+            "In CCS: $15 \\times 36 = 540\\text{ CCS}$."
           ],
-          "takeaway": "Always align time units before multiplying $\\lambda \\cdot h$—forgetting to divide minutes by $60$ is the single most common exam slip. Also notice that carried traffic is always strictly less than offered traffic whenever blocking occurs."
+          "takeaway": "Always match units of $\\lambda$ and $h$ (calls/hr × hr, or calls/min × min)!"
         },
         {
-          "title": "Erlang-B Blocking Probability for a Small Trunk Group",
-          "problem": "A small remote base station has $C = 3$ voice channels serving an offered busy-hour traffic of $A = 2\\text{ Erlangs}$ under a Lost Calls Cleared (LCC) policy. Calculate the blocking probability (GoS) using the Erlang-B formula.",
+          "title": "Erlang-B blocking probability for $C = 2$ trunks",
+          "problem": "A small office PBX has $C = 2$ outgoing trunks and offered traffic $A = 1$ Erlang. Compute the Erlang-B blocking probability $B(2, 1)$.",
           "steps": [
-            "Write out the Erlang-B formula for $C = 3$ and $A = 2$: $B(3, 2) = \\frac{2^3 / 3!}{\\frac{2^0}{0!} + \\frac{2^1}{1!} + \\frac{2^2}{2!} + \\frac{2^3}{3!}}$.",
-            "Evaluate each term in the summation: $\\frac{2^0}{0!} = 1$, $\\frac{2^1}{1!} = 2$, $\\frac{2^2}{2!} = \\frac{4}{2} = 2$, and $\\frac{2^3}{3!} = \\frac{8}{6} = 1.333$.",
-            "Sum the denominator terms: $1 + 2 + 2 + 1.333 = 6.333$.",
-            "Divide the numerator ($1.333$) by the denominator ($6.333$): $B(3, 2) = \\frac{1.333}{6.333} = \\frac{4}{19} \\approx 0.2105$ (or $21.05\\%$ blocking)."
+            "Numerator: $A^2/2! = 1^2 / 2 = 0.5$.",
+            "Denominator: $1 + \\frac{1^1}{1!} + \\frac{1^2}{2!} = 1 + 1 + 0.5 = 2.5$.",
+            "$B(2, 1) = \\frac{0.5}{2.5} = 0.20$ ($20\\%$ of calls blocked)."
           ],
-          "takeaway": "Even though $3$ channels exceed the average demand of $2\\text{ Erlangs}$, over $21\\%$ of callers are blocked because random call arrivals bunch together! This illustrates **trunking efficiency**: small channel groups require huge over-provisioning, whereas large groups of $50\\text{–}100$ trunks achieve $< 1\\%$ blocking at much higher utilization."
+          "takeaway": "Carried traffic $= A(1 - B) = 1(0.8) = 0.8$ Erlangs."
+        },
+        {
+          "title": "Grade of Service from call counts",
+          "problem": "Out of $2{,}500$ calls offered in a busy hour, $50$ are blocked. Find GoS and carried calls.",
+          "steps": [
+            "$\\text{GoS} = \\frac{50}{2500} = 0.02$ ($2\\%$ blocking).",
+            "Carried calls $= 2500 - 50 = 2{,}450$ calls."
+          ],
+          "takeaway": "Lower GoS means *better* service (e.g., $\\text{GoS} = 0.005$ beats $0.02$)."
         }
       ],
       "commonMistakes": [
-        "**Forgetting Unit Conversion in $A = \\lambda \\cdot h$:** Multiplying $\\lambda$ in calls/hour directly by $h$ in minutes inflates the Erlang answer by $60\\times$. Always convert both to the same time unit (hours or seconds).",
-        "**Thinking Higher GoS Means Better Quality:** Grade of Service is a *blocking probability*, not a quality score! A GoS of $0.01$ ($1\\%$ blocking) is five times better than a GoS of $0.05$ ($5\\%$ blocking).",
-        "**Mixing Up Erlang-B and Erlang-C:** Use **Erlang-B** when blocked callers are *dropped* (no queue, e.g., cellular trunks), and **Erlang-C** when blocked callers *wait in a queue* (e.g., call centers)."
+        "**Forgetting to convert holding time from minutes to hours** when $\\lambda$ is in calls/hour.",
+        "**Swapping Erlang-B (Blocked/dropped) and Erlang-C (Call-center queued).**",
+        "**Thinking higher GoS means better quality.** GoS is *blocking probability*, so smaller GoS is better."
       ],
       "keyPoints": [
-        "Space-division switching uses physical crosspoints (single-stage $N \\times N$ needs $N^2$ crosspoints; multi-stage Clos networks slash hardware cost); Time-division switching uses Time Slot Interchange (TSI) with RAM buffers.",
-        "Large digital exchanges combine time and space stages into T-S-T (Time-Space-Time, most widely used) or S-T-S switching fabrics.",
-        "Channel Associated Signaling (CAS) carries signaling inside the voice path (slow, in-band/robbed-bit); Common Channel Signaling (CCS, e.g., SS7) uses a dedicated out-of-band packet signaling network.",
-        "Busy Hour is the continuous $60\\text{-minute}$ period with peak traffic; Traffic Intensity ($A = \\lambda h$) is measured in Erlangs, where $1\\text{ Erlang} = 36\\text{ CCS}$ (one circuit continuously busy for $1\\text{ hour}$).",
-        "Grade of Service (GoS) is the probability of call blocking or delay during the busy hour; a smaller GoS value indicates better network quality.",
-        "Erlang-B models Lost Calls Cleared (LCC, blocked calls dropped immediately with no queue); Erlang-C models Lost Calls Delayed (LCD, blocked calls wait in a queue, e.g., call centers).",
-        "GSM core nodes: MSC (Mobile Switching Center) handles call switching and handovers; HLR (Home Location Register) stores permanent subscriber data; VLR (Visitor Location Register) holds temporary roaming user data."
+        "T-S-T digital exchanges dominate over S-T-S because RAM-based Time stages are cheap and scalable.",
+        "$A = \\lambda h$ Erlangs; $1\\text{ Erlang} = 36\\text{ CCS}$; $\\text{GoS} = \\text{Blocked}/\\text{Offered}$.",
+        "Erlang-B = blocked/dropped (no queue); Erlang-C = queued/delayed (call centers)."
       ],
       "formulas": [
         "Traffic Intensity (Erlangs): $A = \\lambda \\cdot h$ ($\\lambda =$ arrival rate, $h =$ mean holding time)",
@@ -372,104 +313,105 @@
       "code": "AEiE0904",
       "title": "Data communication switching techniques",
       "summary": "Compares circuit, message, and packet switching (datagram vs. virtual circuit, ATM/Frame Relay), ISDN channel structures (BRI/PRI), multiple access schemes (FDMA/TDMA/CDMA/OFDMA), and spread-spectrum systems.",
-      "bigPicture": "Voice and computer data have opposite personalities. A phone call is steady and predictable—talking at a constant $64\\text{ kbps}$—while computer traffic is wildly bursty: you click a link, download a megabyte in a blink, and then sit idle reading the page for two minutes. Giving every web surfer a dedicated private telephone circuit wastes over $95\\%$ of the network's bandwidth on silence. Data communication engineering therefore evolved from rigid circuit switching to agile **packet switching**, bridged the legacy copper world with **ISDN**, and invented clever **multiple access** and **spread-spectrum** techniques so thousands of bursty users can share the same wire or radio channel simultaneously.",
+      "bigPicture": "Data switching bridged legacy voice trunks and modern broadband: ISDN digitized copper access, ATM proved fast fixed-cell virtual-circuit switching, and spread spectrum unlocked jam-resistant CDMA wireless.",
       "sections": [
         {
-          "heading": "Circuit Switching, Message Switching, and Packet Switching",
+          "heading": "Circuit, message, packet switching and ATM fixed-size cells",
           "body": [
-            "Networks transfer data across intermediate nodes using three fundamental paradigms. **Circuit switching** (classic PSTN) operates in three strict phases: **(1) Circuit Establishment**, **(2) Data Transfer**, and **(3) Circuit Disconnection**. Once established, the entire physical bandwidth is reserved exclusively for that session—guaranteeing constant, low-jitter delivery, but leaving the link completely wasted during pauses. **Message switching** (used in early telegraph and email relays) eliminated circuit setup by sending an entire message as one unit from node to node using **store-and-forward**: each switch stores the whole message on disk before forwarding it. While it improved link sharing, giant messages clogged buffers and caused terrible interactive delays.",
-            "**Packet switching** kept the store-and-forward idea but chopped messages into small, bounded **packets** (typically a few hundred to $1500\\text{ bytes}$). Because packets are tiny, they sit in fast RAM rather than disk, and a network can **pipeline** them—sending Packet 1 over Hop 2 while Packet 2 is still crossing Hop 1. Even better, links are shared on demand via **statistical multiplexing**: when User A pauses to read a webpage, User B's packets immediately fill the idle link. Packet switching maximizes bandwidth efficiency for bursty internet traffic at the cost of variable queuing delay (**jitter**) and per-packet header overhead."
-          ],
-          "analogy": "Circuit switching is like reserving an entire private highway lane from Kathmandu to Pokhara just for your car—smooth and guaranteed, even if you pull over for tea. Packet switching is normal public traffic: cargo is broken into standard trucks that share the highway dynamically with everyone else, using the asphalt far more efficiently though occasional traffic jams add variable delay.",
-          "table": {
-            "caption": "Comparison of Circuit, Message, and Packet Switching",
-            "headers": ["Characteristic", "Circuit Switching", "Message Switching", "Packet Switching"],
-            "rows": [
-              ["Dedicated Physical Path", "Yes (3 phases)", "No", "No (dynamically shared)"],
-              ["Store-and-Forward", "No", "Yes (whole message, disk)", "Yes (small packets, RAM)"],
-              ["Bandwidth Efficiency", "Low for bursty data", "High", "Very high (statistical multiplexing)"],
-              ["Delay & Jitter", "Setup delay; constant low jitter", "Very high & unpredictable", "Low pipelined delay; variable jitter"]
-            ]
-          }
-        },
-        {
-          "heading": "Datagram vs. Virtual Circuit Packet Switching (IP, Frame Relay, ATM)",
-          "body": [
-            "Packet switching splits into two architectural philosophies. In **connectionless Datagram switching** (the foundation of the **IP internet**), there is no setup phase: every packet carries the full destination IP address and is routed completely independently by each router. If a link fails mid-transfer, routers instantly detour later packets around the break, giving remarkable resilience—but packets can take different routes and arrive out of order, leaving the destination (e.g., TCP) to reassemble them.",
-            "In **connection-oriented Virtual Circuit (VC) switching** (used by **X.25, Frame Relay, and ATM**), a brief signaling handshake establishes a logical path before data flows, assigning a short **Virtual Circuit Identifier (VCI)** at each hop. Every packet in the session carries only that compact VCI instead of a full destination address, so switches forward packets rapidly along the exact same pre-computed path, guaranteeing **in-order delivery** and easier Quality of Service (QoS) reservation. **Frame Relay** carries variable-length Layer $2$ frames with lightweight error checking for enterprise WANs, while **ATM (Asynchronous Transfer Mode)** slices all voice, video, and data into tiny, fixed-size **$53\\text{-byte}$ cells** ($5\\text{-byte}$ header + $48\\text{-byte}$ payload) so hardware switches can forward them with ultra-low, deterministic jitter."
-          ],
-          "table": {
-            "caption": "Datagram vs. Virtual Circuit Packet Switching",
-            "headers": ["Feature", "Datagram (Connectionless)", "Virtual Circuit (Connection-Oriented)"],
-            "rows": [
-              ["Path Setup Phase", "None", "Required before data transfer"],
-              ["Header Addressing", "Full source & destination address", "Short local VC identifier (VCI/DLCI)"],
-              ["Packet Ordering", "May arrive out of order", "Guaranteed in-order delivery"],
-              ["Fault Resilience", "High (reroutes around failed links)", "Lower (broken link tears down VC)"],
-              ["Examples", "IPv4 / IPv6", "ATM ($53\\text{-byte}$ cells), Frame Relay, X.25"]
-            ]
-          }
-        },
-        {
-          "heading": "ISDN Architecture: Basic Rate (BRI) vs. Primary Rate (PRI)",
-          "body": [
-            "Before broadband DSL and fiber existed, telecom operators created **ISDN (Integrated Services Digital Network)** to carry end-to-end digital voice, fax, and data simultaneously over ordinary copper telephone lines. ISDN builds all its services from two channel types: the **$B$ (Bearer) channel**, which is *always* **$64\\text{ kbps}$** and carries user voice or data, and the **$D$ (Delta) channel**, which carries out-of-band call signaling (and low-rate packet data).",
-            "ISDN defines two standard subscriber interfaces. **BRI (Basic Rate Interface)** targets homes and small offices with **$2B + D$**: two $64\\text{ kbps}$ $B$-channels plus one **$16\\text{ kbps}$** $D$-channel, yielding $2(64) + 16 = 144\\text{ kbps}$ of usable payload (adding $48\\text{ kbps}$ of framing and synchronization yields a **$192\\text{ kbps}$** total physical line rate). You could literally talk on one $B$-channel while browsing the web on the other! **PRI (Primary Rate Interface)** targets enterprise PBXs and ISPs with a full **$64\\text{ kbps}$** $D$-channel: in North America and Japan (T1 standard), PRI offers **$23B + D = 1.544\\text{ Mbps}$**; in Europe, Nepal, and most of the world (E1 standard), PRI offers **$30B + D = 2.048\\text{ Mbps}$** (with one extra $64\\text{ kbps}$ slot used for framing)."
+            "Data networks move traffic via three switching paradigms. **Circuit switching** follows three strict phases — **Circuit Establishment, Data Transfer, Circuit Disconnection** — reserving dedicated bandwidth end-to-end. **Message switching** stores and forwards entire messages hop-by-hop (obsolete due to huge disk buffers). **Packet switching** chops data into small packets for pipelined statistical sharing, either **Datagram** (connectionless, each packet routed independently, e.g., IP) or **Virtual Circuit** (connection-oriented path setup using VCIs, in-order delivery, e.g., X.25, Frame Relay, ATM).",
+            "**ATM (Asynchronous Transfer Mode)** bridges voice and data with tiny, **fixed 53-byte cells** (**5-byte header + 48-byte payload**) identified by VPI/VCI labels. Fixed short cells allow deterministic hardware switching and tiny packetization delay for voice/video."
           ]
         },
         {
-          "heading": "Multiple Access Schemes: FDMA, TDMA, CDMA, and OFDMA",
+          "heading": "ISDN: BRI vs PRI and digital hierarchies (E1 / T1)",
           "body": [
-            "Whenever multiple users share a single wireless band or cable medium, a **multiple access** scheme must prevent their signals from colliding. **FDMA** divides the available frequency spectrum into narrow non-overlapping channels, giving each user a private frequency slice separated by **guard bands** to prevent adjacent-channel leakage. **TDMA** lets everyone share one wider frequency band, slicing time into repeating frames and giving each user a brief **time slot**—which saves RF hardware but demands tight clock synchronization and **guard times** so distant users' bursts don't overlap.",
-            "**CDMA** takes a radical approach: every user transmits at the *exact same time* on the *exact same frequency*! Separation happens in code space—each user's data is multiplied by a unique, mathematically **orthogonal pseudorandom spreading code** (like Walsh codes), so a receiver correlating with User A's code recovers User A cleanly while all other users average out to low-level background noise. Modern **$4\\text{G}$ LTE, $5\\text{G}$, and Wi-Fi 6** systems combine frequency and time agility using **OFDMA (Orthogonal Frequency Division Multiple Access)**: the wide channel is sliced into hundreds of tightly packed, mutually orthogonal narrowband subcarriers (no guard bands needed between them!). Because each subcarrier is narrower than the channel's coherence bandwidth ($B_c$), OFDMA naturally resists multipath ISI while dynamically assigning subcarriers to whichever user currently has the best signal on those frequencies."
-          ],
-          "analogy": "Imagine a cocktail party in one room. FDMA puts each pair of speakers in separate soundproof booths (different frequencies). TDMA lets everyone stand in the same room, taking strict 1-second turns speaking (different time slots). CDMA lets everyone talk simultaneously in different languages—you tune into Nepali and treat every other language as faint background murmur."
+            "**ISDN (Integrated Services Digital Network)** digitized the last mile to carry voice, data, and video simultaneously over copper phone lines using **B (Bearer) channels** (always **$64\\text{ kbps}$** for user voice/data) and a **D (Delta) channel** (for out-of-band signaling and control):",
+            "$$\\text{BRI} = 2B + D = 2(64) + 16 = 144\\text{ kbps} \\quad (\\text{line rate } 192\\text{ kbps}) \\tag{9.7}$$",
+            "$$\\text{PRI (E1, Europe/Nepal)} = 30B + D = 2.048\\text{ Mbps}, \\qquad \\text{PRI (T1, North America)} = 23B + D = 1.544\\text{ Mbps} \\tag{9.8}$$",
+            "Note that BRI uses a **$16\\text{ kbps}$** D-channel, whereas PRI uses a **$64\\text{ kbps}$** D-channel."
+          ]
         },
         {
-          "heading": "Spread Spectrum: DSSS, FHSS, and Processing Gain",
+          "heading": "Spread spectrum: DSSS, FHSS and processing gain",
           "body": [
-            "Classic communication theory tries to squeeze a signal into the narrowest bandwidth possible. **Spread-spectrum** techniques deliberately do the exact opposite: they smear a narrowband data signal ($R_b\\text{ bps}$) across a vastly wider radio bandwidth ($W_{\\text{ss}} \\gg R_b$). Why waste bandwidth? First, spreading drops the signal's power spectral density so low it hides beneath the noise floor (low probability of intercept). Second, if a narrowband jammer or interferer hits the channel, the receiver's despreading operation collapses the desired signal back into a narrow peak while *smearing the jammer out* across the entire wide band, rejecting most of its power.",
-            "Two primary methods achieve this. **DSSS (Direct Sequence Spread Spectrum)** multiplies each slow data bit (duration $T_b$) by a high-speed pseudorandom chipping code (chip duration $T_c \\ll T_b$), spreading the spectrum by the ratio $T_b / T_c$. **FHSS (Frequency Hopping Spread Spectrum)** keeps the signal narrowband at any instant, but rapidly hops the carrier frequency across dozens of channels following a pseudorandom sequence known to both transmitter and receiver (used in classic Bluetooth). The immunity gained against interference is quantified by the **Processing Gain (PG)**: $$\\text{PG} = \\frac{W_{\\text{ss}}}{R_b} = \\frac{T_b}{T_c} \\qquad \\text{PG}_{\\text{dB}} = 10\\log_{10}\\left(\\frac{W_{\\text{ss}}}{R_b}\\right)$$ A processing gain of $100$ ($20\\text{ dB}$) means the system can survive a jammer $100$ times stronger in band before failing."
-          ]
+            "**Spread Spectrum** intentionally expands a narrowband signal ($R_b$) across a much wider RF bandwidth ($W_{\\text{ss}}$) using a pseudo-random noise (**PN**) code — conferring jamming resistance, low probability of intercept, multipath rejection, and **CDMA** multi-user sharing. In **DSSS (Direct Sequence)**, data bits are XORed with high-rate PN *chips* (chip duration $T_c \\ll T_b$). In **FHSS (Frequency Hopping)**, the carrier rapidly hops across pseudorandom frequencies (Bluetooth). The interference rejection advantage is the **Processing Gain**:",
+            "$$\\text{PG} = \\frac{W_{\\text{ss}}}{R_b} = \\frac{T_b}{T_c}, \\qquad \\text{PG}_{\\text{dB}} = 10\\log_{10}(\\text{PG}) \\tag{9.9}$$"
+          ],
+          "table": {
+            "caption": "Switching & access technologies summary",
+            "headers": [
+              "Technology",
+              "Unit / Channels",
+              "Rate / Key Number",
+              "Mode"
+            ],
+            "rows": [
+              [
+                "ISDN BRI",
+                "$2B + D$",
+                "$144\\text{ kbps}$ ($192\\text{ kbps}$ line)",
+                "Circuit + Signaling"
+              ],
+              [
+                "ISDN PRI (E1 / T1)",
+                "$30B+D$ / $23B+D$",
+                "$2.048$ / $1.544\\text{ Mbps}$",
+                "TDM Digital Trunk"
+              ],
+              [
+                "ATM",
+                "Fixed cell",
+                "**53 B** (5 B hdr + 48 B payload)",
+                "Virtual Circuit"
+              ],
+              [
+                "DSSS / CDMA",
+                "Chips per bit",
+                "$\\text{PG} = W_{\\text{ss}}/R_b = T_b/T_c$",
+                "Spread Spectrum"
+              ]
+            ]
+          }
         }
       ],
       "workedExamples": [
         {
-          "title": "ISDN BRI/PRI Channel Rates and DSSS Processing Gain",
-          "problem": "(a) Verify the user rate and physical line rate of an ISDN BRI link, and compare the total bit rates of E1 and T1 ISDN PRI links. (b) A DSSS transmitter spreads an $R_b = 10\\text{ kbps}$ data stream across a $W_{\\text{ss}} = 1\\text{ MHz}$ channel. Calculate the Processing Gain (linear and in dB) and the number of chips per bit.",
+          "title": "ISDN BRI vs E1 PRI channel rates",
+          "problem": "Verify the total user payload and line rate of an E1 (32-timeslot) trunk used in Nepal and Europe.",
           "steps": [
-            "For ISDN BRI ($2B + D$), each $B$-channel is $64\\text{ kbps}$ and the BRI $D$-channel is $16\\text{ kbps}$: $\\text{User Rate} = 2(64) + 16 = 144\\text{ kbps}$. Adding $48\\text{ kbps}$ of framing/sync overhead gives a physical line rate of $144 + 48 = 192\\text{ kbps}$.",
-            "For ISDN PRI (E1 standard: $30B + D$ + $1$ framing slot, all $64\\text{ kbps}$): $32 \\times 64\\text{ kbps} = 2048\\text{ kbps} = 2.048\\text{ Mbps}$ (user payload $30B = 1.92\\text{ Mbps}$). For T1 PRI ($23B + D$ plus $8\\text{ kbps}$ framing): $24 \\times 64 + 8 = 1544\\text{ kbps} = 1.544\\text{ Mbps}$.",
-            "Compute DSSS Processing Gain: $\\text{PG} = \\frac{W_{\\text{ss}}}{R_b} = \\frac{1 \\times 10^6\\text{ Hz}}{10 \\times 10^3\\text{ bps}} = 100$.",
-            "Convert Processing Gain to decibels: $\\text{PG}_{\\text{dB}} = 10\\log_{10}(100) = 20\\text{ dB}$. Since $\\text{PG} = T_b / T_c = 100$, each data bit is multiplied by $100$ PN chips."
+            "E1 has $32$ timeslots of $64\\text{ kbps}$ each: $32 \\times 64\\text{ kbps} = 2048\\text{ kbps} = 2.048\\text{ Mbps}$.",
+            "Slot 0 = framing/sync, Slot 16 = $64\\text{ kbps}$ D-channel signaling, remaining $30$ slots = $30B$ user channels ($30 \\times 64 = 1920\\text{ kbps}$)."
           ],
-          "takeaway": "Memorizing $B = 64\\text{ kbps}$, BRI $D = 16\\text{ kbps}$, and PRI $D = 64\\text{ kbps}$ lets you reconstruct every ISDN rate from scratch. Meanwhile, a $20\\text{ dB}$ processing gain explains why GPS and CDMA signals can be recovered even when they arrive buried well below thermal noise."
+          "takeaway": "Nepal/ITU-T uses E1 ($30B+D = 2.048\\text{ Mbps}$); North America uses T1 ($23B+D = 1.544\\text{ Mbps}$)."
         },
         {
-          "title": "Pipelining Advantage of Packet Switching vs. Message Switching",
-          "problem": "A $40{,}000\\text{-bit}$ message must traverse $3$ consecutive links (passing through $2$ store-and-forward switches), each operating at $R = 1\\text{ Mbps}$ (neglect propagation delay and packet header overhead). Compare the total end-to-end transfer time using (a) Message Switching and (b) Packet Switching with $10{,}000\\text{-bit}$ packets.",
+          "title": "DSSS Processing Gain in dB",
+          "problem": "A DSSS system transmits data at $R_b = 10\\text{ kbps}$ using a PN chip rate of $1.28\\text{ Mcps}$. Find the processing gain in linear and dB.",
           "steps": [
-            "For Message Switching, each switch must receive all $40{,}000\\text{ bits}$ before starting transmission on the next link. Transmission time per hop is $T_{\\text{msg}} = \\frac{40{,}000}{10^6} = 40\\text{ ms}$.",
-            "Across $3$ hops sequentially, total message-switching delay is $3 \\times 40\\text{ ms} = 120\\text{ ms}$.",
-            "For Packet Switching, the message is split into $k = 40{,}000 / 10{,}000 = 4$ packets. Transmission time per packet per hop is $T_{\\text{pkt}} = \\frac{10{,}000}{10^6} = 10\\text{ ms}$.",
-            "The first packet reaches the destination after $3$ hops ($3 \\times 10 = 30\\text{ ms}$). Thanks to pipelining, each of the remaining $k - 1 = 3$ packets arrives immediately $10\\text{ ms}$ later: $T_{\\text{total}} = (3 + 4 - 1) \\times 10\\text{ ms} = 60\\text{ ms}$."
+            "$\\text{PG} = \\frac{1.28 \\times 10^6}{10 \\times 10^3} = 128$ chips/bit.",
+            "$\\text{PG}_{\\text{dB}} = 10\\log_{10}(128) \\approx 21.07\\text{ dB}$."
           ],
-          "takeaway": "Simply slicing the message into $4$ packets cut the end-to-end delivery time in half—from $120\\text{ ms}$ down to $60\\text{ ms}$—without increasing link speed at all! That pipelining gain is why modern networks never use raw message switching."
+          "takeaway": "Higher processing gain allows signals to be recovered even *below* the thermal noise floor!"
+        },
+        {
+          "title": "ATM cell overhead percentage",
+          "problem": "Calculate the header overhead percentage of an ATM 53-byte cell.",
+          "steps": [
+            "Header $= 5\\text{ B}$, total cell $= 53\\text{ B}$.",
+            "Overhead $= \\frac{5}{53} \\times 100\\% \\approx 9.43\\%$ (payload efficiency $= 48/53 \\approx 90.57\\%$)."
+          ],
+          "takeaway": "ATM's 53-byte size was a famous ITU compromise between Europe's 32-byte and US's 64-byte payload proposals."
         }
       ],
       "commonMistakes": [
-        "**Confusing BRI and PRI $D$-Channel Speeds:** Every ISDN $B$-channel is $64\\text{ kbps}$, but the $D$-channel is **$16\\text{ kbps}$ in BRI** and **$64\\text{ kbps}$ in PRI**. Mixing them up yields the wrong BRI rate.",
-        "**Thinking Virtual Circuit Switching Is the Same as Circuit Switching:** A Virtual Circuit (like ATM or Frame Relay) is still *packet switching*—it shares physical links via statistical multiplexing and only reserves a logical path, not a dedicated physical wire.",
-        "**Believing Spread Spectrum Increases Spectral Efficiency per Single User:** Spreading widens a single user's bandwidth drastically; its value lies in interference rejection, security, and allowing many CDMA users to share the entire wide band simultaneously."
+        "**Confusing BRI D-channel ($16\\text{ kbps}$) with PRI D-channel ($64\\text{ kbps}$).**",
+        "**Mixing up E1 ($30B+D$, $2.048\\text{ Mbps}$) and T1 ($23B+D$, $1.544\\text{ Mbps}$).**",
+        "**Forgetting ATM cell breakdown: 5 B header + 48 B payload = 53 B total.**"
       ],
       "keyPoints": [
-        "Circuit switching reserves a dedicated end-to-end physical path in $3$ phases (Establishment, Data Transfer, Disconnection); gives low jitter but wastes bandwidth on bursty traffic.",
-        "Packet switching shares links dynamically via statistical multiplexing and pipelining, maximizing bandwidth efficiency for bursty data at the cost of variable delay.",
-        "Datagram packet switching is connectionless (independent routing, may arrive out of order, e.g., IP); Virtual Circuit (VC) switching is connection-oriented (fixed logical path, ordered delivery, e.g., ATM $53\\text{-byte}$ cells, Frame Relay).",
-        "ISDN BRI provides $2B + D = 144\\text{ kbps}$ user rate ($192\\text{ kbps}$ line rate, $D = 16\\text{ kbps}$); PRI provides $23B + D = 1.544\\text{ Mbps}$ (T1) or $30B + D = 2.048\\text{ Mbps}$ (E1), with $D = 64\\text{ kbps}$.",
-        "Spread Spectrum widens signal bandwidth for jamming/interference resistance: DSSS multiplies data by a high-rate PN chipping code; FHSS hops carrier frequencies pseudorandomly; $\\text{PG} = W_{\\text{ss}}/R_b = T_b/T_c$.",
-        "Multiple access: FDMA divides frequency (guard bands); TDMA divides time slots (synchronization); CDMA separates users via orthogonal codes on shared time and frequency.",
-        "OFDMA ($4\\text{G}$ LTE, $5\\text{G}$, Wi-Fi 6) divides bandwidth into orthogonal narrowband subcarriers dynamically allocated to users for high spectral efficiency and multipath immunity."
+        "Circuit switching 3 phases: Establishment, Data Transfer, Disconnection; ATM = 53 B cells (5 hdr + 48 payload).",
+        "ISDN B-channel = $64\\text{ kbps}$; BRI = $2B+D$ ($144\\text{ kbps}$); PRI E1 = $30B+D$ ($2.048\\text{ Mbps}$), T1 = $23B+D$ ($1.544\\text{ Mbps}$).",
+        "Spread spectrum Processing Gain: $\\text{PG} = W_{\\text{ss}}/R_b = T_b/T_c$, $\\text{PG}_{\\text{dB}} = 10\\log_{10}(\\text{PG})$."
       ],
       "formulas": [
         "ISDN BRI: $2B + D = 2(64) + 16 = 144\\text{ kbps}$ (Line rate $= 192\\text{ kbps}$)",
@@ -487,102 +429,97 @@
       "code": "AEiE0905",
       "title": "IP switching",
       "summary": "Details the router lookup bottleneck, Ipsilon IP switching (IFMP/GSMP), MPLS Layer 2.5 label-swapping architecture (LER/LSR/LSP/FEC), IP QoS models (Best-Effort, IntServ, DiffServ), and core IPv4 header mechanics.",
-      "bigPicture": "In the mid-1990s, the internet exploded faster than routers could keep up. Traditional IP routers had to open every single packet, inspect its variable-length destination IP address, and perform a slow **longest-prefix match** against a massive routing table—while ATM hardware switches sat right beside them forwarding fixed-length labels in silicon at wire speed. Engineers asked a brilliant question: *why repeat that expensive IP routing lookup at every single hop along a backbone?* The answer sparked **IP switching** and matured into **MPLS (Multiprotocol Label Switching)**—letting edge routers do the smart IP classification once, slap a short numeric label onto the packet, and let core switches blast packets across the country by simple label swapping.",
+      "bigPicture": "IP Switching and MPLS combine the global intelligence of IP routing with the blazing speed and traffic-engineering precision of fixed-label switching — forming the Layer-2.5 backbone of modern telecom carriers.",
       "sections": [
         {
-          "heading": "The Router Bottleneck and Ipsilon IP Switching (IFMP & GSMP)",
+          "heading": "IPv4 header mechanics and why IP switching emerged",
           "body": [
-            "Every time an IPv4 packet arrives at a conventional router, the router must search a table of hundreds of thousands of IP prefixes to find the longest matching subnet mask—an expensive operation in the 1990s when optical fibers were jumping to gigabit speeds. Meanwhile, ATM switches forwarded cells at lightning speed using a direct hardware table lookup on a short Virtual Circuit Identifier (VCI). **Ipsilon IP Switching** married the intelligence of an IP router with the raw muscle of an ATM switch fabric by stripping away ATM's complex signaling software and putting an IP controller directly in charge of the ATM switch.",
-            "Ipsilon's architecture ran on two specialized protocols. **IFMP (Ipsilon Flow Management Protocol)** allowed adjacent IP switches to bind a recognized IP traffic flow to a specific ATM Virtual Circuit, while **GSMP (General Switch Management Protocol)** allowed the IP routing controller to directly program the underlying ATM hardware switch (setting up cross-connections, reading port stats, and tearing down circuits). The controller classified traffic by duration: **short-lived flows** (like single-packet DNS queries or ICMP pings) simply took the default hop-by-hop IP routing path because setting up a shortcut wasn't worth the overhead. **Long-lived flows** (like large FTP downloads, HTTP streams, or video sessions) triggered IFMP to establish a Layer $2$ ATM shortcut—letting the rest of the flow **cut through** the switch fabric at full wire speed without ever touching the slow IP router CPU."
-          ],
-          "analogy": "Ipsilon IP Switching is like airport customs. A one-time tourist (a short DNS query) walks through the standard passport inspection desk (hop-by-hop IP routing). A frequent airline crew member (a long-lived FTP or video flow) gets issued a fast-track badge (an ATM VC via IFMP) and breezes straight through the express hardware lane."
+            "Traditional Layer-3 IP routers perform **longest-prefix-match** lookup in software/TCAM on every packet, decrement `TTL`, and recompute the **IPv4 header checksum** (validating *only* the $20\\text{–}60\\text{ B}$ IP header, length $= \\text{IHL}\\times 4$, never the payload). In the 1990s, ATM hardware switches forwarded fixed labels orders of magnitude faster than IP routers — motivating **IP Switching** (Ipsilon) to marry IP routing intelligence with fast Layer-2 label switching."
+          ]
         },
         {
-          "heading": "MPLS Architecture (Layer 2.5): LER, LSR, LSP, and FEC",
+          "heading": "Ipsilon IP Switching: IFMP and GSMP",
           "body": [
-            "While Ipsilon's proprietary approach was tied to ATM hardware, the IETF generalized the label-switching revolution into **MPLS (Multiprotocol Label Switching)**, which works over Ethernet, SONET, ATM, or Frame Relay alike. MPLS is famously called a **Layer $2.5$ protocol** because it inserts a tiny **$32\\text{-bit}$ shim header** right between the Layer $2$ (data link) header and the Layer $3$ (IP) header. That $32\\text{-bit}$ shim packs four fields: a **$20\\text{-bit}$ Label** (the lookup index), a **$3\\text{-bit}$ Traffic Class (TC, formerly EXP)** for QoS priority, a **$1\\text{-bit}$ Bottom-of-Stack (S)** flag (set to $1$ on the innermost label, allowing nested label stacks for MPLS VPNs), and an **$8\\text{-bit}$ TTL** to prevent forwarding loops.",
-            "Inside an MPLS domain, routers take on two distinct roles along a pre-established **Label Switched Path (LSP)**. At the boundary sits the **Ingress LER (Label Edge Router)**, which inspects the incoming IP packet, assigns it to a **Forwarding Equivalence Class (FEC)**—a group of packets treated identically (same destination prefix or QoS class)—and **pushes** an MPLS label onto the packet. Inside the backbone core, **LSRs (Label Switch Routers)** never look at the IP header at all; they simply index their Label Forwarding Information Base (LFIB) using the incoming $20\\text{-bit}$ label, **swap** it for the outgoing label, decrement TTL, and transmit it out the next port. Finally, the **Egress LER** **pops** the label and hands the plain IP packet to its destination. Beyond speed, MPLS gives ISPs **Traffic Engineering (MPLS-TE)**, fast reroute around fiber cuts, and scalable Layer $3$ VPNs."
-          ],
-          "code": {
-            "language": "pseudocode",
-            "caption": "MPLS Forwarding Operations: Ingress LER (Push), Core LSR (Swap), Egress LER (Pop)",
-            "snippet": "// 1. Ingress LER: Classify IP packet into FEC and PUSH label\nfec = classify_ip_prefix(packet.dst_ip)\npacket.push_mpls_header(label=104, tc=5, s=1, ttl=packet.ip_ttl)\nsend(packet, out_port=2)\n\n// 2. Core LSR: Exact-match label lookup and SWAP (no IP lookup!)\nentry = LFIB[packet.mpls.label]          // O(1) direct index lookup\npacket.mpls.label = entry.out_label      // e.g., swap 104 -> 208\npacket.mpls.ttl -= 1\nsend(packet, out_port=entry.out_port)\n\n// 3. Egress LER: POP label and deliver via IP\npacket.pop_mpls_header()\nforward_ip(packet)"
-          }
+            "Ipsilon's IP Switch stacked an IP routing controller directly atop an ATM switch fabric using two protocols: **IFMP (Ipsilon Flow Management Protocol)** detects long-lived IP flows (e.g., FTP/video streams) and maps them onto dedicated ATM Virtual Circuits (`VPI/VCI`) so subsequent packets bypass the slow IP router completely; **GSMP (General Switch Management Protocol)** is the master–slave control protocol letting the IP controller configure switch port tables, statistics, and multicast directly on the ATM hardware."
+          ]
         },
         {
-          "heading": "IP Quality of Service (QoS): Best-Effort, IntServ, and DiffServ",
+          "heading": "MPLS (Multiprotocol Label Switching): Layer 2.5 forwarding",
           "body": [
-            "Fast switching alone doesn't stop a massive file download from starving a real-time VoIP call during congestion. IP networks manage **Quality of Service (QoS)** using three architectural models. **Best-Effort** is the default internet model: all packets are treated equally in first-in, first-out (FIFO) queues with zero guarantees on delay, jitter, or loss—simple and scalable, but rough on real-time voice and video.",
-            "**IntServ (Integrated Services)** swings to the opposite extreme, mimicking circuit switching over IP: before sending media, an application uses **RSVP (Resource Reservation Protocol)** to ask every router along the path to reserve dedicated bandwidth and buffer space for that exact micro-flow. IntServ delivers strict, mathematical guarantees, but fails to scale in internet backbones because core routers cannot maintain state for millions of simultaneous individual flows. **DiffServ (Differentiated Services)** struck the winning engineering compromise: edge routers classify packets and stamp a **$6\\text{-bit}$ DSCP (Differentiated Services Code Point)** into the IP header's Type-of-Service field, sorting traffic into a handful of broad service classes (such as Expedited Forwarding for VoIP and Assured Forwarding for video). Core routers remain completely stateless—they simply inspect the $6\\text{-bit}$ DSCP mark and apply Per-Hop Behaviors (PHBs) like priority queuing, achieving both high scalability and strong QoS."
+            "IETF generalized IP switching across *all* link layers (Ethernet, SONET, ATM, PPP) as **MPLS** — operating at **Layer 2.5** by inserting a **32-bit (4-byte) MPLS shim header** between L2 and L3:",
+            "$$\\text{MPLS Shim (32 bits)} = \\text{20-bit Label} + \\text{3-bit TC (QoS)} + \\text{1-bit S (Bottom of Stack)} + \\text{8-bit TTL} \\tag{9.10}$$",
+            "At the network edge, an **Ingress LER (Label Edge Router)** classifies the packet into a **FEC (Forwarding Equivalence Class)** and **PUSHes** a label. Inside the ISP backbone, **Core LSRs (Label Switch Routers)** never inspect the IP header — they do an $O(1)$ exact-match **SWAP** of the 20-bit label along a **Label Switched Path (LSP)** (distributed via LDP or RSVP-TE). At the exit, the **Egress LER** **POPs** the label (or the penultimate router does via **PHP**). MPLS powers ISP Traffic Engineering, Fast Reroute, and Layer-3 MPLS VPNs."
           ],
+          "diagram": "mpls_shim",
           "table": {
-            "caption": "Comparison of IP Quality of Service (QoS) Models",
-            "headers": ["QoS Model", "Granularity", "Signaling / Marking", "Guarantee & Core Scalability"],
+            "caption": "MPLS router roles and label actions",
+            "headers": [
+              "Router",
+              "Location",
+              "Label Action",
+              "Lookup performed"
+            ],
             "rows": [
-              ["Best-Effort", "None (all traffic equal)", "None", "No guarantees; maximum scalability"],
-              ["IntServ", "Per individual micro-flow", "RSVP reservation protocol", "Strict end-to-end guarantee; poor core scalability"],
-              ["DiffServ", "Per traffic class (aggregate)", "$6\\text{-bit}$ DSCP in IP header", "Soft class priority (PHB); excellent scalability"]
-            ]
-          }
-        },
-        {
-          "heading": "Anatomy of the IPv4 Header: IHL, TTL, Checksum, and Fragmentation",
-          "body": [
-            "Even in label-switched and QoS-aware networks, edge routers constantly parse and modify the **IPv4 header**. A standard IPv4 header without options is **$20\\text{ bytes}$** long, and optional fields can expand it up to **$60\\text{ bytes}$**. Because the header length can vary, routers read the **$4\\text{-bit}$ IHL (Internet Header Length)** field to locate where the payload begins. IHL counts the header size in **$32\\text{-bit}$ ($4\\text{-byte}$) words**, so its valid range is $5$ ($5 \\times 4 = 20\\text{ bytes}$) to $15$ ($15 \\times 4 = 60\\text{ bytes}$). Subtracting $\\text{IHL} \\times 4$ from the **$16\\text{-bit}$ Total Length** field gives the exact size of the encapsulated data payload.",
-            "Several other IPv4 header fields are critical for router operation and exam questions. The **$8\\text{-bit}$ TTL (Time to Live)** field is a hop counter decremented by $1$ at every router; if it hits $0$, the router discards the packet and sends an ICMP Time Exceeded message, preventing infinite routing loops. Because TTL changes at every single hop, every router must recompute the **$16\\text{-bit}$ Header Checksum**—and remember, this checksum validates **only the IPv4 header, never the data payload** (IPv6 dropped the header checksum completely to speed up forwarding, leaving error detection to Layer $2$ and Layer $4$). Finally, when a packet is larger than an outgoing link's Maximum Transmission Unit (MTU, typically $1500\\text{ bytes}$ for Ethernet), routers slice it into smaller fragments using three fields: **$16\\text{-bit}$ Identification** (tags all fragments of the same original packet), **$3\\text{-bit}$ Flags** (including DF = Don't Fragment and MF = More Fragments), and **$13\\text{-bit}$ Fragment Offset** (specifies each fragment's byte position in units of $8\\text{ bytes}$)."
-          ],
-          "analogy": "The IPv4 TTL field is like a stamp card given to a lost parcel: every post office it passes through punches one hole. If all holes are punched before it reaches the destination, the post office destroys the parcel so it doesn't circle the country forever.",
-          "table": {
-            "caption": "Essential IPv4 Header Fields and Router Behavior",
-            "headers": ["Field", "Size", "Purpose & Exam-Critical Detail"],
-            "rows": [
-              ["IHL", "$4\\text{ bits}$", "Header length in $4\\text{-byte}$ words (range $5\\text{–}15 \\Rightarrow 20\\text{–}60\\text{ B}$)"],
-              ["Total Length", "$16\\text{ bits}$", "Total packet size (header + payload), max $65{,}535\\text{ B}$"],
-              ["ID / Flags / Offset", "$16 / 3 / 13\\text{ bits}$", "Controls fragmentation & reassembly (Offset in $8\\text{-byte}$ units)"],
-              ["TTL", "$8\\text{ bits}$", "Decremented by $1$ per router hop to kill routing loops"],
-              ["Header Checksum", "$16\\text{ bits}$", "Protects IP header ONLY; recomputed at every router"]
+              [
+                "**Ingress LER**",
+                "Edge (entry)",
+                "**PUSH** label",
+                "IP routing / FEC classification"
+              ],
+              [
+                "**Core LSR**",
+                "Backbone core",
+                "**SWAP** label",
+                "Fast exact-match LFIB label lookup"
+              ],
+              [
+                "**Egress LER**",
+                "Edge (exit)",
+                "**POP** label",
+                "Forward native IP packet to customer"
+              ]
             ]
           }
         }
       ],
       "workedExamples": [
         {
-          "title": "Decoding an IPv4 Header with Options and Router Hop Updates",
-          "problem": "An IPv4 packet arrives at a router with $\\text{IHL} = 7$, $\\text{Total Length} = 100\\text{ bytes}$, and $\\text{TTL} = 64$. (a) Find the IPv4 header length, the size of the IP options field, and the payload size in bytes. (b) Explain what changes in the IPv4 header when the router forwards this packet.",
+          "title": "MPLS shim header field decoding",
+          "problem": "An MPLS shim header is 32 bits wide. What is the maximum number of distinct labels in a single shim, and what does `S = 1` indicate?",
           "steps": [
-            "Compute the IPv4 header length using $\\text{Header Bytes} = \\text{IHL} \\times 4 = 7 \\times 4 = 28\\text{ bytes}$.",
-            "Since the mandatory fixed IPv4 header is $20\\text{ bytes}$, the IP options occupy $28 - 20 = 8\\text{ bytes}$.",
-            "Calculate the data payload size by subtracting the header from Total Length: $\\text{Payload} = 100 - 28 = 72\\text{ bytes}$.",
-            "When forwarding the packet, the router decrements $\\text{TTL}$ from $64$ to $63$. Because a header byte changed, the router MUST recompute the $16\\text{-bit}$ IPv4 Header Checksum before transmitting the packet—leaving the $72\\text{-byte}$ payload completely untouched."
+            "The Label field is $20$ bits wide $\\implies 2^{20} = 1{,}048{,}576$ possible labels ($0\\text{–}15$ are reserved).",
+            "`S = 1` (**Bottom of Stack**) signals that this is the innermost MPLS label and the native IP payload follows immediately (MPLS supports stacked labels for VPNs!)."
           ],
-          "takeaway": "Always multiply IHL by $4$ (never use IHL directly as bytes!). And remember the golden rule of IPv4 forwarding: TTL decrements at every hop, which forces a Header Checksum recalculation at every hop."
+          "takeaway": "Shim = 20 Label + 3 TC + 1 S + 8 TTL = 32 bits."
         },
         {
-          "title": "IPv4 Fragmentation Over an Ethernet MTU and MPLS Shim Overhead",
-          "problem": "A router must forward a $3000\\text{-byte}$ IPv4 packet (with standard $20\\text{-byte}$ header, no options) over an Ethernet link whose MTU is $1500\\text{ bytes}$. (a) How many fragments are produced, and what are the payload size, MF flag, and Fragment Offset of each? (b) If that link also carries an MPLS tunnel with $2$ stacked labels, how many bytes of MPLS shim overhead are added?",
+          "title": "IPv4 IHL and header checksum behavior",
+          "problem": "An IPv4 packet arrives with `IHL = 7` and `TTL = 10`. Find the header length in bytes, options length, and state what changes at the next router.",
           "steps": [
-            "The original packet carries $3000 - 20 = 2980\\text{ bytes}$ of payload. Each fragment carries a $20\\text{-byte}$ IPv4 header, leaving at most $1500 - 20 = 1480\\text{ bytes}$ for payload.",
-            "Check divisibility by $8$ (required because Fragment Offset counts in $8\\text{-byte}$ blocks): $1480 / 8 = 185$ (exact integer!).",
-            "Fragment 1: Payload $= 1480\\text{ B}$ (bytes $0\\text{–}1479$), $\\text{MF} = 1$, $\\text{Offset} = 0 / 8 = 0$.",
-            "Fragment 2: Payload $= 1480\\text{ B}$ (bytes $1480\\text{–}2959$), $\\text{MF} = 1$, $\\text{Offset} = 1480 / 8 = 185$.",
-            "Fragment 3: Remaining payload $= 2980 - 2960 = 20\\text{ B}$ (bytes $2960\\text{–}2979$), $\\text{MF} = 0$ (last fragment), $\\text{Offset} = 2960 / 8 = 370$.",
-            "For MPLS with $2$ stacked labels, each shim header is $32\\text{ bits} = 4\\text{ bytes}$, adding $2 \\times 4 = 8\\text{ bytes}$ of Layer $2.5$ overhead (with $S = 0$ on the outer label and $S = 1$ on the inner label)."
+            "Header length $= \\text{IHL} \\times 4 = 7 \\times 4 = 28\\text{ bytes}$ ($20\\text{ B}$ mandatory + $8\\text{ B}$ options).",
+            "At the next router, `TTL` decrements to $9$, so the **IPv4 Header Checksum MUST be recomputed** (payload is untouched)."
           ],
-          "takeaway": "Fragment payloads (except the final fragment) must always be multiples of $8\\text{ bytes}$ because the $13\\text{-bit}$ Fragment Offset scales by $8$. Meanwhile, MPLS's compact $4\\text{-byte}$ shim lets operators stack multiple labels cleanly for VPNs and traffic engineering."
+          "takeaway": "Valid `IHL` spans $5$ ($20\\text{ B}$) to $15$ ($60\\text{ B}$)."
+        },
+        {
+          "title": "IFMP vs GSMP roles",
+          "problem": "In an Ipsilon IP Switch, which protocol binds an IP flow to an ATM VCI, and which protocol programs the ATM switch hardware?",
+          "steps": [
+            "**IFMP (Flow Management)** associates IP flows with ATM VCs between adjacent nodes.",
+            "**GSMP (Switch Management)** controls the underlying ATM switch fabric (port/table setup)."
+          ],
+          "takeaway": "F = Flow (IFMP); S = Switch hardware (GSMP)."
         }
       ],
       "commonMistakes": [
-        "**Swapping IFMP and GSMP in Ipsilon IP Switching:** Remember the exact letters: **IFMP** = Ipsilon *Flow* Management Protocol (maps IP flows to ATM VCs), while **GSMP** = General *Switch* Management Protocol (controls the ATM switch hardware).",
-        "**Thinking IPv4 Header Checksum Protects the Payload:** The IPv4 checksum covers *only* the $20\\text{–}60\\text{ byte}$ IP header. Payload integrity is left to transport protocols like TCP and UDP.",
-        "**Confusing LER and LSR Roles in MPLS:** **LER (Label Edge Router)** sits at the network boundary and performs **Push** (ingress) and **Pop** (egress); **LSR (Label Switch Router)** sits in the core and performs **Swap** without inspecting IP addresses."
+        "**Swapping IFMP (flow-to-VC mapping) and GSMP (ATM switch control).**",
+        "**Claiming MPLS core LSRs do IP longest-prefix lookup.** LSRs only **SWAP** fixed 20-bit labels; only edge LERs do IP lookup.",
+        "**Thinking IPv4 header checksum covers TCP/UDP payload.** It protects *only* the IPv4 header."
       ],
       "keyPoints": [
-        "Ipsilon IP Switching combines an IP routing controller with an ATM switch using IFMP (maps IP flows to ATM VCs) and GSMP (controls the ATM switch fabric).",
-        "Flow classification routes short-lived flows (DNS, ICMP) via hop-by-hop IP routing, while long-lived flows (FTP, video) cut through at Layer $2$ for wire-speed forwarding.",
-        "MPLS (Layer $2.5$) forwards packets via fixed-length labels along an LSP: Ingress LER classifies into an FEC and pushes a label, core LSRs swap labels, and Egress LER pops the label.",
-        "MPLS $32\\text{-bit}$ shim header contains: $20\\text{-bit}$ Label, $3\\text{-bit}$ Traffic Class (TC), $1\\text{-bit}$ Bottom-of-Stack (S), and $8\\text{-bit}$ TTL.",
-        "IP QoS models: Best-Effort (no guarantees), IntServ (per-flow RSVP reservations, poor scalability), and DiffServ (scalable class-based forwarding via $6\\text{-bit}$ DSCP markings).",
-        "IPv4 header is $20\\text{–}60\\text{ bytes}$ ($\\text{IHL} \\times 4$, where $\\text{IHL} \\in [5, 15]$); TTL decrements at every router to stop loops, forcing recomputation of the header-only Checksum; Identification/Flags/Offset manage fragmentation."
+        "IPv4 header $= \\text{IHL}\\times 4$ ($20\\text{–}60\\text{ B}$); header checksum covers header only and updates every hop.",
+        "Ipsilon IP Switching: IFMP (Flow Management) + GSMP (Switch Management).",
+        "MPLS = Layer 2.5; 32-bit shim = 20 Label + 3 TC + 1 S + 8 TTL; LER = Push/Pop, LSR = Swap."
       ],
       "formulas": [
         "IPv4 Header Length: $\\text{Bytes} = \\text{IHL} \\times 4 \\quad (\\min = 20\\text{ B},\\; \\max = 60\\text{ B})$",
@@ -600,102 +537,98 @@
       "code": "AEiE0906",
       "title": "Soft switching",
       "summary": "Covers NGN/IMS softswitch separation of control and media (MGC, MG, SG), VoIP signaling and media protocols (SIP, SDP, RTP, MGCP, H.248, SIGTRAN), VoIP QoS constraints, ENUM mapping, and xDSL broadband technologies.",
-      "bigPicture": "For a century, a telephone exchange was a single, multi-million-dollar proprietary monolith: the hardware that physically switched voice circuits and the software brain that decided how to route calls were welded together inside the same locked cabinet. **Next Generation Networks (NGN)** and **IMS (IP Multimedia Subsystem)** shattered that monolith with **soft switching**—splitting call-control intelligence cleanly away from media transport so voice, video, and data can all ride over one unified IP backbone. Together with **VoIP protocols** and **xDSL broadband access** over existing copper phone lines, soft switching transformed the global telephone system into a software-driven internet service.",
+      "bigPicture": "Softswitching completed telecom's leap from circuit-switched copper to all-IP Next-Generation Networks: decoupling call control (MGC) from media (MG), carrying toll-quality voice over SIP + RTP/UDP, and turning legacy phone wires into broadband via DMT xDSL.",
       "sections": [
         {
-          "heading": "NGN Softswitch Architecture: Separating Control from Media",
+          "heading": "NGN and Softswitch architecture: separating control from media",
           "body": [
-            "Legacy Class 4 and Class 5 PSTN exchanges were inflexible: adding a new service like voicemail or call-forwarding required expensive vendor hardware upgrades across every city. **Softswitch architecture** solved this by decomposing a monolithic switch into three specialized, modular network elements communicating over open IP interfaces. At the top sits the **Call Agent**—formally called the **Media Gateway Controller (MGC)**—a pure software brain running on standard servers that handles call routing, authentication, billing, and supplementary services without ever touching a single voice packet.",
-            "Down in the transport layer sit two gateways that bridge legacy telecom worlds onto the IP core. The **Media Gateway (MG)** converts traditional TDM circuit-switched voice channels (like E1/T1 PCM streams) into IP voice packets (and vice versa), performing voice compression, echo cancellation, and tone generation strictly under the MGC's remote command. Meanwhile, the **Signaling Gateway (SG)** bridges legacy **SS7** signaling networks into the IP world using **SIGTRAN** (Signaling Transport, which carries SS7 messages reliably over IP using SCTP). In modern $4\\text{G}$/$5\\text{G}$ mobile networks (VoLTE/VoNR), this softswitch philosophy evolved into **IMS (IP Multimedia Subsystem)**, using Call Session Control Functions (CSCF) to control all-IP multimedia sessions."
+            "Legacy PSTN switches fused call-control software and TDM switching hardware inside one proprietary monolithic box. **Next-Generation Networks (NGN)** and **Softswitches** break that monolith into clean open layers: the **Media Gateway Controller (MGC / Softswitch / Call Agent)** runs call intelligence, routing, and billing on commodity servers, while the **Media Gateway (MG)** converts TDM voice trunks into IP packets, and the **Signaling Gateway (SG)** bridges legacy SS7 to IP (**SIGTRAN**). The MGC commands the MG over **MGCP** or **Megaco / H.248**."
           ],
-          "analogy": "A legacy PSTN switch is like a restaurant where the head chef personally grows the vegetables, cooks every dish, and waits every table. A Softswitch separates roles cleanly: the MGC is the manager coordinating orders, the Media Gateway is the kitchen converting raw TDM ingredients into IP dishes, and the Signaling Gateway is the bilingual receptionist translating legacy SS7 requests into IP."
+          "diagram": "softswitch"
         },
         {
-          "heading": "VoIP Signaling and Gateway Control: SIP, SDP, H.323, MGCP, and H.248",
+          "heading": "VoIP protocols: SIP, H.323, RTP/RTCP and ENUM",
           "body": [
-            "In Voice over IP (VoIP), setting up a call and carrying the actual voice use completely separate protocol families. For peer-to-peer call setup, **SIP (Session Initiation Protocol)** dominates modern networks: inspired by HTTP, SIP is lightweight, human-readable text running by default on **port $5060$** (or $5061$ over TLS). SIP uses simple requests like `INVITE`, `ACK`, and `BYE` to establish, modify, and tear down sessions, while embedding **SDP (Session Description Protocol)** inside the message body to negotiate codecs (like G.711 or AMR), IP addresses, and UDP ports. An older ITU-T alternative, **H.323**, uses complex binary ASN.1 messages (combining H.225 and H.245) and was common in early enterprise videoconferencing before SIP took over.",
-            "When a central MGC needs to command dumb Media Gateways in a carrier softswitch network, it uses master-slave **gateway control protocols**: **MGCP (Media Gateway Control Protocol)** (text-based, IETF) or its more powerful international successor **H.248 / Megaco** (jointly standardized by ITU-T and IETF, supporting both text and binary encoding). Meanwhile, **SIGTRAN** transports legacy SS7 signaling between the Signaling Gateway and the MGC over IP using **SCTP (Stream Control Transmission Protocol)** for reliable, message-oriented delivery."
-          ],
-          "code": {
-            "language": "pseudocode",
-            "caption": "Simplified SIP INVITE with Embedded SDP & ENUM DNS NAPTR Mapping",
-            "snippet": "// 1. ENUM lookup for Nepal number +977-1-4221234 -> reverse digits:\n// Query DNS NAPTR: 4.3.2.1.2.2.4.1.7.7.9.e164.arpa -> sip:info@ntc.net.np\n\n// 2. SIP INVITE (Port 5060) carrying SDP media negotiation\nINVITE sip:info@ntc.net.np SIP/2.0\nFrom: <sip:caller@isp.com.np>\nTo: <sip:info@ntc.net.np>\nContent-Type: application/sdp\n\nv=0\nc=IN IP4 202.70.64.15         // Caller's IP for media\nm=audio 49170 RTP/AVP 0       // UDP port 49170, Payload 0 = G.711 PCMU"
-          },
-          "table": {
-            "caption": "Core VoIP and Softswitch Protocol Stack",
-            "headers": ["Protocol", "Role / Interface", "Transport / Port", "Key Characteristics"],
-            "rows": [
-              ["SIP + SDP", "Call signaling & media negotiation", "UDP/TCP $5060$ (TLS $5061$)", "Text-based, lightweight, standard in VoIP/IMS"],
-              ["H.323", "Legacy VoIP & video signaling", "TCP/UDP (H.225/H.245)", "ITU-T binary suite; heavier than SIP"],
-              ["MGCP / H.248", "MGC $\\leftrightarrow$ Media Gateway control", "UDP/TCP ($2427$ / $2944$)", "Master-slave control (H.248 = Megaco)"],
-              ["SIGTRAN", "SG $\\leftrightarrow$ MGC SS7 transport", "SCTP over IP", "Bridges legacy SS7 signaling onto IP networks"],
-              ["RTP / RTCP", "Real-time voice & video media", "UDP (even/odd ports)", "Timestamps & sequence numbers; never uses TCP"]
-            ]
-          }
-        },
-        {
-          "heading": "Real-Time Media Transport, VoIP QoS, and ENUM",
-          "body": [
-            "Once SIP and SDP agree on a codec and port, digitized voice flows inside **RTP (Real-time Transport Protocol)** packets carried strictly over **UDP**—never TCP! Why is TCP banned for live voice? Because TCP pauses delivery to retransmit lost packets; in a phone call, a syllable that arrives half a second late is completely useless and causes jarring speech freezes. RTP adds sequence numbers (to detect loss and reorder packets) and timestamps (to reconstruct smooth audio playback), while its twin **RTCP (RTP Control Protocol)** periodically exchanges packet-loss and delay statistics for quality monitoring.",
-            "Human ears are unforgiving of latency. **ITU-T G.114** specifies that **one-way VoIP delay** should stay **below $150\\text{ ms}$** for natural, interactive conversation (delays between $150\\text{–}400\\text{ ms}$ are barely acceptable with talk-over annoyance, and $> 400\\text{ ms}$ is unacceptable). Equally damaging is **jitter**—the variation in packet arrival intervals caused by fluctuating router queues—which receivers absorb using a **jitter buffer** (trading a small fixed buffering delay for smooth playback). Finally, to let you dial an ordinary telephone number like `+977-1-4221234` and reach a VoIP SIP user directly without touching the PSTN, **ENUM (E.164 Number Mapping)** strips punctuation, reverses the digits separated by dots under the **`e164.arpa`** DNS domain, and queries **DNS NAPTR records** to resolve the phone number into a SIP URI."
+            "Real-time **VoIP** separates **signaling** (setting up and tearing down calls) from **media transport** (carrying voice samples). Signaling uses **SIP (Session Initiation Protocol)** — lightweight, HTTP-like text messages (`INVITE`, `200 OK`, `ACK`, `BYE` on UDP/TCP 5060) — or legacy ITU-T **H.323** (binary). Voice media ALWAYS runs over **UDP + RTP (Real-time Transport Protocol)** (never TCP, because TCP retransmissions destroy real-time audio with jitter/latency!), paired with **RTCP** for QoS feedback (packet loss, jitter). Per **ITU-T G.114**, one-way VoIP delay must stay **$< 150\\text{ ms}$** for crisp toll-quality conversation (acceptable up to $400\\text{ ms}$).",
+            "To route a standard telephone number (E.164 like `+977-1-4251234`) directly to a SIP/IP URI over the Internet, **ENUM (RFC 6116)** reverses the digits, separates them with dots under `e164.arpa`, and queries DNS **NAPTR** records."
           ]
         },
         {
-          "heading": "Broadband Access via xDSL: Splitters, DSLAM, and DMT",
+          "heading": "Broadband access: xDSL (ADSL / VDSL) and DMT modulation",
           "body": [
-            "While softswitches modernized the telecom core, **xDSL (Digital Subscriber Line)** unlocked megabit broadband over the millions of existing twisted-pair copper loops connecting homes to local exchanges. Traditional analog voice (POTS) only occupies **$0\\text{–}4\\text{ kHz}$**, leaving over $1\\text{ MHz}$ of usable copper spectrum completely empty. A **POTS splitter** (low-pass/high-pass filter) at the subscriber's home separates $0\\text{–}4\\text{ kHz}$ voice from higher-frequency data ($\\approx 25\\text{ kHz–}1.1\\text{ MHz}$ in ADSL, up to $2.2\\text{ MHz}$ in ADSL2+), letting you browse the web and make landline calls simultaneously. At the local telephone exchange, a **DSLAM (DSL Access Multiplexer)** strips off the voice to the PSTN and aggregates hundreds of subscribers' DSL data streams onto the ISP's high-speed backbone.",
-            "Copper telephone lines suffer wildly uneven noise and attenuation across frequency—AM radio interference might ruin one frequency band while neighboring bands stay crystal clear. **ADSL** overcomes this using **DMT (Discrete Multi-Tone)** modulation (a copper cousin of OFDM), slicing the line spectrum into hundreds of narrow **$4.3125\\text{ kHz}$ subchannels**. During startup, the modem measures the SNR of every single subchannel: clean subchannels carry up to $15\\text{ bits/symbol}$ via dense QAM, noisy ones carry $2\\text{–}4\\text{ bits}$, and heavily jammed ones are turned off completely. Different xDSL variants tailor this technology to loop length and symmetry: **ADSL** favors higher downstream speed for residential browsing, **VDSL** delivers $50\\text{–}100+\\text{ Mbps}$ over very short copper loops ($< 1.2\\text{ km}$, e.g., fiber-to-the-curb), **SDSL** offers symmetric rates on a single copper pair, and **HDSL** delivers symmetric T1/E1 business links across $2\\text{–}3$ pairs."
+            "**xDSL** unlocks megabits per second over ordinary copper twisted-pair phone lines by using frequencies *above* the $0\\text{–}4\\text{ kHz}$ POTS voice band (separated by a low-pass **splitter**). **ADSL** is *asymmetric* (much faster downstream than upstream, matching web browsing), using **$25\\text{ kHz–}1.1\\text{ MHz}$** ($2.2\\text{ MHz}$ in ADSL2+) via **DMT (Discrete Multi-Tone)** — an OFDM-like scheme dividing spectrum into $4.3125\\text{ kHz}$ subchannels loaded with adaptive QAM bits. **VDSL / VDSL2** pushes $50\\text{–}100+\\text{ Mbps}$ by shortening the copper loop to **$< 1.2\\text{ km}$** (Fiber-to-the-Cabinet, FTTC), while **FTTH/GPON** brings optical fiber all the way to the subscriber."
           ],
-          "analogy": "DMT modulation on a copper phone line is like a freight train company running 256 narrow tracks side by side. If a bridge on Track 42 is shaky (AM radio noise), the dispatcher puts lighter cars on Track 42 or shuts it down, while running full-speed heavy express trains on the clean tracks—squeezing maximum cargo out of imperfect copper.",
           "table": {
-            "caption": "Comparison of Major xDSL Broadband Technologies",
-            "headers": ["Variant", "Symmetry", "Copper Pairs & Loop Reach", "Typical Speed & Use Case"],
+            "caption": "VoIP & NGN protocol roles",
+            "headers": [
+              "Protocol",
+              "Layer / Transport",
+              "Primary Role"
+            ],
             "rows": [
-              ["ADSL / ADSL2+", "Asymmetric (DL $>$ UL)", "1 pair; up to $5.5\\text{ km}$", "Up to $8\\text{–}24\\text{ Mbps}$ DL; home broadband"],
-              ["VDSL / VDSL2", "Asymmetric or Symmetric", "1 pair; short ($< 1.2\\text{ km}$)", "$50\\text{–}100+\\text{ Mbps}$; FTTC, IPTV, apartments"],
-              ["SDSL", "Symmetric (DL $=$ UL)", "1 pair; up to $3\\text{ km}$", "Up to $2.3\\text{ Mbps}$; small-business servers"],
-              ["HDSL", "Symmetric (T1/E1)", "$2\\text{–}3$ pairs; up to $3.6\\text{ km}$", "$1.544\\text{ / }2.048\\text{ Mbps}$; repeaterless T1/E1"]
+              [
+                "**SIP**",
+                "UDP/TCP 5060",
+                "Text-based VoIP call setup (`INVITE`/`ACK`/`BYE`)"
+              ],
+              [
+                "**RTP / RTCP**",
+                "UDP (even/odd ports)",
+                "Real-time voice/video delivery & QoS stats"
+              ],
+              [
+                "**MGCP / H.248**",
+                "UDP/TCP/SCTP",
+                "MGC (Softswitch) controlling Media Gateway"
+              ],
+              [
+                "**ENUM**",
+                "DNS (NAPTR)",
+                "Maps E.164 phone number $\\to$ SIP/IP URI (`e164.arpa`)"
+              ]
             ]
           }
         }
       ],
       "workedExamples": [
         {
-          "title": "VoIP One-Way Delay Budget and ENUM DNS Construction",
-          "problem": "(a) A VoIP call using G.711 experiences $20\\text{ ms}$ of packetization delay, $35\\text{ ms}$ of jitter-buffer delay, and $45\\text{ ms}$ of network propagation and serialization delay. Determine whether the call meets ITU-T G.114 quality guidelines. (b) Construct the exact ENUM DNS query domain for the Kathmandu telephone number `+977-1-4221234`.",
+          "title": "ENUM phone-to-DNS domain conversion",
+          "problem": "Convert the Nepali E.164 number `+977-1-4251234` into its ENUM DNS query domain.",
           "steps": [
-            "Sum all one-way latency components: $T_{\\text{one-way}} = T_{\\text{pack}} + T_{\\text{jitter}} + T_{\\text{net}} = 20 + 35 + 45 = 100\\text{ ms}$.",
-            "Compare against ITU-T G.114: since $100\\text{ ms} < 150\\text{ ms}$, the call falls comfortably inside the **preferred** range for crisp, natural two-way conversation.",
-            "To build the ENUM domain for `+977-1-4221234`, first strip the `+` and hyphens to leave pure digits: `97714221234`.",
-            "Reverse the digit string (`43212241779`), place dots between every digit, and append `.e164.arpa`: `4.3.2.1.2.2.4.1.7.7.9.e164.arpa`.",
-            "A DNS lookup for the **NAPTR** record of `4.3.2.1.2.2.4.1.7.7.9.e164.arpa` returns the target SIP URI so the VoIP caller can connect directly over IP."
+            "Strip `+` and hyphens: `97714251234`.",
+            "Reverse all digits and insert dots: `4.3.2.1.5.2.4.1.7.7.9`.",
+            "Append `.e164.arpa` → **`4.3.2.1.5.2.4.1.7.7.9.e164.arpa`** (queried for `NAPTR` record)."
           ],
-          "takeaway": "Packetization and jitter buffers alone often consume $50\\text{–}60\\text{ ms}$ before the packet even hits the wire—leaving little room for TCP retransmissions or bloated router queues. Meanwhile, ENUM cleverly reuses the global DNS hierarchy in reverse digit order."
+          "takeaway": "ENUM = strip non-digits, reverse digits with dots, append `.e164.arpa`."
         },
         {
-          "title": "ADSL DMT Downstream Data Rate Calculation",
-          "problem": "An ADSL modem uses DMT modulation with $200$ active downstream subchannels, each operating at a symbol rate of $4000\\text{ symbols/s}$. After measuring the copper line's SNR profile, the modem allocates an average of $8\\text{ bits/symbol}$ per active subchannel. Calculate the total downstream bit rate in Mbps.",
+          "title": "Why VoIP rejects TCP for voice media",
+          "problem": "Why does VoIP send voice frames over UDP + RTP rather than TCP?",
           "steps": [
-            "Compute the bit rate carried by a single DMT subchannel: $R_{\\text{sub}} = 4000\\text{ symbols/s} \\times 8\\text{ bits/symbol} = 32{,}000\\text{ bps} = 32\\text{ kbps}$.",
-            "Multiply by the $200$ active downstream subchannels: $R_{\\text{total}} = 200 \\times 32\\text{ kbps} = 6400\\text{ kbps} = 6.4\\text{ Mbps}$.",
-            "Notice that because each subchannel is only $4.3125\\text{ kHz}$ wide, the $4000\\text{ symbols/s}$ rate leaves room for a cyclic prefix to eliminate copper-loop ISI."
+            "TCP enforces strict ordered delivery via retransmission; a single lost voice packet stalls all subsequent packets (head-of-line blocking), pushing latency past ITU-T G.114's $150\\text{ ms}$ budget.",
+            "UDP + RTP delivers fresh audio immediately and lets the codec conceal an occasional $20\\text{ ms}$ lost packet cleanly."
           ],
-          "takeaway": "DMT turns a noisy $1\\text{ MHz}$ copper phone wire into hundreds of tiny, independent narrowband modems working in parallel—achieving $6.4\\text{ Mbps}$ even when several subchannels are blocked by noise."
+          "takeaway": "In real-time audio, a *late* packet is worse than a *dropped* packet."
+        },
+        {
+          "title": "ADSL DMT subchannel count",
+          "problem": "Standard ADSL spans roughly $1.104\\text{ MHz}$ with DMT subchannel spacing $\\Delta f = 4.3125\\text{ kHz}$. How many total subchannels fit in this band?",
+          "steps": [
+            "$\\text{Subchannels} = \\frac{1{,}104\\text{ kHz}}{4.3125\\text{ kHz}} = 256$ subchannels (channels 0–5 reserved for POTS voice/guard; 6–31 upstream; 32–255 downstream)."
+          ],
+          "takeaway": "Remember $\\Delta f = 4.3125\\text{ kHz}$ and asymmetric channel allocation in ADSL."
         }
       ],
       "commonMistakes": [
-        "**Saying VoIP Uses TCP for Reliable Voice Delivery:** Voice packets MUST travel over **RTP atop UDP**, never TCP. TCP's retransmission and congestion backoff introduce massive delay and jitter that destroy real-time speech.",
-        "**Confusing SIP with MGCP/H.248:** **SIP** handles peer-to-peer call signaling between user agents or servers (port $5060$), whereas **MGCP and H.248 (Megaco)** are master-slave protocols used specifically by a Media Gateway Controller (MGC) to control Media Gateways.",
-        "**Thinking ADSL Blocks Landline Phone Calls:** Because a POTS splitter cleanly separates $0\\text{–}4\\text{ kHz}$ analog voice from $> 25\\text{ kHz}$ DMT data, ADSL allows simultaneous voice calls and broadband internet over the exact same copper pair."
+        "**Saying VoIP voice media runs over TCP.** Media runs over **UDP + RTP**; SIP signaling may use UDP or TCP.",
+        "**Confusing MGCP/H.248 (MGC↔MG) with SIP (end-to-end call signaling).**",
+        "**Forgetting ITU-T G.114 delay limit ($<150\\text{ ms}$ preferred, $400\\text{ ms}$ max).**"
       ],
       "keyPoints": [
-        "Softswitch (NGN) separates Call Control from Media Transport across three nodes: Call Agent / MGC (software call logic), Media Gateway (TDM-to-IP media conversion), and Signaling Gateway (SS7-to-IP bridging via SIGTRAN).",
-        "VoIP signaling protocols: SIP (text-based, port $5060$, paired with SDP) and H.323 (ITU-T binary suite) manage call setup; MGCP and H.248/Megaco control Media Gateways from the MGC.",
-        "VoIP media travels via RTP over UDP (never TCP), with RTCP providing quality feedback; ITU-T G.114 targets $< 150\\text{ ms}$ one-way delay, and jitter buffers smooth arrival-time variations.",
-        "ENUM (E.164 Number Mapping) uses DNS NAPTR records under `e164.arpa` to translate standard E.164 telephone numbers into IP/SIP URIs.",
-        "xDSL delivers broadband over copper phone loops using a POTS splitter ($0\\text{–}4\\text{ kHz}$ voice vs. high-frequency data) and a DSLAM (DSL Access Multiplexer) at the exchange.",
-        "ADSL uses DMT (Discrete Multi-Tone) modulation, slicing spectrum into $4.3125\\text{ kHz}$ subchannels to adaptively allocate bits around line noise.",
-        "xDSL variants: ADSL (asymmetric, residential), VDSL ($50\\text{–}100+\\text{ Mbps}$ over short $< 1.2\\text{ km}$ loops), SDSL (symmetric single pair), and HDSL (symmetric T1/E1 over $2\\text{–}3$ pairs)."
+        "Softswitch (MGC) controls Media Gateway via MGCP / H.248 (Megaco); SIGTRAN bridges SS7 over IP.",
+        "VoIP uses SIP/H.323 for signaling and UDP + RTP/RTCP for media; ITU-T G.114 one-way delay $< 150\\text{ ms}$.",
+        "ENUM maps E.164 numbers to SIP URIs via DNS NAPTR under `e164.arpa`.",
+        "ADSL: POTS $0\\text{–}4\\text{ kHz}$, data $25\\text{ kHz–}1.1\\text{ MHz}$ via DMT ($\\Delta f = 4.3125\\text{ kHz}$); VDSL = $50\\text{–}100+\\text{ Mbps}$ over $<1.2\\text{ km}$."
       ],
       "formulas": [
         "ITU-T G.114 VoIP One-Way Delay: $< 150\\text{ ms}$ preferred (acceptable up to $400\\text{ ms}$)",
