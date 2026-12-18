@@ -1,3 +1,5 @@
+import { Maximize2, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { EXTRA_DIAGRAMS } from './diagramsExtra';
 
 interface SyllabusDiagramProps {
@@ -10,18 +12,85 @@ interface SyllabusDiagramProps {
  * Returns null for text-centric / regulatory / syntax subtopics.
  */
 export function SyllabusDiagram({ subtopicId }: SyllabusDiagramProps) {
+  const [zoomed, setZoomed] = useState(false);
   const diagram = DIAGRAMS[subtopicId] ?? EXTRA_DIAGRAMS[subtopicId];
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomed(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [zoomed]);
+
   if (!diagram) return null;
 
   return (
-    <figure className="rounded-lg bg-[var(--bg-subtle)]/70 border border-[var(--border-hairline)] p-4 flex flex-col items-center">
-      <div className="w-full overflow-x-auto flex justify-center">
-        {diagram.render()}
-      </div>
-      <figcaption className="text-[11px] font-mono-tech text-[var(--ink-muted)] mt-2.5 text-center">
-        {diagram.caption}
-      </figcaption>
-    </figure>
+    <>
+      <figure className="relative rounded-lg bg-[var(--bg-subtle)]/70 border border-[var(--border-hairline)] p-2.5 sm:p-4 flex flex-col items-center max-w-full overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setZoomed(true)}
+          title="Expand diagram"
+          aria-label="Expand diagram"
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+        >
+          <Maximize2 className="w-3 h-3" />
+          <span className="hidden sm:inline">Expand</span>
+        </button>
+
+        <div
+          onClick={() => setZoomed(true)}
+          className="w-full max-w-full flex justify-center cursor-zoom-in [&_svg]:w-full [&_svg]:h-auto [&_svg]:max-w-[460px]"
+        >
+          {diagram.render()}
+        </div>
+
+        <figcaption className="text-[11px] font-mono-tech text-[var(--ink-muted)] mt-2 text-center leading-relaxed px-1">
+          {diagram.caption}
+        </figcaption>
+      </figure>
+
+      {zoomed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={diagram.caption}
+          onClick={() => setZoomed(false)}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl max-h-[90vh] rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-2xl flex flex-col overflow-hidden"
+          >
+            <div className="px-4 py-2.5 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3 shrink-0">
+              <span className="text-xs font-mono-tech text-[var(--ink-muted)] truncate">
+                {diagram.caption}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomed(false)}
+                aria-label="Close expanded diagram"
+                className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 sm:p-6 overflow-auto flex-1 flex items-center justify-center bg-[var(--bg-subtle)]/40">
+              <div className="min-w-[440px] sm:min-w-0 w-full flex justify-center [&_svg]:w-full [&_svg]:max-w-[760px] [&_svg]:h-auto">
+                {diagram.render()}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

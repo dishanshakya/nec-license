@@ -376,7 +376,7 @@ export function StudyHubView({
   );
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
       {/* Top Book Header */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
         <div>
@@ -701,7 +701,7 @@ function BookSectionReader({
       </div>
 
       {/* Main Book Page */}
-      <article className="surface-panel rounded-xl p-6 sm:p-8 lg:p-10 space-y-8">
+      <article className="surface-panel rounded-xl p-4 sm:p-8 lg:p-10 space-y-7 sm:space-y-8 min-w-0 max-w-full">
         {/* Section Title Header */}
         <header className="space-y-4 pb-6 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -935,7 +935,7 @@ function BookSectionReader({
               {subtopic.workedExamples!.map((ex, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl p-5 bg-[var(--bg-subtle)]/55 border border-[var(--border-hairline)] space-y-3.5"
+                  className="rounded-xl p-3.5 sm:p-5 bg-[var(--bg-subtle)]/55 border border-[var(--border-hairline)] space-y-3.5 min-w-0"
                 >
                   <div className="flex items-baseline gap-2">
                     <span className="font-mono-tech text-xs font-bold text-[var(--accent-primary)]">
@@ -1018,7 +1018,7 @@ function BookSectionReader({
         {subtopic.formulas.length > 0 && (
           <section
             id={`formulas-${subtopic.id}`}
-            className="p-5 rounded-xl bg-[var(--bg-subtle)]/80 border border-[var(--border-hairline)] space-y-3 scroll-mt-24 max-w-4xl"
+            className="p-3.5 sm:p-5 rounded-xl bg-[var(--bg-subtle)]/80 border border-[var(--border-hairline)] space-y-3 scroll-mt-24 max-w-4xl min-w-0"
           >
             <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               Key Formulas &amp; Standard Values
@@ -1027,7 +1027,7 @@ function BookSectionReader({
               {subtopic.formulas.map((f, i) => (
                 <div
                   key={i}
-                  className="px-3.5 py-2.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)] overflow-x-auto leading-relaxed"
+                  className="px-3 sm:px-3.5 py-2.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)] overflow-x-auto leading-relaxed min-w-0"
                 >
                   <MathText text={f} />
                 </div>

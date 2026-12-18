@@ -100,7 +100,7 @@ export function MathText({ text, className = '' }: MathTextProps) {
           return (
             <code
               key={idx}
-              className="font-mono-tech text-[0.88em] px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
+              className="font-mono-tech text-[0.88em] px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--ink-primary)] break-words"
             >
               {seg.value}
             </code>
@@ -115,7 +115,7 @@ export function MathText({ text, className = '' }: MathTextProps) {
           return (
             <span
               key={idx}
-              className="block my-1.5 overflow-x-auto"
+              className="katex-block block my-1.5"
               dangerouslySetInnerHTML={{ __html: html }}
             />
           );
@@ -123,7 +123,7 @@ export function MathText({ text, className = '' }: MathTextProps) {
         return (
           <span
             key={idx}
-            className="inline-block align-baseline"
+            className="katex-inline align-baseline"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         );

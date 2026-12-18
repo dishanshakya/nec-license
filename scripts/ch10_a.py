@@ -12,8 +12,8 @@ S = [
   r"• **Margins & Border:** $20\text{ mm}$ left filing margin and $10\text{ mm}$ on the other three edges ($\text{A0}$–$\text{A1}$), or $10\text{ mm}$ uniform margin on smaller sheets.",
   r"• **Title Block:** Placed in the **bottom-right corner** ($185 \times 65\text{ mm}$ BIS / $170\text{ mm}$ ISO). Lists title, scale, projection symbol, units (`ALL DIMENSIONS IN mm`), material, and drawing number.",
   r"Drawing **scale** is expressed by the dimensionless **Representative Fraction (RF)**:",
-  r"$$\text{RF} = \frac{\text{Length on Drawing}}{\text{Actual Length}} \qquad (\text{RF}<1\text{ reducing},\; \text{RF}=1\text{ full},\; \text{RF}>1\text{ enlarging}) \tag{10.1}$$",
-  r"• **Standard Scales:** Full ($1:1$); Reducing ($1:2, 1:5, 1:10, 1:50, 1:100$); Enlarging ($2:1, 5:1, 10:1$).",
+  r"$$\text{RF} = \frac{\text{Length on Drawing}}{\text{Actual Length}} \tag{10.1}$$",
+  r"• **Standard Scales:** Full ($\text{RF}=1$, $1:1$); Reducing ($\text{RF}<1$: $1:2, 1:5, 1:10, 1:50, 1:100$); Enlarging ($\text{RF}>1$: $2:1, 5:1, 10:1$).",
   r"• **Graphical Scales:** **Plain Scale** reads **2 units** (e.g., m & dm); **Diagonal Scale** reads **3 consecutive units** (2 decimal places via similar triangles); **Vernier Scale** reads fine fractional subdivisions.",
  ], table=tab("ISO A-series paper sizes (aspect ratio 1 : √2)", ["Size", "Dimensions (mm)", "Relation"], [
    ["**A0**", r"$841 \times 1189$", r"Base area $= 1\text{ m}^2$"],
@@ -30,7 +30,7 @@ S = [
   r"• **Standard Nominal Heights $h$ ($\sqrt{2}$ series):** $1.8, 2.5, 3.5, 5, 7, 10, 14, 20\text{ mm}$.",
   r"• **Typical Usage:** Main titles **$7$–$10\text{ mm}$**; Subtitles/View labels **$5$–$7\text{ mm}$**; Dimensions & notes **$3.5\text{ mm}$** (min $2.5\text{ mm}$).",
   r"ISO 3098 defines two stroke-width ratios:",
-  r"$$\text{Type A (Narrow):}\quad d = \frac{h}{14}, \qquad \text{Type B (Standard / Preferred):}\quad d = \frac{h}{10} \tag{10.1a}$$",
+  r"$$\begin{aligned} \text{Type A (Narrow):}\quad d &= \frac{h}{14} \\[4pt] \text{Type B (Preferred):}\quad d &= \frac{h}{10} \end{aligned} \tag{10.1a}$$",
  ], diagram="draw_lettering", table=tab("ISO 3098 Lettering Proportions (Type A vs Type B)", ["Characteristic", "Type A", "Type B (Preferred)", "Example ($h = 10\\text{ mm}$, Type B)"], [
    ["Capital height", r"$h$", r"$h$", r"$10\text{ mm}$"],
    ["Lowercase height ($c$)", r"$(10/14)\,h$", r"$(7/10)\,h$", r"$7.0\text{ mm}$"],
@@ -120,7 +120,7 @@ S = [
  sec("Axonometric projections in detail: Isometric, Dimetric and Trimetric", [
   r"**Axonometric projection** stays strictly **orthographic** (parallel projectors $\perp$ to plane), but tilts the 3D object so three principal faces appear in one pictorial view.",
   r"1. **Isometric Projection (“equal measure”):** All three axes tilt at $\approx 35^\circ 16'$ to the plane and project **$120^\circ$ apart** (one vertical, two at **$30^\circ$** above horizontal). All isometric lines foreshorten equally by the **Isometric Scale**:",
-  r"$$\text{Isometric Scale} = \cos(35^\circ 16') = \sqrt{\frac{2}{3}} \approx 0.8165 \quad (81.65\%\text{ of true length}) \tag{10.1b}$$",
+  r"$$\text{Isometric Scale} = \cos(35^\circ 16') = \sqrt{\frac{2}{3}} \approx 0.8165 \tag{10.1b}$$",
   r"• **Isometric Projection vs Isometric Drawing:** True *projection* uses the $0.8165$ scale; an *isometric drawing (view)* plots full $1:1$ true lengths (easier to draw, $\approx 22.5\%$ larger linearly).",
   r"• **Circles & Non-Isometric Lines:** Circles project as **ellipses** (drawn via the Four-Center Method); non-isometric edges are drawn by joining their isometric endpoints.",
   r"2. **Dimetric Projection (“two measures”):** Two axes make equal angles with the plane → **2 equal foreshortening scales** and 2 equal inter-axis angles (e.g., $105^\circ, 105^\circ, 150^\circ$).",

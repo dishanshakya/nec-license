@@ -50,11 +50,13 @@
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -84,11 +86,61 @@
   color: var(--ink-primary);
 }
 
+/* Allow inline math to wrap cleanly at operators instead of overflowing mobile viewports */
+.katex-inline .katex {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.katex-block {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
 .katex-display {
   margin: 0.35rem 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 2px;
+  padding: 0.2rem 0.15rem 0.3rem;
+  max-width: 100%;
+}
+
+/* Prevent display equation tags (\tag{}) from colliding with wide formulas on mobile */
+@media (max-width: 640px) {
+  .katex {
+    font-size: 0.94em;
+  }
+
+  .katex-display {
+    margin: 0.25rem 0;
+    padding: 0.25rem 0.1rem;
+  }
+
+  .katex-display > .katex {
+    font-size: 0.86em;
+    display: inline-block;
+    min-width: 100%;
+    text-align: center;
+  }
+
+  .katex-display > .katex > .katex-html {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: 100%;
+  }
+
+  .katex-display > .katex > .katex-html > .tag {
+    position: static;
+    margin-left: auto;
+    padding-left: 0.4rem;
+    flex-shrink: 0;
+    font-size: 0.82em;
+    opacity: 0.72;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

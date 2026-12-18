@@ -16,9 +16,9 @@
 - `src/types.ts` — Core types including `BookTable`, `BookCodeBlock` (`{ language?, caption?, snippet }`), `BookSection` (`{ heading, body[], analogy?, diagram?, table?, code? }`), `WorkedExample`, `StudySubtopic`, `StudyChapter`.
 - `src/router.ts` — Zero-dependency History API router (`TAB_PATHS`, `slugifyChapter`, `getStudyPath`, `parsePathname`, `resolveStudyTarget`, `isPlainLeftClick`). Routes: `/` (Overview), `/mock-exam`, `/practice-sets`, `/study/<chapter-slug>/<subtopic-id>` (e.g. `/study/basic-electrical-and-electronics/1.1`), `/performance` (aliases `/analytics`, `/mock`, `/sets`, `/study/<chapter-slug>`).
 - `src/components/StudyHubView.tsx` — Textbook-style Study Book reader: URL-synced chapter/subtopic routing, desktop sticky collapsible TOC + **mobile slide-over left drawer** (floating/header `Contents` button + touch swipe-right from left edge to open / swipe-left to close), **clickable chapters** (clicking a chapter jumps directly to its first subtopic while the chevron toggles expand/collapse), progress tracking, prev/next nav, search, "Big Picture", numbered sections (`{id}.{n}`), **per-section SVG diagrams rendered directly under each section heading (above prose)**, tables, code blocks, analogies, worked examples, common mistakes, formula sheet, key points & exam tips.
-- `src/components/MathText.tsx` — Renders KaTeX inline (`$...$`), block (`$$...$$` with `\tag{}`), `**bold**`, and inline `` `code` ``.
-- `src/components/SyllabusDiagram.tsx` — Primary SVG diagram registry (`DIAGRAMS`), merges `EXTRA_DIAGRAMS` via `DIAGRAMS[id] ?? EXTRA_DIAGRAMS[id]`. Contains Chapter 1–2 diagrams (`drift, source, vi, mpt, bands, series_parallel, kirchhoff, star_delta`) plus legacy keys (`1.1, 1.2, 1.4, 1.6, 2.2, 2.3, 4.1, 4.5, 5.1, 6.3, 6.4, 6.6, 7.1, 9.1`).
-- `src/components/diagramsExtra.tsx` — Extended SVG diagram registry (`EXTRA_DIAGRAMS`) with **51 custom diagrams** spanning Chapters 1–10:
+- `src/components/MathText.tsx` — Renders KaTeX inline (`$...$`, wraps cleanly at operators on mobile), block (`$$...$$` with non-overlapping `\tag{}` and contained horizontal scroll on mobile), `**bold**`, and inline `` `code` ``.
+- `src/components/SyllabusDiagram.tsx` — Primary SVG diagram registry (`DIAGRAMS`), merges `EXTRA_DIAGRAMS` via `DIAGRAMS[id] ?? EXTRA_DIAGRAMS[id]`, and includes a **tap-to-expand fullscreen zoom lightbox** for inspecting detailed diagrams on mobile. Contains Chapter 1–2 diagrams (`drift, source, vi, mpt, bands, series_parallel, kirchhoff, star_delta`) plus legacy keys (`1.1, 1.2, 1.4, 1.6, 2.2, 2.3, 4.1, 4.5, 5.1, 6.3, 6.4, 6.6, 7.1, 9.1`).
+- `src/components/diagramsExtra.tsx` — Extended SVG diagram registry (`EXTRA_DIAGRAMS`) with **62 custom diagrams** spanning Chapters 1–10:
   - Ch 1–2: `kmap, bus8085, mux, superposition, thevenin, power_triangle, sine, phasor, three_phase, rectifier, bjt_curves, mosfet, barkhausen, schmitt, opamp_inv, amp_classes, integrator`
   - Ch 3: `c_memory, pointer_struct, diamond, vtable`
   - Ch 4: `cache_addr, dma_io, nre_cost`
@@ -26,7 +26,7 @@
   - Ch 6: `em_wave, s_to_z`
   - Ch 7: `acid_2pl, os_states, paging_tlb`
   - Ch 8: `chomsky, cohen_suth, proj_3d`
-  - Ch 9: `tst_switch, mpls_shim, softswitch`
+  - Ch 9: `telecom_timeline, mobile_gens, fading_map, diversity_comb, gsm_call_flow, tst_switch, ipv4_header, mpls_shim, softswitch, sip_call_flow, adsl_spectrum`
   - Ch 10: `draw_lettering, draw_pencils, draw_lines, draw_dimensioning, proj_taxonomy, proj_axonometric, proj_oblique, proj_perspective, ortho_proj, econ_cfd, econ_cashflows, econ_payback, econ_equiv_worth, econ_irr_profile, cpm_network, ohs_hierarchy`
 - `src/components/TopNav.tsx` & `src/components/OverviewView.tsx` — Navigation labeled **Study book**; desktop top bar (`lg:`) + clean mobile single-row header with right-side **hamburger button** opening a slide-over right drawer (nav links, Add custom set, Export/Restore backup, Theme switcher, swipe-right to close).
 
@@ -34,7 +34,7 @@
 - `scripts/book/ch01.json` … `ch10.json` — **Source of truth** for all 10 chapters (60 subtopics total).
 - `scripts/book_base/ch01.json` … `ch10.json` — Original backup before the textbook rewrite (do not overwrite).
 - `scripts/bk.py` — Helper library (`sec`, `ex`, `tab`, `replace`) used by chapter rewrite scripts. `replace(path, sid, **fields)` updates a subtopic in-place while preserving `id`, `code`, `title`, `summary`, `formulas`, and `examTips` unless explicitly overridden.
-- `scripts/build_book.py` — Validates every subtopic (`>= 3` sections, `>= 1` body paragraph, `>= 2` worked examples, balanced `$`) and outputs `public/study/syllabus.json` (currently ~678 KB, ~70,112 words, 76 diagram embeds).
+- `scripts/build_book.py` — Validates every subtopic (`>= 3` sections, `>= 1` body paragraph, `>= 2` worked examples, balanced `$`) and outputs `public/study/syllabus.json` (currently ~770.6 KB, ~80,021 words, 84 diagram embeds).
 - Chapter rewrite scripts:
   - Ch 1: `scripts/rewrite_ch01_basic.py`, `scripts/ch01_2.py` … `scripts/ch01_6.py`
   - Ch 2–10: `scripts/ch02_a.py`, `scripts/ch02_b.py` … `scripts/ch10_a.py`, `scripts/ch10_b.py`
@@ -43,6 +43,7 @@
 ## 3. Current Status & Deep Expansion Log
 - **Baseline complete:** All **60 / 60 subtopics** (Chapters 1–10) are written in textbook style and pass `python3 scripts/build_book.py` with 0 errors.
 - **User-guided deep expansions completed:**
+  - **9.1–9.6 Telecommunication & Soft Switching (Presentation & Comprehension Overhaul):** Preserved 100% of user-expanded syllabus coverage across all 6 subtopics (`9.1`–`9.6`), refactored dense paragraphs into crisp 1–2 sentence intros + structured `• **Label:**` bullets + 30 centered numbered display equations (`\tag{9.1}`–`\tag{9.30}`), converted `9.1` historical milestones into a dedicated chronological timeline section with visual SVG timeline, expanded `9.1.2` Mobile Wireless Generations (1G–6G) with full acronym expansions, core switching evolution, and visual chart, fixed raw/Unicode KaTeX glitches, added 9 intuitive analogies, synced `scripts/ch09_a.py` & `scripts/ch09_b.py` with `ch09.json`, and added 8 custom SVG diagrams (`telecom_timeline`, `mobile_gens`, `fading_map`, `diversity_comb`, `gsm_call_flow`, `ipv4_header`, `sip_call_flow`, `adsl_spectrum`).
   - **10.1 Engineering Drawing:** Added ISO 3098 lettering, 9H–9B pencils, ISO 128 lines & precedence, ISO 129 dimensioning, projection taxonomy, orthographic (4 quadrants, 1st vs 3rd angle), axonometric (isometric/dimetric/trimetric), oblique (cavalier/cabinet), and perspective (1/2/3-point) + 8 custom SVG diagrams.
   - **10.2 Engineering Economics:** Added Cash Flow Diagrams & interest rates, all standard cash-flow types & factor notation (`(F/P)`, `(P/F)`, `(F/A)`, `(A/F)`, `(P/A)`, `(A/P)`, arithmetic/geometric gradients, capitalized cost) with centered numbered equations, Payback Period (simple & discounted), Equivalent Worth (PW/FW/AW), IRR (interpolation) & ERR, Conventional/Modified B/C ratio, Mutually Exclusive Alternative comparison (minimum payback, LCM/AW for unequal lives, incremental $\Delta\text{IRR}$ & $\Delta B/C$), plus 5 custom SVG diagrams.
 

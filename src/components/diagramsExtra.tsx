@@ -931,6 +931,247 @@ export const EXTRA_DIAGRAMS: Record<string, D> = {
     ),
   },
 
+  telecom_timeline: {
+    caption: 'Fig — Evolution of telecommunication from copper telegraphy and electromechanical exchanges to optical fiber, digital SPC switching, and 5G all-IP wireless networks',
+    render: () => (
+      <svg viewBox="0 0 420 190" className="w-full max-w-[420px] h-auto" role="img" aria-label="Telecommunication historical timeline">
+        <g fontFamily={MONO} fontSize="8.8">
+          {/* Top row timeline (1830s -> 1960s) */}
+          <line x1="26" y1="54" x2="394" y2="54" stroke={acc} strokeWidth="2" />
+          <polygon points="394,50 402,54 394,58" fill={acc} />
+          {[
+            { x: 46, yr: '1830s–40s', lbl: 'Telegraph', sub: 'Morse' },
+            { x: 126, yr: '1876', lbl: 'Telephone', sub: 'Bell' },
+            { x: 206, yr: '1891', lbl: 'Strowger', sub: 'Auto Exch.' },
+            { x: 286, yr: '1895–1901', lbl: 'Radio', sub: 'Marconi' },
+            { x: 366, yr: '1960s', lbl: 'PCM & SPC', sub: 'T1 / Digital' },
+          ].map((m) => (
+            <g key={m.yr} textAnchor="middle">
+              <circle cx={m.x} cy="54" r="4.5" fill={acc} />
+              <line x1={m.x} y1="54" x2={m.x} y2="36" stroke={mut} strokeWidth="1" strokeDasharray="2 2" />
+              <text x={m.x} y="24" fill={acc} fontWeight="600" fontSize="8.5">{m.yr}</text>
+              <text x={m.x} y="70" fill={ink} fontWeight="600">{m.lbl}</text>
+              <text x={m.x} y="82" fill={mut} fontSize="8">{m.sub}</text>
+            </g>
+          ))}
+
+          {/* Connector from top row to bottom row */}
+          <path d="M 398 54 L 408 54 L 408 134 L 22 134" fill="none" stroke={mut} strokeWidth="1.2" strokeDasharray="3 3" />
+
+          {/* Bottom row timeline (1970s -> 2030) */}
+          <line x1="26" y1="134" x2="394" y2="134" stroke={warn} strokeWidth="2" />
+          <polygon points="394,130 402,134 394,138" fill={warn} />
+          {[
+            { x: 56, yr: '1970s–80s', lbl: 'Optical Fiber', sub: 'Low-loss' },
+            { x: 148, yr: '1980s', lbl: '1G Cellular', sub: 'AMPS / FM' },
+            { x: 242, yr: '1990s', lbl: '2G & Internet', sub: 'GSM / Packet' },
+            { x: 344, yr: '2010s–30', lbl: '4G / 5G → 6G', sub: 'All-IP / AI' },
+          ].map((m) => (
+            <g key={m.yr} textAnchor="middle">
+              <circle cx={m.x} cy="134" r="4.5" fill={warn} />
+              <line x1={m.x} y1="134" x2={m.x} y2="116" stroke={mut} strokeWidth="1" strokeDasharray="2 2" />
+              <text x={m.x} y="108" fill={warn} fontWeight="600" fontSize="8.5">{m.yr}</text>
+              <text x={m.x} y="150" fill={ink} fontWeight="600">{m.lbl}</text>
+              <text x={m.x} y="162" fill={mut} fontSize="8">{m.sub}</text>
+            </g>
+          ))}
+
+          <text x="210" y="182" textAnchor="middle" fill={mut} fontSize="8.3">Analog Copper → Digital TDM/SPC → Optical Backbone → All-IP Wireless</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  mobile_gens: {
+    caption: 'Fig — Evolution of mobile wireless generations (1G → 5G): progression from analog circuit-switched FDMA voice to digital TDMA/CDMA, mobile broadband, all-IP LTE, and 5G NR network slicing',
+    render: () => (
+      <svg viewBox="0 0 420 198" className="w-full max-w-[420px] h-auto" role="img" aria-label="Mobile wireless generations 1G to 5G comparison">
+        <g fontFamily={MONO} fontSize="8.6">
+          {[
+            { x: 10, gen: '1G', yr: '1980s', core: 'Circuit', access: 'FDMA/FM', rate: 'Voice', h: 28, c: mut },
+            { x: 92, gen: '2G/2.75G', yr: '1990s', core: 'CS + PS', access: 'TDMA/CDMA', rate: '384 kbps', h: 48, c: mut },
+            { x: 174, gen: '3G/HSPA', yr: '2000s', core: 'CS + PS', access: 'W-CDMA', rate: '42 Mbps', h: 72, c: acc },
+            { x: 256, gen: '4G LTE', yr: '2010s', core: 'All-IP', access: 'OFDMA', rate: '1 Gbps', h: 100, c: acc },
+            { x: 338, gen: '5G NR', yr: '2020s', core: 'SBA/Slice', access: 'mmW+MIMO', rate: '20 Gbps', h: 128, c: warn },
+          ].map((g) => (
+            <g key={g.gen} textAnchor="middle">
+              <rect
+                x={g.x}
+                y={144 - g.h}
+                width="72"
+                height={g.h}
+                rx="4"
+                fill={g.c}
+                fillOpacity="0.18"
+                stroke={g.c}
+                strokeWidth="1.5"
+              />
+              <text x={g.x + 36} y={136 - g.h} fill={g.c} fontWeight="600" fontSize="9">{g.rate}</text>
+              <text x={g.x + 36} y={158} fill={ink} fontWeight="600" fontSize="9.2">{g.gen}</text>
+              <text x={g.x + 36} y={170} fill={mut} fontSize="8">{g.yr}</text>
+              <text x={g.x + 36} y={181} fill={acc} fontSize="7.8">{g.access}</text>
+              <text x={g.x + 36} y={192} fill={mut} fontSize="7.6">{g.core}</text>
+            </g>
+          ))}
+          <line x1="8" y1="144" x2="412" y2="144" stroke={mut} strokeWidth="1.2" />
+          <text x="210" y="13" textAnchor="middle" fill={mut} fontSize="8.4">Log-scale Peak Throughput · Access Tech · Core Domain</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  fading_map: {
+    caption: 'Fig — Small-scale fading: 2×2 classification by delay spread (B_s vs B_c) and Doppler (T_s vs T_c), plus Rayleigh (NLOS, K=0) vs Rician (LOS, K>0) envelope PDFs',
+    render: () => (
+      <svg viewBox="0 0 420 185" className="w-full max-w-[420px] h-auto" role="img" aria-label="Small-scale fading matrix and Rayleigh vs Rician PDF">
+        <g fontFamily={MONO} fontSize="9.5">
+          {/* Left: 2x2 Fading Matrix */}
+          <text x="112" y="16" textAnchor="middle" fill={acc} fontWeight="600" fontSize="10">2×2 Fading Matrix</text>
+          <text x="86" y="32" textAnchor="middle" fill={mut} fontSize="8.5">B_s &lt; B_c (Flat)</text>
+          <text x="166" y="32" textAnchor="middle" fill={mut} fontSize="8.5">B_s &gt; B_c (Sel.)</text>
+          <text x="20" y="66" textAnchor="middle" fill={mut} fontSize="8.5" transform="rotate(-90 20 66)">T_s ≪ T_c</text>
+          <text x="20" y="120" textAnchor="middle" fill={mut} fontSize="8.5" transform="rotate(-90 20 120)">T_s &gt; T_c</text>
+
+          <rect x="46" y="38" width="80" height="50" fill={acc} fillOpacity="0.14" stroke={acc} strokeWidth="1.3" />
+          <text x="86" y="60" textAnchor="middle" fill={ink} fontWeight="600">Flat + Slow</text>
+          <text x="86" y="74" textAnchor="middle" fill={mut} fontSize="8.5">Easiest case</text>
+
+          <rect x="126" y="38" width="80" height="50" fill={warn} fillOpacity="0.12" stroke={mut} strokeWidth="1.2" />
+          <text x="166" y="60" textAnchor="middle" fill={ink} fontWeight="600">Freq-Sel + Slow</text>
+          <text x="166" y="74" textAnchor="middle" fill={warn} fontSize="8.5">ISI → EQ/OFDM</text>
+
+          <rect x="46" y="88" width="80" height="50" fill={warn} fillOpacity="0.12" stroke={mut} strokeWidth="1.2" />
+          <text x="86" y="110" textAnchor="middle" fill={ink} fontWeight="600">Flat + Fast</text>
+          <text x="86" y="124" textAnchor="middle" fill={mut} fontSize="8.5">Doppler shift</text>
+
+          <rect x="126" y="88" width="80" height="50" fill={warn} fillOpacity="0.22" stroke={warn} strokeWidth="1.4" />
+          <text x="166" y="110" textAnchor="middle" fill={warn} fontWeight="600">Freq-Sel + Fast</text>
+          <text x="166" y="124" textAnchor="middle" fill={warn} fontSize="8.5">Hardest channel</text>
+
+          <text x="126" y="156" textAnchor="middle" fill={mut} fontSize="8.5">B_c ≈ 1/(5σ_τ)  ·  T_c ≈ 0.423/f_d</text>
+
+          {/* Right: Rayleigh vs Rician PDF */}
+          <text x="318" y="16" textAnchor="middle" fill={acc} fontWeight="600" fontSize="10">Envelope PDF p(r)</text>
+          <Axes x0={238} y0={138} x1={404} y1={32} />
+          {/* Rayleigh curve */}
+          <path d="M 238 138 Q 262 52 288 86 T 348 134 L 394 138" fill="none" stroke={warn} strokeWidth="2.1" />
+          {/* Rician curve */}
+          <path d="M 238 138 Q 278 136 306 72 T 346 68 Q 368 128 398 138" fill="none" stroke={acc} strokeWidth="2.1" />
+          <text x="278" y="54" fill={warn} fontWeight="600" fontSize="9">Rayleigh</text>
+          <text x="278" y="65" fill={mut} fontSize="8">NLOS (K=0)</text>
+          <text x="356" y="52" fill={acc} fontWeight="600" fontSize="9">Rician</text>
+          <text x="356" y="63" fill={mut} fontSize="8">LOS (K&gt;0)</text>
+          <text x="322" y="156" textAnchor="middle" fill={mut} fontSize="8.5">Envelope amplitude r →</text>
+          <text x="210" y="176" textAnchor="middle" fill={mut} fontSize="8.5">Time dispersion (delay spread) &amp; time variation (Doppler) are independent</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  diversity_comb: {
+    caption: 'Fig — Diversity combining schemes for M branches: SC picks the strongest branch; EGC co-phases equally; MRC co-phases and weights by amplitude/noise for optimal SNR',
+    render: () => (
+      <svg viewBox="0 0 420 165" className="w-full max-w-[420px] h-auto" role="img" aria-label="Diversity combining SC vs EGC vs MRC">
+        <g fontFamily={MONO} fontSize="9.5">
+          {/* 3 branch antennas on left */}
+          {[36, 78, 120].map((y, idx) => (
+            <g key={y}>
+              <line x1="22" y1={y} x2="72" y2={y} stroke={ink} strokeWidth="1.5" />
+              <polyline points={`14,${y - 8} 22,${y} 30,${y - 8}`} fill="none" stroke={acc} strokeWidth="1.4" />
+              <text x="48" y={y - 6} textAnchor="middle" fill={mut} fontSize="8.5">{`h${idx + 1}, γ${idx + 1}`}</text>
+              {/* Weight block */}
+              <rect x="72" y={y - 13} width="56" height="26" rx="4" fill="var(--bg-surface)" stroke={acc} strokeWidth="1.3" />
+              <text x="100" y={y + 3} textAnchor="middle" fill={acc} fontWeight="600">{`w${idx + 1}`}</text>
+              <line x1="128" y1={y} x2="174" y2="78" stroke={ink} strokeWidth="1.4" />
+            </g>
+          ))}
+          {/* Summer */}
+          <circle cx="188" cy="78" r="15" fill={acc} fillOpacity="0.16" stroke={acc} strokeWidth="1.7" />
+          <text x="188" y="83" textAnchor="middle" fill={acc} fontSize="14" fontWeight="600">Σ</text>
+          <line x1="203" y1="78" x2="232" y2="78" stroke={ink} strokeWidth="1.6" />
+          <polygon points="232,74 240,78 232,82" fill={ink} />
+
+          {/* Right: 3 scheme comparison cards */}
+          <rect x="246" y="14" width="162" height="36" rx="5" fill="var(--bg-surface)" stroke={mut} strokeWidth="1.2" />
+          <text x="255" y="29" fill={ink} fontWeight="600">SC (Selection)</text>
+          <text x="255" y="42" fill={mut} fontSize="8.5">Pick max γ_i · 1 RF chain</text>
+
+          <rect x="246" y="58" width="162" height="36" rx="5" fill="var(--bg-surface)" stroke={warn} strokeWidth="1.3" />
+          <text x="255" y="73" fill={warn} fontWeight="600">EGC (Equal Gain)</text>
+          <text x="255" y="86" fill={mut} fontSize="8.5">w_i = e^(-jθ_i) · co-phase</text>
+
+          <rect x="246" y="102" width="162" height="40" rx="5" fill={acc} fillOpacity="0.14" stroke={acc} strokeWidth="1.6" />
+          <text x="255" y="118" fill={acc} fontWeight="600">MRC (Optimal)</text>
+          <text x="255" y="132" fill={ink} fontSize="8.5">w_i ∝ a_i·e^(-jθ_i) · Σγ_i</text>
+
+          <text x="210" y="158" textAnchor="middle" fill={acc} fontSize="9.5" fontWeight="600">Performance Ranking: MRC &gt; EGC &gt; SC</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  gsm_call_flow: {
+    caption: 'Fig — GSM Mobile-Terminated Call Delivery: GMSC queries HLR, HLR fetches a temporary MSRN from the serving VLR/MSC, then GMSC routes the call and MSC pages the MS',
+    render: () => (
+      <svg viewBox="0 0 420 175" className="w-full max-w-[420px] h-auto" role="img" aria-label="GSM mobile-terminated call delivery flow">
+        <g fontFamily={MONO} fontSize="9.5" textAnchor="middle">
+          {/* Top nodes */}
+          <rect x="14" y="18" width="66" height="34" rx="5" fill="var(--bg-surface)" stroke={ink} strokeWidth="1.4" />
+          <text x="47" y="34" fill={ink} fontWeight="600">PSTN</text>
+          <text x="47" y="46" fill={mut} fontSize="8">MSISDN</text>
+
+          <rect x="104" y="18" width="70" height="34" rx="5" fill={acc} fillOpacity="0.14" stroke={acc} strokeWidth="1.6" />
+          <text x="139" y="34" fill={acc} fontWeight="600">GMSC</text>
+          <text x="139" y="46" fill={mut} fontSize="8">Gateway</text>
+
+          <rect x="206" y="18" width="74" height="34" rx="5" fill={warn} fillOpacity="0.14" stroke={warn} strokeWidth="1.6" />
+          <text x="243" y="34" fill={warn} fontWeight="600">HLR</text>
+          <text x="243" y="46" fill={mut} fontSize="8">Home DB</text>
+
+          <rect x="314" y="18" width="90" height="34" rx="5" fill={acc} fillOpacity="0.14" stroke={acc} strokeWidth="1.6" />
+          <text x="359" y="34" fill={acc} fontWeight="600">MSC / VLR</text>
+          <text x="359" y="46" fill={mut} fontSize="8">Serving</text>
+
+          {/* Bottom radio nodes */}
+          <rect x="206" y="112" width="74" height="34" rx="5" fill="var(--bg-surface)" stroke={ink} strokeWidth="1.4" />
+          <text x="243" y="128" fill={ink} fontWeight="600">BSS</text>
+          <text x="243" y="140" fill={mut} fontSize="8">BSC + BTS</text>
+
+          <rect x="104" y="112" width="70" height="34" rx="5" fill={warn} fillOpacity="0.12" stroke={warn} strokeWidth="1.5" />
+          <text x="139" y="128" fill={warn} fontWeight="600">MS</text>
+          <text x="139" y="140" fill={mut} fontSize="8">ME + SIM</text>
+
+          {/* Arrows */}
+          <g strokeWidth="1.5" fill="none">
+            {/* 1. PSTN -> GMSC */}
+            <line x1="80" y1="35" x2="104" y2="35" stroke={ink} />
+            {/* 2. GMSC <-> HLR */}
+            <line x1="174" y1="28" x2="206" y2="28" stroke={warn} />
+            <line x1="206" y1="42" x2="174" y2="42" stroke={acc} strokeDasharray="3 2" />
+            {/* 3. HLR <-> VLR */}
+            <line x1="280" y1="28" x2="314" y2="28" stroke={warn} />
+            <line x1="314" y1="42" x2="280" y2="42" stroke={acc} strokeDasharray="3 2" />
+            {/* 4. GMSC -> MSC voice route */}
+            <path d="M 139 52 L 139 80 L 348 80 L 348 52" stroke={acc} strokeWidth="1.8" />
+            {/* 5. MSC -> BSS -> MS */}
+            <path d="M 359 52 L 359 129 L 280 129" stroke={ink} />
+            <line x1="206" y1="129" x2="174" y2="129" stroke={warn} strokeDasharray="4 2" />
+          </g>
+
+          {/* Step labels */}
+          <text x="92" y="28" fill={ink} fontSize="8">1</text>
+          <text x="190" y="23" fill={warn} fontSize="8">2.SRI</text>
+          <text x="297" y="23" fill={warn} fontSize="8">3.PRN</text>
+          <text x="297" y="54" fill={acc} fontSize="8">4.MSRN</text>
+          <text x="244" y="75" fill={acc} fontSize="8.5" fontWeight="600">5. Route call using MSRN</text>
+          <text x="320" y="122" fill={ink} fontSize="8">6. Page (A)</text>
+          <text x="190" y="122" fill={warn} fontSize="8">Um</text>
+          <text x="210" y="166" fill={mut} fontSize="8.5">Interfaces: MS —(Um)— BTS —(Abis)— BSC —(A)— MSC/VLR —(D)— HLR</text>
+        </g>
+      </svg>
+    ),
+  },
+
   tst_switch: {
     caption: 'Fig — T-S-T digital telephone exchange: Time stages (RAM slot interchange) flank a Space stage (crosspoint matrix) for low-blocking, scalable TDM switching',
     render: () => (
@@ -1024,59 +1265,233 @@ export const EXTRA_DIAGRAMS: Record<string, D> = {
     ),
   },
 
-  draw_lettering: {
-    caption: 'Fig — ISO 3098 single-stroke Gothic lettering: Type B (d = h/10) vertical (90°) vs inclined (75°), cap height h, x-height c = 0.7h, char gap a = 0.2h',
+  ipv4_header: {
+    caption: 'Fig — IPv4 20-byte base header (five 32-bit rows, IHL = 5..15): TTL decrements and Header Checksum recomputes at every router; Fragment Offset counts in 8-byte units',
     render: () => (
-      <svg viewBox="0 0 420 155" className="w-full max-w-[420px] h-auto" role="img" aria-label="ISO 3098 engineering lettering proportions">
+      <svg viewBox="0 0 420 195" className="w-full max-w-[420px] h-auto" role="img" aria-label="IPv4 32-bit header layout">
+        <g fontFamily={MONO} fontSize="9.2" textAnchor="middle">
+          {/* Bit ruler */}
+          <text x="20" y="14" fill={mut} fontSize="8">0</text>
+          <text x="115" y="14" fill={mut} fontSize="8">8</text>
+          <text x="210" y="14" fill={mut} fontSize="8">16</text>
+          <text x="305" y="14" fill={mut} fontSize="8">24</text>
+          <text x="400" y="14" fill={mut} fontSize="8">31</text>
+
+          {/* Row 1: Ver(4) IHL(4) DSCP/ECN(8) Total Length(16) */}
+          <rect x="20" y="20" width="48" height="28" fill={acc} fillOpacity="0.14" stroke={ink} strokeWidth="1.2" />
+          <text x="44" y="38" fill={acc} fontWeight="600">Ver(4)</text>
+          <rect x="68" y="20" width="47" height="28" fill={acc} fillOpacity="0.22" stroke={ink} strokeWidth="1.2" />
+          <text x="91" y="38" fill={acc} fontWeight="600">IHL(4)</text>
+          <rect x="115" y="20" width="95" height="28" fill="var(--bg-surface)" stroke={ink} strokeWidth="1.2" />
+          <text x="162" y="38" fill={ink}>DSCP(6)+ECN(2)</text>
+          <rect x="210" y="20" width="190" height="28" fill="var(--bg-surface)" stroke={ink} strokeWidth="1.2" />
+          <text x="305" y="38" fill={ink}>Total Length (16 bits)</text>
+
+          {/* Row 2: Identification(16) Flags(3) Fragment Offset(13) */}
+          <rect x="20" y="48" width="190" height="28" fill="var(--bg-surface)" stroke={ink} strokeWidth="1.2" />
+          <text x="115" y="66" fill={ink}>Identification (16 bits)</text>
+          <rect x="210" y="48" width="52" height="28" fill={warn} fillOpacity="0.16" stroke={ink} strokeWidth="1.2" />
+          <text x="236" y="66" fill={warn} fontWeight="600">DF/MF</text>
+          <rect x="262" y="48" width="138" height="28" fill={warn} fillOpacity="0.10" stroke={ink} strokeWidth="1.2" />
+          <text x="331" y="66" fill={ink}>Frag Offset (13b, ×8 B)</text>
+
+          {/* Row 3: TTL(8) Protocol(8) Header Checksum(16) */}
+          <rect x="20" y="76" width="95" height="28" fill={warn} fillOpacity="0.18" stroke={ink} strokeWidth="1.2" />
+          <text x="67" y="94" fill={warn} fontWeight="600">TTL (8)</text>
+          <rect x="115" y="76" width="95" height="28" fill={acc} fillOpacity="0.12" stroke={ink} strokeWidth="1.2" />
+          <text x="162" y="94" fill={ink}>Protocol (8)</text>
+          <rect x="210" y="76" width="190" height="28" fill={warn} fillOpacity="0.18" stroke={ink} strokeWidth="1.2" />
+          <text x="305" y="94" fill={warn} fontWeight="600">Header Checksum (16b, hdr only)</text>
+
+          {/* Row 4 & 5: Src & Dst IP */}
+          <rect x="20" y="104" width="380" height="26" fill={acc} fillOpacity="0.08" stroke={ink} strokeWidth="1.2" />
+          <text x="210" y="121" fill={ink}>Source IPv4 Address (32 bits)</text>
+          <rect x="20" y="130" width="380" height="26" fill={acc} fillOpacity="0.08" stroke={ink} strokeWidth="1.2" />
+          <text x="210" y="147" fill={ink}>Destination IPv4 Address (32 bits)</text>
+
+          {/* Options row */}
+          <rect x="20" y="156" width="380" height="22" fill="none" stroke={mut} strokeWidth="1.1" strokeDasharray="4 3" />
+          <text x="210" y="171" fill={mut} fontSize="8.8">Options + Padding (0–40 B when IHL &gt; 5)</text>
+          <text x="210" y="191" fill={mut} fontSize="8.5">Header = IHL × 4 bytes (20–60 B)  ·  Protocol: ICMP=1, TCP=6, UDP=17</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  sip_call_flow: {
+    caption: 'Fig — SIP session setup and teardown: SIP (UDP/TCP 5060) negotiates SDP offer/answer, then voice flows directly over UDP + RTP between endpoints',
+    render: () => (
+      <svg viewBox="0 0 420 198" className="w-full max-w-[420px] h-auto" role="img" aria-label="SIP and RTP call flow ladder diagram">
+        <g fontFamily={MONO} fontSize="9.2">
+          {/* Endpoints */}
+          <rect x="26" y="10" width="90" height="24" rx="4" fill={acc} fillOpacity="0.16" stroke={acc} strokeWidth="1.4" />
+          <text x="71" y="26" textAnchor="middle" fill={acc} fontWeight="600">Caller (UAC)</text>
+          <rect x="304" y="10" width="90" height="24" rx="4" fill={acc} fillOpacity="0.16" stroke={acc} strokeWidth="1.4" />
+          <text x="349" y="26" textAnchor="middle" fill={acc} fontWeight="600">Callee (UAS)</text>
+
+          {/* Lifelines */}
+          <line x1="71" y1="34" x2="71" y2="188" stroke={mut} strokeWidth="1.3" strokeDasharray="4 3" />
+          <line x1="349" y1="34" x2="349" y2="188" stroke={mut} strokeWidth="1.3" strokeDasharray="4 3" />
+
+          {/* Messages */}
+          {[
+            { y: 52, dir: 'r', text: 'INVITE (SDP offer)', c: acc },
+            { y: 72, dir: 'l', text: '100 Trying / 180 Ringing', c: mut },
+            { y: 92, dir: 'l', text: '200 OK (SDP answer)', c: acc },
+            { y: 112, dir: 'r', text: 'ACK', c: acc },
+          ].map((m) => (
+            <g key={m.text}>
+              <line x1="74" y1={m.y} x2="346" y2={m.y} stroke={m.c} strokeWidth="1.5" />
+              {m.dir === 'r' ? (
+                <polygon points={`346,${m.y - 3.5} 352,${m.y} 346,${m.y + 3.5}`} fill={m.c} />
+              ) : (
+                <polygon points={`74,${m.y - 3.5} 68,${m.y} 74,${m.y + 3.5}`} fill={m.c} />
+              )}
+              <text x="210" y={m.y - 4} textAnchor="middle" fill={m.c} fontWeight="600">{m.text}</text>
+            </g>
+          ))}
+
+          {/* RTP media band */}
+          <rect x="86" y="122" width="248" height="22" rx="4" fill={warn} fillOpacity="0.18" stroke={warn} strokeWidth="1.5" />
+          <text x="210" y="137" textAnchor="middle" fill={warn} fontWeight="600">⇄  Bidirectional RTP / UDP Voice Media  ⇄</text>
+
+          {/* Teardown */}
+          <line x1="74" y1="160" x2="346" y2="160" stroke={ink} strokeWidth="1.4" />
+          <polygon points="346,156.5 352,160 346,163.5" fill={ink} />
+          <text x="210" y="156" textAnchor="middle" fill={ink} fontWeight="600">BYE</text>
+
+          <line x1="74" y1="180" x2="346" y2="180" stroke={ink} strokeWidth="1.4" />
+          <polygon points="74,176.5 68,180 74,183.5" fill={ink} />
+          <text x="210" y="176" textAnchor="middle" fill={ink}>200 OK (session closed)</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  adsl_spectrum: {
+    caption: 'Fig — ADSL / ADSL2+ frequency allocation over copper twisted pair: POTS (0–4 kHz) is separated by a splitter; DMT divides data into 4.3125 kHz tones with adaptive QAM',
+    render: () => (
+      <svg viewBox="0 0 420 155" className="w-full max-w-[420px] h-auto" role="img" aria-label="ADSL DMT frequency spectrum">
+        <g fontFamily={MONO} fontSize="9.2">
+          <Axes x0={24} y0={114} x1={404} y1={20} />
+
+          {/* POTS 0-4 kHz */}
+          <rect x="26" y="64" width="32" height="50" fill={mut} fillOpacity="0.24" stroke={ink} strokeWidth="1.3" />
+          <text x="42" y="88" textAnchor="middle" fill={ink} fontWeight="600" fontSize="8.5">POTS</text>
+          <text x="42" y="100" textAnchor="middle" fill={mut} fontSize="7.5">0–4k</text>
+
+          {/* Guard */}
+          <text x="69" y="106" textAnchor="middle" fill={mut} fontSize="7.5">guard</text>
+
+          {/* Upstream 25-138 kHz */}
+          <rect x="82" y="54" width="66" height="60" fill={warn} fillOpacity="0.20" stroke={warn} strokeWidth="1.4" />
+          <text x="115" y="78" textAnchor="middle" fill={warn} fontWeight="600">Upstream</text>
+          <text x="115" y="92" textAnchor="middle" fill={mut} fontSize="8">25–138 kHz</text>
+          <text x="115" y="104" textAnchor="middle" fill={mut} fontSize="7.5">tones 6–31</text>
+
+          {/* Downstream ADSL 138 kHz - 1.104 MHz */}
+          <rect x="152" y="34" width="144" height="80" fill={acc} fillOpacity="0.18" stroke={acc} strokeWidth="1.5" />
+          <text x="224" y="60" textAnchor="middle" fill={acc} fontWeight="600">ADSL Downstream</text>
+          <text x="224" y="76" textAnchor="middle" fill={ink} fontSize="8.5">138 kHz – 1.104 MHz</text>
+          <text x="224" y="90" textAnchor="middle" fill={mut} fontSize="8">tones 32–255 (Δf=4.3125 kHz)</text>
+          {/* Mini DMT tone ticks */}
+          {[164, 174, 184, 194, 204, 214, 224, 234, 244, 254, 264, 274, 284].map((x) => (
+            <line key={x} x1={x} y1="100" x2={x} y2="114" stroke={acc} strokeWidth="1" opacity="0.65" />
+          ))}
+
+          {/* ADSL2+ extension 1.104 - 2.208 MHz */}
+          <rect x="296" y="48" width="98" height="66" fill={acc} fillOpacity="0.08" stroke={acc} strokeWidth="1.3" strokeDasharray="4 3" />
+          <text x="345" y="74" textAnchor="middle" fill={acc} fontWeight="600">ADSL2+ Ext.</text>
+          <text x="345" y="88" textAnchor="middle" fill={mut} fontSize="8">up to 2.208 MHz</text>
+          <text x="345" y="100" textAnchor="middle" fill={mut} fontSize="8">(512 tones)</text>
+
+          {/* Axis ticks */}
+          <text x="26" y="128" fill={mut} fontSize="8">0</text>
+          <text x="82" y="128" fill={mut} fontSize="8">25k</text>
+          <text x="148" y="128" fill={mut} fontSize="8">138k</text>
+          <text x="282" y="128" fill={mut} fontSize="8">1.104M</text>
+          <text x="372" y="128" fill={mut} fontSize="8">2.208M</text>
+          <text x="210" y="146" textAnchor="middle" fill={mut} fontSize="8.8">Frequency →  (DMT symbol rate = 4000 sym/s · Adaptive QAM 0–15 bits/tone)</text>
+        </g>
+      </svg>
+    ),
+  },
+
+  draw_lettering: {
+    caption: 'Fig — ISO 3098 single-stroke Gothic lettering: Vertical (90°) Type B proportions (top) and Inclined (75°) lettering (bottom)',
+    render: () => (
+      <svg viewBox="0 0 420 258" className="w-full max-w-[420px] h-auto" role="img" aria-label="ISO 3098 engineering lettering proportions">
         <g fontFamily={MONO}>
-          <text x="105" y="16" textAnchor="middle" fontSize="10.5" fill={acc} fontWeight="600">Vertical (90°) — Type B</text>
-          <text x="318" y="16" textAnchor="middle" fontSize="10.5" fill={warn} fontWeight="600">Inclined (75°)</text>
+          {/* Row 1: Vertical (90 deg) — Type B */}
+          <text x="20" y="18" fontSize="11" fill={acc} fontWeight="600">1. Vertical (90°) — Type B (d = h/10)</text>
 
-          {/* Guidelines left */}
-          <line x1="20" y1="36" x2="195" y2="36" stroke={mut} strokeWidth="0.9" strokeDasharray="3 2" />
-          <line x1="20" y1="54" x2="195" y2="54" stroke={mut} strokeWidth="0.9" strokeDasharray="3 2" />
-          <line x1="20" y1="96" x2="195" y2="96" stroke={ink} strokeWidth="1.2" />
+          {/* Guidelines row 1 */}
+          <line x1="48" y1="34" x2="352" y2="34" stroke={mut} strokeWidth="0.9" strokeDasharray="4 3" />
+          <line x1="48" y1="52" x2="352" y2="52" stroke={mut} strokeWidth="0.9" strokeDasharray="4 3" />
+          <line x1="48" y1="94" x2="352" y2="94" stroke={ink} strokeWidth="1.3" />
 
-          {/* Vertical letters A b */}
-          <g stroke={ink} strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="42,96 58,36 74,96" />
-            <line x1="47" y1="76" x2="69" y2="76" />
-            <line x1="94" y1="36" x2="94" y2="96" />
-            <path d="M 94 56 C 118 52, 122 96, 94 94" />
-            <line x1="138" y1="36" x2="138" y2="96" />
-            <line x1="138" y1="36" x2="164" y2="36" />
-            <line x1="138" y1="64" x2="158" y2="64" />
-            <line x1="138" y1="96" x2="166" y2="96" />
+          {/* Vertical letters: A  b  E (generous horizontal spacing) */}
+          <g stroke={ink} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* A */}
+            <polyline points="84,94 104,34 124,94" />
+            <line x1="91" y1="74" x2="117" y2="74" />
+            {/* b */}
+            <line x1="168" y1="34" x2="168" y2="94" />
+            <path d="M 168 54 C 198 50, 202 94, 168 92" />
+            {/* E */}
+            <line x1="242" y1="34" x2="242" y2="94" />
+            <line x1="242" y1="34" x2="274" y2="34" />
+            <line x1="242" y1="63" x2="268" y2="63" />
+            <line x1="242" y1="94" x2="276" y2="94" />
           </g>
 
-          {/* Dimension arrows for h and c */}
-          <g stroke={acc} strokeWidth="1.1">
-            <line x1="28" y1="36" x2="28" y2="96" />
-            <line x1="182" y1="54" x2="182" y2="96" />
+          {/* Dimension callouts: h (left), c = 0.7h (right), a = 0.2h (gap) */}
+          <g stroke={acc} strokeWidth="1.2">
+            <line x1="36" y1="34" x2="36" y2="94" />
+            <line x1="32" y1="34" x2="40" y2="34" />
+            <line x1="32" y1="94" x2="40" y2="94" />
+            <line x1="324" y1="52" x2="324" y2="94" />
+            <line x1="320" y1="52" x2="328" y2="52" />
+            <line x1="320" y1="94" x2="328" y2="94" />
+            <line x1="124" y1="103" x2="168" y2="103" />
+            <line x1="124" y1="99" x2="124" y2="107" />
+            <line x1="168" y1="99" x2="168" y2="107" />
           </g>
-          <text x="16" y="70" fontSize="10" fill={acc} fontWeight="600">h</text>
-          <text x="186" y="78" fontSize="9.5" fill={acc}>c=0.7h</text>
-          <text x="84" y="112" textAnchor="middle" fontSize="9.5" fill={mut}>a=0.2h</text>
-          <line x1="74" y1="101" x2="94" y2="101" stroke={acc} strokeWidth="1.2" />
+          <text x="20" y="68" fontSize="11" fill={acc} fontWeight="600">h</text>
+          <text x="334" y="77" fontSize="10" fill={acc} fontWeight="600">c = 0.7h</text>
+          <text x="146" y="116" textAnchor="middle" fontSize="9.5" fill={mut}>a = 0.2h (gap)</text>
 
-          {/* Guidelines right (75 deg slant) */}
-          <line x1="225" y1="36" x2="402" y2="36" stroke={mut} strokeWidth="0.9" strokeDasharray="3 2" />
-          <line x1="225" y1="96" x2="402" y2="96" stroke={ink} strokeWidth="1.2" />
-          <line x1="262" y1="96" x2="278" y2="36" stroke={warn} strokeWidth="1.2" strokeDasharray="3 2" />
-          <path d="M 284 96 A 22 22 0 0 0 268 75" fill="none" stroke={warn} strokeWidth="1.2" />
-          <text x="287" y="84" fontSize="9.5" fill={warn} fontWeight="600">75°</text>
+          {/* Divider */}
+          <line x1="20" y1="128" x2="400" y2="128" stroke={mut} strokeWidth="0.7" opacity="0.4" />
 
-          {/* Slanted letters N E */}
-          <g stroke={ink} strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="244,96 260,36 276,96 292,36" />
-            <line x1="322" y1="96" x2="338" y2="36" />
-            <line x1="338" y1="36" x2="366" y2="36" />
-            <line x1="330" y1="65" x2="354" y2="65" />
-            <line x1="322" y1="96" x2="352" y2="96" />
+          {/* Row 2: Inclined (75 deg) */}
+          <text x="20" y="146" fontSize="11" fill={warn} fontWeight="600">2. Inclined (75° forward slant)</text>
+
+          {/* Guidelines row 2 */}
+          <line x1="48" y1="162" x2="352" y2="162" stroke={mut} strokeWidth="0.9" strokeDasharray="4 3" />
+          <line x1="48" y1="220" x2="352" y2="220" stroke={ink} strokeWidth="1.3" />
+
+          {/* 75 deg slant guide + angle arc (cleanly separated to the left) */}
+          <line x1="78" y1="220" x2="94" y2="162" stroke={warn} strokeWidth="1.3" strokeDasharray="4 2" />
+          <path d="M 106 220 A 28 28 0 0 0 85 193" fill="none" stroke={warn} strokeWidth="1.3" />
+          <text x="108" y="207" fontSize="10.5" fill={warn} fontWeight="600">75°</text>
+
+          {/* Slanted letters: N  E  C (wide horizontal spacing) */}
+          <g stroke={ink} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* N */}
+            <polyline points="154,220 170,162 192,220 208,162" />
+            {/* E */}
+            <line x1="236" y1="220" x2="252" y2="162" />
+            <line x1="252" y1="162" x2="282" y2="162" />
+            <line x1="244" y1="191" x2="270" y2="191" />
+            <line x1="236" y1="220" x2="268" y2="220" />
+            {/* C */}
+            <path d="M 334 170 C 314 156, 296 178, 294 202 C 292 222, 314 226, 326 212" />
           </g>
 
-          <text x="210" y="136" textAnchor="middle" fontSize="9.5" fill={mut}>Type A: d = h/14 (narrow)  ·  Type B: d = h/10 (standard)</text>
-          <text x="210" y="150" textAnchor="middle" fontSize="9.5" fill={mut}>Standard heights h (mm): 2.5, 3.5, 5, 7, 10, 14, 20  (√2 ratio)</text>
+          {/* Summary footer */}
+          <text x="210" y="241" textAnchor="middle" fontSize="9.5" fill={mut}>Type A: d = h/14 (narrow)  ·  Type B: d = h/10 (preferred)</text>
+          <text x="210" y="254" textAnchor="middle" fontSize="9.5" fill={mut}>Heights h (mm): 2.5, 3.5, 5, 7, 10, 14, 20  (√2 ratio)</text>
         </g>
       </svg>
     ),
