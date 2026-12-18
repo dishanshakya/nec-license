@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -10,18 +10,24 @@ import {
   Clock,
   Compass,
   Lightbulb,
+  List,
   PanelLeftClose,
   PanelLeftOpen,
   Play,
   Search,
   Sparkles,
+  X,
 } from 'lucide-react';
+import { getStudyPath, isPlainLeftClick, resolveStudyTarget } from '../router';
 import { StudyChapter, StudySubtopic } from '../types';
 import { MathText } from './MathText';
 import { SyllabusDiagram } from './SyllabusDiagram';
 
 interface StudyHubViewProps {
   syllabus: StudyChapter[];
+  chapterSlug?: string;
+  subtopicId?: string;
+  onNavigateStudy: (path: string, replace?: boolean) => void;
   studiedSubtopics: string[];
   onToggleStudied: (subtopicId: string) => void;
   onPracticeChapter: (chapterId: number) => void;
@@ -106,14 +112,17 @@ function getSearchableText(sub: StudySubtopic): string {
 
 export function StudyHubView({
   syllabus,
+  chapterSlug,
+  subtopicId,
+  onNavigateStudy,
   studiedSubtopics,
   onToggleStudied,
   onPracticeChapter,
 }: StudyHubViewProps) {
-  const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>('1.1');
   const [expandedChapters, setExpandedChapters] = useState<Record<number, boolean>>({ 1: true });
   const [searchQuery, setSearchQuery] = useState('');
   const [showToc, setShowToc] = useState(true);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const articleTopRef = useRef<HTMLDivElement>(null);
 
   const studiedSet = useMemo(() => new Set(studiedSubtopics), [studiedSubtopics]);
@@ -129,10 +138,16 @@ export function StudyHubView({
     return list;
   }, [syllabus]);
 
+  const resolvedTarget = useMemo(
+    () => resolveStudyTarget(syllabus, chapterSlug, subtopicId),
+    [syllabus, chapterSlug, subtopicId]
+  );
+
   const currentIdx = useMemo(() => {
-    const idx = flatSections.findIndex((item) => item.subtopic.id === selectedSubtopicId);
+    if (!resolvedTarget) return 0;
+    const idx = flatSections.findIndex((item) => item.subtopic.id === resolvedTarget.subtopic.id);
     return idx >= 0 ? idx : 0;
-  }, [flatSections, selectedSubtopicId]);
+  }, [flatSections, resolvedTarget]);
 
   const currentItem = flatSections[currentIdx] ?? null;
   const prevItem = currentIdx > 0 ? flatSections[currentIdx - 1] : null;
@@ -141,14 +156,30 @@ export function StudyHubView({
       ? flatSections[currentIdx + 1]
       : null;
 
-  const navigateToSection = (subtopicId: string, chapterId: number) => {
-    setSelectedSubtopicId(subtopicId);
-    setExpandedChapters((prev) => ({ ...prev, [chapterId]: true }));
-    setSearchQuery('');
-    requestAnimationFrame(() => {
-      articleTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  };
+  // Keep URL canonical (e.g. /study or /study/<chapter> -> /study/<chapter-slug>/<subtopic-id>)
+  useEffect(() => {
+    if (!currentItem) return;
+    const canonical = getStudyPath(currentItem.chapter, currentItem.subtopic.id);
+    if (window.location.pathname !== canonical) {
+      onNavigateStudy(canonical, true);
+    }
+  }, [currentItem, onNavigateStudy]);
+
+  const navigateToSection = useCallback(
+    (targetSubtopicId: string, chapterId: number) => {
+      const ch = syllabus.find((c) => c.id === chapterId);
+      if (ch) {
+        onNavigateStudy(getStudyPath(ch, targetSubtopicId));
+      }
+      setExpandedChapters((prev) => ({ ...prev, [chapterId]: true }));
+      setSearchQuery('');
+      setMobileTocOpen(false);
+      requestAnimationFrame(() => {
+        articleTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    },
+    [syllabus, onNavigateStudy]
+  );
 
   useEffect(() => {
     if (currentItem) {
@@ -157,6 +188,58 @@ export function StudyHubView({
       );
     }
   }, [currentItem]);
+
+  // Lock body scroll & handle Escape when mobile TOC drawer is open
+  useEffect(() => {
+    if (!mobileTocOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileTocOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileTocOpen]);
+
+  // Touch swipe gestures for mobile TOC drawer (swipe right from left edge to open, swipe left to close)
+  useEffect(() => {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (window.innerWidth >= 1024 || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (!mobileTocOpen && t.clientX > 36) return;
+      startX = t.clientX;
+      startY = t.clientY;
+      tracking = true;
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!tracking || e.changedTouches.length !== 1) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (!mobileTocOpen && dx > 50) {
+        setMobileTocOpen(true);
+      } else if (mobileTocOpen && dx < -50) {
+        setMobileTocOpen(false);
+      }
+    };
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [mobileTocOpen]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -187,6 +270,111 @@ export function StudyHubView({
   const studiedCount = studiedSubtopics.length;
   const progressPct = totalSubtopics > 0 ? Math.round((studiedCount / totalSubtopics) * 100) : 0;
 
+  const tocList = (
+    <nav className="divide-y divide-[var(--border-hairline)] overflow-y-auto flex-1">
+      {syllabus.map((ch) => {
+        const done = ch.subtopics.filter((s) => studiedSet.has(s.id)).length;
+        const isExpanded = !!expandedChapters[ch.id];
+        const isActiveChapter = currentItem.chapter.id === ch.id;
+        const firstSub = ch.subtopics[0];
+
+        return (
+          <div key={ch.id}>
+            <div
+              className={`flex items-stretch transition-colors ${
+                isActiveChapter
+                  ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'
+                  : 'hover:bg-[var(--bg-subtle)]/70 text-[var(--ink-primary)]'
+              }`}
+            >
+              <button
+                type="button"
+                aria-label={isExpanded ? `Collapse Chapter ${ch.id}` : `Expand Chapter ${ch.id}`}
+                aria-expanded={isExpanded}
+                onClick={() =>
+                  setExpandedChapters((prev) => ({ ...prev, [ch.id]: !prev[ch.id] }))
+                }
+                className="pl-3 pr-1.5 py-2.5 flex items-center justify-center shrink-0 opacity-75 hover:opacity-100 cursor-pointer"
+              >
+                {isExpanded ? (
+                  <ChevronDown className="w-3.5 h-3.5" />
+                ) : (
+                  <ChevronRight className="w-3.5 h-3.5" />
+                )}
+              </button>
+
+              <a
+                href={firstSub ? getStudyPath(ch, firstSub.id) : getStudyPath(ch)}
+                onClick={(e) => {
+                  if (firstSub && isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    navigateToSection(firstSub.id, ch.id);
+                  }
+                }}
+                className="flex-1 min-w-0 pr-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer"
+              >
+                <div className="min-w-0 flex items-center gap-2">
+                  <span className="font-mono-tech text-[11px] opacity-70 shrink-0">
+                    {String(ch.id).padStart(2, '0')}
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium truncate">
+                    {ch.shortTitle}
+                  </span>
+                </div>
+                <span
+                  className={`font-mono-tech text-[11px] shrink-0 ${
+                    done === ch.subtopics.length
+                      ? 'text-[var(--accent-signal)] font-semibold'
+                      : 'text-[var(--ink-muted)]'
+                  }`}
+                >
+                  {done}/{ch.subtopics.length}
+                </span>
+              </a>
+            </div>
+
+            {isExpanded && (
+              <div className="bg-[var(--bg-subtle)]/40 py-1">
+                {ch.subtopics.map((sub) => {
+                  const isCurrent = sub.id === currentItem.subtopic.id;
+                  const isSubDone = studiedSet.has(sub.id);
+                  return (
+                    <a
+                      key={sub.id}
+                      href={getStudyPath(ch, sub.id)}
+                      onClick={(e) => {
+                        if (isPlainLeftClick(e)) {
+                          e.preventDefault();
+                          navigateToSection(sub.id, ch.id);
+                        }
+                      }}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`w-full text-left pl-8 pr-3.5 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer border-l-2 ${
+                        isCurrent
+                          ? 'border-l-[var(--accent-primary)] bg-[var(--accent-primary)]/12 text-[var(--ink-primary)] font-semibold'
+                          : 'border-l-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]/70'
+                      }`}
+                    >
+                      <div className="min-w-0 flex items-baseline gap-2">
+                        <span className="font-mono-tech text-[11px] opacity-75 shrink-0">
+                          {sub.id}
+                        </span>
+                        <span className="truncate">{sub.title}</span>
+                      </div>
+                      {isSubDone && (
+                        <Check className="w-3.5 h-3.5 text-[var(--accent-signal)] shrink-0" />
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Top Book Header */}
@@ -206,23 +394,33 @@ export function StudyHubView({
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           {searchResults === null && (
-            <button
-              onClick={() => setShowToc((v) => !v)}
-              title={showToc ? 'Hide table of contents for distraction-free reading' : 'Show table of contents'}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
-            >
-              {showToc ? (
-                <>
-                  <PanelLeftClose className="w-4 h-4" />
-                  Focus mode
-                </>
-              ) : (
-                <>
-                  <PanelLeftOpen className="w-4 h-4" />
-                  Contents
-                </>
-              )}
-            </button>
+            <>
+              <button
+                onClick={() => setMobileTocOpen(true)}
+                className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
+              >
+                <List className="w-4 h-4 text-[var(--accent-primary)]" />
+                Contents
+              </button>
+
+              <button
+                onClick={() => setShowToc((v) => !v)}
+                title={showToc ? 'Hide table of contents for distraction-free reading' : 'Show table of contents'}
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
+              >
+                {showToc ? (
+                  <>
+                    <PanelLeftClose className="w-4 h-4" />
+                    Focus mode
+                  </>
+                ) : (
+                  <>
+                    <PanelLeftOpen className="w-4 h-4" />
+                    Contents
+                  </>
+                )}
+              </button>
+            </>
           )}
 
           <div className="relative flex-1 sm:w-80">
@@ -262,10 +460,16 @@ export function StudyHubView({
               {searchResults.map(({ chapter, subtopic }) => {
                 const isDone = studiedSet.has(subtopic.id);
                 return (
-                  <button
+                  <a
                     key={subtopic.id}
-                    onClick={() => navigateToSection(subtopic.id, chapter.id)}
-                    className="surface-panel rounded-lg p-5 text-left hover:border-[var(--accent-primary)]/50 transition-colors cursor-pointer space-y-2"
+                    href={getStudyPath(chapter, subtopic.id)}
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        navigateToSection(subtopic.id, chapter.id);
+                      }
+                    }}
+                    className="surface-panel rounded-lg p-5 text-left hover:border-[var(--accent-primary)]/50 transition-colors cursor-pointer space-y-2 block"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-[var(--accent-primary)]">
@@ -286,23 +490,106 @@ export function StudyHubView({
                     <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed line-clamp-2">
                       <MathText text={subtopic.summary} />
                     </p>
-                  </button>
+                  </a>
                 );
               })}
             </div>
           )}
         </section>
       ) : (
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
-          {/* Collapsible Book Table of Contents */}
-          {showToc && (
-            <aside className="w-full lg:w-72 xl:w-80 shrink-0 surface-panel rounded-lg overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.5rem)] flex flex-col">
-              <div className="px-4 py-3 border-b border-[var(--border-hairline)] space-y-2 shrink-0">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[var(--ink-primary)]">Table of Contents</span>
-                  <span className="font-mono-tech text-[var(--ink-muted)]">
-                    {studiedCount}/{totalSubtopics} ({progressPct}%)
-                  </span>
+        <>
+          <div className="flex flex-col lg:flex-row gap-6 items-start">
+            {/* Desktop Sticky Table of Contents */}
+            {showToc && (
+              <aside className="hidden lg:flex w-72 xl:w-80 shrink-0 surface-panel rounded-lg overflow-hidden sticky top-20 max-h-[calc(100vh-6.5rem)] flex-col">
+                <div className="px-4 py-3 border-b border-[var(--border-hairline)] space-y-2 shrink-0">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[var(--ink-primary)]">Table of Contents</span>
+                    <span className="font-mono-tech text-[var(--ink-muted)]">
+                      {studiedCount}/{totalSubtopics} ({progressPct}%)
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                    <div
+                      className="h-full bg-[var(--accent-signal)] transition-all duration-300"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </div>
+                {tocList}
+              </aside>
+            )}
+
+            {/* Focused Book Reading Pane */}
+            <div ref={articleTopRef} className="flex-1 min-w-0 w-full scroll-mt-24 pb-16 lg:pb-0">
+              <BookSectionReader
+                chapter={currentItem.chapter}
+                subtopic={currentItem.subtopic}
+                isStudied={studiedSet.has(currentItem.subtopic.id)}
+                onToggleStudied={() => onToggleStudied(currentItem.subtopic.id)}
+                onPracticeChapter={() => onPracticeChapter(currentItem.chapter.id)}
+                prevItem={prevItem}
+                nextItem={nextItem}
+                onNavigate={navigateToSection}
+                studiedSet={studiedSet}
+              />
+            </div>
+          </div>
+
+          {/* Mobile Floating Contents Button */}
+          <button
+            type="button"
+            onClick={() => setMobileTocOpen(true)}
+            aria-label="Open table of contents"
+            className="lg:hidden fixed bottom-5 left-4 z-30 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full text-xs font-semibold bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)] shadow-lg backdrop-blur-md active:scale-95 transition-transform cursor-pointer"
+          >
+            <List className="w-4 h-4 text-[var(--accent-primary)]" />
+            <span>Contents</span>
+            <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+              {currentItem.subtopic.id}
+            </span>
+          </button>
+
+          {/* Mobile Slide-Over Left Drawer */}
+          <div
+            aria-hidden={!mobileTocOpen}
+            className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-200 ${
+              mobileTocOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+          >
+            <div
+              onClick={() => setMobileTocOpen(false)}
+              className="absolute inset-0 bg-black/50 backdrop-blur-[1px]"
+            />
+            <aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Table of Contents"
+              className={`absolute inset-y-0 left-0 w-[85vw] max-w-sm bg-[var(--bg-surface)] border-r border-[var(--border-hairline)] shadow-2xl flex flex-col transition-transform duration-250 ease-out ${
+                mobileTocOpen ? 'translate-x-0' : '-translate-x-full'
+              }`}
+            >
+              <div className="px-4 py-3.5 border-b border-[var(--border-hairline)] space-y-2.5 shrink-0">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[var(--accent-primary)]" />
+                    <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                      Table of Contents
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                      {studiedCount}/{totalSubtopics} ({progressPct}%)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMobileTocOpen(false)}
+                      aria-label="Close table of contents"
+                      className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                   <div
@@ -310,101 +597,14 @@ export function StudyHubView({
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
+                <p className="text-[11px] text-[var(--ink-muted)]">
+                  Tap a chapter to jump in, or swipe left to close.
+                </p>
               </div>
-
-              <nav className="divide-y divide-[var(--border-hairline)] overflow-y-auto">
-                {syllabus.map((ch) => {
-                  const done = ch.subtopics.filter((s) => studiedSet.has(s.id)).length;
-                  const isExpanded = !!expandedChapters[ch.id];
-                  const isActiveChapter = currentItem.chapter.id === ch.id;
-
-                  return (
-                    <div key={ch.id}>
-                      <button
-                        onClick={() =>
-                          setExpandedChapters((prev) => ({ ...prev, [ch.id]: !prev[ch.id] }))
-                        }
-                        className={`w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                          isActiveChapter
-                            ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'
-                            : 'hover:bg-[var(--bg-subtle)]/70 text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        <div className="min-w-0 flex items-center gap-2">
-                          {isExpanded ? (
-                            <ChevronDown className="w-3.5 h-3.5 shrink-0 opacity-70" />
-                          ) : (
-                            <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-70" />
-                          )}
-                          <span className="font-mono-tech text-[11px] opacity-70 shrink-0">
-                            {String(ch.id).padStart(2, '0')}
-                          </span>
-                          <span className="text-xs sm:text-sm font-medium truncate">
-                            {ch.shortTitle}
-                          </span>
-                        </div>
-                        <span
-                          className={`font-mono-tech text-[11px] shrink-0 ${
-                            done === ch.subtopics.length
-                              ? 'text-[var(--accent-signal)] font-semibold'
-                              : 'text-[var(--ink-muted)]'
-                          }`}
-                        >
-                          {done}/{ch.subtopics.length}
-                        </span>
-                      </button>
-
-                      {isExpanded && (
-                        <div className="bg-[var(--bg-subtle)]/40 py-1">
-                          {ch.subtopics.map((sub) => {
-                            const isCurrent = sub.id === currentItem.subtopic.id;
-                            const isSubDone = studiedSet.has(sub.id);
-                            return (
-                              <button
-                                key={sub.id}
-                                onClick={() => navigateToSection(sub.id, ch.id)}
-                                className={`w-full text-left pl-8 pr-3.5 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer border-l-2 ${
-                                  isCurrent
-                                    ? 'border-l-[var(--accent-primary)] bg-[var(--accent-primary)]/12 text-[var(--ink-primary)] font-semibold'
-                                    : 'border-l-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]/70'
-                                }`}
-                              >
-                                <div className="min-w-0 flex items-baseline gap-2">
-                                  <span className="font-mono-tech text-[11px] opacity-75 shrink-0">
-                                    {sub.id}
-                                  </span>
-                                  <span className="truncate">{sub.title}</span>
-                                </div>
-                                {isSubDone && (
-                                  <Check className="w-3.5 h-3.5 text-[var(--accent-signal)] shrink-0" />
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </nav>
+              {tocList}
             </aside>
-          )}
-
-          {/* Focused Book Reading Pane */}
-          <div ref={articleTopRef} className="flex-1 min-w-0 w-full scroll-mt-20">
-            <BookSectionReader
-              chapter={currentItem.chapter}
-              subtopic={currentItem.subtopic}
-              isStudied={studiedSet.has(currentItem.subtopic.id)}
-              onToggleStudied={() => onToggleStudied(currentItem.subtopic.id)}
-              onPracticeChapter={() => onPracticeChapter(currentItem.chapter.id)}
-              prevItem={prevItem}
-              nextItem={nextItem}
-              onNavigate={navigateToSection}
-              studiedSet={studiedSet}
-            />
           </div>
-        </div>
+        </>
       )}
     </div>
   );
@@ -474,9 +674,16 @@ function BookSectionReader({
             const isActive = s.id === subtopic.id;
             const done = studiedSet.has(s.id);
             return (
-              <button
+              <a
                 key={s.id}
-                onClick={() => onNavigate(s.id, chapter.id)}
+                href={getStudyPath(chapter, s.id)}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onNavigate(s.id, chapter.id);
+                  }
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                   isActive
                     ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold'
@@ -487,7 +694,7 @@ function BookSectionReader({
               >
                 <span className="font-mono-tech text-[11px]">{s.id}</span>
                 <span className="truncate max-w-[165px]">{s.title}</span>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -860,8 +1067,14 @@ function BookSectionReader({
         {/* Bottom Book Navigation & Studied Toggle */}
         <footer className="pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {prevItem ? (
-            <button
-              onClick={() => onNavigate(prevItem.subtopic.id, prevItem.chapter.id)}
+            <a
+              href={getStudyPath(prevItem.chapter, prevItem.subtopic.id)}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onNavigate(prevItem.subtopic.id, prevItem.chapter.id);
+                }
+              }}
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 hover:bg-[var(--bg-subtle)] text-left transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
@@ -871,7 +1084,7 @@ function BookSectionReader({
                   {prevItem.subtopic.id} {prevItem.subtopic.title}
                 </div>
               </div>
-            </button>
+            </a>
           ) : (
             <div />
           )}
@@ -889,8 +1102,14 @@ function BookSectionReader({
           </button>
 
           {nextItem ? (
-            <button
-              onClick={() => onNavigate(nextItem.subtopic.id, nextItem.chapter.id)}
+            <a
+              href={getStudyPath(nextItem.chapter, nextItem.subtopic.id)}
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onNavigate(nextItem.subtopic.id, nextItem.chapter.id);
+                }
+              }}
               className="flex items-center justify-end gap-2.5 px-4 py-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 hover:bg-[var(--bg-subtle)] text-right transition-colors cursor-pointer"
             >
               <div className="min-w-0">
@@ -900,7 +1119,7 @@ function BookSectionReader({
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
-            </button>
+            </a>
           ) : (
             <div />
           )}

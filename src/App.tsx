@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnalyticsView } from './components/AnalyticsView';
 import { ExamResult } from './components/ExamResult';
 import { ImportSetModal } from './components/ImportSetModal';
@@ -8,6 +8,12 @@ import { PracticeSetsView } from './components/PracticeSetsView';
 import { QuizRunner } from './components/QuizRunner';
 import { TopNav } from './components/TopNav';
 import { StudyHubView } from './components/StudyHubView';
+import {
+  getStudyPath,
+  ParsedRoute,
+  parsePathname,
+  TAB_PATHS,
+} from './router';
 import {
   fetchBuiltInSet,
   fetchManifest,
@@ -82,7 +88,11 @@ function shuffleArray<T>(arr: T[]): T[] {
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getTheme);
   const [screen, setScreen] = useState<ScreenMode>('workspace');
-  const [activeTab, setActiveTab] = useState<NavTab>('overview');
+  const [route, setRoute] = useState<ParsedRoute>(() => parsePathname(window.location.pathname));
+  const activeTab = route.tab;
+  const lastStudyPathRef = useRef<string | null>(
+    window.location.pathname.startsWith('/study/') ? window.location.pathname : null
+  );
 
   const [builtInSets, setBuiltInSets] = useState<SetManifestEntry[]>([]);
   const [chapters, setChapters] = useState<ChapterMeta[]>(DEFAULT_CHAPTERS);
@@ -107,6 +117,51 @@ export function App() {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [showImportModal, setShowImportModal] = useState(false);
+
+  const navigateToPath = useCallback((path: string, replace = false) => {
+    const normalized = path.startsWith('/') ? path : `/${path}`;
+    if (normalized.startsWith('/study/')) {
+      lastStudyPathRef.current = normalized;
+    }
+    if (window.location.pathname !== normalized) {
+      if (replace) {
+        window.history.replaceState(null, '', normalized);
+      } else {
+        window.history.pushState(null, '', normalized);
+      }
+    }
+    setRoute(parsePathname(normalized));
+  }, []);
+
+  const navigateToTab = useCallback(
+    (tab: NavTab) => {
+      if (tab === 'study') {
+        const target =
+          lastStudyPathRef.current ??
+          (syllabus[0]?.subtopics[0]
+            ? getStudyPath(syllabus[0], syllabus[0].subtopics[0].id)
+            : TAB_PATHS.study);
+        navigateToPath(target);
+      } else {
+        navigateToPath(TAB_PATHS[tab]);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [navigateToPath, syllabus]
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parsePathname(window.location.pathname);
+      if (window.location.pathname.startsWith('/study/')) {
+        lastStudyPathRef.current = window.location.pathname;
+      }
+      setRoute(next);
+      setScreen('workspace');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -477,7 +532,7 @@ export function App() {
           onPracticeChapter={(chId) => handleStartChapterDrill(chId, 25, 'practice')}
           onGoHome={() => {
             setScreen('workspace');
-            setActiveTab('overview');
+            navigateToTab('overview');
           }}
         />
       </div>
@@ -488,10 +543,7 @@ export function App() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)]">
       <TopNav
         activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onSelectTab={navigateToTab}
         theme={theme}
         onSelectTheme={setTheme}
         onOpenImport={() => setShowImportModal(true)}
@@ -537,7 +589,7 @@ export function App() {
               setActiveSession(null);
               saveActiveSession(null);
             }}
-            onNavigate={setActiveTab}
+            onNavigate={navigateToTab}
           />
         )}
 
@@ -572,6 +624,9 @@ export function App() {
         {activeTab === 'study' && (
           <StudyHubView
             syllabus={syllabus}
+            chapterSlug={route.chapterSlug}
+            subtopicId={route.subtopicId}
+            onNavigateStudy={navigateToPath}
             studiedSubtopics={studiedSubtopics}
             onToggleStudied={(id) => setStudiedSubtopics(toggleStudiedSubtopic(id))}
             onPracticeChapter={(chId) => handleStartChapterDrill(chId, 25, 'practice')}
